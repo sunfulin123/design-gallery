@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse design templates, style palettes, interactive components and design systems for Synapse Studio.">
+  <title>Design Gallery · Synapse Studio</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./gallery.css">
+  <script type="module" src="./gallery.js"></script>
+</head>
+<body>
+  <header><div class="wrap">
+    <a class="brand" href="./"><img src="./mark.svg" width="30" height="30" alt="">Synapse Studio</a>
+    <button id="theme" aria-label="Toggle color scheme"></button>
+    <a class="repo" href="https://github.com/sunfulin123/design-gallery">GitHub <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main class="wrap">
+    <h1>Design Gallery</h1>
+    <div class="bar">
+      <nav aria-label="Collections"></nav>
+      <label><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" placeholder="Search templates" aria-label="Search collection">
+        <kbd>/</kbd>
+      </label>
+    </div>
+    <div class="filters" role="group" aria-label="Categories"></div>
+    <div role="status" id="status">Loading the gallery…</div>
+    <div class="grid"></div>
+    <footer><span id="release"></span><a href="https://github.com/sunfulin123/design-gallery#credits">Credits and licenses ↗</a></footer>
+  </main>
+  <dialog aria-labelledby="item-name">
+    <div class="dialog-head"><h2 id="item-name"></h2><button class="close" aria-label="Close preview">×</button></div>
+    <div id="preview"></div>
+    <section><div class="paging"><button id="prev" aria-label="Previous screen">←</button><span id="page"></span><button id="next" aria-label="Next screen">→</button></div>
+    <p></p><a id="source" target="_blank" rel="noopener">View source ↗</a></section>
+  </dialog>
+</body>
+</html>

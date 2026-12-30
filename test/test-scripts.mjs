@@ -931,7 +931,7 @@ const HAS_JQ = (() => { try { execFileSync('jq', ['--version'], { stdio: 'ignore
 test('维护者命令：下架 / 撤销不另外派发 publish（App 没有 Actions 写权限），推到 main 就靠 push 触发', () => {
   // 机器人（App token）推 policy/** 到 main → publish 的 push 触发器自己跑
   const pub = fs.readFileSync(path.join(REAL, '.github/workflows/publish.yml'), 'utf8')
-  assert.match(pub, /push:\s*\n\s*branches: \[main\]\s*\n\s*paths: \[[^\]]*'policy\/\*\*'/)
+  assert.match(pub, /push:\s*\n\s*branches: \[main\]\s*\n  workflow_dispatch:/)
   // 哪个工作流都不调 gh workflow run（App 没这个权限，403 会让后面的回复、打标签全跳过）
   for (const f of fs.readdirSync(path.join(REAL, '.github/workflows'))) {
     const code = fs.readFileSync(path.join(REAL, '.github/workflows', f), 'utf8').split('\n').filter((l) => !l.trim().startsWith('#')).join('\n')

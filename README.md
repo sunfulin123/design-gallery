@@ -1,6 +1,6 @@
 # Design Gallery for Synapse Studio
 
-Browse and maintain the templates, styles, interactive components and design systems that appear in the Design Studio library. Synapse Studio includes an offline collection and checks this repository for signed updates.
+[Browse the live gallery](https://sunfulin123.github.io/design-gallery/). Maintain the templates, styles, interactive components and design systems that appear in the Design Studio library. Synapse Studio includes an offline collection and checks this repository for signed updates.
 
 ## Edit the library
 
