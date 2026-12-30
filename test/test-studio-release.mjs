@@ -64,3 +64,16 @@ test('hover uses at most three signed screens and their styles and images', asyn
   assert.equal(preview.files['d.html'], undefined)
   assert.throws(() => hoverPreview({ ...entry, files: [] }), /Missing live screen/)
 })
+
+test('hover resolves responsive images, inline backgrounds and sprite icons without network requests', async () => {
+  const { liveDocument } = await import('../site/live-document.js')
+  const page = '<head></head><body style="background:url(x.webp) no-repeat"><source srcset="x.webp"><svg><use href="icons.svg#flag"/></svg></body>'
+  const image = 'data:image/webp;base64,AA=='
+  const sprite = 'data:image/svg+xml;base64,' + Buffer.from('<svg><symbol id="flag"></symbol></svg>').toString('base64')
+  const html = liveDocument({ pages: ['a.html'], files: { 'a.html': page, 'x.webp': image, 'icons.svg': sprite } }, 0)
+  assert.ok(html.includes('style="background:url(' + image + ') no-repeat"'))
+  assert.ok(html.includes('srcset="' + image + '"'))
+  assert.ok(html.includes('href="#flag"'))
+  assert.equal(html.match(/<symbol id="flag">/g)?.length, 1)
+  assert.ok(html.includes("default-src 'none'"))
+})

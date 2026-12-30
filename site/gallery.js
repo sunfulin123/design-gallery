@@ -1,3 +1,4 @@
+import { liveDocument } from './live-document.js'
 // Keep previews and navigation local to the published snapshot.
 const $ = selector => document.querySelector(selector)
 const el = (tag, cls = '', text = '') => {
@@ -94,18 +95,6 @@ function showVisual(target, item) {
     target.append(img)
   }
 }
-// Hover uses the original CSS animations. No template code runs in the Gallery origin.
-function liveDocument({ files, pages }, index) {
-  const lookup = path => files[path.replace(/^\.\//, '')]
-  const policy = "default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
-  const csp = '<meta http-equiv="Content-Security-Policy" content="' + policy + '">'
-  return files[pages[index]]
-    .replace(/<head\b[^>]*>/i, tag => tag + csp)
-    .replace(/<link\b[^>]*href=["']([^"']+\.css)["'][^>]*>/gi, (_, path) => '<style>' + (lookup(path) || '') + '</style>')
-    .replace(/url\(\s*['"]?([^'")]+\.(?:webp|svg|png|jpe?g))['"]?\s*\)/gi, (raw, path) => lookup(path) ? 'url("' + lookup(path) + '")' : raw)
-    .replace(/\b(src|href)=["']([^"']+\.(?:webp|svg|png|jpe?g))["']/gi, (raw, attr, path) => lookup(path) ? attr + '="' + lookup(path) + '"' : raw)
-}
-
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 let stopHover
 reduced.addEventListener('change', () => { if (reduced.matches) stopHover?.() })
