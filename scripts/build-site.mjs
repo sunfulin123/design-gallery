@@ -51,7 +51,8 @@ const catalog = {
     screens: e.screens.map((s, i) => ({ title: s.title.en, url: image(e.shots[i], e.pack.path) }))
   })),
   styles: index.styles.map(e => ({
-    ...entry(e), colors: e.style.c, font: e.style.head, notes: e.style.nen, radius: e.style.radius
+    ...entry(e), colors: e.style.c, font: e.style.head, notes: e.style.nen, radius: e.style.radius,
+    weight: e.style.w, shadow: e.style.shadow, tokens: e.tokens, guidance: e.guidance
   })),
   components: index.components.map(e => {
     const code = checked('components/' + e.id + '.html', e).toString()

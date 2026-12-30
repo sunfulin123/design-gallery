@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "type": "style",
+  "title": {
+    "en": "synapse"
+  },
+  "description": {
+    "en": "Theme-aware Synapse Studio plugin interfaces with configurable content."
+  },
+  "tags": [
+    "business",
+    "minimal"
+  ],
+  "license": "CC0-1.0",
+  "author": {
+    "login": "sunfulin123",
+    "id": 89896876
+  },
+  "ai": {
+    "generated": true,
+    "tool": "Codex"
+  }
+}

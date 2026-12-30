@@ -77,3 +77,37 @@ test('hover resolves responsive images, inline backgrounds and sprite icons with
   assert.equal(html.match(/<symbol id="flag">/g)?.length, 1)
   assert.ok(html.includes("default-src 'none'"))
 })
+
+test('Cobalt uses a standard featured style with Workspace token guidance', () => {
+  const id = 'sunfulin123__talkdesk-cobalt'
+  const read = path => JSON.parse(fs.readFileSync(path, 'utf8'))
+  assert.equal(read('policy/featured.json').find(name => fs.existsSync('styles/' + name)), id)
+  const design = read('styles/' + id + '/design.json')
+  const style = read('styles/' + id + '/style.json')
+  assert.equal(design.type, 'style')
+  assert.equal(design.title.en, 'Talkdesk Cobalt')
+  assert.deepEqual(Object.keys(style.c).sort(), ['accent', 'bg', 'line', 'link', 'muted', 'on', 'primary', 'surface', 'text'])
+  assert.equal(style.c.primary, '#5405bd')
+  assert.equal(style.c.surface, '#ffffff')
+  assert.equal(style.head, 'SANS')
+  assert.equal(style.w, 700)
+  assert.equal(style.radius, 16)
+  assert.equal(style.shadow, 'none')
+  for (const token of ['--primary-9', '--neutral-12', '--spacing-base', '--font-size-base', '--border-radius-medium']) {
+    assert.ok(style.nen.includes(token), token)
+  }
+})
+
+test('synapse follows Cobalt, with defaults for previews and live bindings for plugin use', () => {
+  const read = file => fs.readFileSync(file, 'utf8')
+  const ids = JSON.parse(read('policy/featured.json')).filter(id => fs.existsSync('styles/' + id))
+  assert.deepEqual(ids.slice(0, 2), ['sunfulin123__talkdesk-cobalt', 'sunfulin123__synapse'])
+  const base = 'styles/' + ids[1] + '/'
+  assert.equal(JSON.parse(read(base + 'design.json')).title.en, 'synapse')
+  assert.equal(JSON.parse(read(base + 'style.json')).c.primary, '#5405bd')
+  const css = read(base + 'tokens.css')
+  assert.match(css, /var\(--dsw-alias-button-primary-fill/)
+  assert.match(css, /--synapse-inset: calc\(3 \* var\(--synapse-unit\)\)/)
+  assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b/i)
+  assert.match(read(base + 'DESIGN.md'), /selectedId/)
+})

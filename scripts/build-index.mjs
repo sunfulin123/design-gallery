@@ -326,6 +326,15 @@ export async function build({ out, prev = null, prevDir = '', packsVersion = '',
     })
     if (e.type === 'style') {
       entry.style = JSON.parse(files.find((f) => f.path === 'style.json').data.toString('utf8'))
+      // Only maintainer-featured styles supply host bindings. Keep the validated style format portable.
+      if (entry.featured) {
+        const guide = files.find(f => f.path === 'DESIGN.md')
+        if (!!tokens !== !!guide) throw Error('Incomplete style reference: ' + e.id)
+        if (tokens && guide) {
+          entry.tokens = tokens.data.toString('utf8')
+          entry.guidance = guide.data.toString('utf8')
+        }
+      }
       index.styles.push(entry)
       continue
     }
@@ -380,7 +389,10 @@ export async function build({ out, prev = null, prevDir = '', packsVersion = '',
   const order = (a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || String(b.updated).localeCompare(String(a.updated))
   index.designs.sort(order)
   index.systems.sort(order)
-  index.styles.sort(order)
+  const priority = [...featured]
+  index.styles.sort((a, b) => a.featured && b.featured
+    ? priority.indexOf(a.id) - priority.indexOf(b.id)
+    : order(a, b))
 
   const json = JSON.stringify(index)
   fs.writeFileSync(path.join(catDir, 'index.json'), json)

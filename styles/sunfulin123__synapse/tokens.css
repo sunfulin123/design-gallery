@@ -1,0 +1,25 @@
+.synapse-plugin [hidden] { display: none !important; }
+.synapse-plugin {
+  --synapse-canvas: var(--dsw-alias-bg-base, Canvas);
+  --synapse-panel: var(--dsw-alias-bg-layer-1, Canvas);
+  --synapse-text: var(--dsw-alias-label-primary, CanvasText);
+  --synapse-muted: var(--dsw-alias-label-secondary, color-mix(in srgb, var(--synapse-text) 70%, var(--synapse-panel)));
+  --synapse-border: var(--dsw-alias-border-l2, color-mix(in srgb, CanvasText 14%, transparent));
+  --synapse-hover: var(--dsw-alias-interactive-bg-hover, color-mix(in srgb, Highlight 12%, Canvas));
+  --synapse-action: var(--dsw-alias-button-primary-fill, Highlight);
+  --synapse-foreground: var(--dsw-alias-label-primary-foreground, HighlightText);
+  --synapse-focus: var(--dsw-alias-label-primary-bluish, Highlight);
+  --synapse-font: var(--dsw-font-family, system-ui, sans-serif);
+  --synapse-mono: var(--ds-font-family-code, ui-monospace, monospace);
+  --synapse-size: 0.875rem;
+  --synapse-caption: 0.75rem;
+  --synapse-leading: 1.5;
+  --synapse-weight: 500;
+  --synapse-unit: 0.25rem;
+  --synapse-gap: calc(2 * var(--synapse-unit));
+  --synapse-inset: calc(3 * var(--synapse-unit));
+  --synapse-section: calc(4 * var(--synapse-unit));
+  --synapse-control: calc(7 * var(--synapse-unit));
+  --synapse-radius: var(--dsw-radius-sm, 0.5rem);
+  --synapse-panel-radius: var(--dsw-radius-md, 0.75rem);
+}

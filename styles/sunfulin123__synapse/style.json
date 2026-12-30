@@ -1,0 +1,19 @@
+{
+  "c": {
+    "bg": "#ffffff",
+    "surface": "#f5f6f7",
+    "text": "#1d2123",
+    "muted": "#4c5056",
+    "line": "#e8e9e9",
+    "primary": "#5405bd",
+    "accent": "#ece8ff",
+    "on": "#ffffff",
+    "link": "#5405bd"
+  },
+  "head": "SANS",
+  "w": 500,
+  "radius": 8,
+  "shadow": "none",
+  "den": "Theme-aware Synapse Studio plugin interfaces with configurable content.",
+  "nen": "Preview colors show SS defaults. Bind plugin colors and fonts to the host at runtime; Use a 0.25rem unit for gaps, insets and sections. Allow theme overrides; Bind content and actions to props and i18n. Keep the host layout intact; Check both themes, accent changes, keyboard focus and narrow panels."
+}

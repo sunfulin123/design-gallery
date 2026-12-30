@@ -13,6 +13,8 @@ Work on `main`. Copy a nearby example when creating a new entry and keep its ide
 | [Components](components) | Add a self-contained HTML preview with matching file name and metadata ID. See the [component guide](components/README.md). |
 | [Design systems](systems) | Include the manifest, tokens and component showcase. |
 
+[Talkdesk Cobalt](styles/sunfulin123__talkdesk-cobalt) and [synapse](styles/sunfulin123__synapse) use the same `style.json` format as other styles. Set preview defaults there. For featured styles, supply `tokens.css` and `DESIGN.md` together to include live theme bindings and design checks in the signed catalog. Their order in [featured.json](policy/featured.json) controls their position in Styles.
+
 Use English for template content, preserve source credits and publish only assets you can redistribute. The repository is public. Keep private packages and credentials out of it.
 
 ## Publish an update

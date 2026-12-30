@@ -1,0 +1,25 @@
+.talkdesk-view {
+  --color-bg: var(--neutral-2, #f8f9fa);
+  --color-surface: var(--color-background, #ffffff);
+  --color-text: var(--neutral-12, #1c2023);
+  --color-muted: var(--neutral-11, #5f6568);
+  --color-line: var(--neutral-6, #d6dadd);
+  --color-primary: var(--primary-9, #5405bd);
+  --color-primary-ink: var(--primary-contrast, #ffffff);
+  --color-accent: var(--primary-11, #6a41d2);
+  --color-link: var(--primary-11, #6a41d2);
+  --body-font: var(--font-family, Roboto, system-ui, sans-serif);
+  --body-size: var(--font-size-base, 14px);
+  --body-weight: var(--font-weight-regular, 400);
+  --heading-weight: var(--font-weight-bold, 700);
+  --body-leading: var(--line-height-large, 1.42);
+  --unit: var(--spacing-base, 4px);
+  --gap: calc(2 * var(--unit));
+  --inset: calc(4 * var(--unit));
+  --section: calc(6 * var(--unit));
+  --line-width: var(--border-width-hairline, 1px);
+  --control-radius: var(--border-radius-base, 4px);
+  --panel-radius: var(--border-radius-medium, 16px);
+  --action-radius: var(--border-radius-pill, 500px);
+  --panel-shadow: none;
+}

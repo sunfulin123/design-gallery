@@ -1,0 +1,19 @@
+{
+  "c": {
+    "bg": "#f8f9fa",
+    "surface": "#ffffff",
+    "text": "#1c2023",
+    "muted": "#5f6568",
+    "line": "#d6dadd",
+    "primary": "#5405bd",
+    "accent": "#6a41d2",
+    "on": "#ffffff",
+    "link": "#6a41d2"
+  },
+  "head": "SANS",
+  "w": 700,
+  "radius": 16,
+  "shadow": "none",
+  "den": "Cobalt components for Talkdesk products in the fixed Workspace layout.",
+  "nen": "Use --primary-9 for actions and --neutral-12 for text. Keep the Workspace layout fixed; Roboto uses --font-size-base at 14px and bold headings at 700; Space controls in multiples of --spacing-base (4px). Use --border-radius-medium (16px) on panels; Use Cobalt components in the business view. Check keyboard focus and both themes."
+}

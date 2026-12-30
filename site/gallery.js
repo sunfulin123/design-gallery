@@ -79,7 +79,9 @@ function showVisual(target, item) {
       swatch.style.backgroundColor = c[role]
       strip.append(swatch)
     }
-    sample.append(el('b', '', 'Aa'), strip)
+    const specimen = el('b', '', 'Aa')
+    specimen.style.fontWeight = item.weight
+    sample.append(specimen, strip)
     target.append(sample)
   } else if (item.url) {
     target.dataset.url = item.url
@@ -166,6 +168,29 @@ function enableStack(card, stage, item) {
   card.addEventListener('click', leave)
 }
 
+// Show the signed defaults as text. Host CSS and design notes are reference material only.
+function styleDetails(item) {
+  const box = $('#style-details')
+  box.replaceChildren()
+  box.hidden = !item.colors
+  if (!item.colors) return
+  const list = el('dl')
+  for (const [role, value] of Object.entries(item.colors)) {
+    const dot = el('i')
+    dot.style.backgroundColor = value
+    const line = el('dd')
+    line.append(dot, value)
+    list.append(el('dt', '', role), line)
+  }
+  box.append(list, el('p', '', [fonts[item.font], item.weight, item.radius + 'px radius', 'Shadow ' + item.shadow].join(' · ')))
+  for (const [label, text] of [['CSS variables', item.tokens], ['Design checks', item.guidance]]) {
+    if (!text) continue
+    const details = el('details')
+    details.append(el('summary', '', label), el('pre', '', text.replace(/^# [^\n]+\n+/, '')))
+    box.append(details)
+  }
+}
+
 function openItem(item, index = 0) {
   stopHover?.()
   current = item
@@ -177,6 +202,7 @@ function openItem(item, index = 0) {
   const pages = item.screens
   $('.paging').hidden = !(pages?.length > 1)
   $('#page').textContent = pages ? (index + 1) + ' / ' + pages.length + ' · ' + pages[index].title : ''
+  styleDetails(item)
   $('dialog p').textContent = item.notes || item.description || item.hint
   $('#source').href = 'https://github.com/sunfulin123/design-gallery/' +
     (item.url ? 'blob/main/components/' + item.id + '.html' : 'tree/main/' + section + '/' + item.id)
