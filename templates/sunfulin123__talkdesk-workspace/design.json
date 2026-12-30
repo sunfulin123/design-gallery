@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "type": "template",
+  "title": { "en": "Talkdesk Workspace" },
+  "description": {
+    "en": "A fixed Workspace layout with search, presence and navigation around an editable Orders page. Open it in Synapse Studio to edit the business view with Talkdesk Cobalt components."
+  },
+  "kind": "web",
+  "size": "1440x900",
+  "screens": [
+    { "file": "workspace.html", "title": { "en": "Orders" } }
+  ],
+  "style": "minimal",
+  "categories": ["saas", "business"],
+  "tags": ["detail", "business", "minimal"],
+  "lang": "en",
+  "license": "CC0-1.0",
+  "author": { "login": "sunfulin123", "id": 89896876 },
+  "ai": { "generated": true, "tool": "Codex" }
+}

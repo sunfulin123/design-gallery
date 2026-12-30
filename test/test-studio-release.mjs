@@ -34,3 +34,12 @@ test('gallery source and inline preview scripts stay in English', () => {
     }
   }
 })
+
+test('Workspace exposes one offline starter with an editable order detail', () => {
+  const root = 'templates/sunfulin123__talkdesk-workspace/'
+  const template = JSON.parse(fs.readFileSync(root + 'design.json', 'utf8'))
+  assert.equal(template.screens.length, 1)
+  const page = fs.readFileSync(root + template.screens[0].file, 'utf8')
+  assert.match(page, /<main>\s*<h1>[^<]+<\/h1>\s*<p>[^<]+<\/p>\s*<details(?: open)?>\s*<summary>[^<]+<\/summary>\s*<h2>[^<]+<\/h2>\s*<p>[^<]+<\/p>\s*<\/details>\s*<\/main>/)
+  assert.doesNotMatch(page, /<script|https?:\/\//i)
+})
