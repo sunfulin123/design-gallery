@@ -21,6 +21,13 @@ Browse templates, try a style or bring a design system into [DSH Design Studio](
 
 </div>
 
+## Studio 资源包 / Studio assets
+
+[资源包说明 / Distribution guide](STUDIO-ASSETS.md) · [下载分支 / Download branch](https://github.com/sunfulin123/design-gallery/tree/studio-assets) · [SHA-256](SHA256SUMS)
+
+在 `main` 编辑模板、风格和设计规范。Studio 从 `studio-assets` 获取已发布的资源包。
+Edit templates, styles and design systems on `main`. Studio downloads published archives from `studio-assets`.
+
 <a id="showcase"></a>
 
 ## 官方精选 · Featured Showcase
