@@ -40,7 +40,7 @@ kbd{font:13px monospace;border-radius:4px;border:1px solid var(--line);padding:1
 .stage,#preview{display:grid;place-items:center;overflow:hidden;background:var(--base);position:relative}
 .stage{aspect-ratio:1.36;border-bottom:1px solid var(--line);isolation:isolate}
 .stage img{position:absolute;max-width:88%;max-height:84%;border-radius:3px;box-shadow:0 8px 18px -6px #11082640,0 0 0 1px #13142c10;transition:transform .24s}
-.tile:hover img{transform:scale(1.025)}
+.tile:hover img:not(.sheet){transform:scale(1.025)}
 .stage.app img,.stage.miniprogram img{border-radius:10px;box-shadow:0 0 0 3px #222,0 8px 20px #0003}
 .info{padding:11px 14px 12px;display:block}
 .name{justify-content:space-between;font-size:15px;font-weight:600;letter-spacing:-.02em}
@@ -76,3 +76,17 @@ p{color:var(--muted);max-width:82ch;line-height:1.6;font-size:14px;margin-bottom
 @media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}h1{margin:28px 0 18px}header .wrap{height:58px}.filters{padding:12px 0 16px}nav{gap:18px}nav button{font-size:14px;padding:14px 0}}
 @media(max-width:560px){.wrap{width:92%}.brand{font-size:16px}.grid{gap:12px}.info{padding:9px}.name{font-size:14px}.name small,kbd{display:none}.stage{aspect-ratio:1}.kind{font-size:12px}.specimen i{width:20px;height:22px}.specimen b{font-size:48px}section{padding:14px}.paging{gap:6px}#page{max-width:65%;text-align:center}.stage.app img,.stage.miniprogram img{border-radius:6px;box-shadow:0 0 0 2px #222,0 6px 12px #0002}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* The front cover keeps its footprint while the two following pages fan out. */
+.stage .sheet{position:absolute;pointer-events:none;transform:scale(var(--fit,1)) translateX(var(--offset,0%)) rotate(var(--turn,0deg)) scale(var(--depth,1));transition:transform .32s cubic-bezier(.2,.75,.3,1),opacity .16s}
+.stage .sheet-0{z-index:3}
+.stage .sheet-1{z-index:1;--turn:-2deg;--depth:.94}
+.stage .sheet-2{z-index:1;--turn:2deg;--depth:.94}
+.stage.spread .sheet-0{--depth:.81}
+.stage.spread .sheet-1{--offset:-24%;--turn:-12deg;--depth:.68}
+.stage.spread .sheet-2{--offset:24%;--turn:12deg;--depth:.68}
+.stage iframe.sheet{inset:auto;opacity:0;--fit:0;border:0;background:var(--paper);max-width:none;max-height:none}
+.stage iframe.sheet.painted{opacity:1}
+.stage.app.spread .sheet-1,.stage.miniprogram.spread .sheet-1{--offset:-61%}
+.stage.app.spread .sheet-2,.stage.miniprogram.spread .sheet-2{--offset:61%}
+.stage:not(.spread) .sheet-1,.stage:not(.spread) .sheet-2{opacity:0}

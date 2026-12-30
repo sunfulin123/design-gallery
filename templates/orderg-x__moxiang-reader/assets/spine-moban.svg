@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 552" width="90" height="552">
+<defs><pattern id="cloth" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M14 0L28 14 14 28 0 14Z M14 7L21 14 14 21 7 14Z" fill="none" stroke="#fed592" opacity=".17" stroke-width="1.4"/></pattern></defs><rect width="100%" height="100%" fill="#562e5c"/><rect width="100%" height="100%" fill="url(#cloth)"/><rect x="8" y="12" width="74" height="528" stroke="#f7d998" fill="none" stroke-width="2"/><g transform="rotate(90)"><text x="52" y="-26.028" textLength="371.628" lengthAdjust="spacingAndGlyphs" font-family="Georgia,serif" font-size="55.8" font-weight="800" fill="#f7d998">Last Boat</text></g>
+</svg>

@@ -101,22 +101,22 @@
       "license": "CC0-1.0"
     },
     {
-      "path": "assets/logo-home.png",
+      "path": "assets/logo-home.svg",
       "source": "self",
       "license": "CC0-1.0"
     },
     {
-      "path": "assets/logo-kiln.png",
+      "path": "assets/logo-kiln.svg",
       "source": "self",
       "license": "CC0-1.0"
     },
     {
-      "path": "assets/logo-sent.png",
+      "path": "assets/logo-sent.svg",
       "source": "self",
       "license": "CC0-1.0"
     },
     {
-      "path": "assets/logo-year.png",
+      "path": "assets/logo-year.svg",
       "source": "self",
       "license": "CC0-1.0"
     }

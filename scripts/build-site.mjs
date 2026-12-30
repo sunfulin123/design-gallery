@@ -1,4 +1,5 @@
 /** Project the same signed release used by Studio into a static, read-only gallery. */
+import { hoverPreview } from './hover-preview.mjs'
 import fs from 'node:fs'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
@@ -35,10 +36,18 @@ function image(meta, prefix = '') {
 function entry(e) {
   return { id: e.id, name: e.title.en, description: e.description.en, kind: e.kind, size: e.size }
 }
+function livePreview(entry) {
+  const preview = hoverPreview(entry, checked)
+  if (!preview) return
+  const data = JSON.stringify(preview)
+  const url = 'media/' + createHash('sha256').update(data).digest('hex') + '.json'
+  fs.writeFileSync(root + '/' + url, data)
+  return url
+}
 const catalog = {
   version,
   templates: index.designs.map(e => ({
-    ...entry(e), thumb: image(e.thumb),
+    ...entry(e), live: livePreview(e), thumb: image(e.thumb),
     screens: e.screens.map((s, i) => ({ title: s.title.en, url: image(e.shots[i], e.pack.path) }))
   })),
   styles: index.styles.map(e => ({

@@ -43,3 +43,24 @@ test('Workspace exposes one offline starter with an editable order detail', () =
   assert.match(page, /<main>\s*<h1>[^<]+<\/h1>\s*<p>[^<]+<\/p>\s*<details(?: open)?>\s*<summary>[^<]+<\/summary>\s*<h2>[^<]+<\/h2>\s*<p>[^<]+<\/p>\s*<\/details>\s*<\/main>/)
   assert.doesNotMatch(page, /<script|https?:\/\//i)
 })
+
+test('hover uses at most three signed screens and their styles and images', async () => {
+  const { hoverPreview } = await import('../scripts/hover-preview.mjs')
+  const screens = ['a', 'b', 'c', 'd'].map(x => ({ file: x + '.html' }))
+  const files = [...screens.map(s => s.file), 'app.css', 'cover.jpg', 'label.svg', 'script.js'].map(p => ({ p }))
+  const entry = { id: 'sample', pack: { path: 'root/' }, screens, files, kind: 'app' }
+  assert.equal(hoverPreview(entry), undefined)
+  entry.motion = true
+  const preview = hoverPreview(entry, (path, meta) => {
+    assert.equal(path, 'root/' + meta.p)
+    return Buffer.from(meta.p)
+  })
+  assert.deepEqual(preview.pages, ['a.html', 'b.html', 'c.html'])
+  assert.equal(preview.size, '390x844')
+  assert.equal(preview.files['app.css'], 'app.css')
+  assert.match(preview.files['cover.jpg'], /^data:image\/jpeg;base64,/)
+  assert.match(preview.files['label.svg'], /^data:image\/svg\+xml;base64,/)
+  assert.equal(preview.files['script.js'], undefined)
+  assert.equal(preview.files['d.html'], undefined)
+  assert.throws(() => hoverPreview({ ...entry, files: [] }), /Missing live screen/)
+})

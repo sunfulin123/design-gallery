@@ -94,7 +94,91 @@ function showVisual(target, item) {
     target.append(img)
   }
 }
+// Hover uses the original CSS animations. No template code runs in the Gallery origin.
+function liveDocument({ files, pages }, index) {
+  const lookup = path => files[path.replace(/^\.\//, '')]
+  const policy = "default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  const csp = '<meta http-equiv="Content-Security-Policy" content="' + policy + '">'
+  return files[pages[index]]
+    .replace(/<head\b[^>]*>/i, tag => tag + csp)
+    .replace(/<link\b[^>]*href=["']([^"']+\.css)["'][^>]*>/gi, (_, path) => '<style>' + (lookup(path) || '') + '</style>')
+    .replace(/url\(\s*['"]?([^'")]+\.(?:webp|svg|png|jpe?g))['"]?\s*\)/gi, (raw, path) => lookup(path) ? 'url("' + lookup(path) + '")' : raw)
+    .replace(/\b(src|href)=["']([^"']+\.(?:webp|svg|png|jpe?g))["']/gi, (raw, attr, path) => lookup(path) ? attr + '="' + lookup(path) + '"' : raw)
+}
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+let stopHover
+reduced.addEventListener('change', () => { if (reduced.matches) stopHover?.() })
+
+function enableStack(card, stage, item) {
+  const cover = stage.querySelector('img')
+  const pages = item.screens.slice(0, 3)
+  let timer, request, resize
+  function leave() {
+    if (stopHover === leave) stopHover = undefined
+    clearTimeout(timer)
+    request?.abort()
+    resize?.disconnect()
+    stage.classList.remove('spread')
+    stage.querySelectorAll('iframe').forEach(frame => frame.remove())
+  }
+  async function play(signal) {
+    try {
+      const response = await fetch(item.live, { signal })
+      if (!response.ok) return
+      const data = await response.json()
+      if (signal.aborted || !stage.isConnected) return
+      const [width, height] = data.size.split('x').map(Number)
+      const frames = pages.map((_, index) => {
+        const frame = el('iframe', 'sheet sheet-' + index)
+        frame.setAttribute('sandbox', '')
+        frame.tabIndex = -1
+        frame.setAttribute('aria-hidden', 'true')
+        frame.style.width = width + 'px'
+        frame.style.height = height + 'px'
+        frame.onload = () => frame.classList.add('painted')
+        frame.srcdoc = liveDocument(data, index)
+        stage.append(frame)
+        return frame
+      })
+      resize = new ResizeObserver(() => {
+        const scale = Math.min(cover.clientWidth / width, cover.clientHeight / height)
+        for (const frame of frames) frame.style.setProperty('--fit', scale)
+      })
+      resize.observe(cover)
+    } catch {
+      // The static stack is always available if a request is cancelled or offline.
+    }
+  }
+  function enter() {
+    if (modal.open || reduced.matches || stage.classList.contains('spread')) return
+    stopHover?.()
+    stopHover = leave
+    if (!cover.classList.contains('sheet')) {
+      cover.classList.add('sheet', 'sheet-0')
+      pages.slice(1).forEach((page, i) => {
+        const img = el('img', 'sheet sheet-' + (i + 1))
+        img.alt = ''
+        img.src = page.url
+        stage.prepend(img)
+      })
+      stage.getBoundingClientRect()
+    }
+    stage.classList.add('spread')
+    if (item.live) {
+      request = new AbortController()
+      timer = setTimeout(() => play(request.signal), 220)
+    }
+  }
+  card.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') enter() })
+  card.addEventListener('pointerleave', leave)
+  card.addEventListener('focus', () => { if (card.matches(':focus-visible')) enter() })
+  card.addEventListener('blur', leave)
+  card.addEventListener('click', leave)
+}
+
 function openItem(item, index = 0) {
+  stopHover?.()
   current = item
   screen = index
   $('#item-name').textContent = item.name
@@ -127,6 +211,7 @@ document.addEventListener('keydown', e => {
   }
 })
 function render() {
+  stopHover?.()
   const query = search.value.toLowerCase().trim()
   const items = catalog[section].filter(e => (!filter || filter === category(e)) &&
     [e.name, e.description, e.notes, category(e)].join(' ').toLowerCase().includes(query))
@@ -145,6 +230,7 @@ function render() {
     card.onclick = () => openItem(item)
     grid.append(card)
     showVisual(stage, item)
+    if (item.screens?.length > 1) enableStack(card, stage, item)
   }
 }
 function choose(key) {
