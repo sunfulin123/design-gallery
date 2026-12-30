@@ -1,4 +1,4 @@
-/* 月满市集：石青是夜里的天，朱是点了灯的街，月亮就是这块饼。 */
+/* Moon Fair: The stone is the day of the night, Chu is the street that lit the light, The moon is this cake.  */
 :root { --sky: #0f3f63; --street: #b8321d; --moon: #f7e7c6; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 1080px; height: 1350px; overflow: hidden; }

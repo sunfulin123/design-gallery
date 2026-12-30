@@ -1,4 +1,4 @@
-/* 衡金季报。--u 是纸上的 1 毫米：打印时就等于 1mm，屏幕上按纸宽缩放 */
+/* Quarterly cashier. --u It’s on the paper 1 mm: When printing equals 1mm, Zoom on Screen by Paper */
 @property --a { syntax: "<angle>"; inherits: true; initial-value: 0deg }
 :root {
   color-scheme: light;
@@ -26,7 +26,7 @@ p, h2 { word-break: keep-all; overflow-wrap: break-word }
 .n, .sum td, dd, .names, .chart { font-variant-numeric: tabular-nums }
 .n { text-align: right; white-space: nowrap }
 
-/* 三张纸：砝码立在哪张上，看的就是哪张 */
+/* Three pieces of paper: Which one is it, That’s what you’re looking at */
 nav { display: flex; gap: 34px; max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 6.2vw, 77px); font-size: 16px }
 nav a { display: flex; align-items: flex-end; gap: 6px; min-height: 52px; margin: 0 -10px; padding: 0 10px 11px; color: var(--ink); text-decoration: none }
 nav a:hover { text-decoration: underline; text-underline-offset: .3em }
@@ -43,7 +43,7 @@ main { container-type: inline-size; width: min(100%, 1240px); margin: 0 auto }
 dt { color: var(--grey) }
 .legal { margin-top: auto; padding-top: calc(3*var(--u)); font-size: var(--s2); line-height: 1.5; color: var(--grey) }
 
-/* 砝码：--s 是柱宽，图里四周多出来的是影子 */
+/* String: --s It’s a column, There’s a shadow all around here */
 .w { position: relative; display: block; flex: none; width: calc(var(--s)*var(--m, var(--u))); aspect-ratio: 770 / 1278 }
 .w img { position: absolute; left: -14.94%; top: -1.72%; width: 129.87%; height: 106.42% }
 .eng { position: absolute; left: 17%; top: 59%; width: 66%; fill: #33220a }
@@ -55,7 +55,7 @@ dt { color: var(--grey) }
 .steel .eng { fill: #1f2226 }
 .steel .eng .lo { fill: #fff; opacity: .7 }
 
-/* 天平：--p 是照片里的 1 像素，--a 是横梁转的角度。支点 (797,170)，吊点左右各 473、474 */
+/* Scales: --p It’s in the picture 1 Pixels, --a It’s the angle of the beam. Support point (797,170), It’s about the hanger 473, 474 */
 .bal { --m: var(--p); position: relative; width: calc(1600*var(--p)); height: calc(925*var(--p)); flex: none }
 .bal > img { position: absolute; height: auto }
 .bal .stand { left: calc(430*var(--p)); top: calc(4*var(--p)); width: calc(762*var(--p)) }
@@ -66,7 +66,7 @@ dt { color: var(--grey) }
 .pan.r { left: calc(983*var(--p)); transform: translate(calc(-474*var(--p)*(1 - cos(var(--a)))), calc(474*var(--p)*sin(var(--a)))) }
 .on { position: absolute; inset: auto 0 calc(24*var(--p)); display: flex; align-items: flex-end; justify-content: center; gap: calc(7*var(--p)) }
 
-/* 一、季度报告 */
+/* 1, Quarterly report */
 .hero { position: relative; margin-top: calc(6*var(--u)) }
 .brief h1 { font-size: calc(9.6*var(--u)); line-height: 1.16; letter-spacing: -.01em }
 .brief h1 span { display: block }
@@ -107,10 +107,10 @@ dt { color: var(--grey) }
 .say { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(8*var(--u)); margin-top: calc(4*var(--u)) }
 .say h2 { font-size: calc(4.2*var(--u)); margin-bottom: calc(1*var(--u)) }
 
-/* 两张表的行：底线画在版心里，底色往两边多出 1.6 毫米 */
+/* Two watch lines: The bottom line is in the heart, More on both sides 1.6 mm */
 :is(.hold, .flow) tr { --bl: calc(1.6*var(--u)); --rw: calc(.18*var(--u)); margin: 0 calc(-1*var(--bl)); padding: 0 var(--bl); background: linear-gradient(var(--rule, var(--line)), var(--rule, var(--line))) center bottom / calc(100% - 2*var(--bl)) var(--rw) no-repeat }
 
-/* 二、持仓归因 */
+/* 2, Holdings */
 .attr .top, .stmt .top { align-items: flex-end; justify-content: flex-start }
 .attr h1, .stmt h1 { font-size: calc(8*var(--u)); line-height: 1 }
 .attr .logo, .stmt .logo { order: 1; margin-left: auto; height: calc(5*var(--u)) }
@@ -156,7 +156,7 @@ input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); appe
 .risk .how { grid-column: span 2; text-align: left; align-self: center; padding-left: calc(5*var(--u)); font-size: var(--s2); line-height: 1.55 }
 .how p + p { margin-top: calc(1.5*var(--u)) }
 
-/* 三、托管对账 */
+/* 3, Statement */
 .stmt { --wi: 146; --wo: 139.84 }
 .stmt .meta { flex-direction: column; gap: 0 }
 .stmt .wi { --s: var(--wi) !important }
@@ -203,7 +203,7 @@ input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); appe
 .sign .legal { grid-column: 1 / -1 }
 .sign .legal + .legal { padding: 0 }
 
-/* 点了以后的样子只管屏幕，打印永远是没点过的原件 */
+/* When you light it, just watch the screen, Printing is never the original */
 @media screen {
   .attr:has(#p-fi:checked) .s-fi,
   .attr:has(#p-eq:checked) .s-eq,
@@ -292,7 +292,7 @@ input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); appe
   .sheet { height: 297mm; min-height: 0; overflow: hidden }
 }
 
-/* 手机：排成一列，字按像素走 */
+/* Phone: Line up, Words to pixels */
 @media screen and (max-width: 787px) {
   :root { --t: 16px; --s2: 14px }
   nav { gap: 24px }
@@ -391,12 +391,12 @@ input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); appe
   .flow .in::before { content: "+" }
   .flow .out::before { content: "−" }
   .flow .b { grid-area: 2 / 3 }
-  .flow .b::before { content: "余额 "; color: var(--grey) }
+  .flow .b::before { content: "Balance "; color: var(--grey) }
   .flow tfoot tr { display: block; font-size: 16px }
   .flow tfoot td { display: flex; justify-content: space-between; margin-top: 4px }
-  .flow tfoot .in::before { content: "收进"; font-weight: 400 }
-  .flow tfoot .out::before { content: "付出"; font-weight: 400 }
-  .flow tfoot .b::before { content: "余额"; font-weight: 400; color: inherit }
+  .flow tfoot .in::before { content: "In"; font-weight: 400 }
+  .flow tfoot .out::before { content: "Paid"; font-weight: 400 }
+  .flow tfoot .b::before { content: "Balance"; font-weight: 400; color: inherit }
   .ask { gap: 12px; min-height: 60px; margin: 0 -16px; padding: 6px 16px; border-width: 1px; font-size: 15px; line-height: 1.4 }
   .tiny { --p: calc(64px/1600) }
   .back { min-height: 48px; padding: 0 12px; font-size: 15px }
@@ -406,7 +406,7 @@ input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); appe
   .sign .legal { margin: 0; grid-row: 2; grid-column: 1; margin-right: -46px }
   .sign .legal + .legal { grid-row: 3; grid-column: 1 / -1; margin: 0 }
 }
-/* 平板用手指点：行放高，纸在屏幕上可以长一点 */
+/* Use your fingers on the tablet: Keep it high, Paper can be longer on the screen */
 @media screen and (pointer: coarse) and (min-width: 788px) {
   .flow tbody tr, .pick label, .back { min-height: 46px }
   .pick legend { line-height: 46px }

@@ -1,6 +1,6 @@
-/* 澄屿之家 · 能源面板组件样式
-   照 Home Assistant 能源仪表盘拆：展开的侧栏、顶栏视图标签和日期切换、能源分配图（节点 + 连线）、
-   能源使用柱状图、自给率仪表、电费、分项设备排行、储能、电价时段、实体开关列表。颜色全部取 tokens.css。 */
+/* Home · Energy Panel Component Styles
+   Shoot Home Assistant Energy dashboard: Expanding Sidebar, Top bar view tab and date switch, Energy distribution maps (Nodes + Connect),
+   Cylindrical map of energy use, Self-sufficiency instrument, Electricity, Rowing of sub-equipment, Save energy, Value Time, Entity Switch List. Colours All tokens.css.  */
 
 *,
 *::before,
@@ -44,7 +44,7 @@ table { border-collapse: collapse; }
 .unit { color: var(--secondary-text-color); font-size: var(--ha-font-size-m); font-weight: var(--ha-font-weight-normal); letter-spacing: 0; }
 .good { color: var(--success-color); }
 
-/* ── 外框：展开的侧栏 + 主区 ───────────────────────────── */
+/* ── Outline: Expanding Sidebar + Main area ───────────────────────────── */
 .app {
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
@@ -117,7 +117,7 @@ table { border-collapse: collapse; }
 
 .main { display: flex; flex-direction: column; min-width: 0; }
 
-/* ── 顶栏 ─────────────────────────────────────────────── */
+/* ── Top Bar ─────────────────────────────────────────────── */
 .toolbar {
   display: flex;
   align-items: center;
@@ -191,7 +191,7 @@ table { border-collapse: collapse; }
 }
 .seg button[aria-pressed="true"] { background: var(--card-background-color); color: var(--primary-text-color); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24); }
 
-/* ── 视图与卡片 ───────────────────────────────────────── */
+/* ── View and Card ───────────────────────────────────────── */
 .view { padding: 20px 24px 24px; }
 .grid {
   display: grid;
@@ -225,7 +225,7 @@ table { border-collapse: collapse; }
 
 .big { font-size: var(--ha-font-size-2xl); font-weight: var(--ha-font-weight-normal); line-height: 34px; letter-spacing: -0.01em; white-space: nowrap; }
 
-/* 图例（可点，切换显示哪股电） */
+/* Legend (It’s good, Toggle Show Which Power) */
 .legend { display: flex; flex-wrap: wrap; gap: 4px 6px; padding: 0 12px 4px; }
 .legend button {
   display: inline-flex;
@@ -242,7 +242,7 @@ table { border-collapse: collapse; }
 .legend button:hover { background: var(--control-background-color); }
 .legend i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
 
-/* ── 能源分配图 ───────────────────────────────────────── */
+/* ── Energy distribution maps ───────────────────────────────────────── */
 .flow { position: relative; width: 338px; height: 380px; margin: 0 auto; }
 .flow > svg { position: absolute; inset: 0; width: 338px; height: 380px; overflow: visible; }
 .flow .wire { fill: none; stroke: var(--c); stroke-width: 1.5; opacity: 0.55; }
@@ -305,7 +305,7 @@ table { border-collapse: collapse; }
   transform: translate(-50%, -50%);
 }
 
-/* ── 图表（SVG 坐标轴） ───────────────────────────────── */
+/* ── Charts (SVG Axes) ───────────────────────────────── */
 .chart { display: block; width: 100%; overflow: visible; }
 .chart .grid-line { stroke: var(--chart-grid-color); stroke-width: 1; }
 .chart .zero { stroke: var(--chart-axis-color); stroke-width: 1; }
@@ -313,7 +313,7 @@ table { border-collapse: collapse; }
 .chart .now-line { stroke: var(--secondary-text-color); stroke-width: 1; stroke-dasharray: 3 3; }
 .chart .now-text { fill: var(--primary-text-color); font-weight: 500; }
 
-/* ── 自给率仪表 ───────────────────────────────────────── */
+/* ── Self-sufficiency instrument ───────────────────────────────────────── */
 .gauges { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: center; padding: 8px 16px 16px; }
 .ring-gauge { position: relative; width: 150px; height: 150px; }
 .ring-gauge svg { position: absolute; inset: 0; width: 150px; height: 150px; transform: rotate(-90deg); }
@@ -331,7 +331,7 @@ table { border-collapse: collapse; }
 .note { margin-top: auto; padding: 12px 16px 14px; border-top: 1px solid var(--divider-color); color: var(--secondary-text-color); }
 .note b { color: var(--primary-text-color); font-weight: var(--ha-font-weight-medium); }
 
-/* ── 表格（电费、来源） ──────────────────────────────── */
+/* ── Table (Electricity, Source) ──────────────────────────────── */
 .tbl { width: 100%; }
 .tbl th,
 .tbl td { height: 40px; padding: 0 4px; text-align: right; white-space: nowrap; }
@@ -367,7 +367,7 @@ table { border-collapse: collapse; }
 .foot .ic { width: 16px; height: 16px; }
 .foot span { display: inline-flex; align-items: center; gap: 6px; }
 
-/* ── 分项设备排行 ─────────────────────────────────────── */
+/* ── Rowing of sub-equipment ─────────────────────────────────────── */
 .rank { display: flex; flex-direction: column; padding: 0 16px 10px; }
 .rank-row {
   display: grid;
@@ -394,7 +394,7 @@ table { border-collapse: collapse; }
 .rank-row .kwh { font-weight: var(--ha-font-weight-medium); text-align: right; white-space: nowrap; }
 .rank-row .pct { color: var(--secondary-text-color); font-size: var(--ha-font-size-s); text-align: right; }
 
-/* ── 储能 ─────────────────────────────────────────────── */
+/* ── Save energy ─────────────────────────────────────────────── */
 .soc { display: flex; align-items: center; gap: 16px; padding: 2px 16px 12px; }
 .cell {
   position: relative;
@@ -429,7 +429,7 @@ table { border-collapse: collapse; }
 .stats.three .stat { border-right: 0; border-top: 0; }
 .stats.three .stat + .stat { border-left: 1px solid var(--divider-color); }
 
-/* ── 电价时段条 ───────────────────────────────────────── */
+/* ── Timescale for electricity ───────────────────────────────────────── */
 .tariff { position: relative; padding: 18px 16px 0; }
 .tariff .bar { position: relative; display: flex; height: 36px; overflow: hidden; border-radius: 8px; }
 .tariff .bar span {
@@ -463,7 +463,7 @@ table { border-collapse: collapse; }
 .prices i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
 .prices b { color: var(--primary-text-color); font-weight: var(--ha-font-weight-medium); }
 
-/* ── 实体列表 ─────────────────────────────────────────── */
+/* ── Entity List ─────────────────────────────────────────── */
 .rows { padding: 0 0 6px; }
 .row {
   --tile-color: var(--state-inactive-color);
@@ -538,7 +538,7 @@ table { border-collapse: collapse; }
 .switch[aria-checked="true"]::before { background: color-mix(in srgb, var(--switch-checked-color) 50%, transparent); }
 .switch[aria-checked="true"]::after { background: var(--switch-checked-color); transform: translateX(9px); }
 
-/* ── 热泵、充电桩 ─────────────────────────────────────── */
+/* ── Heat pumps, Charging ─────────────────────────────────────── */
 .hp-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 2px 16px 8px; }
 .hp-top .muted { font-size: var(--ha-font-size-s); line-height: 16px; }
 .hp-top .cop { text-align: right; }

@@ -1,10 +1,10 @@
-# 图标出处 / Icon credits
+# Icon Source / Icon credits
 
-这套设计本身是 CC0。`icons.svg` 里大部分图标是作者自己画的（和同作者的 home-assistant-hub 一套，CC0）；`i-flame`（flame filled）和 `i-cloud`（cloud filled）两个取自 Tabler Icons，路径原样未改，保留 MIT 许可。
+This design itself is CC0. `icons.svg` Most of the symbols are painted by the author himself (And co-authors home-assistant-hub One, CC0); `i-flame` (flame filled)and `i-cloud` (cloud filled)Two from Tabler Icons, The path remains the same, Keep MIT Permission.
 
 The design itself is CC0. Most icons in `icons.svg` are the author's own drawings (shared with the author's home-assistant-hub template, CC0). `i-flame` and `i-cloud` are taken unchanged from Tabler Icons and keep their MIT license.
 
-页面里的家庭名是虚构的；Home Assistant 只是界面风格参考，本模板不是官方作品，和 Home Assistant 项目没有关系。
+The name on the page is fictional; Home Assistant Only the interface style reference, This template is not official, and Home Assistant The project does not matter.
 
 The home name is fictional. Home Assistant is only a style reference; this template is unofficial and not affiliated with the Home Assistant project.
 

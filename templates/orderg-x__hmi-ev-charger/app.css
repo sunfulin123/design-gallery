@@ -1,7 +1,7 @@
-/* 电驿快充 EV-120，屏幕 800×480。
-   亮到哪 = 电量：车尾在照片的 98/1615 处，车头在 1531/1615 处，
-   亮边 x = (98 + 1433 × 电量) / 1615 × 屏宽，两边各 12px 过渡。
-   只有 100% 例外：亮边推到屏幕外，车头和前面的地一起亮。 */
+/* EV Charge EV-120, Screen 800×480.
+   Where’s the light = Battery: It’s on the back of the car 98/1615 Branch, Head of the car 1531/1615 Branch,
+   Bright edge x = (98 + 1433 × Battery) / 1615 × Wide screen, On both sides 12px Transition.
+   Only 100% Organisation: Put bright edges outside the screen, The head of the car and the front floor.  */
 @view-transition{navigation:auto}
 @property --at{syntax:"<number>";inherits:true;initial-value:62}
 @property --to{syntax:"<number>";inherits:true;initial-value:80}
@@ -20,20 +20,20 @@ header{position:absolute;left:16px;top:12px;z-index:2}
 header p{font-size:15px;line-height:20px;white-space:nowrap}
 header .logo{margin-bottom:6px}
 
-/* 车：暗的垫底，亮的按电量露出来 */
+/* Car: Under the dark mat, It’s bright, it’s light */
 .car{position:absolute;inset:0;background:url(assets/car-dark.webp) 0 0/800px 480px no-repeat}
 .lit,.plan{background-image:url(assets/car-lit.webp);--edge:calc((98 + 14.33*var(--at))/1615*var(--w));
   -webkit-mask-image:linear-gradient(90deg,#000 calc(var(--edge) - var(--soft)),transparent calc(var(--edge) + var(--soft)));
   mask-image:linear-gradient(90deg,#000 calc(var(--edge) - var(--soft)),transparent calc(var(--edge) + var(--soft)))}
 
-/* 按钮：白的是选中或下一步，描边的是次要，红的是停 */
+/* Button: White is the choice or the next, That’s the second part, Red is stop */
 .btn{display:flex;align-items:center;justify-content:center;height:50px;border:2px solid #fff;background:#000;font-size:20px;font-weight:700;white-space:nowrap}
 .btn.keep,.btn.pay,.btn.next{background:#fff;color:#000}
 .btn.red{background:var(--red);border-color:var(--red)}
 .btn:active{transform:translateY(1px)}
 a:focus-visible,input:focus-visible+label{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px #000}
 
-/* ---------- 启停与枪口 ---------- */
+/* ---------- Start and ports ---------- */
 .post,.post i{position:absolute;left:0;top:0;width:400px;height:480px}
 .post i{background:url(assets/gun-left-out.webp) 0 0/400px 480px;transition:opacity .35s}
 .post .pr{background-image:url(assets/gun-right-out.webp);opacity:0}
@@ -75,7 +75,7 @@ a:focus-visible,input:focus-visible+label{outline:3px solid #fff;outline-offset:
 .go b{font-size:24px;line-height:27px}
 .go span{font-size:15px;line-height:20px;white-space:nowrap}
 
-/* ---------- 实时充电 ---------- */
+/* ---------- Live charging ---------- */
 .charge{--soc:62}
 .scene{position:absolute;inset:0;--w:800px;--soft:12px}
 .scene .lit{--at:var(--soc);transition:--at .9s cubic-bezier(.3,.6,.3,1)}
@@ -111,7 +111,7 @@ nav a:focus-visible span{outline:3px solid #fff}
 .ask .red{margin-left:24px}
 .ask p{margin-left:20px;font-size:17px;line-height:48px;white-space:nowrap}
 
-/* ---------- 结算账单 ---------- */
+/* ---------- Billing ---------- */
 .bay{position:absolute;inset:0;background:url(assets/bay-empty.webp) 0 0/800px 480px}
 .tail{position:absolute;left:456.9px;top:0;width:357.2px;height:480px;background:url(assets/car-tail.webp) 0 0/357.2px 480px no-repeat;transition:transform 1.5s cubic-bezier(.6,.05,.75,.5)}
 .bill:has(.paid:target) .tail{transform:translateX(400px)}

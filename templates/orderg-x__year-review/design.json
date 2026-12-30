@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "青禾年度回顾",
     "en": "Qinghe Year in Review"
   },
   "description": {
-    "zh": "卖植物的小公司开年会，老板自己讲。十二盆真橡皮树苗排成一排，一盆是一个月，那个月卖得多，苗就长得高；点哪盆，说那个月多少万、因为什么。七只叠起来的育苗盆是七家店，四十二根插牌是 4.2 万会员，散会一人领一盆绿萝。",
     "en": "A small plant retailer's year-end talk, told by the owner. Twelve real potted seedlings stand in a row, one per month: the more it sold, the taller the plant. Pick a pot to see the figure and why."
   },
   "kind": "slides",
@@ -14,42 +12,36 @@
     {
       "file": "01-cover.html",
       "title": {
-        "zh": "封面",
         "en": "Cover"
       }
     },
     {
       "file": "02-highlights.html",
       "title": {
-        "zh": "三个数字",
         "en": "Highlights"
       }
     },
     {
       "file": "03-growth.html",
       "title": {
-        "zh": "月度营收",
         "en": "Monthly revenue"
       }
     },
     {
       "file": "04-milestones.html",
       "title": {
-        "zh": "四个节点",
         "en": "Milestones"
       }
     },
     {
       "file": "05-next.html",
       "title": {
-        "zh": "明年三件事",
         "en": "Next year"
       }
     },
     {
       "file": "06-thanks.html",
       "title": {
-        "zh": "谢谢",
         "en": "Thanks"
       }
     }
@@ -62,7 +54,7 @@
     "report",
     "chart"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

@@ -1,4 +1,4 @@
-/* 星岚活动单据。--u 是纸上的 1 毫米：打印时就等于 1mm，屏幕上按纸宽缩放 */
+/* Starfleet Activity Document. --u It’s on the paper 1 mm: When printing equals 1mm, Zoom on Screen by Paper */
 :root {
   color-scheme: light;
   --u: calc(100cqw / 210);
@@ -35,12 +35,12 @@ main { container-type: inline-size; width: min(100%, 1240px); margin: 0 auto }
 .top a:hover { border-color: rgb(21 19 15/.35) }
 .top a[aria-current] { border-color: var(--ink); font-weight: 600 }
 
-/* 楼：四张图同一机位，裁切框 1568×1800，起点 (24,104)。--x --y --w --h 都是原图像素 */
+/* Building: Four charts with the same seat, Cut box 1568×1800, Starting point (24,104). --x --y --w --h It’s all original */
 .house { position: absolute; aspect-ratio: 1568/1800 }
 .base { width: 100%; height: 100% }
 .at { position: absolute; left: calc((var(--x) - 24)/1568*100%); top: calc((var(--y) - 104)/1800*100%); width: calc(var(--w)/1568*100%); height: calc(var(--h)/1800*100%) }
 
-/* 邀请函 */
+/* Invitations */
 .ask { position: absolute; left: calc(15*var(--u)); top: calc(18*var(--u)) }
 .to { font-size: calc(5.4*var(--u)); font-weight: 600; line-height: 1.2 }
 .ask h1 { margin-top: calc(2.6*var(--u)) }
@@ -74,7 +74,7 @@ main { container-type: inline-size; width: min(100%, 1240px); margin: 0 auto }
   #door:focus-visible ~ .house .way { outline: 3px solid var(--ink); outline-offset: 5px }
 }
 
-/* 议程 */
+/* Agenda */
 .agenda h1 { position: absolute; left: calc(151*var(--u)); top: calc(19*var(--u)) }
 .agenda h1 svg { height: calc(13.4*var(--u)) }
 .day { position: absolute; left: calc(151*var(--u)); top: calc(48*var(--u)); font-size: calc(3.4*var(--u)); line-height: 1.45; white-space: nowrap }
@@ -104,7 +104,7 @@ main { container-type: inline-size; width: min(100%, 1240px); margin: 0 auto }
 .p-plan, .s-plan { background: var(--plan) }
 .p-deck, .s-deck { background: var(--deck) }
 
-/* 时刻表：高度就是时长，每分钟 114/495 毫米；条与条之间的白缝是换房间的 10 分钟 */
+/* Timetable: Height is length, Every minute 114/495 mm; The white stitch between the strips is a different room 10 min */
 .day-bar { --k: calc(114*var(--u)/495); position: absolute; left: 0; right: 0; top: calc(183*var(--u)); display: grid; gap: calc(10*var(--k)) }
 .day-bar label { height: calc(var(--m)*var(--k)); display: grid; grid-template-columns: calc(33*var(--u)) calc(21*var(--u)) 1fr; align-items: center; padding: 0 calc(8*var(--u)); line-height: 1.25 }
 .t b { font-size: calc(5.4*var(--u)) }
@@ -157,7 +157,7 @@ main { container-type: inline-size; width: min(100%, 1240px); margin: 0 auto }
   #r-all:focus-visible ~ .house .roof { outline: 3px solid var(--ink); outline-offset: -4px }
 }
 
-/* 入场证 */
+/* Entry card */
 .pass h1 { position: absolute; left: calc(8*var(--u)); top: calc(19*var(--u)); display: flex }
 .pass h1 svg { height: calc(13*var(--u)) }
 .door { position: absolute; left: calc(6*var(--u)); top: calc(38*var(--u)); width: calc(128*var(--u)); aspect-ratio: 823/1557 }
@@ -200,7 +200,7 @@ main { container-type: inline-size; width: min(100%, 1240px); margin: 0 auto }
   .rules { top: 124mm }
 }
 
-/* 手机：重新排成一列，字回到正常大小 */
+/* Phone: Reorder in one row, Word Back to Normal Size */
 @media screen and (max-width: 760px) {
   main { width: min(100%, 480px) }
   .invite { background: var(--deck) }

@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "拓径 CRM",
     "en": "Tuojing CRM"
   },
   "description": {
-    "zh": "给冷库门厂六个销售用的客户管理：一片雪地，每家客户是一串走向小屋的脚印。联系一次多一步，走到门口就是签约；太久没联系，脚印会被新雪盖浅。点一串插上小旗，看谈到哪、下一步哪天。客户表、每步的记录、发票和提醒天数都用同一份数。",
     "en": "A Windows CRM on a snowfield: each client is a trail of boot prints toward a cabin door. One contact, one step; quiet clients fade under fresh snow. Includes table, history, invoice and settings."
   },
   "kind": "desktop",
@@ -15,35 +13,30 @@
     {
       "file": "dashboard.html",
       "title": {
-        "zh": "销售仪表盘",
         "en": "Dashboard"
       }
     },
     {
       "file": "customers.html",
       "title": {
-        "zh": "客户列表",
         "en": "Customers"
       }
     },
     {
       "file": "customer-detail.html",
       "title": {
-        "zh": "客户详情",
         "en": "Customer Detail"
       }
     },
     {
       "file": "invoice.html",
       "title": {
-        "zh": "发票单据",
         "en": "Invoice"
       }
     },
     {
       "file": "settings.html",
       "title": {
-        "zh": "系统设置",
         "en": "Settings"
       }
     }
@@ -63,7 +56,7 @@
     "business",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

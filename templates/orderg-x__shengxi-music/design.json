@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "声汐音乐",
     "en": "Shengxi Music"
   },
   "description": {
-    "zh": "六件独奏乐器横放在调色台面上。点琴弦跳到另一段，切到音量就能沿另一根弦调响度。架上的乐器按馆藏尺寸等比陈列，也可以按材料和奏法找录音。",
     "en": "Seek along a real string, then switch strings for volume. Six solo instruments change the light as they play. Compare their sizes on one rack or filter by material and playing technique."
   },
   "kind": "desktop",
@@ -15,28 +13,24 @@
     {
       "file": "listen.html",
       "title": {
-        "zh": "正在放",
         "en": "Now Playing"
       }
     },
     {
       "file": "rack.html",
       "title": {
-        "zh": "乐器架",
         "en": "Instrument Rack"
       }
     },
     {
       "file": "album.html",
       "title": {
-        "zh": "录音册",
         "en": "Recording"
       }
     },
     {
       "file": "find.html",
       "title": {
-        "zh": "找声音",
         "en": "Find a Sound"
       }
     }
@@ -52,7 +46,7 @@
     "search",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "dark": false,
   "license": "CC0-1.0",
   "assets": [

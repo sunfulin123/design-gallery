@@ -1,29 +1,29 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dsh-design" content="slides">
-<title>容错机制与灰度发布 · 隼翼分布式推理引擎架构路演</title>
+<title>Rollout &amp; fault tolerance · Kestrel Inference Engine Deck</title>
 <link rel="stylesheet" href="deck.css">
 </head>
 <body><div class="frame">
 <main class="s6">
-<h1>边飞，边换羽。</h1>
-<p class="molt">从第 4 根换起，长好一根再换一根。</p>
-<div class="switch" role="radiogroup" aria-label="选择发布阶段"><label><input type="radio" name="mode" id="v0" checked>5%</label><label><input type="radio" name="mode" id="v1" >30%</label><label><input type="radio" name="mode" id="v2" >100%</label></div>
-<section class="state v0"><div class="roll"><h2>旁路比对　/　第 3 周</h2><p>复制 5% 的请求到新池。<br>新池只做比对，旧池返回全部结果。</p></div>
-<div class="fan"><img class="row" src="assets/fan.webp" alt="十根初级飞羽从左到右排开"><img class="patch" style="left:595px" src="assets/molt4.webp" alt="第 4 根初级飞羽正在更换"></div>
-<b class="pin">P4 换羽中</b></section>
-<section class="state v1"><div class="roll"><h2>分批切流　/　第 4 至 5 周</h2><p>新池接管 30% 的请求。<br>观察 1 小时，若延迟超标，<br>60 秒内回滚。</p></div>
-<div class="fan"><img class="row" src="assets/fan.webp" alt="十根初级飞羽从左到右排开"><img class="patch" style="left:765px" src="assets/molt5.webp" alt="第 5 根初级飞羽正在更换"></div>
-<b class="pin">P5 换羽中</b></section>
-<section class="state v2"><div class="roll"><h2>全量切换　/　第 6 周</h2><p>新池接管全部请求。<br>旧池转冷备，保留 7 天以便回切。</p></div>
-<div class="fan"><img class="row" src="assets/fan.webp" alt="十根初级飞羽从左到右排开"></div>
-<b class="pin">换羽完成</b></section>
+<h1>Fly, Change the wings. </h1>
+<p class="molt">From the 4 Change root, A good one and a change one. </p>
+<div class="switch" role="radiogroup" aria-label="Select the release phase"><label><input type="radio" name="mode" id="v0" checked>5%</label><label><input type="radio" name="mode" id="v1" >30%</label><label><input type="radio" name="mode" id="v2" >100%</label></div>
+<section class="state v0"><div class="roll"><h2>Side is right / No. 3 Week</h2><p>Copy 5% Request to New Pool. <br>The new pool only matches, Old pool returns all results. </p></div>
+<div class="fan"><img class="row" src="assets/fan.webp" alt="Ten primary Flying Feathers from left to right"><img class="patch" style="left:595px" src="assets/molt4.webp" alt="No. 4 The base is being replaced"></div>
+<b class="pin">P4 Changing the wings</b></section>
+<section class="state v1"><div class="roll"><h2>Batch Flows / No. 4 to 5 Week</h2><p>New pool takes over 30% Request. <br>Observed 1 hr, If the excess is delayed, <br>60 Roll back in seconds. </p></div>
+<div class="fan"><img class="row" src="assets/fan.webp" alt="Ten primary Flying Feathers from left to right"><img class="patch" style="left:765px" src="assets/molt5.webp" alt="No. 5 The base is being replaced"></div>
+<b class="pin">P5 Changing the wings</b></section>
+<section class="state v2"><div class="roll"><h2>Full Switch / No. 6 Week</h2><p>The new pool takes all requests. <br>Old water is cooled, Keep 7 days for rollback. </p></div>
+<div class="fan"><img class="row" src="assets/fan.webp" alt="Ten primary Flying Feathers from left to right"></div>
+<b class="pin">Feathers complete</b></section>
 
-<footer><span>隼翼　灰度发布　　百分比表示新池接触的请求比例，羽位表示换羽顺序。</span>
-<nav aria-label="翻页"><a href="05-benchmark.html" aria-label="上一页">←</a><b>6 / 8</b><a href="07-cost.html" aria-label="下一页">→</a></nav>
+<footer><span>Kestrel Grey Release  Percentage of requests for new pool contact, The wing indicates the wing order. </span>
+<nav aria-label="Turn page"><a href="05-benchmark.html" aria-label="Previous">←</a><b>6 / 8</b><a href="07-cost.html" aria-label="Next">→</a></nav>
 </footer>
 </main>
 </div></body>

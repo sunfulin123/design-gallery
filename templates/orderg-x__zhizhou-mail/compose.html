@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="dsh-design" content="desktop mac">
-<title>撰写邮件 · 纸舟邮</title>
+<title>Compose · Zhizhou Mail</title>
 <link rel="stylesheet" href="boat.css">
 <style>
 @property --s{syntax:"<integer>";inherits:true;initial-value:30}
@@ -53,7 +53,7 @@ body:has(#a1:focus-visible) [for=a1]{outline:3px solid var(--ink);outline-offset
 body:has(#a2:focus-visible) [for=a2]{outline:3px solid var(--ink);outline-offset:2px}
 body:has(#sent:focus-visible) :is(.send,.fish){outline:3px solid var(--fo);outline-offset:3px}
 
-/* 折船：每一步停一拍，留一道影子 */
+/* Shipwreck: Stop every step, Leave a shadow */
 .trail{position:absolute;inset:0;visibility:hidden}
 .trail h2{position:absolute;left:44px;top:72px;font-size:28px;line-height:1.3}
 .st{position:absolute;left:calc(var(--cx)*1%);top:calc(var(--cy)*1%);width:min(29.5vw,48vh);aspect-ratio:1;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
@@ -77,7 +77,7 @@ body:has(#sent:focus-visible) :is(.send,.fish){outline:3px solid var(--fo);outli
 .note b{display:block;font-size:20px;line-height:30px}
 .act{display:flex;align-items:center;gap:16px;margin-top:10px;min-height:42px}
 .fish{background:#fdfdfb;color:var(--ink);text-shadow:none;min-height:42px;padding:0 24px;font-size:16px}.fish:hover{background:#dfe8e7}
-.left{counter-reset:s var(--s);font-variant-numeric:tabular-nums}.left::after{content:"还能捞 " counter(s) " 秒"}
+.left{counter-reset:s var(--s);font-variant-numeric:tabular-nums}.left::after{content:"Can save " counter(s) " sec"}
 .far{visibility:hidden;position:absolute;left:0}
 .cc1,.cc2,.cc3{display:none}
 body:has(#c1:checked):has(#c2:not(:checked)) .cc1,body:has(#c1:not(:checked)):has(#c2:checked) .cc2,body:has(#c1:checked):has(#c2:checked) .cc3{display:inline}
@@ -96,7 +96,7 @@ body:has(#sent:checked) .mine{opacity:1;animation:sail 1.6s calc(var(--k)*5.4) v
 @keyframes sail{0%{opacity:0;transform:translate(-74cqw,14cqh) scale(.72)}16%{opacity:1}100%{opacity:1;transform:none}}
 body:has(#sent:checked) .note{opacity:1;animation:show .5s calc(var(--k)*5.4 + 1.2s) backwards}
 @keyframes show{0%{opacity:0;transform:translateY(8px)}}
-/* 现在就寄：30 秒倒数，过了就漂远 */
+/* Send it now: 30 Second countdown, If you pass, you’ll drift away */
 body:has(#sent:checked):has(#w1:checked) .left{--s:0;animation:tick 30s calc(var(--k)*5.4 + 1.4s) steps(30) backwards}
 @keyframes tick{0%{--s:30}100%{--s:0}}
 body:has(#sent:checked):has(#w1:checked) :is(.fish,.left,.can){visibility:hidden;animation-name:hold;animation-duration:30s;animation-delay:calc(var(--k)*5.4 + 1.4s);animation-fill-mode:backwards}
@@ -106,7 +106,7 @@ body:has(#sent:checked):has(#w1:checked) .far{visibility:visible;animation:wait 
 @keyframes wait{0%,100%{visibility:hidden}}
 body:has(#sent:checked):has(#w1:checked) .drift{transform:translate(25cqw,3cqh) scale(.56);animation:drift 33s calc(var(--k)*5.4 + 1.4s) var(--ease) backwards}
 @keyframes drift{0%,91%{transform:none}}
-/* 定时寄：先拴在岸边 */
+/* Organisation: First on the shore */
 body:has(#sent:checked):not(:has(#w1:checked)) .mine{left:19cqw;width:min(80cqw,58cqh)}
 body:not(:has(#w1:checked)) .rope{display:block}
 body:not(:has(#w1:checked)) :is(.left,.far){display:none}
@@ -120,48 +120,48 @@ body:has(#sent:checked):has(#w1:checked) .drift{animation:drift 30s steps(1,end)
 </style>
 </head>
 <body>
-<h1 class="logo"><svg viewBox="0 0 284 100" fill="currentColor" role="img" aria-label="纸舟邮"><path d="M78.2 54 87.9 92.4 78.7 94.8 68.8 55.3 47.5 58.2 48.7 80.8 59.1 73.8 64.4 81.7 47.2 93.2 39.9 89.6 36.2 23.7 39.9 18.8 81 9.2 83.1 18.3 70 21.4 75.9 44.7 85 43.4 86.4 52.8ZM10.6 76.9 5.6 69.9 18.5 47.4 6.5 43.2 4.1 36.1 21.9 11.1 29.6 16.6 15.5 36.4 23.3 39.2 26 34.4 34.2 39.1 19 65.6 32.4 62.9 34.2 72.2ZM47 48.9 66.5 46.1 60.9 23.6 45.9 27.2ZM11.2 94.9 7.6 86.2 32.7 75.8 36.4 84.6ZM100.1 54.8 112.8 54.2 115.4 25.4 119.7 21.2 128.5 20.7 133.5 9 142.2 12.8 139 20 162.1 18.5 167.1 22.9 169.4 51.6 183.5 50.9 183.9 60.4 170.2 61 172.1 83.8 169.4 88.5 154.1 95 150.4 86.5 162.5 81.3 160.8 61.5 121.5 63.3 118.9 92.9 109.5 92 112 63.8 100.5 64.3ZM122.3 53.8 160 52 158.1 28.3 124.4 30.3ZM131.6 36.8 139.4 31.7 148.7 45.7 140.9 50.9ZM128.4 72.2 134.9 65.3 151.5 80.8 145 87.7ZM206.2 93.7 201.3 89.7 197.6 61.8 194.6 62.1 193.5 52.7 196.4 52.4 193.2 28.2 198 22.9 216.4 23.1 216.5 10.2H225.8L225.7 23.2L239.7 23.4L244.3 28.2L242.7 88.4L238.1 92.9ZM257.7 92.5 248.3 92.2 249.5 18.7 254.6 14.1 276.1 15.9 280.2 22 272.2 46.7 282.7 60.5V66.2L268 84.7L260.6 78.9L273 63.2L263.2 50.5L262.5 46.1L269.5 24.7L258.8 23.9ZM205.7 51.2 216.3 49.9 216.4 32.6 203.2 32.4ZM225.7 32.7V48.8L232 48L233.2 57.4L225.7 58.3V83.8L233.3 83.6L234.8 32.7ZM210.2 84.2 216.2 84.1 216.3 59.5 207 60.6Z"/></svg></h1>
-<input class="vh" type="checkbox" id="sent" autocomplete="off" aria-label="寄出这封信，取消就是捞回来">
+<h1 class="logo"><svg viewBox="0 0 284 100" fill="currentColor" role="img" aria-label="Zhizhou Mail"><path d="M78.2 54 87.9 92.4 78.7 94.8 68.8 55.3 47.5 58.2 48.7 80.8 59.1 73.8 64.4 81.7 47.2 93.2 39.9 89.6 36.2 23.7 39.9 18.8 81 9.2 83.1 18.3 70 21.4 75.9 44.7 85 43.4 86.4 52.8ZM10.6 76.9 5.6 69.9 18.5 47.4 6.5 43.2 4.1 36.1 21.9 11.1 29.6 16.6 15.5 36.4 23.3 39.2 26 34.4 34.2 39.1 19 65.6 32.4 62.9 34.2 72.2ZM47 48.9 66.5 46.1 60.9 23.6 45.9 27.2ZM11.2 94.9 7.6 86.2 32.7 75.8 36.4 84.6ZM100.1 54.8 112.8 54.2 115.4 25.4 119.7 21.2 128.5 20.7 133.5 9 142.2 12.8 139 20 162.1 18.5 167.1 22.9 169.4 51.6 183.5 50.9 183.9 60.4 170.2 61 172.1 83.8 169.4 88.5 154.1 95 150.4 86.5 162.5 81.3 160.8 61.5 121.5 63.3 118.9 92.9 109.5 92 112 63.8 100.5 64.3ZM122.3 53.8 160 52 158.1 28.3 124.4 30.3ZM131.6 36.8 139.4 31.7 148.7 45.7 140.9 50.9ZM128.4 72.2 134.9 65.3 151.5 80.8 145 87.7ZM206.2 93.7 201.3 89.7 197.6 61.8 194.6 62.1 193.5 52.7 196.4 52.4 193.2 28.2 198 22.9 216.4 23.1 216.5 10.2H225.8L225.7 23.2L239.7 23.4L244.3 28.2L242.7 88.4L238.1 92.9ZM257.7 92.5 248.3 92.2 249.5 18.7 254.6 14.1 276.1 15.9 280.2 22 272.2 46.7 282.7 60.5V66.2L268 84.7L260.6 78.9L273 63.2L263.2 50.5L262.5 46.1L269.5 24.7L258.8 23.9ZM205.7 51.2 216.3 49.9 216.4 32.6 203.2 32.4ZM225.7 32.7V48.8L232 48L233.2 57.4L225.7 58.3V83.8L233.3 83.6L234.8 32.7ZM210.2 84.2 216.2 84.1 216.3 59.5 207 60.6Z"/></svg></h1>
+<input class="vh" type="checkbox" id="sent" autocomplete="off" aria-label="Send this letter, Canceling is getting back">
 <main class="desk">
-<p class="saved">草稿，14:31 存过</p>
+<p class="saved">Draft, 14:31 Saved</p>
 <div class="write">
-<section class="paper" aria-label="信纸">
-<div class="f"><span>写给</span><span><b>梁满仓</b><small>石桥湾印厂<span class="ad">，liang@shiqiaowan.example</span></small></span></div>
-<div class="f"><span>抄送</span><span class="cc"><input class="vh" type="checkbox" id="c1" checked autocomplete="off"><label class="ck" for="c1">宋栀</label><input class="vh" type="checkbox" id="c2" autocomplete="off"><label class="ck" for="c2">祁远帆</label></span></div>
-<div class="f"><label for="ti">标题</label><input type="text" id="ti" value="签好了，按试印这张开印" autocomplete="off"></div>
-<textarea aria-label="正文" spellcheck="false">梁师傅：
+<section class="paper" aria-label="Letter">
+<div class="f"><span>Here</span><span><b>Liang Mangura</b><small>Bay Bridge Print Factory<span class="ad">, liang@shiqiaowan.example</span></small></span></div>
+<div class="f"><span>Copy</span><span class="cc"><input class="vh" type="checkbox" id="c1" checked autocomplete="off"><label class="ck" for="c1">Song Jian</label><input class="vh" type="checkbox" id="c2" autocomplete="off"><label class="ck" for="c2">Long sails</label></span></div>
+<div class="f"><label for="ti">Title</label><input type="text" id="ti" value="Signed, Try this print" autocomplete="off"></div>
+<textarea aria-label="Body" spellcheck="false">Master Liang:
 
-签样单签好了，在附件里。灰就按这张试印的，不用再调。
+Signature is signed, In the attachment. The ash is printed on this one, No need to change.
 
-有两件事麻烦你。封底条码往右挪 5 毫米，别压着盐堆，位置我画在照片上了。头 50 本单独装一箱，1 月 23 日签售要用。
+Two things bother you. Cover the code to the right 5 mm, Do not press the salt, I’ve got a picture on it. Head 50 This is a separate case, 1 mo 23 Day for sale.
 
-1 月 18 日周一，我在库房等车。
+1 mo 18 Monday, I’ll wait in the garage.
 
-程见微</textarea>
+See the little</textarea>
 </section>
-<section class="rail" aria-label="附件和寄出时间">
-<h2>附件</h2>
-<ul class="slips"><li><input class="vh" type="checkbox" id="a1" checked autocomplete="off"><label class="ck" for="a1">签样单（已签）.pdf</label><small>1.4 MB</small></li><li><input class="vh" type="checkbox" id="a2" checked autocomplete="off"><label class="ck" for="a2">条码位置.jpg</label><small>0.9 MB</small></li></ul>
-<p class="sum"><span class="z3">2 件，合计 2.3 MB</span><span class="z1">1 件，合计 1.4 MB</span><span class="z2">1 件，合计 0.9 MB</span><span class="z0">一件都不带</span></p>
-<p class="warn w1">信里说签样单在附件里，现在没带上。</p><p class="warn w2">信里说条码位置画在照片上，照片没带上。</p><p class="warn w0">信里提到两件附件，现在一件都没带。</p>
-<div class="when" role="radiogroup" aria-label="什么时候寄"><h2>什么时候寄</h2>
-<ul><li><input class="vh" type="radio" name="w" id="w1" checked autocomplete="off"><label class="ck r" for="w1">现在，14:32</label></li>
-<li><input class="vh" type="radio" name="w" id="w2" autocomplete="off"><label class="ck r" for="w2">今晚 20:00</label></li>
-<li><input class="vh" type="radio" name="w" id="w3" autocomplete="off"><label class="ck r" for="w3">明早 09:00</label></li></ul>
-<label class="btn send" for="sent"><span class="on1">寄出</span><span class="on2">今晚 20:00 寄出</span><span class="on3">明早 09:00 寄出</span></label></div>
+<section class="rail" aria-label="Addition and time">
+<h2>Annex</h2>
+<ul class="slips"><li><input class="vh" type="checkbox" id="a1" checked autocomplete="off"><label class="ck" for="a1">Sign Templates (Signed).pdf</label><small>1.4 MB</small></li><li><input class="vh" type="checkbox" id="a2" checked autocomplete="off"><label class="ck" for="a2">Barcode Position.jpg</label><small>0.9 MB</small></li></ul>
+<p class="sum"><span class="z3">2 pcs, Total 2.3 MB</span><span class="z1">1 pcs, Total 1.4 MB</span><span class="z2">1 pcs, Total 0.9 MB</span><span class="z0">None of them</span></p>
+<p class="warn w1">The signature is in the attachment, Not now. </p><p class="warn w2">The letter says the bar code is on the photo, Photo has not taken. </p><p class="warn w0">The letter contains two attachments, No one is now brought. </p>
+<div class="when" role="radiogroup" aria-label="When to send"><h2>When to send</h2>
+<ul><li><input class="vh" type="radio" name="w" id="w1" checked autocomplete="off"><label class="ck r" for="w1">Now, 14:32</label></li>
+<li><input class="vh" type="radio" name="w" id="w2" autocomplete="off"><label class="ck r" for="w2">Tonight 20:00</label></li>
+<li><input class="vh" type="radio" name="w" id="w3" autocomplete="off"><label class="ck r" for="w3">Tomorrow 09:00</label></li></ul>
+<label class="btn send" for="sent"><span class="on1">Send</span><span class="on2">Tonight 20:00 Send</span><span class="on3">Tomorrow 09:00 Send</span></label></div>
 </section>
 </div>
-<section class="trail" aria-label="折船的五步"><h2>一张纸，五步折成船</h2><ol><li class="st s1" style="--cx:15.6;--cy:37"><img src="assets/fold-1.webp" alt=""><span><b>1</b>写好的信</span></li><li class="st s2" style="--cx:44;--cy:33"><img src="assets/fold-2.webp" alt=""><span><b>2</b>对折</span></li><li class="st s3" style="--cx:78;--cy:33"><img src="assets/fold-3.webp" alt=""><span><b>3</b>折下两角，底边翻上去</span></li><li class="st s4" style="--cx:25;--cy:75"><img src="assets/fold-4.webp" alt=""><span><b>4</b>撑开压平，成方块</span></li><li class="st s5" style="--cx:70;--cy:74"><img src="assets/fold-5.webp" alt=""><span><b>5</b>再折一次，两头拉开</span></li></ol></section>
+<section class="trail" aria-label="Five Steps of the Boat"><h2>Paper, Five steps to a ship</h2><ol><li class="st s1" style="--cx:15.6;--cy:37"><img src="assets/fold-1.webp" alt=""><span><b>1</b>Good letter</span></li><li class="st s2" style="--cx:44;--cy:33"><img src="assets/fold-2.webp" alt=""><span><b>2</b>Compromise</span></li><li class="st s3" style="--cx:78;--cy:33"><img src="assets/fold-3.webp" alt=""><span><b>3</b>Two corners, Turn down</span></li><li class="st s4" style="--cx:25;--cy:75"><img src="assets/fold-4.webp" alt=""><span><b>4</b>Keep the pressure, Shapes</span></li><li class="st s5" style="--cx:70;--cy:74"><img src="assets/fold-5.webp" alt=""><span><b>5</b>Again once, Two head open</span></li></ol></section>
 </main>
-<section class="sea water on-water" aria-label="寄出去的信">
-<h2 class="today">今天寄出</h2>
-<div class="gone g1" style="--x:6;--y:12;--w:42"><span class="bob"><img src="assets/boat-1.webp" alt="" style="transform:rotate(14deg)"></span><p><b>邹敏</b><i>09:12</i><br>两张稿费单签好了</p></div>
-<div class="gone g2" style="--x:37;--y:32;--w:57"><span class="bob"><img src="assets/boat-5.webp" alt="" style="transform:scaleX(-1) rotate(9deg)"></span><p><b>俞乐</b><i>10:40</i><br>桌签留 4 张备用</p></div>
+<section class="sea water on-water" aria-label="Letters sent out">
+<h2 class="today">Send today</h2>
+<div class="gone g1" style="--x:6;--y:12;--w:42"><span class="bob"><img src="assets/boat-1.webp" alt="" style="transform:rotate(14deg)"></span><p><b>Zou Min</b><i>09:12</i><br>Two documents are signed</p></div>
+<div class="gone g2" style="--x:37;--y:32;--w:57"><span class="bob"><img src="assets/boat-5.webp" alt="" style="transform:scaleX(-1) rotate(9deg)"></span><p><b>Yoo</b><i>10:40</i><br>Tablemarks 4 Reservation</p></div>
 <div class="mine"><div class="drift"><span class="bob"><i class="rope"></i><img src="assets/boat-1.webp" alt=""></span></div></div>
-<div class="note"><b>寄给梁满仓<span class="cc1">，抄送宋栀</span><span class="cc2">，抄送祁远帆</span><span class="cc3">，抄送宋栀和祁远帆</span></b>
-<span class="on1">14:32 寄出<span class="can">，30 秒内能捞回来。</span></span><span class="on2">今晚 20:00 寄出，先拴在岸边，到点前随时能拿回来。</span><span class="on3">明早 09:00 寄出，先拴在岸边，到点前随时能拿回来。</span>
-<div class="act"><label class="btn fish" for="sent"><span class="on1">捞回来</span><span class="on2">拿回来改</span><span class="on3">拿回来改</span></label><span class="left"></span><span class="far">漂远了，捞不回来了。<a class="lk" href="inbox.html">回收件箱</a></span></div></div>
+<div class="note"><b>Send to the Lung<span class="cc1">, Copy of Song</span><span class="cc2">, Copy the long-side</span><span class="cc3">, A copy of Song and a sail</span></b>
+<span class="on1">14:32 Send<span class="can">, 30 Can get back in a second. </span></span><span class="on2">Tonight 20:00 Send, First on the shore, I can bring it back any time I can. </span><span class="on3">Tomorrow 09:00 Send, First on the shore, I can bring it back any time I can. </span>
+<div class="act"><label class="btn fish" for="sent"><span class="on1">Get back</span><span class="on2">Take back to change</span><span class="on3">Take back to change</span></label><span class="left"></span><span class="far">Is far, Not to return. <a class="lk" href="inbox.html">Repository</a></span></div></div>
 </section>
-<nav class="nav" aria-label="主导航"><a href="inbox.html">收件箱</a><a href="compose.html" aria-current=page>写信</a><a href="thread.html">往来</a><a href="search.html">查信</a></nav>
+<nav class="nav" aria-label="Main menu"><a href="inbox.html">Inbox</a><a href="compose.html" aria-current=page>Write</a><a href="thread.html">To come</a><a href="search.html">Checked</a></nav>
 </body>
 </html>

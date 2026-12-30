@@ -1,4 +1,4 @@
-/* 填写预约：最上面那根管子的标签就是预约单，下面填什么，签上写什么 */
+/* Booking Form: The top label is the reservation, What’s down there, Sign what */
 .nb { white-space: nowrap; }
 main { padding-bottom: 12rem; }
 section { padding: 0 1.6rem; }
@@ -6,7 +6,7 @@ h2 { font-size: 2.1rem; line-height: 2.8rem; text-wrap: balance; }
 .hint { font-size: 1.46rem; line-height: 2.1rem; color: var(--sub); text-wrap: pretty; }
 .r { display: none; font-size: 1.5rem; line-height: 2.3rem; text-wrap: pretty; }
 
-/* 标签纸占管长的 29.7% 到 56.6%，管子画 84rem 长，签就落在 24.9 到 47.5 之间 */
+/* The label paper takes over the tube 29.7% to 56.6%, Pipe painting 84rem Length, Sign and leave 24.9 to 47.5 Between */
 .bench { position: relative; height: 24.4rem; padding: 0; overflow: hidden; background: #b9bbbb url(assets/steel.webp) center / cover; }
 .bench > p { position: absolute; left: 1.6rem; right: 1.6rem; bottom: 1.1rem; font-size: 1.46rem; line-height: 2rem; }
 .lab { position: absolute; left: -16.8rem; top: 2.2rem; width: 84rem; height: 15.51rem; }
@@ -23,7 +23,7 @@ h2 { font-size: 2.1rem; line-height: 2.8rem; text-wrap: balance; }
 .k > span { font-size: 1.3rem; color: #d9dbde; }
 .when { position: relative; }
 .chg { position: absolute; z-index: 2; left: 1.1rem; right: 1.1rem; top: 2rem; height: 12.8rem; border-radius: .8rem; }
-.chg::after { content: "换一个"; position: absolute; right: .5rem; top: 0; min-height: 3.6rem; display: flex; align-items: center; font-size: 1.5rem; font-weight: 600; text-decoration: underline; text-underline-offset: .4rem; }
+.chg::after { content: "Change one"; position: absolute; right: .5rem; top: 0; min-height: 3.6rem; display: flex; align-items: center; font-size: 1.5rem; font-weight: 600; text-decoration: underline; text-underline-offset: .4rem; }
 .tip { margin-top: 1rem; font-size: 1.5rem; line-height: 2.3rem; text-wrap: pretty; }
 
 .who { padding-top: 3rem; }
@@ -34,7 +34,7 @@ dt, .tel span { flex: none; width: 10.4rem; font-size: 1.5rem; color: var(--sub)
 .who .hint { margin-top: .9rem; }
 
 .ask { position: relative; padding-top: 3.2rem; }
-/* 说“有”，片子就摘下来；吃着药，蓝帽那管的签上就写着 */
+/* Say to“Yes”, Just take it off; Take your medicine, It says on the blue cap */
 .film { position: absolute; right: 1.6rem; top: 3.2rem; width: 8.6rem; height: 10.84rem; border: 2px dashed transparent; border-radius: .6rem; }
 .film img { width: 100%; transform-origin: 20% 0; transition: transform .4s, opacity .4s; filter: drop-shadow(.3rem .6rem .6rem rgb(30 32 36 / .34)); }
 .ask:has(.film) > :is(h2, .hint) { padding-right: 10.8rem; }
@@ -71,7 +71,7 @@ dt, .tel span { flex: none; width: 10.4rem; font-size: 1.5rem; color: var(--sub)
 .tot::before { counter-reset: s var(--sum); content: counter(s); }
 .sum small { display: block; font-size: 1.3rem; line-height: 1.7rem; }
 .ok { position: fixed; z-index: 31; right: max(16px, calc(50vw - 199px)); bottom: 34px; width: 17rem; }
-/* 网址 # 后面记着选了什么：套餐 p、加项 a、院区 b、日期 d、时段 s */
+/* Website # Remember what’s in the back: Package p, Add a, Courtyards b, Date d, Period s */
 .bk { --f: 0; --t: 1; --c: 0; --hh: 8; --mi: 0; --sum: calc(468 + 812 * var(--f) + 95 * var(--t) + 110 * var(--c)); }
 .bk:not(:has(:target:is([id^="f-"]))) [data-p]:not([data-p~="q"]) { display: none; }
 .bk:has(:target[id^="f-"]) [data-p]:not([data-p~="f"]) { display: none; }

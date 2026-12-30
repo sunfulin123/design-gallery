@@ -1,4 +1,4 @@
-/* 约好了：灰桌面上横着一把木尺，尺子就是那天早上。1 分钟 = .52rem，每样东西摆在它该做的那一刻 */
+/* Date: There’s a wooden ruler on the grey table, The ruler was that morning. 1 min = .52rem, Everything is at the moment it should do it */
 .nb { white-space: nowrap; }
 .cf { background: #bfc1c1 url(assets/table.webp) top center / 39rem auto repeat-y; --len: calc(120 + 60 * var(--f) + 10 * var(--t) + 15 * var(--c)); }
 .top { background: none; position: relative; }
@@ -14,7 +14,7 @@ h2 { font-size: 2.1rem; line-height: 2.8rem; }
 .big .fig { font-size: 3rem; font-weight: 700; }
 .tot::before { counter-reset: s var(--sum); content: counter(s); }
 
-/* 木尺：照片里那把竖着的，裁成需要的长度 */
+/* Wood: The one in the picture, Make the required length */
 .rl { position: absolute; left: 0; width: 6rem; background: url(assets/ruler.webp) top center / 6.2rem auto; box-shadow: .3rem .5rem .8rem rgb(30 32 36 / .34); }
 .eve { position: relative; margin-top: 3.4rem; min-height: 14rem; padding-left: 7.8rem; }
 .eve .rl { top: 0; height: 12rem; clip-path: polygon(-20% 0, 130% 0, 130% 91%, 78% 100%, 55% 92%, 30% 99%, 0 93%, -20% 93%); }
@@ -52,7 +52,7 @@ dt { flex: none; width: 5.2rem; font-size: 1.7rem; font-weight: 600; }
 .chg, .ok { position: fixed; z-index: 31; bottom: 34px; }
 .chg { left: max(16px, calc(50vw - 199px)); min-width: 9rem; min-height: 48px; display: flex; align-items: center; font-size: 1.6rem; font-weight: 600; text-decoration: underline; text-underline-offset: .4rem; }
 .ok { right: max(16px, calc(50vw - 199px)); width: 22rem; }
-/* 网址 # 后面记着选了什么：套餐 p、加项 a、院区 b、日期 d、时段 s */
+/* Website # Remember what’s in the back: Package p, Add a, Courtyards b, Date d, Period s */
 .cf { --f: 0; --t: 1; --c: 0; --hh: 8; --mi: 0; --sum: calc(468 + 812 * var(--f) + 95 * var(--t) + 110 * var(--c)); }
 .cf:not(:has(:target:is([id^="f-"]))) [data-p]:not([data-p~="q"]) { display: none; }
 .cf:has(:target[id^="f-"]) [data-p]:not([data-p~="f"]) { display: none; }

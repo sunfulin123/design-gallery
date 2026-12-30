@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "炉畔烘豆",
     "en": "Lupan Roast"
   },
   "description": {
-    "zh": "从三只缝着不同织带的生豆麻袋里选豆。看豆色挑火候，按克称豆，选好研磨度，核对写着收件人名字的纸袋和跨年烘寄单。",
     "en": "Pick a stencilled jute sack, match roast colours to tasting notes, weigh the beans and choose a grind. Follow the named paper bag from roast day to the first brew."
   },
   "kind": "miniprogram",
@@ -14,28 +12,24 @@
     {
       "file": "store.html",
       "title": {
-        "zh": "生豆库房",
         "en": "Bean warehouse"
       }
     },
     {
       "file": "roast.html",
       "title": {
-        "zh": "挑烘焙度",
         "en": "Roast profile"
       }
     },
     {
       "file": "weigh.html",
       "title": {
-        "zh": "称豆装袋",
         "en": "Weigh and grind"
       }
     },
     {
       "file": "send.html",
       "title": {
-        "zh": "核单寄出",
         "en": "Dispatch note"
       }
     }
@@ -51,7 +45,7 @@
     "form",
     "checkout"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "密纹黑胶",
     "en": "Miwen Vinyl"
   },
   "description": {
-    "zh": "黑胶唱机手机应用：左出血大盘六层密纹材质与静止蝴蝶结高光，金属直臂零脚本落针抬臂，切歌三段连招与原地定格暂停；3D 书脊唱片架随滚动翻折、弹簧变阵封面墙；编辑式待播队列；抽碟仪式与四种胶质实时换装",
     "en": "Vinyl turntable app: groove-textured bleed platter, script-free tonearm drop and lift, three-stage track change, scroll-driven 3D spine crate that springs into a cover wall, queue and sleeve pull"
   },
   "kind": "app",
@@ -15,28 +13,24 @@
     {
       "file": "01-player.html",
       "title": {
-        "zh": "唱机",
         "en": "Turntable"
       }
     },
     {
       "file": "02-crate.html",
       "title": {
-        "zh": "唱片架",
         "en": "Crate"
       }
     },
     {
       "file": "03-queue.html",
       "title": {
-        "zh": "待播队列",
         "en": "Queue"
       }
     },
     {
       "file": "04-sleeve.html",
       "title": {
-        "zh": "装帧与胶质",
         "en": "Sleeve & pressing"
       }
     }
@@ -52,7 +46,7 @@
     "gallery",
     "detail"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

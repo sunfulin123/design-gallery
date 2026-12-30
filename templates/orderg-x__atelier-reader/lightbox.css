@@ -1180,7 +1180,7 @@ button {
 .reader-root:is(:has(#sel-1:checked), :where(:has(#sel-0:checked):not(:has(#m2:target, #m3:target)))) .ni-1 .note-arrow::after,
 .reader-root:is(:has(#sel-2:checked), :where(:has(#sel-0:checked):has(#m2:target))) .ni-2 .note-arrow::after,
 .reader-root:is(:has(#sel-3:checked), :where(:has(#sel-0:checked):has(#m3:target))) .ni-3 .note-arrow::after {
-  content: "已展开";
+  content: "Expanded";
   font-weight: 700;
   color: var(--ink);
 }
@@ -1188,7 +1188,7 @@ button {
 .reader-root:not(:is(:has(#sel-1:checked), :where(:has(#sel-0:checked):not(:has(#m2:target, #m3:target))))) .ni-1 .note-arrow::after,
 .reader-root:not(:is(:has(#sel-2:checked), :where(:has(#sel-0:checked):has(#m2:target)))) .ni-2 .note-arrow::after,
 .reader-root:not(:is(:has(#sel-3:checked), :where(:has(#sel-0:checked):has(#m3:target)))) .ni-3 .note-arrow::after {
-  content: "点开看";
+  content: "Look at";
 }
 
 .reader-root:has(#c1-y:checked) .ni-1 .note-trigger { background: url("assets/gel-y1.webp") left center / 100% 100% no-repeat; }
@@ -1815,7 +1815,7 @@ button {
   }
 }
 
-/* ==================== 纸、胶带、按钮（总控改版） ==================== */
+/* ==================== Paper, Tape, Button (Master Control Change) ==================== */
 .lb-date { color: var(--ink-body); }
 .paper-sheet, .paper-stage { box-shadow: 0 0 0 1px rgba(17, 19, 22, 0.07), 0 1px 2px rgba(17, 19, 22, 0.16), 0 8px 20px rgba(17, 19, 22, 0.11); }
 .paper-item.is-featured .paper-sheet { filter: none; }
@@ -1854,7 +1854,7 @@ button {
 .lib-root:has(#cl-y:checked) label[for="cl-y"], .lib-root:has(#cl-c:checked) label[for="cl-c"], .lib-root:has(#cl-r:checked) label[for="cl-r"], .ex-root:has(#ef-y:checked) label[for="ef-y"], .ex-root:has(#ef-c:checked) label[for="ef-c"], .ex-root:has(#ef-r:checked) label[for="ef-r"] { border-color: transparent transparent var(--ink); }
 .reader-root:has(#c1-y:checked) label[for="c1-y"], .reader-root:has(#c1-c:checked) label[for="c1-c"], .reader-root:has(#c1-r:checked) label[for="c1-r"], .reader-root:has(#c2-y:checked) label[for="c2-y"], .reader-root:has(#c2-c:checked) label[for="c2-c"], .reader-root:has(#c2-r:checked) label[for="c2-r"], .reader-root:has(#c3-y:checked) label[for="c3-y"], .reader-root:has(#c3-c:checked) label[for="c3-c"], .reader-root:has(#c3-r:checked) label[for="c3-r"] { border-color: transparent transparent var(--ink); }
 
-/* 精读页 */
+/* Print Page */
 .reader-left { padding: 14px 22px 6px 24px; }
 .paper-stage { padding: 11px 26px 7px; }
 .paper-page { scroll-margin-top: 40px; }
@@ -1874,7 +1874,7 @@ button {
 .note-trigger, .reader-root .note-item .note-trigger { border-left: 0; }
 .notes-footer .action-link { width: 100%; }
 
-/* 摘录：选中的那张描一圈 */
+/* Extracts: The chosen one */
 .gel-card { border: 0; padding: 15px 16px 13px; }
 .ex-root .gel-card:is([for]) { border: 0; }
 
@@ -1887,7 +1887,7 @@ button {
   .gel-card { padding: 12px 12px 10px; }
 }
 
-/* 收起的批注、没翻到的页，里面的选项不占键盘焦点（计数靠它们累加，不能 display:none） */
+/* Paybacks, Unturned page, The options inside do not focus on the keyboard (They add up to the count, I can’t display:none) */
 .reader-root:not(:is(:has(#sel-1:checked), :where(:has(#sel-0:checked):not(:has(#m2:target, #m3:target))))) :is(#c1-y, #c1-c, #c1-r) { visibility: hidden; }
 .reader-root:not(:is(:has(#sel-2:checked), :where(:has(#sel-0:checked):has(#m2:target)))) :is(#c2-y, #c2-c, #c2-r) { visibility: hidden; }
 .reader-root:not(:is(:has(#sel-3:checked), :where(:has(#sel-0:checked):has(#m3:target)))) :is(#c3-y, #c3-c, #c3-r) { visibility: hidden; }

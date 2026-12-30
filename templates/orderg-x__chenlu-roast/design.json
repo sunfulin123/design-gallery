@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "晨炉焙坊",
     "en": "Chenlu Bakery"
   },
   "description": {
-    "zh": "面包房海报四张：几点出炉，光就从哪边来。7、10、3、6 四个胖数字像面团，各配一只从老静物画里请出来的面包，影子按春分那天西安的太阳斜度画，早上贴着墙往右拖，傍晚往左拖",
     "en": "Four bakery posters, one per batch: 7, 10, 3 and 6. Doughy numerals share the wall with loaves lifted from old still lifes, and every hard shadow follows the real sun angle in Xi'an at that hour"
   },
   "kind": "poster",
@@ -15,28 +13,24 @@
     {
       "file": "01-seven.html",
       "title": {
-        "zh": "早上七点，大圆面包",
         "en": "7 am, country loaf"
       }
     },
     {
       "file": "02-ten.html",
       "title": {
-        "zh": "上午十点，白面包",
         "en": "10 am, white bread"
       }
     },
     {
       "file": "03-three.html",
       "title": {
-        "zh": "下午三点，纸托蛋糕",
         "en": "3 pm, paper-cased cake"
       }
     },
     {
       "file": "04-six.html",
       "title": {
-        "zh": "傍晚六点，酸面包",
         "en": "6 pm, sourdough"
       }
     }
@@ -52,7 +46,7 @@
     "tactile",
     "trendy"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

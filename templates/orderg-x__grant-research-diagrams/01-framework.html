@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="dsh-design" content="diagram 1600x1000">
-<title>总体框架 · 科研基金申报图谱</title>
+<title>Framework · Grant Research Diagrams</title>
 <link rel="stylesheet" href="hand.css">
 <style>
 .stage{right:0;top:var(--dy,0rem);width:16rem;height:7.5rem}.stage>*{position:absolute}
@@ -43,7 +43,7 @@
 .bench .rig{float:right;width:1.62rem;height:auto;margin:.02rem -.06rem 0 .1rem}
 .back{position:absolute;right:0;top:0;line-height:.27rem;text-decoration:underline;text-underline-offset:.04rem;text-decoration-color:var(--alu)}.back:hover{text-decoration-color:currentColor}
 .time .t{display:none}.page:has(#all:checked) .t.kall,.page:has(#s1:checked) .t.ks1,.page:has(#s2:checked) .t.ks2,.page:has(#s3:checked) .t.ks3{display:inline}
-/* 点开一个子课题：手上只亮那一处，近景放大，内容写全，别的退到后面 */
+/* Let’s start a sub-topic: That’s the only spot on your hand, Zoom in, Everything, Get back */
 .page:not(:has(#all:checked)) .dim{opacity:.24}
 .page:not(:has(#all:checked)) .bench :is(.rig,.rig+p){display:none}.page:not(:has(#all:checked)) .bench h2 b{display:block;margin:0}
 .page:has(#s1:checked) .lit.ks1{opacity:1}.page:has(#s1:checked) .subs{grid-template-columns:8.4rem 1fr 1fr 1fr}
@@ -80,15 +80,15 @@
 </head>
 <body>
 <main class="page">
-<nav class="nav" aria-label="三张图"><a href="01-framework.html" aria-current="page"><img src="assets/berry.webp" alt="" width="94" height="120">图 1 总体框架</a><a href="02-roadmap.html">图 2 技术路线</a><a href="03-milestones.html">图 3 进度与成果</a></nav>
-<input class="vh" type="radio" name="sub" id="all" checked aria-label="三个子课题一起看">
-<input class="vh" type="radio" name="sub" id="s1" aria-label="子课题一 指尖感知阵列">
-<input class="vh" type="radio" name="sub" id="s2" aria-label="子课题二 手腕解码">
-<input class="vh" type="radio" name="sub" id="s3" aria-label="子课题三 手指闭环控制">
-<h1>指尖上的点越密，信号越弱、越容易互相串；<br>手却要在 20 毫秒内把力气改对。怎么两头都做到？</h1>
-<p class="term">关键科学问题：高密度柔性触觉阵列的弱信号耦合，与灵巧手实时闭环控制之间的矛盾</p>
+<nav class="nav" aria-label="Three pictures"><a href="01-framework.html" aria-current="page"><img src="assets/berry.webp" alt="" width="94" height="120">Fig. 1 Framework</a><a href="02-roadmap.html">Fig. 2 Technical Route</a><a href="03-milestones.html">Fig. 3 Milestones</a></nav>
+<input class="vh" type="radio" name="sub" id="all" checked aria-label="Three sub-topics together">
+<input class="vh" type="radio" name="sub" id="s1" aria-label="Child 1 Finger sensation">
+<input class="vh" type="radio" name="sub" id="s2" aria-label="Subtheme II Wire decoding">
+<input class="vh" type="radio" name="sub" id="s3" aria-label="Theme Three Fingers closed">
+<h1>Dense tactile sensing<br>at 20 Hz</h1>
+<p class="term">High-density touch sensing and d the hands in real time</p>
 <div class="stage">
-<svg class="hand" viewBox="0 190 1920 800" role="img" aria-label="机器手用食指和拇指夹住一颗草莓，中指在后面托着。红线是信号走的一圈：从拇指指尖进来，经排线到手腕电路板，再顺着腱绳回到食指">
+<svg class="hand" viewBox="0 190 1920 800" role="img" aria-label="Machine hand with the finger and finger hold a grapefruit, The mid finger is behind. The red line is a signal: From the finger to the finger, By line to the arm circuit, Back to the finger">
 <defs><filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter><linearGradient id="cab" gradientUnits="userSpaceOnUse" x1="1440" y1="0" x2="1540" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="ms1" maskUnits="userSpaceOnUse" x="0" y="150" width="1920" height="880"><g fill="#fff" filter="url(#soft)"><polygon points="543,330 556,345 578,380 600,408 613,427 598,434 560,452 505,487 470,500 430,512 400,498 388,478 410,452 450,410 500,372"/><polygon points="620,565 650,581 690,591 735,598 733,612 718,680 705,715 680,745 655,756 640,690"/><polygon points="752,648 764,635 868,622 871,640 893,722 886,765 868,787 838,795 812,785 798,760 780,710 765,690"/><polygon points="893,651 900,641 950,618 986,612 992,625 1030,705 1030,728 1015,752 990,761 960,750 940,722 920,695"/><polygon points="563,895 575,860 590,840 640,815 700,801 760,803 820,809 826,824 811,850 806,900 811,950 820,963 817,977 805,976 700,965 620,952 585,930"/><polygon points="262,596 292,520 350,484 420,500 450,466 480,470 562,470 600,540 640,640 660,770 620,846 540,838 400,760 326,690 286,668"/></g></mask><mask id="ms2" maskUnits="userSpaceOnUse" x="0" y="150" width="1920" height="880"><g fill="#fff" filter="url(#soft)"><polygon points="1668,604 1925,648 1925,878 1640,827 1621,815 1619,800 1636,742 1653,618"/><polygon fill="url(#cab)" points="1440,648 1458,652 1500,661 1550,679 1600,687 1645,685 1636,749 1560,737 1500,713 1440,686"/><polygon points="262,596 292,520 350,484 420,500 450,466 480,470 562,470 600,540 640,640 660,770 620,846 540,838 400,760 326,690 286,668"/></g></mask><mask id="ms3" maskUnits="userSpaceOnUse" x="0" y="150" width="1920" height="880"><g fill="#fff" filter="url(#soft)"><polygon points="549,324 572,312 600,302 604,291 705,253 719,262 750,246 780,228 812,228 840,241 862,249 870,241 1000,262 1020,268 1080,250 1110,245 1145,247 1170,268 1210,301 1300,353 1400,413 1445,439 1475,441 1508,453 1528,482 1526,560 1505,590 1489,622 1478,626 1452,667 1425,661 1400,649 1300,597 1200,547 1125,504 1104,470 1095,460 1060,453 1036,432 1020,398 1000,392 975,410 950,404 845,371 826,352 800,340 752,342 744,371 660,401 640,397 620,393 600,406 570,362"/><polygon points="262,596 292,520 350,484 420,500 450,466 480,470 562,470 600,540 640,640 660,770 620,846 540,838 400,760 326,690 286,668"/></g></mask></defs>
 <image href="assets/hand.webp" x="0" y="190" width="1920" height="800" class="dim"/>
 <g class="lit ks1" mask="url(#ms1)"><image href="assets/hand.webp" x="0" y="190" width="1920" height="800"/></g><g class="lit ks2" mask="url(#ms2)"><image href="assets/hand.webp" x="0" y="190" width="1920" height="800"/></g><g class="lit ks3" mask="url(#ms3)"><image href="assets/hand.webp" x="0" y="190" width="1920" height="800"/></g>
@@ -96,37 +96,37 @@
 <path class="lead ks1" d="M-180 838L588 902"/><circle class="pin ks1" cx="588" cy="902" r="7"/><path class="lead ks2" d="M1685 262L1768 628"/><circle class="pin ks2" cx="1768" cy="628" r="7"/><path class="lead ks3" d="M1045 126L1096 300"/><circle class="pin ks3" cx="1096" cy="300" r="7"/><path class="tl ks1" d="M648 997L720 900"/><path class="tl ks1" d="M1251 929L1290 792"/><path class="tl ks2" d="M1758 947L1776 846"/><path class="tl ks3" d="M1623 447L1640 520"/><path class="tl ks3" d="M1276 285L1260 344"/>
 <path class="arr ks3" d="M481 506L479 471L505 480Z"/><circle class="dot" r="11"/>
 </svg>
-<label class="lens ks1" for="s1" style="--x:1.72rem;--y:6.12rem;--r:0.92rem;--r2:1.22rem"><img src="assets/tip.webp" alt="指尖近景" width="680" height="680"></label>
-<p class="note ks1" style="left:3.2rem;top:6.62rem;width:3.3rem"><b>近景一 指尖</b><br>照片里只露出一小片；每个指尖实有 32×32 个点，占 12.8 毫米见方</p>
-<label class="lens ks2" for="s2" style="--x:14.4rem;--y:2.2rem;--r:0.95rem;--r2:1.28rem"><img src="assets/wrist.webp" alt="手腕近景" width="680" height="680"></label>
-<p class="note ks2" style="left:13.42rem;top:0.3rem;width:2.4rem"><b>近景二 手腕</b><br>解码就在这块板上算完</p>
-<label class="lens ks3" for="s3" style="--x:10.05rem;--y:1.28rem;--r:0.86rem;--r2:1.1rem"><img src="assets/joint.webp" alt="关节近景" width="680" height="680"></label>
-<p class="note ks3" style="left:11.28rem;top:0.62rem;width:2.25rem"><b>近景三 关节</b><br>电机拉腱绳，关节跟着收</p>
-<p class="tag ks1" style="left:6.62rem;top:7.2rem">采完一帧 <b>1 毫秒</b></p><p class="tag ks1" style="left:10.95rem;top:6.74rem">排线传输 <b>2 毫秒</b></p><p class="tag ks2" style="left:14.02rem;top:6.86rem">板上解码 <b>8 毫秒</b></p><p class="tag ks3" style="right:1.5rem;top:3.2rem">控制计算 <b>1 毫秒</b></p><p class="tag ks3" style="left:11.34rem;top:2.12rem">腱绳收紧 <b>6 毫秒</b></p>
+<label class="lens ks1" for="s1" style="--x:1.72rem;--y:6.12rem;--r:0.92rem;--r2:1.22rem"><img src="assets/tip.webp" alt="Point of finger view" width="680" height="680"></label>
+<p class="note ks1" style="left:3.2rem;top:6.62rem;width:3.3rem"><b>Koichi Fingertips</b><br>There is only a small piece in the picture; Every finger is true 32×32 Dot, Share 12.8 Mile view</p>
+<label class="lens ks2" for="s2" style="--x:14.4rem;--y:2.2rem;--r:0.95rem;--r2:1.28rem"><img src="assets/wrist.webp" alt="Near wrists" width="680" height="680"></label>
+<p class="note ks2" style="left:13.42rem;top:0.3rem;width:2.4rem"><b>Nearview Arm</b><br>The decoding is done on this plate</p>
+<label class="lens ks3" for="s3" style="--x:10.05rem;--y:1.28rem;--r:0.86rem;--r2:1.1rem"><img src="assets/joint.webp" alt="Joint view" width="680" height="680"></label>
+<p class="note ks3" style="left:11.28rem;top:0.62rem;width:2.25rem"><b>Nearview 3 Joints</b><br>Electric pull rope, Keep the joints</p>
+<p class="tag ks1" style="left:6.62rem;top:7.2rem">Finish one <b>1 ms</b></p><p class="tag ks1" style="left:10.95rem;top:6.74rem">Line Transfer <b>2 ms</b></p><p class="tag ks2" style="left:14.02rem;top:6.86rem">Decoding on board <b>8 ms</b></p><p class="tag ks3" style="right:1.5rem;top:3.2rem">Control calculation <b>1 ms</b></p><p class="tag ks3" style="left:11.34rem;top:2.12rem">Tighten the rope <b>6 ms</b></p>
 <label class="hot" for="s1" aria-hidden="true" style="left:6.752rem;top:5.86rem;width:1.836rem;height:1.224rem"></label>
 <label class="hot" for="s2" aria-hidden="true" style="left:13.892rem;top:4.5rem;width:2.108rem;height:1.904rem"></label>
 <label class="hot" for="s3" aria-hidden="true" style="left:9.744rem;top:2.018rem;width:1.292rem;height:1.598rem"></label>
 </div>
-<section class="goal"><h2>最后要做到：闭环抓取成功率</h2><p class="n">≥96.5%</p>
-<p>抓 1,000 次，至少 965 次不掉、不留压痕。</p><p>36 样东西每样 25 次，草莓再加 100 次。</p></section>
-<section class="time"><p><span class="t kall">转一圈 18 毫秒，上限 20</span><span class="t ks1">子课题一占 1 + 2 = 3 毫秒</span><span class="t ks2">子课题二占 8 毫秒</span><span class="t ks3">子课题三占 1 + 6 = 7 毫秒</span></p>
-<ul class="rule" aria-label="一圈 20 毫秒怎么分"><li class="ks1" style="flex-grow:1">采样 <b>1</b></li><li class="ks1" style="flex-grow:2">传输 <b>2</b></li><li class="ks2" style="flex-grow:8">解码 <b>8</b></li><li class="ks3" style="flex-grow:1">控制 <b>1</b></li><li class="ks3" style="flex-grow:6">收紧 <b>6</b></li><li class="free" style="flex-grow:2">机动 <b>2</b></li><li class="head" aria-hidden="true"></li></ul></section>
+<section class="goal"><h2>Finally to do: Closed Ring Capture Success Rate</h2><p class="n">≥96.5%</p>
+<p>Grab 1,000 times, At least 965 Not to fall, No pressure. </p><p>36 Everything 25 times, Strawberry again 100 times. </p></section>
+<section class="time"><p><span class="t kall">Turn around 18 ms, Max 20</span><span class="t ks1">Sub-topics 1 + 2 = 3 ms</span><span class="t ks2">Subtheme 2 8 ms</span><span class="t ks3">Sub-theme 3 1 + 6 = 7 ms</span></p>
+<ul class="rule" aria-label="Round 20 What is Mills Seconds"><li class="ks1" style="flex-grow:1">Sample <b>1</b></li><li class="ks1" style="flex-grow:2">Transfer <b>2</b></li><li class="ks2" style="flex-grow:8">Decoding <b>8</b></li><li class="ks3" style="flex-grow:1">Control <b>1</b></li><li class="ks3" style="flex-grow:6">Strengthed <b>6</b></li><li class="free" style="flex-grow:2">Mobile <b>2</b></li><li class="head" aria-hidden="true"></li></ul></section>
 <section class="subs">
-<article class="sub ks1"><h2><label for="s1">子课题一<b>柔性微纳<wbr>感知阵列</b></label></h2>
-<div class="l"><p class="why">点要密，又不能互相串</p><ul><li><b>压阻电容复合敏感单元</b><span class="br">，灵敏度 8 倍</span><span class="more">：刻成微锥，灵敏度是平膜的&nbsp;8&nbsp;倍</span></li><li><b>32×32 点行列共用走线</b><span class="br">，串扰 ≤−40 dB</span><span class="more">：1,024&nbsp;个点只引&nbsp;64&nbsp;根线，两种信号轮着读；串进旁边点的电信号不超过&nbsp;1%</span></li><li><b>柔性封装贴合指尖</b><span class="br">，按压 10 万次</span><span class="more">：按压&nbsp;10&nbsp;万次后还能用</span></li></ul></div>
-<dl><div class="kpi"><dt>空间分辨率</dt><dd>≤0.4 毫米</dd></div><div class="more"><dt>怎么考</dt><dd>点距&nbsp;0.4&nbsp;毫米；细探针逐点压，压痕在读数里摊开，半高宽&nbsp;≤0.4&nbsp;毫米</dd></div><div class="out"><dt>交付</dt><dd>阵列样片、标定数据、制备规范</dd></div><div class="more"><dt>接着</dt><dd>每毫秒一帧触觉信号，交给子课题二</dd></div></dl>
-<label class="back more" for="all">三个一起看</label></article>
-<article class="sub ks2"><h2><label for="s2">子课题二<b>多模态脉冲图<wbr>网络解码</b></label></h2>
-<div class="l"><p class="why">要算得准，又要算得快</p><ul><li><b>稀疏脉冲触觉表征</b><span class="br">，数据压到 1/16</span><span class="more">：压阻、电容两路都只传有变化的点，数据量压到&nbsp;1/16</span></li><li><b>图神经网络算接触力</b><span class="br">，1,024 点成图</span><span class="more">：1,024&nbsp;个点连成图，还原整片受力</span></li><li><b>滑移前兆预测</b><span class="br">，提前 ≥12 毫秒</span><span class="more">：从接触边缘的微滑里认出来，提前&nbsp;≥12&nbsp;毫秒</span></li></ul></div>
-<dl><div class="kpi"><dt>解码延迟</dt><dd>≤8 毫秒</dd></div><div class="more"><dt>怎么考</dt><dd>在手腕这块板上计时，从收到一帧算到给出结果</dd></div><div class="out"><dt>交付</dt><dd>解码模型、滑移先验、算法库</dd></div><div class="more"><dt>接着</dt><dd>力的分布和滑移预警，交给子课题三</dd></div></dl>
-<label class="back more" for="all">三个一起看</label></article>
-<article class="sub ks3"><h2><label for="s3">子课题三<b>力位混合自适应<wbr>闭环控制</b></label></h2>
-<div class="l"><p class="why">要收得快，又不能抖</p><ul><li><b>力位混合阻抗控制</b><span class="br">，软硬边捏边估</span><span class="more">：捏的方向控力，别的方向控位置；边捏边估东西有多软，力气跟着变</span></li><li><b>滑移触发重抓取</b><span class="br">，先加力再重捏</span><span class="more">：来得及就先加力，来不及就重新捏住</span></li><li><b>多指协同与闭环整定</b><span class="br">，整圈 ≤20 毫秒</span><span class="more">：五指一起收，整圈&nbsp;≤20&nbsp;毫秒</span></li></ul></div>
-<dl><div class="kpi"><dt>动态滑移检出率</dt><dd>≥98.0%</dd></div><div class="more"><dt>怎么考</dt><dd>12&nbsp;样滑的东西各滑&nbsp;100&nbsp;次，1,200&nbsp;次里至少认出&nbsp;1,176&nbsp;次</dd></div><div class="out"><dt>交付</dt><dd>闭环控制器、重抓取策略库</dd></div><div class="more"><dt>接着</dt><dd>手指力气一变，信号又从指尖重新走一圈</dd></div></dl>
-<label class="back more" for="all">三个一起看</label></article>
-<article class="sub bench"><h2>验证<b>台架和数据集</b></h2><img class="rig" src="assets/rig.webp" alt="机器手横着固定在铝型材台架上" width="980" height="640"><p>五指，20&nbsp;个自由度，五个指尖都贴阵列，每秒采&nbsp;1,000&nbsp;帧。</p><p>120,000&nbsp;组触觉数据，稳住和打滑都打了标签。</p></article>
+<article class="sub ks1"><h2><label for="s1">Child 1<b>Soft micron<wbr>Perception Array</b></label></h2>
+<div class="l"><p class="why">Keep the dot secret, You can’t be tied to each other</p><ul><li><b>Complex of Sensitive Units</b><span class="br">, Sensitivity 8 ×</span><span class="more">: Written in Microsof, The sensitivity is flat&nbsp;8&nbsp;×</span></li><li><b>32×32 Share the line</b><span class="br">, Complication ≤−40 dB</span><span class="more">: 1,024&nbsp;Point only&nbsp;64&nbsp;Root, Two signals are read; The signal to the side is not more than&nbsp;1%</span></li><li><b>Flexible fingers with fingers</b><span class="br">, Pressure to 10 ×10k</span><span class="more">: Pressure to&nbsp;10&nbsp;Thousands of times can be used</span></li></ul></div>
+<dl><div class="kpi"><dt>Space Resolution</dt><dd>≤0.4 mm</dd></div><div class="more"><dt>How to check</dt><dd>Points&nbsp;0.4&nbsp;mm; The probe presses on a point, The pressure is broken in the reading number, Half-Wide&nbsp;≤0.4&nbsp;mm</dd></div><div class="out"><dt>Delivery</dt><dd>Sample, Mark data, Preparation of standards</dd></div><div class="more"><dt>Then</dt><dd>One touch signal per millisecond, Subject to Child 2</dd></div></dl>
+<label class="back more" for="all">All three together</label></article>
+<article class="sub ks2"><h2><label for="s2">Subtheme II<b>Multiple pulse maps<wbr>Network decoding</b></label></h2>
+<div class="l"><p class="why">To be accurate, And count quickly</p><ul><li><b>Rare pulse touch sign</b><span class="br">, Data pressure to 1/16</span><span class="more">: Pressure, Both routes have only a change point, Quantum to&nbsp;1/16</span></li><li><b>Diagram neural network is contact</b><span class="br">, 1,024 To draw</span><span class="more">: 1,024&nbsp;Point-link diagram, Retract the whole thing</span></li><li><b>Pre-Slim Previsions</b><span class="br">, Advance ≥12 ms</span><span class="more">: Identified from the contact boundary, Advance&nbsp;≥12&nbsp;ms</span></li></ul></div>
+<dl><div class="kpi"><dt>Decoding delay</dt><dd>≤8 ms</dd></div><div class="more"><dt>How to check</dt><dd>When the arm is on this plate, From receiving a frame to giving results</dd></div><div class="out"><dt>Delivery</dt><dd>Decoding Model, Slide Prior, Algorithm</dd></div><div class="more"><dt>Then</dt><dd>Distribution of power and sliding warning, Subject to Third Child</dd></div></dl>
+<label class="back more" for="all">All three together</label></article>
+<article class="sub ks3"><h2><label for="s3">Theme Three<b>Modified from strength<wbr>Closed ring control</b></label></h2>
+<div class="l"><p class="why">Get it quickly, Cannot be trembling</p><ul><li><b>Force mixed resistance control</b><span class="br">, Soft to hard</span><span class="more">: Directional control, Other direction position; How soft it is to be, Strength changes</span></li><li><b>Slide to trigger grab</b><span class="br">, Try to reverse again</span><span class="more">: Come and get first, It is not too late to put it back</span></li><li><b>Synergy and sealing</b><span class="br">, Whole circle ≤20 ms</span><span class="more">: Five Fingers Together, Whole circle&nbsp;≤20&nbsp;ms</span></li></ul></div>
+<dl><div class="kpi"><dt>Dynamic Slide Out Rate</dt><dd>≥98.0%</dd></div><div class="more"><dt>How to check</dt><dd>12&nbsp;Slippery things&nbsp;100&nbsp;times, 1,200&nbsp;At least recognize&nbsp;1,176&nbsp;times</dd></div><div class="out"><dt>Delivery</dt><dd>Closed ring controller, Take back the strategy</dd></div><div class="more"><dt>Then</dt><dd>My fingers have changed, Signal goes back from the finger</dd></div></dl>
+<label class="back more" for="all">All three together</label></article>
+<article class="sub bench"><h2>Verified<b>Racks and data sets</b></h2><img class="rig" src="assets/rig.webp" alt="The machine hand is fixed on the aluminium plate" width="980" height="640"><p>Five, 20&nbsp;Freedom, Five fingertips lined up, Each second&nbsp;1,000&nbsp;Frame. </p><p>120,000&nbsp;Group Touch Data, Stay and sliding are all labeled. </p></article>
 </section>
-<footer class="cap"><span><b>图 1 总体研究框架。</b>课题：高密度柔性触觉解码与灵巧手闭环控制机制研究（虚构示例），2027 年 1 月至 2030 年 12 月</span><span class="tip">点一个子课题，手上那处就亮起来</span></footer>
+<footer class="cap"><span><b>Fig. 1 General research framework. </b>Theme: High-density flexible tactile decoding and smart-hand closed-ring control mechanism studies (Illustrative examples), 2027 yr 1 From 2030 yr 12 mo</span><span class="tip">A sub-thema, The light on the hand</span></footer>
 </main>
 </body>
 </html>

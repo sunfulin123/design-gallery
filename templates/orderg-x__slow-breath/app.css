@@ -12,12 +12,12 @@ label,a{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .at{position:fixed;top:0;left:0}
 a:focus-visible,label:has(:focus-visible){outline:2px solid currentColor;outline-offset:3px}
 
-/* 碗：底图不动，只有墨在动。墨裁在水面里，窗户的倒影盖在墨上面 */
+/* bowls: Base map is not moving, Only the ink is moving. The ink is in the water, The reflection of the window was on the ink */
 .cup{position:absolute}
 .cup i{position:absolute;background:center/100% 100% no-repeat}
 .win{background-image:url(assets/window.webp)}
 
-/* 今日 */
+/* Today */
 .home .phone{background-image:url(assets/table.webp);min-height:max(100vh,calc(812*var(--u)))}
 .home .bar,.home h1{color:var(--paper)}
 .home .bar svg{fill:var(--ink)}
@@ -51,7 +51,7 @@ body:has(#zao:checked) .drop.zao,body:has(#wu:checked) .drop.wu,body:has(#shui:c
 .acts .go{flex:1;height:54px;background:#1c1d1e url(assets/slab.webp) center/cover;color:#fff;text-align:center;font:600 17px/54px var(--sans);letter-spacing:.04em;box-shadow:1px 2px 2px #0006,4px 8px 12px #0004}
 .go:active{translate:0 1px}
 
-/* 练习中 */
+/* In session */
 .session .phone{background-image:url(assets/bowl.webp);background-size:calc(600*var(--u)) auto;background-position:calc(-85*var(--u)) calc(-46.5*var(--u));color:var(--paper)}
 .session .cup{left:calc(-14*var(--u));top:calc(105*var(--u));width:calc(458*var(--u));height:calc(481*var(--u));-webkit-mask:radial-gradient(closest-side,#000 89%,transparent 99%);mask:radial-gradient(closest-side,#000 89%,transparent 99%)}
 .turn{position:absolute;left:50%;top:50%;width:0;height:0}
@@ -95,7 +95,7 @@ body:has(#four6:checked) .r46,body:has(#box:checked) .rbox{display:grid}
 .pace :checked+span{color:#fff;font-weight:600;border-color:currentColor}
 @media (prefers-reduced-motion:reduce){.hold,.tap{display:none}@view-transition{navigation:none}}
 
-/* 记录 */
+/* Journal */
 .journal{--b:calc(1*var(--u))}
 .journal .phone{background-color:#e4e2dd;background-image:url(assets/paper.webp);background-size:100% 100%}
 header{position:absolute;inset:56px calc(20*var(--u)) auto}

@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "慢行",
     "en": "Slow Trip"
   },
   "description": {
-    "zh": "打开的行李箱就是清单：东西按真实比例摆在箱里，拿走一件，衬布留下它压的坑，总重跟着变，伞没装会提醒有雨。船票、登山鞋和一个空格讲三天行程，三双袜子算账，鞋在折过的手绘地图上一站站走",
     "en": "An open suitcase is the packing list. Take an item out and its dent stays in the lining as the weight drops. Three days told by a ticket, boots and an empty space, plus a route on a folded map"
   },
   "kind": "miniprogram",
@@ -14,21 +12,18 @@
     {
       "file": "pack.html",
       "title": {
-        "zh": "打包清单",
         "en": "Packing list"
       }
     },
     {
       "file": "overview.html",
       "title": {
-        "zh": "行程总览",
         "en": "Trip overview"
       }
     },
     {
       "file": "route.html",
       "title": {
-        "zh": "当天路线",
         "en": "Day route"
       }
     }
@@ -43,7 +38,7 @@
     "tactile",
     "detail"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

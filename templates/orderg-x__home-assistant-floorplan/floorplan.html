@@ -1,44 +1,44 @@
 <!doctype html>
-<html lang="zh" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1280, initial-scale=1">
 <meta name="dsh-design" content="tablet 1280x800">
-<title>户型总控 · 松庭之家</title>
+<title>Floorplan · Home Assistant floorplan panel</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="ha.css">
 </head>
 <body>
   <div class="app">
     <header class="toolbar">
-      <button class="icon-btn" type="button" aria-label="打开侧栏"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-menu"/></svg></button>
-      <h1 class="title">松庭之家</h1>
-      <nav class="tabs" aria-label="视图">
-        <a class="tab" href="floorplan.html" aria-current="page"><svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-plan"/></svg>户型总控</a>
-        <a class="tab" href="scenes.html"><svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-palette"/></svg>灯光场景</a>
+      <button class="icon-btn" type="button" aria-label="Open Sidebar"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-menu"/></svg></button>
+      <h1 class="title">Pine House</h1>
+      <nav class="tabs" aria-label="View">
+        <a class="tab" href="floorplan.html" aria-current="page"><svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-plan"/></svg>Floorplan</a>
+        <a class="tab" href="scenes.html"><svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-palette"/></svg>Lighting scenes</a>
       </nav>
       <span class="grow"></span>
-      <span class="tb-chip"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-cloud"/></svg>多云 <b class="num">6°</b></span>
-      <span class="tb-chip" style="--c: var(--state-person-home-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-people"/></svg><b class="num">3</b> 人在家</span>
-      <span class="tb-chip" style="--c: var(--state-lock-locked-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-shield-home"/></svg>在家布防</span>
-      <span class="clock num"><b>19:42</b>12月5日 周六</span>
-      <button class="icon-btn" type="button" aria-label="通知，1 条"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-bell"/></svg><span class="count num">1</span></button>
+      <span class="tb-chip"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-cloud"/></svg>Cloudy <b class="num">6°</b></span>
+      <span class="tb-chip" style="--c: var(--state-person-home-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-people"/></svg><b class="num">3</b> Home</span>
+      <span class="tb-chip" style="--c: var(--state-lock-locked-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-shield-home"/></svg>Home Defense</span>
+      <span class="clock num"><b>19:42</b>Dec 5  Sat</span>
+      <button class="icon-btn" type="button" aria-label="Alerts, 1 items"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-bell"/></svg><span class="count num">1</span></button>
     </header>
 
     <main class="view">
-      <section class="card plan-card" aria-label="全屋户型">
+      <section class="card plan-card" aria-label="Whole house">
         <header class="plan-head">
-          <h2>全屋户型<small class="num">118 ㎡ · 三室两厅</small></h2>
+          <h2>Whole house<small class="num">118 ㎡ · Two rooms</small></h2>
           <div class="facts">
-            <span class="fact" style="--c: var(--state-light-on-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-bulb"/></svg>8 盏灯亮着</span>
-            <span class="fact" style="--c: var(--state-person-home-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-motion"/></svg>2 个房间有人</span>
-            <span class="fact" style="--c: var(--state-binary_sensor-opening-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-window-open"/></svg>厨房窗未关</span>
+            <span class="fact" style="--c: var(--state-light-on-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-bulb"/></svg>8 Light is lighting</span>
+            <span class="fact" style="--c: var(--state-person-home-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-motion"/></svg>2 One room someone</span>
+            <span class="fact" style="--c: var(--state-binary_sensor-opening-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-window-open"/></svg>Kitchen window open</span>
           </div>
           <span class="grow"></span>
-          <div class="seg" role="group" aria-label="图层">
-            <button type="button" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-bulb"/></svg>灯光</button>
-            <button type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-thermometer"/></svg>温度</button>
-            <button type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-shield-home"/></svg>安防</button>
+          <div class="seg" role="group" aria-label="Layers">
+            <button type="button" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-bulb"/></svg>Lights</button>
+            <button type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-thermometer"/></svg>Temp</button>
+            <button type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-shield-home"/></svg>Security</button>
           </div>
         </header>
         <div class="stage-wrap">
@@ -218,17 +218,17 @@
 
               <g>
                 <circle class="pulse" cx="466" cy="334" r="11"/>
-                <circle class="av-ring" cx="466" cy="334" r="11" style="fill: var(--avatar-1)"/><text class="av-text" x="466" y="338.5">禾</text>
+                <circle class="av-ring" cx="466" cy="334" r="11" style="fill: var(--avatar-1)"/><text class="av-text" x="466" y="338.5">Rue</text>
                 <circle class="pulse late" cx="430" cy="428" r="11"/>
-                <circle class="av-ring" cx="430" cy="428" r="11" style="fill: var(--avatar-2)"/><text class="av-text" x="430" y="432.5">晚</text>
+                <circle class="av-ring" cx="430" cy="428" r="11" style="fill: var(--avatar-2)"/><text class="av-text" x="430" y="432.5">Late</text>
                 <circle class="pulse" cx="736" cy="119" r="11"/>
-                <circle class="av-ring" cx="736" cy="119" r="11" style="fill: var(--avatar-3)"/><text class="av-text" x="736" y="123.5">舟</text>
+                <circle class="av-ring" cx="736" cy="119" r="11" style="fill: var(--avatar-3)"/><text class="av-text" x="736" y="123.5">Boat</text>
               </g>
 
               <g>
-                <text class="rm" x="140" y="287">卫生间</text>
-                <text class="rm-sub" x="140" y="302">湿度 68%</text>
-                <text class="rm" x="600" y="271">走廊</text>
+                <text class="rm" x="140" y="287">Toilet</text>
+                <text class="rm-sub" x="140" y="302">Humidity 68%</text>
+                <text class="rm" x="600" y="271">Corridor</text>
               </g>
 
               <g>
@@ -250,81 +250,81 @@
               </g>
             </svg>
 
-            <button class="pin" type="button" style="left: 100px; top: 96px" aria-pressed="false" aria-label="厨房，21.3 度，窗开着">
-              <span class="pin-top"><b>厨房</b><span class="num">21.3°</span></span>
+            <button class="pin" type="button" style="left: 100px; top: 96px" aria-pressed="false" aria-label="Kitchen, 21.3 °C, Window opened">
+              <span class="pin-top"><b>Kitchen</b><span class="num">21.3°</span></span>
               <span class="pin-ic"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-person"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#i-bulb"/></svg><svg class="ic open" aria-hidden="true"><use href="icons.svg#i-window-open"/></svg></span>
             </button>
-            <button class="pin lit" type="button" style="left: 240px; top: 54px" aria-pressed="false" aria-label="餐厅，22.1 度，灯开着">
-              <span class="pin-top"><b>餐厅</b><span class="num">22.1°</span></span>
+            <button class="pin lit" type="button" style="left: 240px; top: 54px" aria-pressed="false" aria-label="Dining, 22.1 °C, Light opened">
+              <span class="pin-top"><b>Dining</b><span class="num">22.1°</span></span>
               <span class="pin-ic"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-person"/></svg><svg class="ic on" aria-hidden="true"><use href="icons.svg#i-bulb"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#i-window"/></svg></span>
             </button>
-            <button class="pin" type="button" style="left: 500px; top: 46px" aria-pressed="false" aria-label="次卧，20.4 度">
-              <span class="pin-top"><b>次卧</b><span class="num">20.4°</span></span>
+            <button class="pin" type="button" style="left: 500px; top: 46px" aria-pressed="false" aria-label="Guest room, 20.4 °C">
+              <span class="pin-top"><b>Guest room</b><span class="num">20.4°</span></span>
               <span class="pin-ic"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-person"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#i-bulb"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#i-window"/></svg></span>
             </button>
-            <button class="pin lit" type="button" style="left: 644px; top: 176px" aria-pressed="false" aria-label="书房，23.0 度，有人，灯开着">
-              <span class="pin-top"><b>书房</b><span class="num">23.0°</span></span>
+            <button class="pin lit" type="button" style="left: 644px; top: 176px" aria-pressed="false" aria-label="Study, 23.0 °C, Someone, Light opened">
+              <span class="pin-top"><b>Study</b><span class="num">23.0°</span></span>
               <span class="pin-ic"><svg class="ic here" aria-hidden="true"><use href="icons.svg#i-person"/></svg><svg class="ic on" aria-hidden="true"><use href="icons.svg#i-bulb"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#i-window"/></svg></span>
             </button>
-            <button class="pin" type="button" style="left: 62px; top: 364px" aria-pressed="false" aria-label="玄关，19.8 度，门已锁">
-              <span class="pin-top"><b>玄关</b><span class="num">19.8°</span></span>
+            <button class="pin" type="button" style="left: 62px; top: 364px" aria-pressed="false" aria-label="Quiet, 19.8 °C, Door is locked">
+              <span class="pin-top"><b>Quiet</b><span class="num">19.8°</span></span>
               <span class="pin-ic"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-person"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#i-bulb"/></svg><svg class="ic locked" aria-hidden="true"><use href="icons.svg#i-lock"/></svg></span>
             </button>
-            <button class="pin lit" type="button" style="left: 196px; top: 462px" aria-pressed="true" aria-label="客厅，22.6 度，有人，灯开着，已选中">
-              <span class="pin-top"><b>客厅</b><span class="num">22.6°</span></span>
+            <button class="pin lit" type="button" style="left: 196px; top: 462px" aria-pressed="true" aria-label="Lounge, 22.6 °C, Someone, Light opened, Selected">
+              <span class="pin-top"><b>Lounge</b><span class="num">22.6°</span></span>
               <span class="pin-ic"><svg class="ic here" aria-hidden="true"><use href="icons.svg#i-person"/></svg><svg class="ic on" aria-hidden="true"><use href="icons.svg#i-bulb"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#i-door"/></svg></span>
             </button>
-            <button class="pin lit" type="button" style="left: 640px; top: 366px" aria-pressed="false" aria-label="主卧，21.8 度，灯开着">
-              <span class="pin-top"><b>主卧</b><span class="num">21.8°</span></span>
+            <button class="pin lit" type="button" style="left: 640px; top: 366px" aria-pressed="false" aria-label="Bedroom, 21.8 °C, Light opened">
+              <span class="pin-top"><b>Bedroom</b><span class="num">21.8°</span></span>
               <span class="pin-ic"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-person"/></svg><svg class="ic on" aria-hidden="true"><use href="icons.svg#i-bulb"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#i-window"/></svg></span>
             </button>
-            <button class="pin" type="button" style="left: 270px; top: 535px" aria-pressed="false" aria-label="阳台，12.6 度">
-              <span class="pin-top"><b>阳台</b><span class="num">12.6°</span></span>
+            <button class="pin" type="button" style="left: 270px; top: 535px" aria-pressed="false" aria-label="Balcony, 12.6 °C">
+              <span class="pin-top"><b>Balcony</b><span class="num">12.6°</span></span>
               <span class="pin-ic"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-person"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#i-bulb"/></svg><svg class="ic" aria-hidden="true"><use href="icons.svg#i-door"/></svg></span>
             </button>
 
             <div class="legend">
-              <span><i style="--c: var(--state-light-on-color)"></i>灯亮着</span>
-              <span><i style="--c: var(--state-person-home-color)"></i>有人</span>
-              <span><i style="--c: var(--state-binary_sensor-opening-color)"></i>门窗开</span>
-              <span><i class="dash" style="--c: var(--primary-color)"></i>已选房间</span>
+              <span><i style="--c: var(--state-light-on-color)"></i>Light is</span>
+              <span><i style="--c: var(--state-person-home-color)"></i>Someone</span>
+              <span><i style="--c: var(--state-binary_sensor-opening-color)"></i>Window opened</span>
+              <span><i class="dash" style="--c: var(--primary-color)"></i>Selected rooms</span>
             </div>
           </div>
         </div>
       </section>
 
       <aside class="side">
-        <section class="card room" aria-label="客厅">
+        <section class="card room" aria-label="Lounge">
           <header class="room-head">
             <span class="room-ic"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-sofa"/></svg></span>
-            <span class="room-name"><h2>客厅</h2><span class="num">22.6 °C · 湿度 46% · 2 人在</span></span>
-            <button class="icon-btn" type="button" aria-label="客厅更多设置"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-dots"/></svg></button>
+            <span class="room-name"><h2>Lounge</h2><span class="num">22.6 °C · Humidity 46% · 2 People</span></span>
+            <button class="icon-btn" type="button" aria-label="More room arrangements"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-dots"/></svg></button>
           </header>
 
           <div class="sec">
             <div class="sec-head">
-              <span class="lbl" style="--c: var(--state-light-on-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-ceiling-light"/></svg>灯光</span>
-              <span class="val num"><b>3 盏</b> · 2700K</span>
+              <span class="lbl" style="--c: var(--state-light-on-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-ceiling-light"/></svg>Lights</span>
+              <span class="val num"><b>3 And</b> · 2700K</span>
             </div>
-            <div class="dimmer" role="slider" aria-label="主灯亮度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72">
+            <div class="dimmer" role="slider" aria-label="Main light" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72">
               <span class="fill" style="--w: 72%"></span>
               <svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-bulb"/></svg><b class="num">72%</b>
             </div>
             <div class="lights">
-              <button class="lt" type="button" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-ceiling-light"/></svg><span>主灯<small class="num">72%</small></span></button>
-              <button class="lt" type="button" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-lamp"/></svg><span>落地灯<small class="num">40%</small></span></button>
-              <button class="lt" type="button" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-led-strip"/></svg><span>灯带<small class="num">25%</small></span></button>
+              <button class="lt" type="button" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-ceiling-light"/></svg><span>Main light<small class="num">72%</small></span></button>
+              <button class="lt" type="button" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-lamp"/></svg><span>Landlights<small class="num">40%</small></span></button>
+              <button class="lt" type="button" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-led-strip"/></svg><span>Light belt<small class="num">25%</small></span></button>
             </div>
             <div class="ct-row num"><span>2200K</span><span class="ct-bar"><i style="--x: 11.6%"></i></span><span>6500K</span></div>
           </div>
 
           <div class="sec">
             <div class="sec-head">
-              <span class="lbl" style="--c: var(--state-climate-heat-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-ac"/></svg>空调</span>
-              <span class="val"><b>制热</b> · 自动风</span>
+              <span class="lbl" style="--c: var(--state-climate-heat-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-ac"/></svg>Air conditioning</span>
+              <span class="val"><b>Heat</b> · Autowind</span>
             </div>
             <div class="thermo">
-              <button class="round" type="button" aria-label="调低 0.5 度"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-minus"/></svg></button>
+              <button class="round" type="button" aria-label="Lower 0.5 °C"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-minus"/></svg></button>
               <div class="dial">
                 <svg viewBox="0 0 180 96" aria-hidden="true">
                   <path class="track" d="M14 88A76 76 0 0 1 166 88"/>
@@ -332,42 +332,42 @@
                   <circle class="cur" cx="83.2" cy="12.3" r="3"/>
                   <circle class="knob" cx="106.9" cy="13.9" r="8"/>
                 </svg>
-                <span class="mid"><b class="num">24<sup>°C</sup></b><span class="num">当前 22.6 °C</span></span>
+                <span class="mid"><b class="num">24<sup>°C</sup></b><span class="num">Current 22.6 °C</span></span>
               </div>
-              <button class="round" type="button" aria-label="调高 0.5 度"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-plus"/></svg></button>
+              <button class="round" type="button" aria-label="Get up 0.5 °C"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-plus"/></svg></button>
             </div>
-            <div class="modes" role="group" aria-label="空调模式">
-              <button class="mode" type="button" aria-pressed="true" style="--c: var(--state-climate-heat-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-fire"/></svg>制热</button>
-              <button class="mode" type="button" style="--c: var(--state-climate-cool-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-snowflake"/></svg>制冷</button>
-              <button class="mode" type="button" style="--c: var(--state-climate-auto-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-thermometer"/></svg>自动</button>
-              <button class="mode" type="button" style="--c: var(--state-climate-fan_only-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-fan"/></svg>送风</button>
+            <div class="modes" role="group" aria-label="Air conditioning mode">
+              <button class="mode" type="button" aria-pressed="true" style="--c: var(--state-climate-heat-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-fire"/></svg>Heat</button>
+              <button class="mode" type="button" style="--c: var(--state-climate-cool-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-snowflake"/></svg>Cool</button>
+              <button class="mode" type="button" style="--c: var(--state-climate-auto-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-thermometer"/></svg>Auto</button>
+              <button class="mode" type="button" style="--c: var(--state-climate-fan_only-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-fan"/></svg>Wind</button>
             </div>
           </div>
 
           <div class="sec">
             <div class="sec-head">
-              <span class="lbl" style="--c: var(--state-icon-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-curtains"/></svg>落地窗帘</span>
-              <span class="val"><b class="num">60%</b> 打开</span>
+              <span class="lbl" style="--c: var(--state-icon-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-curtains"/></svg>Walls</span>
+              <span class="val"><b class="num">60%</b> Open</span>
             </div>
             <div class="cover">
-              <div class="drapes" role="img" aria-label="窗帘打开 60%"><i class="l" style="--w: 20%"></i><i class="r" style="--w: 20%"></i></div>
-              <button class="sq" type="button" aria-label="打开窗帘"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-cover-open"/></svg></button>
-              <button class="sq" type="button" aria-label="暂停"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-stop"/></svg></button>
-              <button class="sq" type="button" aria-label="关上窗帘"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-cover-close"/></svg></button>
+              <div class="drapes" role="img" aria-label="Curtains open 60%"><i class="l" style="--w: 20%"></i><i class="r" style="--w: 20%"></i></div>
+              <button class="sq" type="button" aria-label="Open the curtains"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-cover-open"/></svg></button>
+              <button class="sq" type="button" aria-label="Pause"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-stop"/></svg></button>
+              <button class="sq" type="button" aria-label="Close the curtains"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-cover-close"/></svg></button>
             </div>
           </div>
         </section>
 
-        <section class="card quick" aria-label="一键场景">
+        <section class="card quick" aria-label="Key scene">
           <header class="card-head">
-            <h2>全屋一键场景</h2>
-            <a class="more-link" href="scenes.html">全部场景<svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-chev-right"/></svg></a>
+            <h2>The whole house is a key scene</h2>
+            <a class="more-link" href="scenes.html">All scenes<svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-chev-right"/></svg></a>
           </header>
           <div class="scene-row">
-            <button class="sc" type="button" aria-pressed="true" style="--c: var(--ct-2700)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-people"/></svg>会客</button>
-            <button class="sc" type="button" aria-pressed="false" style="--c: var(--scene-cinema)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-movie"/></svg>影院</button>
-            <button class="sc" type="button" aria-pressed="false" style="--c: var(--ct-2200)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-moon"/></svg>夜灯</button>
-            <button class="sc" type="button" aria-pressed="false" style="--c: var(--primary-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-leave"/></svg>离家</button>
+            <button class="sc" type="button" aria-pressed="true" style="--c: var(--ct-2700)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-people"/></svg>Guests</button>
+            <button class="sc" type="button" aria-pressed="false" style="--c: var(--scene-cinema)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-movie"/></svg>Cinema</button>
+            <button class="sc" type="button" aria-pressed="false" style="--c: var(--ct-2200)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-moon"/></svg>Night lights</button>
+            <button class="sc" type="button" aria-pressed="false" style="--c: var(--primary-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-leave"/></svg>Away</button>
           </div>
         </section>
       </aside>

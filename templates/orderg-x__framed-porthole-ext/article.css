@@ -1,4 +1,4 @@
-/* 被读的网页《物间》：灰纸、宋体、黑白照片。这一页没有颜色，颜色只来自划过的句子 */
+/* Web pages read“Objects”: Greypaper, Song, Black and White Photos. This page has no color, Colours only come from drawn sentences */
 .pg{grid-area:2/1;background:var(--page);overflow-y:auto;font:17px/1.85 var(--song);position:relative}
 .pg:focus-visible{outline-offset:-3px;box-shadow:inset 0 0 0 6px #0B5BD3}
 .pg h1{font:900 52px/1.2 var(--song);letter-spacing:-.01em}

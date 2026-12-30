@@ -1,107 +1,107 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=800, height=480, initial-scale=1">
 <meta name="dsh-design" content="embedded 800x480">
 <meta name="color-scheme" content="light">
-<title>载荷自检 · 巡穹 GCS-7</title>
+<title>Payload &amp; health · SkyLink GCS-7 UAV Controller HMI</title>
 <link rel="stylesheet" href="gcs.css">
 </head>
 <body class="payload">
-<h1 class="vh">载荷自检</h1>
+<h1 class="vh">Payload check</h1>
 <div class="scene"><div class="clamp"></div><div class="clamp ir"></div></div>
 
-<fieldset class="seg lens"><legend class="vh">看哪种画面</legend>
-  <input type="radio" name="lens" id="ir" checked><label for="ir">热像</label>
-  <input type="radio" name="lens" id="vis"><label for="vis">可见光</label>
+<fieldset class="seg lens"><legend class="vh">See what picture</legend>
+  <input type="radio" name="lens" id="ir" checked><label for="ir">Hot</label>
+  <input type="radio" name="lens" id="vis"><label for="vis">Visible</label>
 </fieldset>
 
-<section class="phases" aria-label="4 号塔三相线夹温度">
-  <p>A 相 上层<b>18.6 ℃</b></p>
-  <p class="bad">B 相 中层<b>54.2<small> ℃</small></b></p>
-  <p>C 相 下层<b>18.9 ℃</b></p>
-  <p>气温<b>12.0 ℃</b></p>
-  <p class="why">B 相比 A 相高 35.6 ℃<br><span data-w="calm">相对温差 84%，<b>严重异常</b><br>安排停电检修，<br>由专业人员复核</span><span data-w="gust"><b>风太大，先不下结论</b><br>等风小于 5 米/秒，<br>再拍一遍</span></p>
+<section class="phases" aria-label="4 Three-Fire Tower Temperature">
+  <p>A Upper<b>18.6 ℃</b></p>
+  <p class="bad">B Middle<b>54.2<small> ℃</small></b></p>
+  <p>C Lower level<b>18.9 ℃</b></p>
+  <p>Air temperature<b>12.0 ℃</b></p>
+  <p class="why">B Compare A High 35.6 ℃<br><span data-w="calm">Relative temperature 84%, <b>Serious abnormality</b><br>Arrange blackout, <br>Revised by professionals</span><span data-w="gust"><b>Wind is too big, Not to make a conclusion</b><br>Wind is smaller 5 m/sec, <br>Photographing again</span></p>
 </section>
 
-<div class="spot"><span class="onir">最高 54.2 ℃</span><span class="onvis">螺栓边上发黑</span></div>
-<p class="gusty" data-w="gust"><b>阵风 12 米/秒，<span data-f="fly hold">建议返航</span><span data-f="home">正在返航</span></b>风超过 5 米/秒，测温只作参考</p>
+<div class="spot"><span class="onir">High 54.2 ℃</span><span class="onvis">The spider is black</span></div>
+<p class="gusty" data-w="gust"><b>Wind 12 m/sec, <span data-f="fly hold">Recommended return</span><span data-f="home">Is returning</span></b>Wind over 5 m/sec, The temperature is only reference</p>
 
-<section class="sheet" aria-label="缺陷单">
+<section class="sheet" aria-label="Shortlists">
   <input class="vh" type="checkbox" id="s1"><input class="vh" type="checkbox" id="s2">
   <table>
-    <caption>4 号塔缺陷单</caption>
+    <caption>4 Tower Failure</caption>
     <tbody>
-    <tr class="r1"><td>041</td><td>4 号塔 B 相</td><td>54.2 ℃</td><td>15:12:40</td></tr>
-    <tr class="r2"><td>042</td><td>4 号塔 B 相</td><td>螺栓发黑</td><td>15:12:40</td></tr>
+    <tr class="r1"><td>041</td><td>4 Tower B</td><td>54.2 ℃</td><td>15:12:40</td></tr>
+    <tr class="r2"><td>042</td><td>4 Tower B</td><td>Bolts are black</td><td>15:12:40</td></tr>
     </tbody>
   </table>
-  <label class="onir" for="s1"><span class="n">存这张热像</span><span class="y">热像已存，点一下撤回</span></label>
-  <label class="onvis" for="s2"><span class="n">存这张可见光</span><span class="y">可见光已存，点一下撤回</span></label>
+  <label class="onir" for="s1"><span class="n">Keep this heat</span><span class="y">Heated image saved, Take a little to withdraw</span></label>
+  <label class="onvis" for="s2"><span class="n">Save this visible light</span><span class="y">Visible Light Exists, Take a little to withdraw</span></label>
 </section>
 
-<section class="ship" aria-label="飞机自检">
+<section class="ship" aria-label="Self-checking of aircraft">
   <div class="drone"></div>
-  <input type="radio" name="mot" id="m1"><label for="m1" style="left:708.0px;top:47.0px" aria-label="1 号电机，右前"><b>1</b></label>
-  <input type="radio" name="mot" id="m2"><label for="m2" style="left:750.9px;top:124.0px" aria-label="2 号电机，右边"><b>2</b></label>
-  <input type="radio" name="mot" id="m3" checked><label for="m3" style="left:708.5px;top:200.3px" aria-label="3 号电机，右后"><b>3</b></label>
-  <input type="radio" name="mot" id="m4"><label for="m4" style="left:620.0px;top:198.9px" aria-label="4 号电机，左后"><b>4</b></label>
-  <input type="radio" name="mot" id="m5"><label for="m5" style="left:576.4px;top:124.0px" aria-label="5 号电机，左边"><b>5</b></label>
-  <input type="radio" name="mot" id="m6"><label for="m6" style="left:619.8px;top:47.9px" aria-label="6 号电机，左前"><b>6</b></label>
-  <p class="mr mr1"><b>1 号电机</b>右前<br><span data-w="calm"><b>4,180</b> 转/分，42 ℃，正常</span><span data-w="gust" data-f="fly hold"><b>4,430</b> 转/分，47 ℃，抗风，正常</span><span data-w="gust" data-f="home"><b>4,690</b> 转/分，51 ℃，抗风，正常</span></p>
-  <p class="mr mr2"><b>2 号电机</b>右边<br><span data-w="calm"><b>4,210</b> 转/分，43 ℃，正常</span><span data-w="gust" data-f="fly hold"><b>4,470</b> 转/分，48 ℃，抗风，正常</span><span data-w="gust" data-f="home"><b>4,760</b> 转/分，52 ℃，抗风，正常</span></p>
-  <p class="mr mr3"><b>3 号电机</b>右后<br><span data-w="calm"><b>4,260</b> 转/分，43 ℃，正常</span><span data-w="gust" data-f="fly hold"><b>4,520</b> 转/分，49 ℃，抗风，正常</span><span data-w="gust" data-f="home"><b>4,780</b> 转/分，53 ℃，抗风，正常</span></p>
-  <p class="mr mr4"><b>4 号电机</b>左后<br><span data-w="calm"><b>4,250</b> 转/分，44 ℃，正常</span><span data-w="gust" data-f="fly hold"><b>4,780</b> 转/分，53 ℃，抗风，正常</span><span data-w="gust" data-f="home"><b>4,520</b> 转/分，49 ℃，抗风，正常</span></p>
-  <p class="mr mr5"><b>5 号电机</b>左边<br><span data-w="calm"><b>4,200</b> 转/分，42 ℃，正常</span><span data-w="gust" data-f="fly hold"><b>4,760</b> 转/分，52 ℃，抗风，正常</span><span data-w="gust" data-f="home"><b>4,470</b> 转/分，48 ℃，抗风，正常</span></p>
-  <p class="mr mr6"><b>6 号电机</b>左前<br><span data-w="calm"><b>4,170</b> 转/分，41 ℃，正常</span><span data-w="gust" data-f="fly hold"><b>4,690</b> 转/分，51 ℃，抗风，正常</span><span data-w="gust" data-f="home"><b>4,430</b> 转/分，47 ℃，抗风，正常</span></p>
+  <input type="radio" name="mot" id="m1"><label for="m1" style="left:708.0px;top:47.0px" aria-label="1 Power, FR"><b>1</b></label>
+  <input type="radio" name="mot" id="m2"><label for="m2" style="left:750.9px;top:124.0px" aria-label="2 Power, Right"><b>2</b></label>
+  <input type="radio" name="mot" id="m3" checked><label for="m3" style="left:708.5px;top:200.3px" aria-label="3 Power, RR"><b>3</b></label>
+  <input type="radio" name="mot" id="m4"><label for="m4" style="left:620.0px;top:198.9px" aria-label="4 Power, RL"><b>4</b></label>
+  <input type="radio" name="mot" id="m5"><label for="m5" style="left:576.4px;top:124.0px" aria-label="5 Power, Left"><b>5</b></label>
+  <input type="radio" name="mot" id="m6"><label for="m6" style="left:619.8px;top:47.9px" aria-label="6 Power, FL"><b>6</b></label>
+  <p class="mr mr1"><b>1 Power</b>FR<br><span data-w="calm"><b>4,180</b> Turn/min, 42 ℃, OK</span><span data-w="gust" data-f="fly hold"><b>4,430</b> Turn/min, 47 ℃, Fight the wind, OK</span><span data-w="gust" data-f="home"><b>4,690</b> Turn/min, 51 ℃, Fight the wind, OK</span></p>
+  <p class="mr mr2"><b>2 Power</b>Right<br><span data-w="calm"><b>4,210</b> Turn/min, 43 ℃, OK</span><span data-w="gust" data-f="fly hold"><b>4,470</b> Turn/min, 48 ℃, Fight the wind, OK</span><span data-w="gust" data-f="home"><b>4,760</b> Turn/min, 52 ℃, Fight the wind, OK</span></p>
+  <p class="mr mr3"><b>3 Power</b>RR<br><span data-w="calm"><b>4,260</b> Turn/min, 43 ℃, OK</span><span data-w="gust" data-f="fly hold"><b>4,520</b> Turn/min, 49 ℃, Fight the wind, OK</span><span data-w="gust" data-f="home"><b>4,780</b> Turn/min, 53 ℃, Fight the wind, OK</span></p>
+  <p class="mr mr4"><b>4 Power</b>RL<br><span data-w="calm"><b>4,250</b> Turn/min, 44 ℃, OK</span><span data-w="gust" data-f="fly hold"><b>4,780</b> Turn/min, 53 ℃, Fight the wind, OK</span><span data-w="gust" data-f="home"><b>4,520</b> Turn/min, 49 ℃, Fight the wind, OK</span></p>
+  <p class="mr mr5"><b>5 Power</b>Left<br><span data-w="calm"><b>4,200</b> Turn/min, 42 ℃, OK</span><span data-w="gust" data-f="fly hold"><b>4,760</b> Turn/min, 52 ℃, Fight the wind, OK</span><span data-w="gust" data-f="home"><b>4,470</b> Turn/min, 48 ℃, Fight the wind, OK</span></p>
+  <p class="mr mr6"><b>6 Power</b>FL<br><span data-w="calm"><b>4,170</b> Turn/min, 41 ℃, OK</span><span data-w="gust" data-f="fly hold"><b>4,690</b> Turn/min, 51 ℃, Fight the wind, OK</span><span data-w="gust" data-f="home"><b>4,430</b> Turn/min, 47 ℃, Fight the wind, OK</span></p>
   <div class="batt">
-    <p><b>76%</b>还能飞 <span data-w="calm">18</span><span data-w="gust">12</span> 分钟<time>15:12:40</time></p>
-    <div class="cells" role="img" aria-label="六节电芯都是 3.90 伏"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <p>六节各 3.90 伏，合计 23.4 伏</p>
-    <p>卫星 19 颗，图传 −62 dBm，良好</p>
+    <p><b>76%</b>Flight <span data-w="calm">18</span><span data-w="gust">12</span> min<time>15:12:40</time></p>
+    <div class="cells" role="img" aria-label="Six of them 3.90 Volt"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p style="letter-spacing:-0.025em;font-size:14px">Six sections 3.90 Volt, Total 23.4 Volt</p>
+    <p style="letter-spacing:-0.025em;font-size:14px">SAT 19 pcs, Feed −62 dBm, Good</p>
   </div>
 </section>
-<nav class="pips" aria-label="换个画面">
+<nav class="pips" aria-label="Change a picture">
 <div class="pip p-tower">
-  <a data-f="fly" data-w="calm" href="01-flight.html">飞行姿态</a>
-  <a data-f="hold" data-w="calm" href="01-flight.html#hold">飞行姿态</a>
-  <a data-f="home" data-w="calm" href="01-flight.html#home">飞行姿态</a>
-  <a data-f="fly" data-w="gust" href="01-flight.html#gust">飞行姿态</a>
-  <a data-f="hold" data-w="gust" href="01-flight.html#gust-hold">飞行姿态</a>
-  <a data-f="home" data-w="gust" href="01-flight.html#gust-home">飞行姿态</a>
+  <a data-f="fly" data-w="calm" href="01-flight.html">Flight HUD</a>
+  <a data-f="hold" data-w="calm" href="01-flight.html#hold">Flight HUD</a>
+  <a data-f="home" data-w="calm" href="01-flight.html#home">Flight HUD</a>
+  <a data-f="fly" data-w="gust" href="01-flight.html#gust">Flight HUD</a>
+  <a data-f="hold" data-w="gust" href="01-flight.html#gust-hold">Flight HUD</a>
+  <a data-f="home" data-w="gust" href="01-flight.html#gust-home">Flight HUD</a>
 </div>
 <div class="pip p-map">
-  <a data-f="fly" data-w="calm" href="02-mission.html">航线规划</a>
-  <a data-f="hold" data-w="calm" href="02-mission.html#hold">航线规划</a>
-  <a data-f="home" data-w="calm" href="02-mission.html#home">航线规划</a>
-  <a data-f="fly" data-w="gust" href="02-mission.html#gust">航线规划</a>
-  <a data-f="hold" data-w="gust" href="02-mission.html#gust-hold">航线规划</a>
-  <a data-f="home" data-w="gust" href="02-mission.html#gust-home">航线规划</a>
+  <a data-f="fly" data-w="calm" href="02-mission.html" style="line-height:1.12;letter-spacing:-0.025em;font-size:13px">Waypoint mission</a>
+  <a data-f="hold" data-w="calm" href="02-mission.html#hold">Waypoint mission</a>
+  <a data-f="home" data-w="calm" href="02-mission.html#home">Waypoint mission</a>
+  <a data-f="fly" data-w="gust" href="02-mission.html#gust">Waypoint mission</a>
+  <a data-f="hold" data-w="gust" href="02-mission.html#gust-hold">Waypoint mission</a>
+  <a data-f="home" data-w="gust" href="02-mission.html#gust-home">Waypoint mission</a>
 </div>
 </nav>
 <i class="st fly" id="fly"></i><i class="st fly ask" id="ask"></i><i class="st hold" id="hold"></i><i class="st hold ask" id="hold-ask"></i><i class="st home" id="home"></i>
 <i class="st gust fly" id="gust"></i><i class="st gust fly ask" id="gust-ask"></i><i class="st gust hold" id="gust-hold"></i><i class="st gust hold ask" id="gust-hold-ask"></i><i class="st gust home" id="gust-home"></i>
-<section class="cmds" aria-label="悬停和返航">
-<div class="sure" data-ask="yes" role="group" aria-label="确认返航">
-  <p data-w="calm">直飞起降点要 <b>1&nbsp;分&nbsp;31&nbsp;秒</b>，<br>落地时还剩 <b>71%</b> 电。</p>
-  <p data-w="gust">横风里回去要 <b>1&nbsp;分&nbsp;54&nbsp;秒</b>，<br>落地时还剩 <b>67%</b> 电。</p>
-  <a data-w="calm" href="#home">确定返航</a>
-  <a data-w="gust" href="#gust-home">确定返航</a>
+<section class="cmds" aria-label="Pause and return">
+<div class="sure" data-ask="yes" role="group" aria-label="Confirm return">
+  <p data-w="calm">Direct flight to land <b>1&nbsp;min&nbsp;31&nbsp;sec</b>, <br>Landing remains <b>71%</b> Electricity. </p>
+  <p data-w="gust">Go back in the wind <b>1&nbsp;min&nbsp;54&nbsp;sec</b>, <br>Landing remains <b>67%</b> Electricity. </p>
+  <a data-w="calm" href="#home">Determined return</a>
+  <a data-w="gust" href="#gust-home">Determined return</a>
 </div>
-<a class="cmd go" data-f="hold" data-w="calm" href="#fly">接着飞</a>
-<a class="cmd stop" data-f="fly home" data-w="calm" href="#hold">悬停</a>
-<a class="cmd stop" data-f="fly home" data-w="gust" href="#gust-hold">悬停</a>
-<p class="cmd is" data-f="hold">已悬停</p>
-<a class="cmd rth" data-f="fly" data-w="calm" data-ask="no" href="#ask">返航</a>
-<a class="cmd rth" data-f="hold" data-w="calm" data-ask="no" href="#hold-ask">返航</a>
-<a class="cmd rth" data-f="fly" data-w="gust" data-ask="no" href="#gust-ask">返航</a>
-<a class="cmd rth" data-f="hold" data-w="gust" data-ask="no" href="#gust-hold-ask">返航</a>
-<a class="cmd no" data-f="fly" data-w="calm" data-ask="yes" href="#fly">先不返航</a>
-<a class="cmd no" data-f="hold" data-w="calm" data-ask="yes" href="#hold">先不返航</a>
-<a class="cmd no" data-f="fly" data-w="gust" data-ask="yes" href="#gust">先不返航</a>
-<a class="cmd no" data-f="hold" data-w="gust" data-ask="yes" href="#gust-hold">先不返航</a>
-<p class="cmd is" data-f="home">正在返航</p>
+<a class="cmd go" data-f="hold" data-w="calm" href="#fly">Keep flying</a>
+<a class="cmd stop" data-f="fly home" data-w="calm" href="#hold">Pause</a>
+<a class="cmd stop" data-f="fly home" data-w="gust" href="#gust-hold">Pause</a>
+<p class="cmd is" data-f="hold">Pauseed</p>
+<a class="cmd rth" data-f="fly" data-w="calm" data-ask="no" href="#ask">Return</a>
+<a class="cmd rth" data-f="hold" data-w="calm" data-ask="no" href="#hold-ask">Return</a>
+<a class="cmd rth" data-f="fly" data-w="gust" data-ask="no" href="#gust-ask">Return</a>
+<a class="cmd rth" data-f="hold" data-w="gust" data-ask="no" href="#gust-hold-ask">Return</a>
+<a class="cmd no" data-f="fly" data-w="calm" data-ask="yes" href="#fly">Stay on course</a>
+<a class="cmd no" data-f="hold" data-w="calm" data-ask="yes" href="#hold">Stay on course</a>
+<a class="cmd no" data-f="fly" data-w="gust" data-ask="yes" href="#gust">Stay on course</a>
+<a class="cmd no" data-f="hold" data-w="gust" data-ask="yes" href="#gust-hold">Stay on course</a>
+<p class="cmd is" data-f="home">Is returning</p>
 </section>
 </body>
 </html>

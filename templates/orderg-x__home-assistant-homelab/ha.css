@@ -1,7 +1,7 @@
-/* 云栖机房 · 组件样式
-   照 Home Assistant 的仪表盘拆：收起的侧栏、顶栏视图标签、顶部徽章、卡片网格；
-   拓扑图（设备 + 链路 + 供电母线）、存储池与盘位温度、UPS 半圆表、负载曲线、容器表、吞吐镜像面积图、
-   DNS 环形图、设备速率排行、外网探测与证书。颜色全部取 tokens.css。 */
+/* Homelab · Component Styles
+   Shoot Home Assistant ♪ The dashboard to tear ♪: Collapse Sidebar, Top Bar View Tab, Top badge, Card Grid;
+   Toptop (Devices + Links + Main power line), Storage pool and space temperature, UPS Half-circle table, Load Curve, Packaging Table, Toss mirror area map,
+   DNS Ring Chart, Device speed line, Outline detection and certification. Colours All tokens.css.  */
 
 *,
 *::before,
@@ -45,7 +45,7 @@ table { border-collapse: collapse; }
 .good { color: var(--success-color); }
 .warn { color: var(--warning-color); }
 
-/* ── 外框：收起的侧栏 + 主区 ───────────────────────────── */
+/* ── Outline: Collapse Sidebar + Main area ───────────────────────────── */
 .app { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); height: 900px; overflow: hidden; }
 .sidebar {
   display: flex;
@@ -90,7 +90,7 @@ table { border-collapse: collapse; }
 
 .main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 
-/* ── 顶栏 ─────────────────────────────────────────────── */
+/* ── Top Bar ─────────────────────────────────────────────── */
 .toolbar {
   display: flex;
   flex: none;
@@ -143,7 +143,7 @@ table { border-collapse: collapse; }
 .icon-btn.sm { width: 28px; height: 28px; }
 .icon-btn.sm .ic { width: 18px; height: 18px; }
 
-/* ── 视图、徽章、网格 ─────────────────────────────────── */
+/* ── View, Insignia, Grid ─────────────────────────────────── */
 .view { display: flex; flex: 1; flex-direction: column; gap: 16px; min-height: 0; padding: 16px 20px 20px; }
 .badges { display: flex; flex: none; gap: 8px; }
 .badge {
@@ -223,7 +223,7 @@ table { border-collapse: collapse; }
 }
 .seg button[aria-pressed="true"] { background: var(--card-background-color); color: var(--primary-text-color); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.26); }
 
-/* ── 拓扑图 ───────────────────────────────────────────── */
+/* ── Toptop ───────────────────────────────────────────── */
 .topo { position: relative; width: 632px; height: 280px; margin: 0 auto; }
 .topo > svg { position: absolute; inset: 0; width: 632px; height: 280px; overflow: visible; }
 .topo .dev { fill: var(--dev-body); stroke: var(--dev-stroke); stroke-width: 1.2; }
@@ -265,7 +265,7 @@ table { border-collapse: collapse; }
 .node-lbl .st { display: inline-flex; align-items: center; gap: 4px; }
 .node-lbl .st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--success-color)); }
 
-/* ── 存储池 ───────────────────────────────────────────── */
+/* ── Pool ───────────────────────────────────────────── */
 .pool { padding: 0 16px; }
 .pool-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .pool-top b { font-size: var(--ha-font-size-xl); font-weight: var(--ha-font-weight-medium); }
@@ -321,7 +321,7 @@ table { border-collapse: collapse; }
 .chain em { padding: 2px 8px; border-radius: 10px; background: var(--control-background-color); color: var(--primary-text-color); font-style: normal; }
 .chain .ic { width: 14px; height: 14px; }
 
-/* ── 曲线卡 ───────────────────────────────────────────── */
+/* ── Curve card ───────────────────────────────────────────── */
 .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0 16px 6px; }
 .kpi { display: flex; flex-direction: column; gap: 1px; padding: 0 12px; }
 .kpi:first-child { padding-left: 0; }
@@ -344,7 +344,7 @@ table { border-collapse: collapse; }
 .chart .note { fill: var(--primary-text-color); font-size: 12px; }
 .chart .band { fill: color-mix(in srgb, var(--warning-color) 9%, transparent); }
 
-/* ── 表格（容器、设备） ──────────────────────────────── */
+/* ── Table (Containers, Devices) ──────────────────────────────── */
 .tbl { width: 100%; table-layout: fixed; }
 .tbl th,
 .tbl td { height: 39px; padding: 0 8px; text-align: right; white-space: nowrap; }
@@ -373,7 +373,7 @@ table { border-collapse: collapse; }
 .link-btn { display: inline-flex; align-items: center; gap: 2px; height: 28px; padding: 0 4px 0 10px; border-radius: 14px; color: var(--primary-color); font-size: var(--ha-font-size-s); font-weight: var(--ha-font-weight-medium); }
 .link-btn .ic { width: 16px; height: 16px; }
 
-/* 设备行 */
+/* Device Line */
 .dev-ic { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--c, var(--state-icon-color)) 16%, transparent); color: var(--c, var(--state-icon-color)); }
 .dev-ic .ic { width: 18px; height: 18px; }
 .who .two { display: flex; flex-direction: column; min-width: 0; line-height: 18px; }
@@ -391,7 +391,7 @@ table { border-collapse: collapse; }
 .rate .d-t { color: var(--series-down); }
 .rate .u-t { color: var(--series-up); }
 
-/* ── DNS 环形图 ───────────────────────────────────────── */
+/* ── DNS Ring Chart ───────────────────────────────────────── */
 .ring-box { position: relative; width: 148px; height: 148px; margin: 2px auto 10px; }
 .ring-box svg { position: absolute; inset: 0; width: 148px; height: 148px; transform: rotate(-90deg); }
 .ring-box circle { fill: none; stroke-width: 16; }
@@ -405,7 +405,7 @@ table { border-collapse: collapse; }
 .cat b { font-weight: var(--ha-font-weight-medium); text-align: right; }
 .cat span { color: var(--secondary-text-color); font-size: var(--ha-font-size-s); text-align: right; }
 
-/* ── 外网探测 ─────────────────────────────────────────── */
+/* ── Outline detection ─────────────────────────────────────────── */
 .probes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 0 16px; }
 .probe { display: flex; flex-direction: column; padding: 10px 12px 8px; border: 1px solid var(--ha-card-border-color); border-radius: 10px; }
 .probe .h { display: flex; align-items: center; justify-content: space-between; color: var(--secondary-text-color); font-size: var(--ha-font-size-s); line-height: 16px; white-space: nowrap; }

@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "刻核 CoreBox X4 打印机屏",
     "en": "CoreBox X4 3D Printer HMI"
   },
   "description": {
-    "zh": "屏上就是正在打的那件橙色减速箱，打到第几层就长多高，没打的只留淡影。打印屏点六个时刻，拉丝了会问你停不停，急停要按两下；耗材屏看四卷线圈粗细，算还剩几克、够不够；调平屏把热床高低画成台阶，打完才能挪喷嘴。",
     "en": "The photo is the progress bar: an orange gearbox grows layer by layer on the printer screen. Coil thickness gives grams left on four spools, bed highs and lows show as steps, jog unlocks when done."
   },
   "kind": "embedded",
@@ -15,21 +13,18 @@
     {
       "file": "01-print.html",
       "title": {
-        "zh": "打印监控",
         "en": "Live print"
       }
     },
     {
       "file": "02-thermal.html",
       "title": {
-        "zh": "温控耗材",
         "en": "Thermal & spools"
       }
     },
     {
       "file": "03-leveling.html",
       "title": {
-        "zh": "调平移动",
         "en": "Mesh & jog"
       }
     }
@@ -47,7 +42,7 @@
     "dark-mode",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "dark": true,
   "license": "CC0-1.0",
   "author": {

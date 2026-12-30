@@ -1,76 +1,76 @@
 <!doctype html>
-<html lang="zh" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1440, initial-scale=1">
 <meta name="dsh-design" content="web 1440x900">
-<title>网络与安全 · 云栖机房</title>
+<title>Network · Home Assistant homelab &amp; NAS monitor</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="ha.css">
 </head>
 <body>
   <div class="app">
-    <nav class="sidebar" aria-label="侧栏">
-      <button class="side-item" type="button" aria-label="展开侧栏"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-menu"/></svg></button>
-      <a class="side-item" href="#" aria-label="概览"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-home"/></svg></a>
-      <a class="side-item" href="cluster.html" aria-current="page" aria-label="机房"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-server"/></svg></a>
-      <a class="side-item" href="#" aria-label="能源"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-flash"/></svg></a>
-      <a class="side-item" href="#" aria-label="地图"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-map"/></svg></a>
-      <a class="side-item" href="#" aria-label="日志"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-logbook"/></svg></a>
-      <a class="side-item" href="#" aria-label="历史"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-history"/></svg></a>
+    <nav class="sidebar" aria-label="Sidebar">
+      <button class="side-item" type="button" aria-label="Expand Sidebar"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-menu"/></svg></button>
+      <a class="side-item" href="#" aria-label="Home"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-home"/></svg></a>
+      <a class="side-item" href="cluster.html" aria-current="page" aria-label="Room"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-server"/></svg></a>
+      <a class="side-item" href="#" aria-label="Energy"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-flash"/></svg></a>
+      <a class="side-item" href="#" aria-label="Map"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-map"/></svg></a>
+      <a class="side-item" href="#" aria-label="Log"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-logbook"/></svg></a>
+      <a class="side-item" href="#" aria-label="History"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-history"/></svg></a>
       <span class="spacer"></span>
-      <a class="side-item" href="#" aria-label="开发者工具"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-code"/></svg></a>
-      <a class="side-item" href="#" aria-label="设置，1 项更新"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-cog"/></svg><span class="count num">1</span></a>
+      <a class="side-item" href="#" aria-label="Developer Tool"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-code"/></svg></a>
+      <a class="side-item" href="#" aria-label="Settings, 1 Update"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-cog"/></svg><span class="count num">1</span></a>
       <span class="side-sep"></span>
-      <a class="side-item" href="#" aria-label="通知，2 条"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-bell"/></svg><span class="count num">2</span></a>
-      <a class="avatar" href="#" aria-label="管理员"><span>栖</span></a>
+      <a class="side-item" href="#" aria-label="Alerts, 2 items"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-bell"/></svg><span class="count num">2</span></a>
+      <a class="avatar" href="#" aria-label="Managers"><span>H</span></a>
     </nav>
 
     <div class="main">
       <header class="toolbar">
-        <h1 class="title">云栖机房</h1>
-        <nav class="tabs" aria-label="视图">
-          <a class="tab" href="cluster.html"><svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-server"/></svg>集群总览</a>
-          <a class="tab" href="network.html" aria-current="page"><svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-globe"/></svg>网络与安全</a>
-          <a class="tab" href="#"><svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-disk"/></svg>存储</a>
-          <a class="tab" href="#"><svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-cube"/></svg>容器</a>
+        <h1 class="title">Homelab</h1>
+        <nav class="tabs" aria-label="View">
+          <a class="tab" href="cluster.html"><svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-server"/></svg>Cluster</a>
+          <a class="tab" href="network.html" aria-current="page"><svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-globe"/></svg>Network</a>
+          <a class="tab" href="#"><svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-disk"/></svg>Storage</a>
+          <a class="tab" href="#"><svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-cube"/></svg>Containers</a>
         </nav>
         <span class="grow"></span>
-        <span class="updated num"><i></i>实时 · 12月5日 19:42:08</span>
-        <button class="icon-btn" type="button" aria-label="搜索实体"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-search"/></svg></button>
-        <button class="icon-btn" type="button" aria-label="更多"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-dots"/></svg></button>
+        <span class="updated num"><i></i>Live · Dec 5  19:42:08</span>
+        <button class="icon-btn" type="button" aria-label="Search Entity"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-search"/></svg></button>
+        <button class="icon-btn" type="button" aria-label="More"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-dots"/></svg></button>
       </header>
 
       <main class="view">
         <div class="badges">
-          <span class="badge" style="--b: var(--success-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-globe"/></svg></span><span class="name">宽带</span><span class="state num">在线 1000 / 100</span></span>
-          <span class="badge" style="--b: var(--series-down)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-swap"/></svg></span><span class="name">实时</span><span class="state num">↓358 ↑41 Mbps</span></span>
-          <span class="badge" style="--b: var(--dns-ads)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-dns"/></svg></span><span class="name">DNS 拦截</span><span class="state num">18.7%</span></span>
-          <span class="badge" style="--b: var(--state-icon-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-lan"/></svg></span><span class="name">局域网</span><span class="state num">47 台</span></span>
-          <span class="badge" style="--b: var(--primary-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-wifi"/></svg></span><span class="name">无线</span><span class="state num">31 台</span></span>
-          <span class="badge" style="--b: var(--success-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-pulse"/></svg></span><span class="name">延迟</span><span class="state num">8 ms</span></span>
-          <span class="badge" style="--b: var(--success-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-link"/></svg></span><span class="name">动态域名</span><span class="state">已同步</span></span>
-          <span class="badge alert" style="--b: var(--warning-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-cert"/></svg></span><span class="name">证书</span><span class="state num">9 天后到期</span></span>
+          <span class="badge" style="--b: var(--success-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-globe"/></svg></span><span class="name">Internet</span><span class="state num">Online 1000 / 100</span></span>
+          <span class="badge" style="--b: var(--series-down)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-swap"/></svg></span><span class="name">Live</span><span class="state num">↓358 ↑41 Mbps</span></span>
+          <span class="badge" style="--b: var(--dns-ads)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-dns"/></svg></span><span class="name">DNS Blocked</span><span class="state num">18.7%</span></span>
+          <span class="badge" style="--b: var(--state-icon-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-lan"/></svg></span><span class="name">LAN</span><span class="state num">47 units</span></span>
+          <span class="badge" style="--b: var(--primary-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-wifi"/></svg></span><span class="name">Wi-Fi</span><span class="state num">31 units</span></span>
+          <span class="badge" style="--b: var(--success-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-pulse"/></svg></span><span class="name">Ping</span><span class="state num">8 ms</span></span>
+          <span class="badge" style="--b: var(--success-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-link"/></svg></span><span class="name">DDNS</span><span class="state">Synced</span></span>
+          <span class="badge alert" style="--b: var(--warning-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-cert"/></svg></span><span class="name">TLS</span><span class="state num">9 days left</span></span>
         </div>
 
         <div class="grid">
-          <section class="card span-3" aria-label="宽带吞吐">
+          <section class="card span-3" aria-label="Bandwidth">
             <header class="card-head">
-              <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#i-swap"/></svg>宽带吞吐</h2>
+              <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#i-swap"/></svg>Bandwidth</h2>
               <span class="aside">
-                <span class="pill" style="--c: var(--series-down)"><i></i>下行</span>
-                <span class="pill" style="--c: var(--series-up)"><i></i>上行</span>
-                <span class="seg" role="group" aria-label="时间范围"><button type="button" aria-pressed="true">24 小时</button><button type="button">7 天</button><button type="button">30 天</button></span>
+                <span class="pill" style="--c: var(--series-down)"><i></i>Down</span>
+                <span class="pill" style="--c: var(--series-up)"><i></i>Up</span>
+                <span class="seg" role="group" aria-label="Period"><button type="button" aria-pressed="true">24 hr</button><button type="button">7 days</button><button type="button">30 days</button></span>
               </span>
             </header>
             <div class="kpis">
-              <div class="kpi"><span><i style="--c: var(--series-down)"></i>今日下行</span><b class="num">186.4<small>GB</small></b></div>
-              <div class="kpi"><span><i style="--c: var(--series-up)"></i>今日上行</span><b class="num">23.7<small>GB</small></b></div>
-              <div class="kpi"><span>下行峰值 · 昨晚 20:54</span><b class="num">784<small>Mbps</small></b></div>
-              <div class="kpi"><span>上行峰值 · 02:06 异地备份</span><b class="num">81<small>Mbps</small></b></div>
+              <div class="kpi"><span><i style="--c: var(--series-down)"></i>Down today</span><b class="num">186.4<small>GB</small></b></div>
+              <div class="kpi"><span><i style="--c: var(--series-up)"></i>Up today</span><b class="num">23.7<small>GB</small></b></div>
+              <div class="kpi"><span>Peak down · Last night 20:54</span><b class="num">784<small>Mbps</small></b></div>
+              <div class="kpi"><span>Peak up · 02:06 Backup</span><b class="num">81<small>Mbps</small></b></div>
             </div>
             <div class="chart-wrap">
-              <svg class="chart" viewBox="0 0 972 230" role="img" aria-label="近 24 小时宽带下行和上行吞吐">
+              <svg class="chart" viewBox="0 0 972 230" role="img" aria-label="Last 24 Broadband down and up">
                 <path class="grid-line" d="M44 14H962M44 69H962M44 154H962M44 184H962"/>
                 <text x="36" y="18" text-anchor="end">1G</text>
                 <text x="36" y="73" text-anchor="end">500M</text>
@@ -84,22 +84,22 @@
                 <path class="axis" d="M44 124H962"/>
                 <circle class="mark" style="stroke: var(--series-down)" cx="89.9" cy="37.8" r="4"/>
                 <rect class="note-bg" x="99.9" y="27.8" width="140" height="20" rx="10"/>
-                <text class="note" x="169.9" y="41.8" text-anchor="middle">20:54 峰值 784 Mbps</text>
+                <text class="note" x="169.9" y="41.8" text-anchor="middle">20:54 Peak 784 Mbps</text>
                 <circle class="mark" style="stroke: var(--series-up)" cx="288.8" cy="172.8" r="4"/>
                 <rect class="note-bg" x="298.8" y="162.8" width="156" height="20" rx="10"/>
-                <text class="note" x="376.8" y="176.8" text-anchor="middle">02:06 异地备份 81 Mbps</text>
+                <text class="note" x="376.8" y="176.8" text-anchor="middle">02:06 Backup 81 Mbps</text>
                 <circle class="mark" style="stroke: var(--series-down)" cx="962" cy="84.6" r="4"/>
                 <circle class="mark" style="stroke: var(--series-up)" cx="962" cy="148.6" r="4"/>
                 <text x="55.5" y="222" text-anchor="middle">20:00</text><text x="208.5" y="222" text-anchor="middle">00:00</text><text x="361.5" y="222" text-anchor="middle">04:00</text><text x="514.5" y="222" text-anchor="middle">08:00</text><text x="667.5" y="222" text-anchor="middle">12:00</text><text x="820.5" y="222" text-anchor="middle">16:00</text>
-                <text x="962" y="222" text-anchor="end">现在</text>
+                <text x="962" y="222" text-anchor="end">Now</text>
               </svg>
             </div>
           </section>
 
-          <section class="card" aria-label="DNS 过滤">
+          <section class="card" aria-label="DNS Filter">
             <header class="card-head">
-              <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#i-dns"/></svg>DNS 过滤</h2>
-              <span class="aside num">48,213 次查询</span>
+              <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#i-dns"/></svg>DNS Filter</h2>
+              <span class="aside num">48,213 queries</span>
             </header>
             <div class="ring-box">
               <svg viewBox="0 0 148 148" aria-hidden="true">
@@ -109,82 +109,82 @@
                 <circle cx="74" cy="74" r="58" style="stroke: var(--dns-telemetry); stroke-dasharray: 45.4 364.42; stroke-dashoffset: -302.5"/>
                 <circle cx="74" cy="74" r="58" style="stroke: var(--dns-malware); stroke-dasharray: 12.6 364.42; stroke-dashoffset: -349.9"/>
               </svg>
-              <span class="mid"><b class="num">18.7%</b><span class="num">拦截 9,016 次</span></span>
+              <span class="mid"><b class="num">18.7%</b><span class="num">Blocked 9,016 times</span></span>
             </div>
             <div class="cats">
-              <div class="cat" style="--c: var(--dns-ads)"><i></i>广告<b class="num">4,688</b><span class="num">52%</span></div>
-              <div class="cat" style="--c: var(--dns-track)"><i></i>追踪<b class="num">2,795</b><span class="num">31%</span></div>
-              <div class="cat" style="--c: var(--dns-telemetry)"><i></i>遥测<b class="num">1,172</b><span class="num">13%</span></div>
-              <div class="cat" style="--c: var(--dns-malware)"><i></i>恶意网站<b class="num">361</b><span class="num">4%</span></div>
+              <div class="cat" style="--c: var(--dns-ads)"><i></i>Ads<b class="num">4,688</b><span class="num">52%</span></div>
+              <div class="cat" style="--c: var(--dns-track)"><i></i>Trackers<b class="num">2,795</b><span class="num">31%</span></div>
+              <div class="cat" style="--c: var(--dns-telemetry)"><i></i>Telemetry<b class="num">1,172</b><span class="num">13%</span></div>
+              <div class="cat" style="--c: var(--dns-malware)"><i></i>Malware<b class="num">361</b><span class="num">4%</span></div>
             </div>
           </section>
 
-          <section class="card span-2" aria-label="局域网设备">
+          <section class="card span-2" aria-label="Devices">
             <header class="card-head">
-              <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#i-lan"/></svg>局域网设备</h2>
+              <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#i-lan"/></svg>Devices</h2>
               <span class="aside">
-                <span class="num">47 台在线 · 按实时速率</span>
-                <span class="seg" role="group" aria-label="连接方式"><button type="button" aria-pressed="true">全部</button><button type="button">有线</button><button type="button">无线</button></span>
+                <span class="num">47 online · By traffic</span>
+                <span class="seg" role="group" aria-label="Connection"><button type="button" aria-pressed="true">All</button><button type="button">Wired</button><button type="button">Wi-Fi</button></span>
               </span>
             </header>
             <table class="tbl">
               <colgroup><col><col style="width: 132px"><col style="width: 76px"><col style="width: 172px"></colgroup>
-              <thead><tr><th>设备</th><th style="text-align: left">连接</th><th>在线</th><th>实时速率 ↓ / ↑</th></tr></thead>
+              <thead><tr><th>Devices</th><th style="text-align: left">Link</th><th>Online</th><th>Speed ↓ / ↑</th></tr></thead>
               <tbody>
-                <tr><td><span class="who"><span class="dev-ic" style="--c: var(--primary-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-monitor"/></svg></span><span class="two"><b>书房工作站</b><span class="mono">192.168.50.21</span></span></span></td><td style="text-align: left"><span class="conn"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-lan"/></svg>有线 2.5G</span></td><td class="num muted">6 天</td><td><span class="rate"><span class="bars"><i class="d" style="--d: 95%"></i><i class="u" style="--u: 1%"></i></span><span class="num"><b class="d-t">286</b><b class="u-t">0.6</b></span></span></td></tr>
-                <tr><td><span class="who"><span class="dev-ic" style="--c: var(--primary-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-tv"/></svg></span><span class="two"><b>客厅电视</b><span class="mono">192.168.50.34</span></span></span></td><td style="text-align: left"><span class="conn"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-wifi"/></svg>无线 5G</span></td><td class="num muted">2 小时</td><td><span class="rate"><span class="bars"><i class="d" style="--d: 15%"></i><i class="u" style="--u: 1%"></i></span><span class="num"><b class="d-t">46.2</b><b class="u-t">0.3</b></span></span></td></tr>
-                <tr><td><span class="who"><span class="dev-ic" style="--c: var(--series-up)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-nas"/></svg></span><span class="two"><b>四盘位 NAS</b><span class="mono">192.168.50.10</span></span></span></td><td style="text-align: left"><span class="conn"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-lan"/></svg>有线 2.5G ×2</span></td><td class="num muted">41 天</td><td><span class="rate"><span class="bars"><i class="d" style="--d: 1%"></i><i class="u" style="--u: 13%"></i></span><span class="num"><b class="d-t">1.1</b><b class="u-t">38.5</b></span></span></td></tr>
-                <tr><td><span class="who"><span class="dev-ic"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-vm"/></svg></span><span class="two"><b>虚拟化宿主</b><span class="mono">192.168.50.11</span></span></span></td><td style="text-align: left"><span class="conn"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-lan"/></svg>有线 2.5G</span></td><td class="num muted">41 天</td><td><span class="rate"><span class="bars"><i class="d" style="--d: 4%"></i><i class="u" style="--u: 1%"></i></span><span class="num"><b class="d-t">12.4</b><b class="u-t">1.8</b></span></span></td></tr>
-                <tr><td><span class="who"><span class="dev-ic"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-phone"/></svg></span><span class="two"><b>主卧手机</b><span class="mono">192.168.50.103</span></span></span></td><td style="text-align: left"><span class="conn"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-wifi"/></svg>无线 5G</span></td><td class="num muted">3 小时</td><td><span class="rate"><span class="bars"><i class="d" style="--d: 2%"></i><i class="u" style="--u: 1%"></i></span><span class="num"><b class="d-t">6.8</b><b class="u-t">0.4</b></span></span></td></tr>
-                <tr><td><span class="who"><span class="dev-ic"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-video"/></svg></span><span class="two"><b>门口摄像头</b><span class="mono">192.168.50.62</span></span></span></td><td style="text-align: left"><span class="conn"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-wifi"/></svg>无线 2.4G</span></td><td class="num muted">19 天</td><td><span class="rate"><span class="bars"><i class="d" style="--d: 0.5%"></i><i class="u" style="--u: 1%"></i></span><span class="num"><b class="d-t">0.1</b><b class="u-t">2.1</b></span></span></td></tr>
-                <tr><td><span class="who"><span class="dev-ic"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-tablet"/></svg></span><span class="two"><b>中控平板</b><span class="mono">192.168.50.40</span></span></span></td><td style="text-align: left"><span class="conn"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-wifi"/></svg>无线 5G</span></td><td class="num muted">41 天</td><td><span class="rate"><span class="bars"><i class="d" style="--d: 0.5%"></i><i class="u" style="--u: 0.5%"></i></span><span class="num"><b class="d-t">0.4</b><b class="u-t">0.1</b></span></span></td></tr>
-                <tr><td><span class="who"><span class="dev-ic"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-vacuum"/></svg></span><span class="two"><b>扫地机器人</b><span class="mono">192.168.50.77</span></span></span></td><td style="text-align: left"><span class="conn"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-wifi"/></svg>无线 2.4G</span></td><td class="num muted">8 天</td><td><span class="rate"><span class="bars"><i class="d" style="--d: 0.5%"></i><i class="u" style="--u: 0.5%"></i></span><span class="num"><b class="d-t">0.1</b><b class="u-t">0.1</b></span></span></td></tr>
+                <tr><td><span class="who"><span class="dev-ic" style="--c: var(--primary-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-monitor"/></svg></span><span class="two"><b>Workstation</b><span class="mono">192.168.50.21</span></span></span></td><td style="text-align: left"><span class="conn"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-lan"/></svg>Wired 2.5G</span></td><td class="num muted">6 days</td><td><span class="rate"><span class="bars"><i class="d" style="--d: 95%"></i><i class="u" style="--u: 1%"></i></span><span class="num"><b class="d-t">286</b><b class="u-t">0.6</b></span></span></td></tr>
+                <tr><td><span class="who"><span class="dev-ic" style="--c: var(--primary-color)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-tv"/></svg></span><span class="two"><b>TV</b><span class="mono">192.168.50.34</span></span></span></td><td style="text-align: left"><span class="conn"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-wifi"/></svg>Wi-Fi 5G</span></td><td class="num muted">2 hr</td><td><span class="rate"><span class="bars"><i class="d" style="--d: 15%"></i><i class="u" style="--u: 1%"></i></span><span class="num"><b class="d-t">46.2</b><b class="u-t">0.3</b></span></span></td></tr>
+                <tr><td><span class="who"><span class="dev-ic" style="--c: var(--series-up)"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-nas"/></svg></span><span class="two"><b>4-bay NAS</b><span class="mono">192.168.50.10</span></span></span></td><td style="text-align: left"><span class="conn"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-lan"/></svg>Wired 2.5G ×2</span></td><td class="num muted">41 days</td><td><span class="rate"><span class="bars"><i class="d" style="--d: 1%"></i><i class="u" style="--u: 13%"></i></span><span class="num"><b class="d-t">1.1</b><b class="u-t">38.5</b></span></span></td></tr>
+                <tr><td><span class="who"><span class="dev-ic"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-vm"/></svg></span><span class="two"><b>VM host</b><span class="mono">192.168.50.11</span></span></span></td><td style="text-align: left"><span class="conn"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-lan"/></svg>Wired 2.5G</span></td><td class="num muted">41 days</td><td><span class="rate"><span class="bars"><i class="d" style="--d: 4%"></i><i class="u" style="--u: 1%"></i></span><span class="num"><b class="d-t">12.4</b><b class="u-t">1.8</b></span></span></td></tr>
+                <tr><td><span class="who"><span class="dev-ic"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-phone"/></svg></span><span class="two"><b>Phone</b><span class="mono">192.168.50.103</span></span></span></td><td style="text-align: left"><span class="conn"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-wifi"/></svg>Wi-Fi 5G</span></td><td class="num muted">3 hr</td><td><span class="rate"><span class="bars"><i class="d" style="--d: 2%"></i><i class="u" style="--u: 1%"></i></span><span class="num"><b class="d-t">6.8</b><b class="u-t">0.4</b></span></span></td></tr>
+                <tr><td><span class="who"><span class="dev-ic"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-video"/></svg></span><span class="two"><b>Camera</b><span class="mono">192.168.50.62</span></span></span></td><td style="text-align: left"><span class="conn"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-wifi"/></svg>Wi-Fi 2.4G</span></td><td class="num muted">19 days</td><td><span class="rate"><span class="bars"><i class="d" style="--d: 0.5%"></i><i class="u" style="--u: 1%"></i></span><span class="num"><b class="d-t">0.1</b><b class="u-t">2.1</b></span></span></td></tr>
+                <tr><td><span class="who"><span class="dev-ic"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-tablet"/></svg></span><span class="two"><b>Tablet</b><span class="mono">192.168.50.40</span></span></span></td><td style="text-align: left"><span class="conn"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-wifi"/></svg>Wi-Fi 5G</span></td><td class="num muted">41 days</td><td><span class="rate"><span class="bars"><i class="d" style="--d: 0.5%"></i><i class="u" style="--u: 0.5%"></i></span><span class="num"><b class="d-t">0.4</b><b class="u-t">0.1</b></span></span></td></tr>
+                <tr><td><span class="who"><span class="dev-ic"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-vacuum"/></svg></span><span class="two"><b>Vacuum</b><span class="mono">192.168.50.77</span></span></span></td><td style="text-align: left"><span class="conn"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-wifi"/></svg>Wi-Fi 2.4G</span></td><td class="num muted">8 days</td><td><span class="rate"><span class="bars"><i class="d" style="--d: 0.5%"></i><i class="u" style="--u: 0.5%"></i></span><span class="num"><b class="d-t">0.1</b><b class="u-t">0.1</b></span></span></td></tr>
               </tbody>
             </table>
           </section>
 
-          <section class="card span-2" aria-label="外网监控">
+          <section class="card span-2" aria-label="WAN status">
             <header class="card-head">
-              <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#i-pulse"/></svg>外网监控</h2>
+              <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#i-pulse"/></svg>WAN status</h2>
               <span class="aside">
-                <span>每 60 秒探测</span>
-                <span class="pill" style="--c: var(--success-color)"><i></i>全部可达</span>
+                <span>Every 60 sec</span>
+                <span class="pill" style="--c: var(--success-color)"><i></i>All up</span>
               </span>
             </header>
             <div class="probes">
               <div class="probe" style="--c: var(--series-latency)">
-                <span class="h">国内骨干<span class="num">丢包 0%</span></span>
+                <span class="h">Backbone<span class="num">Loss 0%</span></span>
                 <b class="num">8<small>ms</small></b>
                 <svg viewBox="0 0 180 30" preserveAspectRatio="none" aria-hidden="true"><path class="spark-a" d="M0 18.5C1.3 18.3 2.6 18 3.8 18C5.1 18 6.4 19 7.7 19C8.9 19 10.2 17.7 11.5 17.7C12.8 17.7 14 20 15.3 20C16.6 20 17.9 17.6 19.1 17.6C20.4 17.6 21.7 20.8 23 20.8C24.3 20.8 25.5 20.7 26.8 20.6C28.1 20.5 29.4 20.3 30.6 19.9C31.9 19.6 33.2 18.2 34.5 18.1C35.7 18 37 18 38.3 18C39.6 18 40.9 18.4 42.1 18.6C43.4 18.7 44.7 18.9 46 19.1C47.2 19.4 48.5 20.2 49.8 20.2C51.1 20.2 52.3 19.5 53.6 19.2C54.9 18.9 56.2 18.4 57.4 18.4C58.7 18.4 60 20.4 61.3 20.4C62.6 20.4 63.8 18.3 65.1 18.3C66.4 18.3 67.7 18.6 68.9 18.7C70.2 18.8 71.5 19 72.8 19C74 19 75.3 17.8 76.6 17.8C77.9 17.8 79.1 19.5 80.4 19.9C81.7 20.4 83 20.9 84.3 20.9C85.5 20.9 86.8 18.5 88.1 18.5C89.4 18.5 90.6 19.2 91.9 19.2C93.2 19.2 94.5 19 95.7 18.9C97 18.8 98.3 18.7 99.6 18.6C100.9 18.5 102.1 18.3 103.4 18.2C104.7 18 106 18 107.2 17.8C108.5 17.6 109.8 12 111.1 10.1C112.3 8.2 113.6 5.7 114.9 5.7C116.2 5.7 117.4 8 118.7 9.6C120 11.2 121.3 14.4 122.6 15.7C123.8 17 125.1 17.8 126.4 18.5C127.7 19.2 128.9 20.2 130.2 20.2C131.5 20.2 132.8 18.9 134 18.9C135.3 18.9 136.6 19 137.9 19.1C139.1 19.2 140.4 19.3 141.7 19.5C143 19.7 144.3 20.9 145.5 20.9C146.8 20.9 148.1 18.1 149.4 18.1C150.6 18.1 151.9 18.8 153.2 18.8C154.5 18.8 155.7 17.7 157 17.7C158.3 17.7 159.6 19.9 160.9 19.9C162.1 19.9 163.4 18.8 164.7 18.5C166 18.2 167.2 17.8 168.5 17.8C169.8 17.8 171.1 19.1 172.3 19.1C173.6 19.1 174.9 18.9 176.2 18.9C177.4 18.9 178.7 19.8 180 20.3L180 30L0 30Z"/><path class="spark" d="M0 18.5C1.3 18.3 2.6 18 3.8 18C5.1 18 6.4 19 7.7 19C8.9 19 10.2 17.7 11.5 17.7C12.8 17.7 14 20 15.3 20C16.6 20 17.9 17.6 19.1 17.6C20.4 17.6 21.7 20.8 23 20.8C24.3 20.8 25.5 20.7 26.8 20.6C28.1 20.5 29.4 20.3 30.6 19.9C31.9 19.6 33.2 18.2 34.5 18.1C35.7 18 37 18 38.3 18C39.6 18 40.9 18.4 42.1 18.6C43.4 18.7 44.7 18.9 46 19.1C47.2 19.4 48.5 20.2 49.8 20.2C51.1 20.2 52.3 19.5 53.6 19.2C54.9 18.9 56.2 18.4 57.4 18.4C58.7 18.4 60 20.4 61.3 20.4C62.6 20.4 63.8 18.3 65.1 18.3C66.4 18.3 67.7 18.6 68.9 18.7C70.2 18.8 71.5 19 72.8 19C74 19 75.3 17.8 76.6 17.8C77.9 17.8 79.1 19.5 80.4 19.9C81.7 20.4 83 20.9 84.3 20.9C85.5 20.9 86.8 18.5 88.1 18.5C89.4 18.5 90.6 19.2 91.9 19.2C93.2 19.2 94.5 19 95.7 18.9C97 18.8 98.3 18.7 99.6 18.6C100.9 18.5 102.1 18.3 103.4 18.2C104.7 18 106 18 107.2 17.8C108.5 17.6 109.8 12 111.1 10.1C112.3 8.2 113.6 5.7 114.9 5.7C116.2 5.7 117.4 8 118.7 9.6C120 11.2 121.3 14.4 122.6 15.7C123.8 17 125.1 17.8 126.4 18.5C127.7 19.2 128.9 20.2 130.2 20.2C131.5 20.2 132.8 18.9 134 18.9C135.3 18.9 136.6 19 137.9 19.1C139.1 19.2 140.4 19.3 141.7 19.5C143 19.7 144.3 20.9 145.5 20.9C146.8 20.9 148.1 18.1 149.4 18.1C150.6 18.1 151.9 18.8 153.2 18.8C154.5 18.8 155.7 17.7 157 17.7C158.3 17.7 159.6 19.9 160.9 19.9C162.1 19.9 163.4 18.8 164.7 18.5C166 18.2 167.2 17.8 168.5 17.8C169.8 17.8 171.1 19.1 172.3 19.1C173.6 19.1 174.9 18.9 176.2 18.9C177.4 18.9 178.7 19.8 180 20.3"/></svg>
               </div>
               <div class="probe" style="--c: var(--series-latency)">
-                <span class="h">海外节点<span class="num warn">丢包 0.4%</span></span>
+                <span class="h">Overseas<span class="num warn">Loss 0.4%</span></span>
                 <b class="num">172<small>ms</small></b>
                 <svg viewBox="0 0 180 30" preserveAspectRatio="none" aria-hidden="true"><path class="spark-a" d="M0 12.3C1.3 12.1 2.6 11.7 3.8 11.7C5.1 11.7 6.4 11.7 7.7 11.7C8.9 11.7 10.2 13 11.5 13C12.8 13 14 11.6 15.3 11.3C16.6 10.9 17.9 10.7 19.1 10.6C20.4 10.5 21.7 10.4 23 10.4C24.3 10.4 25.5 12.9 26.8 12.9C28.1 12.9 29.4 12.4 30.6 12.1C31.9 11.8 33.2 11.1 34.5 10.8C35.7 10.5 37 10.5 38.3 10.1C39.6 9.7 40.9 8.2 42.1 7.5C43.4 6.8 44.7 5.7 46 5.7C47.2 5.7 48.5 7.5 49.8 8.3C51.1 9 52.3 9.8 53.6 10.3C54.9 10.8 56.2 11.4 57.4 11.4C58.7 11.4 60 11 61.3 11C62.6 11 63.8 11.5 65.1 11.5C66.4 11.5 67.7 11.4 68.9 11.4C70.2 11.4 71.5 11.7 72.8 11.7C74 11.7 75.3 11.3 76.6 11.1C77.9 10.9 79.1 10.3 80.4 10.2C81.7 10.1 83 10 84.3 10C85.5 10 86.8 11.6 88.1 11.6C89.4 11.6 90.6 10.6 91.9 10.4C93.2 10.2 94.5 9.9 95.7 9.9C97 9.9 98.3 10.7 99.6 11C100.9 11.3 102.1 11.8 103.4 11.8C104.7 11.8 106 11.1 107.2 11.1C108.5 11.1 109.8 13 111.1 13C112.3 13 113.6 12.2 114.9 12.2C116.2 12.2 117.4 13 118.7 13C120 13 121.3 10.4 122.6 10.4C123.8 10.4 125.1 12.8 126.4 12.8C127.7 12.8 128.9 12.6 130.2 12.3C131.5 12.1 132.8 10.8 134 10.8C135.3 10.8 136.6 11.3 137.9 11.3C139.1 11.3 140.4 9.6 141.7 9.2C143 8.8 144.3 8.6 145.5 8.3C146.8 8.1 148.1 7.6 149.4 7.6C150.6 7.6 151.9 11 153.2 11C154.5 11 155.7 11 157 10.9C158.3 10.8 159.6 10.6 160.9 10.6C162.1 10.6 163.4 13.1 164.7 13.1C166 13.1 167.2 10.6 168.5 10.4C169.8 10.3 171.1 10.2 172.3 10.2C173.6 10.2 174.9 10.6 176.2 10.6C177.4 10.6 178.7 10.2 180 10L180 30L0 30Z"/><path class="spark" d="M0 12.3C1.3 12.1 2.6 11.7 3.8 11.7C5.1 11.7 6.4 11.7 7.7 11.7C8.9 11.7 10.2 13 11.5 13C12.8 13 14 11.6 15.3 11.3C16.6 10.9 17.9 10.7 19.1 10.6C20.4 10.5 21.7 10.4 23 10.4C24.3 10.4 25.5 12.9 26.8 12.9C28.1 12.9 29.4 12.4 30.6 12.1C31.9 11.8 33.2 11.1 34.5 10.8C35.7 10.5 37 10.5 38.3 10.1C39.6 9.7 40.9 8.2 42.1 7.5C43.4 6.8 44.7 5.7 46 5.7C47.2 5.7 48.5 7.5 49.8 8.3C51.1 9 52.3 9.8 53.6 10.3C54.9 10.8 56.2 11.4 57.4 11.4C58.7 11.4 60 11 61.3 11C62.6 11 63.8 11.5 65.1 11.5C66.4 11.5 67.7 11.4 68.9 11.4C70.2 11.4 71.5 11.7 72.8 11.7C74 11.7 75.3 11.3 76.6 11.1C77.9 10.9 79.1 10.3 80.4 10.2C81.7 10.1 83 10 84.3 10C85.5 10 86.8 11.6 88.1 11.6C89.4 11.6 90.6 10.6 91.9 10.4C93.2 10.2 94.5 9.9 95.7 9.9C97 9.9 98.3 10.7 99.6 11C100.9 11.3 102.1 11.8 103.4 11.8C104.7 11.8 106 11.1 107.2 11.1C108.5 11.1 109.8 13 111.1 13C112.3 13 113.6 12.2 114.9 12.2C116.2 12.2 117.4 13 118.7 13C120 13 121.3 10.4 122.6 10.4C123.8 10.4 125.1 12.8 126.4 12.8C127.7 12.8 128.9 12.6 130.2 12.3C131.5 12.1 132.8 10.8 134 10.8C135.3 10.8 136.6 11.3 137.9 11.3C139.1 11.3 140.4 9.6 141.7 9.2C143 8.8 144.3 8.6 145.5 8.3C146.8 8.1 148.1 7.6 149.4 7.6C150.6 7.6 151.9 11 153.2 11C154.5 11 155.7 11 157 10.9C158.3 10.8 159.6 10.6 160.9 10.6C162.1 10.6 163.4 13.1 164.7 13.1C166 13.1 167.2 10.6 168.5 10.4C169.8 10.3 171.1 10.2 172.3 10.2C173.6 10.2 174.9 10.6 176.2 10.6C177.4 10.6 178.7 10.2 180 10"/></svg>
               </div>
               <div class="probe" style="--c: var(--series-latency)">
-                <span class="h">上游 DNS<span class="num">丢包 0%</span></span>
+                <span class="h">Upstream DNS<span class="num">Loss 0%</span></span>
                 <b class="num">11<small>ms</small></b>
                 <svg viewBox="0 0 180 30" preserveAspectRatio="none" aria-hidden="true"><path class="spark-a" d="M0 15.7C1.3 15.5 2.6 15.2 3.8 15.2C5.1 15.2 6.4 15.8 7.7 15.8C8.9 15.8 10.2 11.7 11.5 11.7C12.8 11.7 14 13.5 15.3 13.9C16.6 14.3 17.9 14.8 19.1 14.8C20.4 14.8 21.7 14.1 23 13.7C24.3 13.3 25.5 12.3 26.8 12.3C28.1 12.3 29.4 12.9 30.6 12.9C31.9 12.9 33.2 12.5 34.5 12.5C35.7 12.5 37 16 38.3 16C39.6 16 40.9 15.8 42.1 15.5C43.4 15.2 44.7 13.6 46 13.3C47.2 13 48.5 12.7 49.8 12.7C51.1 12.7 52.3 15.6 53.6 15.6C54.9 15.6 56.2 15 57.4 14.7C58.7 14.5 60 14.5 61.3 14.2C62.6 13.9 63.8 12.8 65.1 12.2C66.4 11.7 67.7 11.5 68.9 10.8C70.2 10.1 71.5 7.3 72.8 7C74 6.7 75.3 6.7 76.6 6.5C77.9 6.3 79.1 5.7 80.4 5.7C81.7 5.7 83 8.2 84.3 9.4C85.5 10.6 86.8 12.9 88.1 12.9C89.4 12.9 90.6 12.8 91.9 12.8C93.2 12.8 94.5 15.3 95.7 15.3C97 15.3 98.3 12.1 99.6 12.1C100.9 12.1 102.1 15.3 103.4 15.3C104.7 15.3 106 14.8 107.2 14.5C108.5 14.1 109.8 12.9 111.1 12.9C112.3 12.9 113.6 14.1 114.9 14.1C116.2 14.1 117.4 14.1 118.7 14C120 13.8 121.3 11.7 122.6 11.7C123.8 11.7 125.1 14 126.4 14C127.7 14 128.9 13.7 130.2 13.6C131.5 13.4 132.8 13.1 134 13.1C135.3 13.1 136.6 15.6 137.9 15.6C139.1 15.6 140.4 15.3 141.7 15.3C143 15.2 144.3 15.2 145.5 15.2C146.8 15.2 148.1 12.3 149.4 12.3C150.6 12.3 151.9 14.5 153.2 14.5C154.5 14.5 155.7 11.6 157 11.6C158.3 11.6 159.6 13 160.9 13.6C162.1 14.3 163.4 15.4 164.7 15.4C166 15.4 167.2 14 168.5 13.9C169.8 13.8 171.1 13.8 172.3 13.8C173.6 13.8 174.9 15.9 176.2 15.9C177.4 15.9 178.7 14.4 180 13.6L180 30L0 30Z"/><path class="spark" d="M0 15.7C1.3 15.5 2.6 15.2 3.8 15.2C5.1 15.2 6.4 15.8 7.7 15.8C8.9 15.8 10.2 11.7 11.5 11.7C12.8 11.7 14 13.5 15.3 13.9C16.6 14.3 17.9 14.8 19.1 14.8C20.4 14.8 21.7 14.1 23 13.7C24.3 13.3 25.5 12.3 26.8 12.3C28.1 12.3 29.4 12.9 30.6 12.9C31.9 12.9 33.2 12.5 34.5 12.5C35.7 12.5 37 16 38.3 16C39.6 16 40.9 15.8 42.1 15.5C43.4 15.2 44.7 13.6 46 13.3C47.2 13 48.5 12.7 49.8 12.7C51.1 12.7 52.3 15.6 53.6 15.6C54.9 15.6 56.2 15 57.4 14.7C58.7 14.5 60 14.5 61.3 14.2C62.6 13.9 63.8 12.8 65.1 12.2C66.4 11.7 67.7 11.5 68.9 10.8C70.2 10.1 71.5 7.3 72.8 7C74 6.7 75.3 6.7 76.6 6.5C77.9 6.3 79.1 5.7 80.4 5.7C81.7 5.7 83 8.2 84.3 9.4C85.5 10.6 86.8 12.9 88.1 12.9C89.4 12.9 90.6 12.8 91.9 12.8C93.2 12.8 94.5 15.3 95.7 15.3C97 15.3 98.3 12.1 99.6 12.1C100.9 12.1 102.1 15.3 103.4 15.3C104.7 15.3 106 14.8 107.2 14.5C108.5 14.1 109.8 12.9 111.1 12.9C112.3 12.9 113.6 14.1 114.9 14.1C116.2 14.1 117.4 14.1 118.7 14C120 13.8 121.3 11.7 122.6 11.7C123.8 11.7 125.1 14 126.4 14C127.7 14 128.9 13.7 130.2 13.6C131.5 13.4 132.8 13.1 134 13.1C135.3 13.1 136.6 15.6 137.9 15.6C139.1 15.6 140.4 15.3 141.7 15.3C143 15.2 144.3 15.2 145.5 15.2C146.8 15.2 148.1 12.3 149.4 12.3C150.6 12.3 151.9 14.5 153.2 14.5C154.5 14.5 155.7 11.6 157 11.6C158.3 11.6 159.6 13 160.9 13.6C162.1 14.3 163.4 15.4 164.7 15.4C166 15.4 167.2 14 168.5 13.9C169.8 13.8 171.1 13.8 172.3 13.8C173.6 13.8 174.9 15.9 176.2 15.9C177.4 15.9 178.7 14.4 180 13.6"/></svg>
               </div>
             </div>
             <div class="split">
               <div>
-                <span class="sub-h"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-link"/></svg>动态域名</span>
+                <span class="sub-h"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-link"/></svg>DDNS</span>
                 <dl class="kv">
-                  <dt>域名</dt><dd class="mono">home.example.net</dd>
+                  <dt>Domain</dt><dd class="mono">home.example.net</dd>
                   <dt>IPv4</dt><dd class="mono">203.0.113.42</dd>
                   <dt>IPv6</dt><dd class="mono">2001:db8:50::42</dd>
-                  <dt>同步</dt><dd><b class="good">成功</b> · 4 分钟前</dd>
-                  <dt>上次变更</dt><dd class="num">12月3日 04:12 · 运营商换址</dd>
-                  <dt>对外端口</dt><dd class="num">仅 443 · 经反向代理</dd>
+                  <dt>Sync</dt><dd><b class="good">OK</b> · 4 min ago</dd>
+                  <dt>Updated</dt><dd class="num">Dec 3  04:12 · ISP change</dd>
+                  <dt>Ports</dt><dd class="num">Only 443 · Proxy</dd>
                 </dl>
               </div>
               <div>
-                <span class="sub-h"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-cert"/></svg>证书到期</span>
-                <div class="cert" style="--c: var(--success-color)"><span class="n"><b class="mono">*.home.example.net</b><span>自动续期</span></span><span class="bar"><i style="--w: 69%"></i></span><em class="num">62 天</em></div>
-                <div class="cert" style="--c: var(--warning-color)"><span class="n"><b class="mono">vault.home.example.net</b><span>续期失败 1 次</span></span><span class="bar"><i style="--w: 10%"></i></span><em class="num">9 天</em></div>
-                <div class="cert" style="--c: var(--state-icon-color)"><span class="n"><b>内网根证书</b><span>自签 · 局域网用</span></span><span class="bar"><i style="--w: 100%"></i></span><em class="num">2 年</em></div>
+                <span class="sub-h"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-cert"/></svg>Expires</span>
+                <div class="cert" style="--c: var(--success-color)"><span class="n"><b class="mono">*.home.example.net</b><span>Auto renew</span></span><span class="bar"><i style="--w: 69%"></i></span><em class="num">62 days</em></div>
+                <div class="cert" style="--c: var(--warning-color)"><span class="n"><b class="mono">vault.home.example.net</b><span>Failed 1 times</span></span><span class="bar"><i style="--w: 10%"></i></span><em class="num">9 days</em></div>
+                <div class="cert" style="--c: var(--state-icon-color)"><span class="n"><b>Local CA</b><span>Self-signed · LAN only</span></span><span class="bar"><i style="--w: 100%"></i></span><em class="num">2 yr</em></div>
               </div>
             </div>
           </section>

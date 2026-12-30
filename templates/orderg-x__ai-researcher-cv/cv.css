@@ -1,4 +1,4 @@
-/* 三页共用：A4 纸面、页眉、左栏节标题 + 内容栏栅格、条目、论文、清单、求职信 */
+/* Three pages shared: A4 Paper, Header, Left Bar Title + Content Bar, Entry, Papers, List, Letter of Job */
 *,
 *::before,
 *::after {
@@ -41,7 +41,7 @@ dd {
   padding: var(--m-top) var(--m-x) var(--m-bottom);
 }
 
-/* ── 页眉：姓名 + 拼音 | 方向标签；钴蓝细线；职位 | 联系方式 ───────────── */
+/* ── Header: Name + Spelling | Orientation Label; Cobalt Blue Line; Positions | Contact ───────────── */
 .masthead {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -139,7 +139,7 @@ dd {
   display: block;
 }
 
-/* ── 正文：左栏节标题（序号 / 标题 / 外文小注），右侧内容栏，中间一条竖细线 ── */
+/* ── Body: Left Bar Title (Number of / Title / Little note in a foreign note), Right Content Bar, A thin line in the middle ── */
 .cv {
   position: relative;
   display: flex;
@@ -201,7 +201,7 @@ dd {
   min-width: 0;
 }
 
-/* ── 条目：标题 + 右对齐的等宽年份，下面是说明行或要点 ────────────────── */
+/* ── Entry: Title + Equal Wide Year for Right Alignment, Here are the lines or points ────────────────── */
 .entry {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--date-w);
@@ -244,7 +244,7 @@ dd {
   margin-top: 1px;
 }
 
-/* 条目里的衬线小标题（博士论文题目） */
+/* Lined subheadings in entry (Title of the doctoral thesis) */
 .entry-line .ttl {
   font-family: var(--font-serif);
   font-size: var(--text-title);
@@ -279,7 +279,7 @@ dd {
   font-weight: 600;
 }
 
-/* ── 论文：编号 | 作者 + 衬线论文题目 | 代表作标识；第二行出处 ───────────── */
+/* ── Papers: ID | Author + Title of liner thesis | Representative identification; Second excursion ───────────── */
 .papers {
   list-style: none;
 }
@@ -350,7 +350,7 @@ dd {
   white-space: nowrap;
 }
 
-/* 英文论文题目更长（加 tail）：题目行通栏，代表作标识挪到第二行末尾 */
+/* Longer title of the paper in English (Add tail): Title Bar, Delegates will be marked at the end of line 2 */
 .paper.tail .paper-cite {
   grid-column: 2 / -1;
 }
@@ -365,7 +365,7 @@ dd {
   padding-right: var(--space-4);
 }
 
-/* ── 清单：左侧等宽小标签 + 右侧文字（技术栈、荣誉）───────────────────── */
+/* ── List: Left Equivalent Tab + Right Text (Technical Lodge, Honours)───────────────────── */
 .rows {
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr);
@@ -401,7 +401,7 @@ dd {
   text-wrap: pretty;
 }
 
-/* ── 求职信：左栏写收件人 / 日期 / 主题，右侧是信的正文；竖细线和简历页对齐 ── */
+/* ── Letter of Job: Left column for recipients / Date / Theme, On the right is the text of the letter; Lines and resume pages aligned ── */
 .doc {
   position: relative;
   padding-top: var(--gap-sec);
@@ -521,7 +521,7 @@ dd {
   color: var(--color-muted);
 }
 
-/* ── 英文页：拉丁字母不用字距，英文比中文占地方，节间距收 4px；节标题用全称，可在栏内折成两行 ── */
+/* ── English Page: Latin letters without word length, English over Chinese, Spacing 4px; Section Title Full Name, Can be folded into two rows in the column ── */
 html[lang="en"] {
   --gap-sec: 22px;
 }

@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dsh-design" content="slides">
-<title>块级稀疏与混合精度 · 隼翼分布式推理引擎架构路演</title>
+<title>Sparse KV &amp; mixed precision · Kestrel Inference Engine Deck</title>
 <link rel="stylesheet" href="deck.css">
 </head>
 <body><div class="frame">
 <main class="s4">
-<img class="macro" src="assets/z2.webp" alt="放大的羽枝与羽小枝">
-<h1>一百根羽枝，<br>一百块缓存。</h1>
-<div class="sparse"><h2>按访问热度分配位宽</h2><p>从 128K 的 512 个 KV 块里抽 100 块，由热到冷排开。</p>
-<svg viewBox="0 0 1290 260" fill="none" stroke="currentColor" role="img" aria-label="12 根粗线、36 根中线、32 根细线，末尾只留 20 个空位标记">
+<img class="macro" src="assets/z2.webp" alt="Growing wings and small wings">
+<h1>Hundred wings, <br>100 cache. </h1>
+<div class="sparse"><h2>Distribution of heat by access</h2><p>From 128K of 512 pcs KV Smoking in the block 100 Blocks, From hot to cold. </p>
+<svg viewBox="0 0 1290 260" fill="none" stroke="currentColor" role="img" aria-label="12 Bold Line, 36 Center Line, 32 Thread, Only at the end 20 Vacant mark">
 <path d="M8 248l85 -218" stroke-width="8"/>
 <path d="M20 248l85 -218" stroke-width="8"/>
 <path d="M32 248l85 -218" stroke-width="8"/>
@@ -114,12 +114,12 @@
 <path d="M1184 248v-12" stroke="#83796e" stroke-width="2"/>
 <path d="M1196 248v-12" stroke="#83796e" stroke-width="2"/>
 </svg>
-<div class="key"><b>12 根<br>FP16</b><b>36 根　INT8</b><b>32 根　INT4</b><b>淘汰 20 块</b></div>
+<div class="key"><b>12 Root<br>FP16</b><b>36 Root INT8</b><b>32 Root INT4</b><b>Phase-out 20 Blocks</b></div>
 <p class="calc">12 × 16 + 36 × 8 + 32 × 4 = 608</p>
 <strong>608 ÷ 1,600 = <i>38%</i></strong>
-<p>全部块按这个比例推算，单卡 KV 从 54.4 GB 减到约 20.7 GB。</p></div>
-<footer><span>隼翼　块级稀疏与混合精度　　每块 256 词元。100 块全用 16 位是 1,600，不含索引和量化参数。</span>
-<nav aria-label="翻页"><a href="03-architecture.html" aria-label="上一页">←</a><b>4 / 8</b><a href="05-benchmark.html" aria-label="下一页">→</a></nav>
+<p>All blocks are calculated in this proportion, Single card KV From 54.4 GB Less to date 20.7 GB. </p></div>
+<footer><span>Kestrel Fragmentation and Mixed Precision  Each piece 256 Words of. 100 All of them 16 Yes, sir 1,600, No index and quantitative parameters. </span>
+<nav aria-label="Turn page"><a href="03-architecture.html" aria-label="Previous">←</a><b>4 / 8</b><a href="05-benchmark.html" aria-label="Next">→</a></nav>
 </footer>
 </main>
 </div></body>

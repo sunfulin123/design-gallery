@@ -1,29 +1,29 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dsh-design" content="slides">
-<title>基准吞吐与延迟压测 · 隼翼分布式推理引擎架构路演</title>
+<title>Throughput &amp; latency · Kestrel Inference Engine Deck</title>
 <link rel="stylesheet" href="deck.css">
 </head>
 <body><div class="frame">
 <main class="s5">
-<h1>长上下文压测</h1>
-<div class="switch" role="radiogroup" aria-label="选择压测指标"><label><input type="radio" name="mode" id="v0" checked>看吞吐</label><label><input type="radio" name="mode" id="v1" >看延迟</label></div>
-<section class="state v0"><div class="lead"><strong>2.6×</strong><p>128K 下的解码吞吐<br>从每秒 1,900 提到 4,940 词元。</p></div>
-<div class="plot"><div class="legend">解码吞吐（词元 / 秒）<span>传统引擎</span><span>隼翼</span></div><div class="pair"><h3>32K</h3><div><div class="measure"><span style="width:71.666667%"></span><b>4,300</b></div><div class="measure"><span style="width:93.166667%"></span><b>5,590</b></div></div></div>
+<h1>Long context pressure</h1>
+<div class="switch" role="radiogroup" aria-label="Select the pressure indicator"><label><input type="radio" name="mode" id="v0" checked>See the transplant</label><label><input type="radio" name="mode" id="v1" >See the delay</label></div>
+<section class="state v0"><div class="lead"><strong>2.6×</strong><p>128K Decoding and vomiting<br>From Every Second 1,900 Mention 4,940 Words of. </p></div>
+<div class="plot"><div class="legend">Decoding and vomiting (Words of / sec)<span>Traditional engines</span><span>Kestrel</span></div><div class="pair"><h3>32K</h3><div><div class="measure"><span style="width:71.666667%"></span><b>4,300</b></div><div class="measure"><span style="width:93.166667%"></span><b>5,590</b></div></div></div>
 <div class="pair"><h3>64K</h3><div><div class="measure"><span style="width:41.666667%"></span><b>2,500</b></div><div class="measure"><span style="width:83.333333%"></span><b>5,000</b></div></div></div>
 <div class="pair"><h3>128K</h3><div><div class="measure"><span style="width:31.666667%"></span><b>1,900</b></div><div class="measure"><span style="width:82.333333%"></span><b>4,940</b></div></div></div>
 </div></section>
-<section class="state v1"><div class="lead"><strong>−75%</strong><p>128K 下各自满载时，首字延迟<br>P99 从 1,840 降到 460 毫秒。</p></div>
-<div class="plot"><div class="legend">首字延迟 P99（毫秒）<span>传统引擎</span><span>隼翼</span></div><div class="pair"><h3>4 路</h3><div><div class="measure"><span style="width:30.500000%"></span><b>610</b></div><div class="measure"><span style="width:13.400000%"></span><b>268</b></div></div></div>
-<div class="pair"><h3>12 路</h3><div><div class="measure"><span style="width:73.500000%"></span><b>1,470</b></div><div class="measure"><span style="width:15.450000%"></span><b>309</b></div></div></div>
-<div class="pair"><h3>满载<br>14 / 36 路</h3><div><div class="measure"><span style="width:92.000000%"></span><b>1,840</b></div><div class="measure"><span style="width:23.000000%"></span><b>460</b></div></div></div>
+<section class="state v1"><div class="lead"><strong>−75%</strong><p>128K When each is full, First word delay<br>P99 From 1,840 Down 460 ms. </p></div>
+<div class="plot"><div class="legend">First word delay P99 (ms)<span>Traditional engines</span><span>Kestrel</span></div><div class="pair"><h3>4 Lou</h3><div><div class="measure"><span style="width:30.500000%"></span><b>610</b></div><div class="measure"><span style="width:13.400000%"></span><b>268</b></div></div></div>
+<div class="pair"><h3>12 Lou</h3><div><div class="measure"><span style="width:73.500000%"></span><b>1,470</b></div><div class="measure"><span style="width:15.450000%"></span><b>309</b></div></div></div>
+<div class="pair"><h3>Full<br>14 / 36 Lou</h3><div><div class="measure"><span style="width:92.000000%"></span><b>1,840</b></div><div class="measure"><span style="width:23.000000%"></span><b>460</b></div></div></div>
 </div></section>
 <img class="strip" src="assets/z1.webp" alt="">
-<footer><span>隼翼　模拟压测　　单机 8 卡，每卡 80 GB，700 亿参数，FP16 权重，每路输出 512 词元。</span>
-<nav aria-label="翻页"><a href="04-sparse-kv.html" aria-label="上一页">←</a><b>5 / 8</b><a href="06-rollout.html" aria-label="下一页">→</a></nav>
+<footer><span>Kestrel Simulate pressure  Single 8 Cut, Every Card 80 GB, 700 Billion parameters, FP16 Weight, Every way out 512 Words of. </span>
+<nav aria-label="Turn page"><a href="04-sparse-kv.html" aria-label="Previous">←</a><b>5 / 8</b><a href="06-rollout.html" aria-label="Next">→</a></nav>
 </footer>
 </main>
 </div></body>

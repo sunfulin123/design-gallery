@@ -1,12 +1,12 @@
-/* 墨巷书屋：书脊宽度就是页数。宽 = 两块书壳 16px + 每页 0.1px，颜色都从布面里取。 */
+/* Moxiang Reader: The ridge width is the number of pages. Width = Two bookshells 16px + Each page 0.1px, All colors are taken from the fabric.  */
 :root {
-  --wall: #c98a84;       /* 刷成旧玫瑰色的书柜，取自藕荷飘带花绸 */
+  --wall: #c98a84;       /* It’s painted in an old rose closet, It’s taken from a swab of silk */
   --lit: #dba19a;
-  --edge: #e3b2aa;       /* 层板受光的前沿 */
-  --deep: #451522;       /* 底栏、主按钮 */
+  --edge: #e3b2aa;       /* The front line of the layer of light */
+  --deep: #451522;       /* Underbar, Main Button */
   --ink: #2a0d16;
   --sub: #58232f;
-  --silk: #1f8791;       /* 书签带 */
+  --silk: #1f8791;       /* Bookmarks */
   --song: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
   --kai: "Kaiti SC", "STKaiti", "KaiTi", "Noto Serif CJK SC", serif;
   --out: cubic-bezier(.22, .8, .24, 1);
@@ -48,7 +48,7 @@ h1, h2 { font-family: var(--song); font-weight: 700; }
 .acts { display: flex; align-items: center; gap: 20px; }
 a:focus-visible, .btn:has(:focus-visible), .set:has(:focus-visible), .turn label:has(:focus-visible), .when label:has(:focus-visible), .sheet label:has(:focus-visible), textarea:focus-visible, .scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
-/* 书架 */
+/* Shelf */
 .p-shelf { --H: max(592px, calc(100dvh - 220px)); }
 .when { position: relative; height: 48px; padding: 0 12px 0 8px; display: flex; justify-content: space-between; align-items: center; }
 .when label { height: 44px; padding: 0 8px; display: flex; align-items: center; gap: 7px; font-size: 15px; color: #411320; }
@@ -63,7 +63,7 @@ a:focus-visible, .btn:has(:focus-visible), .set:has(:focus-visible), .turn label
 .bay .vh { left: 50%; top: 40%; }
 .b0 { --gx: calc((100vw - 366px) / 2); }
 .b1 { --gx: calc(26px + (100vw - 366px) / 2); }
-/* 一层：里面的背板、从左上来的光、层板前沿、板底的影子 */
+/* Layer: Backboard inside, Light from the left, Layer Front, Shadow of the bottom of the plate */
 .row { display: block; height: 50%; background:
   linear-gradient(to top, transparent 25px, rgb(69 18 30 / .55) 26px, transparent 46px),
   linear-gradient(to top, #b87a74 0, var(--edge) 3px, #edc4bd 24px, #f6d8d2 25px, transparent 26px),
@@ -87,7 +87,7 @@ a:focus-visible, .btn:has(:focus-visible), .set:has(:focus-visible), .turn label
 .nt { position: absolute; z-index: 2; left: calc(var(--gx) + var(--x) * 1px - 20px); width: calc(var(--w) * 1px + 40px); bottom: calc(var(--bot) + 3px); font-size: 12px; line-height: 20px; text-align: center; white-space: nowrap; color: var(--ink); transition: opacity .3s; }
 .nt.side { text-align: left; }
 .cat { position: absolute; left: calc(var(--gx) + 62px); bottom: calc(var(--b) - 5px); width: 124px; height: auto; filter: drop-shadow(3px 4px 3px rgb(40 8 18 / .5)); transition: filter .35s; }
-/* 按晚数挑：读不完的退到暗处，读得完的往外抽一点 */
+/* Pick by the late count: I can’t read enough. Back to the dark, Smoking out a little when you can read it */
 .p-shelf:has(#f-1:checked) .bay, .p-shelf:has(#f-7:checked) .bay { --lit: #a8605c; --in: #7d3d40; }
 .p-shelf:has(#f-1:checked) .slot:not(.n1) .s, .p-shelf:has(#f-7:checked) .slot:not(.n7) .s { filter: brightness(.34) saturate(.6); }
 .p-shelf:has(#f-1:checked) .slot:not(.n1) .rb, .p-shelf:has(#f-7:checked) .slot:not(.n7) .rb { filter: brightness(.4); }
@@ -95,7 +95,7 @@ a:focus-visible, .btn:has(:focus-visible), .set:has(:focus-visible), .turn label
 .p-shelf:has(#f-1:checked) .cat { filter: brightness(.4); }
 .p-shelf:has(#f-1:checked) .n1 .s, .p-shelf:has(#f-7:checked) .n7 .s { filter: drop-shadow(5px 2px 8px rgb(30 4 14 / .8)) brightness(1.08); }
 .p-shelf:has(#f-1:checked) .n1 .nt, .p-shelf:has(#f-7:checked) .n7 .nt { font-weight: 700; }
-/* 抽出来 */
+/* Pull it out */
 .scrim { position: fixed; inset: 0; z-index: 10; background: rgb(50 13 25 / .93); opacity: 0; pointer-events: none; transition: opacity .4s; cursor: default; }
 .p-shelf:not(:has(#b-none:checked)) .scrim { opacity: 1; pointer-events: auto; }
 input:checked + .book { z-index: 20; translate: var(--dx) var(--dy); scale: var(--k); transform: perspective(1200px) rotateY(64deg); transition-delay: 0s, 0s, .1s, 0s; }
@@ -111,13 +111,13 @@ input:checked ~ .panel { opacity: 1; visibility: visible; translate: 0; transiti
 .panel .say { margin-top: 2px; color: #eebfb7; }
 .panel .acts { margin-top: 12px; }
 .panel .btn { background: #f3d3cc; color: var(--deep); }
-/* 书口切片：一格一晚，最厚那本占满 */
+/* Book slices: One night, The thickest one */
 .cut { --u: calc((100vw - 40px) / 1980); position: relative; display: block; height: 20px; margin: 10px 0 12px; width: calc(var(--p) * var(--u)); background: url(assets/edge.webp) 0 0/90px 100%; }
 .cut b { position: absolute; inset: 0 0 0 calc(var(--r) * var(--u)); background: repeating-linear-gradient(90deg, transparent 0 calc(70 * var(--u) - 1.5px), #3a0f1e 0 calc(70 * var(--u))); }
 .cut:not([style*="--r:0"])::after { content: ""; position: absolute; top: -5px; bottom: -5px; left: calc(var(--r) * var(--u) - 2px); width: 4px; background: #45b3bd; }
 .cut::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--r) * var(--u)); background: rgb(48 12 24 / .6); }
 
-/* 一本书 */
+/* Book */
 .p-book { background: #a3121c; }
 .bk { display: none; position: relative; min-height: 100dvh; padding: 88px 0 116px; background: var(--c); color: var(--fg); scroll-margin-top: 100vh; overflow-x: clip; }
 .bk:target, .p-book:not(:has(.bk:target)) .first { display: block; }
@@ -133,7 +133,7 @@ input:checked ~ .panel { opacity: 1; visibility: visible; translate: 0; transiti
 .rear { inset: 0; background: var(--cloth) 50%/cover; filter: brightness(.7); transform: translateZ(calc(var(--w) / -2)); }
 .spine { top: 0; left: calc((var(--cw) - var(--w)) / 2); width: var(--w); height: 100%; transform: rotateY(90deg) translateZ(calc(var(--cw) / 2)); filter: brightness(.9); }
 .fore { top: 5px; bottom: 5px; left: calc((var(--cw) - var(--w)) / 2 + 3px); width: calc(var(--w) - 6px); transform: rotateY(-90deg) translateZ(calc(var(--cw) / 2 - 5px)); background: linear-gradient(90deg, rgb(40 15 20 / .5), transparent 5px calc(100% - 5px), rgb(40 15 20 / .5)), url(assets/edge.webp) 0 0/150px 100%; }
-/* 书口朝外时，左边是后面的页，右边是前面的页 */
+/* ♪ When the book is out ♪, On the left is the back page, On the right is the front page */
 .fore b { position: absolute; inset: 0 calc(var(--r) / var(--p) * 100%) 0 0; background: repeating-linear-gradient(270deg, transparent 0 calc(70 / var(--p) * var(--w) - 1.5px), #5a1424 0 calc(70 / var(--p) * var(--w))); }
 .fore .rb { position: absolute; top: 0; bottom: -13px; right: calc(var(--r) / var(--p) * 100% - 7px); width: 9px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 97%, 0 100%); background: url(assets/ribbon.webp) 50% 0/100% auto; }
 .top3 { left: 5px; right: 0; top: calc((var(--h) - var(--w)) / 2 + 3px); height: calc(var(--w) - 6px); transform: rotateX(90deg) translateZ(calc(var(--h) / 2 - 5px)); overflow: hidden; background: #d5ccc2; }
@@ -156,7 +156,7 @@ input:checked ~ .panel { opacity: 1; visibility: visible; translate: 0; transiti
 .talk h1 { display: inline; font-size: 30px; }
 .talk span { margin-left: 12px; color: var(--sub); }
 .talk p { margin-top: 10px; font: 400 18px/1.85 var(--song); }
-/* 目录：一章多厚就占多高 */
+/* Contents: It’s a thick chapter and it’s high */
 .toc { position: relative; display: grid; grid-template-columns: 84px 1fr; height: 372px; margin: 28px 20px 0 0; }
 .blk { position: relative; border: solid transparent; border-width: 7px 0; background: var(--cloth) -400px -20px/520px auto border-box; box-shadow: 0 10px 18px rgb(0 0 0 / .3); }
 .blk i:first-child { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(40 15 20 / .26), transparent 40%), url(assets/edge-h.webp) 0 0/320px 130px; }
@@ -170,7 +170,7 @@ input:checked ~ .panel { opacity: 1; visibility: visible; translate: 0; transiti
 .bar { position: fixed; z-index: 6; inset: auto 0 0; padding: 12px 20px 36px; background: linear-gradient(transparent, var(--c) 12px); }
 .bar .btn { width: 100%; min-height: 48px; background: var(--fg); color: var(--c); }
 
-/* 在读 */
+/* Reader */
 .p-read { --pp: #f3f3f1; --ink: #231619; --sub: #6a5257; --tone: transparent; --fs: 18px; background: var(--pp); color: var(--ink); height: 100dvh; overflow: hidden; timeline-scope: --r; transition: background-color .3s, color .3s; }
 .p-read:has(#c-p:checked) { --pp: #f0cfca; --ink: #331019; --sub: #6e3640; --tone: rgb(214 130 126 / .35); }
 .p-read:has(#c-n:checked) { --pp: #241620; --ink: #dcc6c6; --sub: #ab8d92; --tone: rgb(24 10 20 / .78); }
@@ -193,7 +193,7 @@ mark { background: none; color: inherit; text-decoration: underline 2px var(--si
 .p-read:has(#d-h:checked) mark { text-underline-position: under; }
 .p-read:has(#d-h:checked) .fin { padding: 0; margin-top: 34px; }
 .p-read:has(#d-h:checked) .fin img { width: 128px; margin-bottom: 18px; }
-/* 两边是真的书口：竖排右开，读过的在右，剩下的在左；横排反过来 */
+/* They’re real bookstores: Line right, Read it on the right, Rest is left; Other way around */
 .pile { position: fixed; z-index: 2; top: 88px; bottom: 84px; background: linear-gradient(var(--tone), var(--tone)), url(assets/edge.webp) 0 0/90px 100%; }
 .done { right: 0; width: 22px; box-shadow: -8px 0 16px -6px rgb(40 12 22 / .42); }
 .left { left: 0; width: 4px; box-shadow: 4px 0 8px -3px rgb(40 12 22 / .35); }
@@ -220,7 +220,7 @@ mark { background: none; color: inherit; text-decoration: underline 2px var(--si
   @keyframes thin { to { width: 0; } }
 }
 
-/* 纸条 */
+/* Slips */
 .p-slips { --wall: #d29a35; --deep: #4a2410; --ink: #2a1408; background: radial-gradient(120% 60% at 20% 10%, #e3b04c, transparent), var(--wall); min-height: max(100dvh, 812px); }
 .p-slips .tabs { color: #f0d3a2; }
 .p-slips .tabs .on { color: #fff; }
@@ -243,7 +243,7 @@ mark { background: none; color: inherit; text-decoration: underline 2px var(--si
 .lay:has(> :focus-visible) .edge, .sl:has(:focus-visible) .card { outline: 2px solid var(--ink); outline-offset: 2px; }
 .tip { padding: 8px 20px 94px; font-size: 14px; color: #40230c; }
 
-/* 还书 */
+/* Return */
 .p-ret { min-height: max(100dvh, 812px); }
 .p-ret { --wall: #c98a84; overflow-x: hidden; }
 .scene { --g: 74%; position: relative; height: 418px; overflow: hidden; background: linear-gradient(rgb(69 18 30 / .4), transparent 60px), radial-gradient(110% 80% at 20% 30%, var(--lit), transparent 70%), #b9766f; }

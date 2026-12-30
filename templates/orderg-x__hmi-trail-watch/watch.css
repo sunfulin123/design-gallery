@@ -23,7 +23,7 @@ b { font-weight: 700; font-variant-numeric: tabular-nums; }
 .big { display: block; }
 .glass p, .glass .hero { position: absolute; left: 0; width: 454px; text-align: center; white-space: nowrap; }
 
-/* 换屏：左边圆边上一条细弧，四个点 */
+/* Change screen: A small arc on the left circle, Four points */
 .pages svg { position: absolute; inset: 0; pointer-events: none; }
 .pages path { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .45; }
 .pages a { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; color: inherit; outline: 0; }
@@ -31,7 +31,7 @@ b { font-weight: 700; font-variant-numeric: tabular-nums; }
 .pages a[aria-current]::before { width: 9px; height: 24px; margin: -12px -4.5px; border-radius: 5px; transform: rotate(calc(var(--a) + 90deg)); }
 .pages a:focus-visible::after { content: ""; position: absolute; inset: 7px; border: 3px solid currentColor; border-radius: 50%; }
 
-/* ---------- 01 越野主表盘 ---------- */
+/* ---------- 01 Trail watchface ---------- */
 .face { --az: 131.8; --km: 14.4; }
 .face:has(#dawn:checked) { --az: 116.5; --km: 0; }
 .face:has(#noon:checked) { --az: 178.6; --km: 21.6; }
@@ -84,7 +84,7 @@ b { font-weight: 700; font-variant-numeric: tabular-nums; }
 .face .l1 span { margin-left: 14px; }
 .face .l2 { top: 390px; font-size: 17px; }
 
-/* ---------- 02 心率区间 ---------- */
+/* ---------- 02 Heart rate range ---------- */
 .pulse .hero { display: block; top: 44px; height: 86px; cursor: pointer; }
 .pulse .hero > span { display: none; justify-content: center; align-items: flex-end; gap: 8px; }
 .pulse em { font-size: 18px; padding-bottom: 10px; }
@@ -124,7 +124,7 @@ b { font-weight: 700; font-variant-numeric: tabular-nums; }
 .pulse:has(#z4:checked) .k4 .off, .pulse:has(#z5:checked) .k5 .off { display: block; }
 .pulse:has(input:focus-visible) .hero { outline: 3px solid var(--ink); outline-offset: -2px; border-radius: 20px; left: 117px; width: 220px; }
 
-/* ---------- 03 海拔剖面 ---------- */
+/* ---------- 03 Elevation profile ---------- */
 .climb { color: var(--sky-ink); }
 .climb .shot { position: absolute; inset: 0; }
 .climb .one { visibility: hidden; opacity: 0; }
@@ -149,7 +149,7 @@ b { font-weight: 700; font-variant-numeric: tabular-nums; }
 .zoom span { position: absolute; left: 0; right: 0; bottom: 7px; text-align: center; text-decoration: underline; text-underline-offset: 4px; }
 .climb:has(#near:focus-visible) .zoom span { outline: 2px solid var(--ink); left: 134px; right: 134px; text-decoration: none; }
 
-/* ---------- 04 夜视红模式 ---------- */
+/* ---------- 04 Night-vision red ---------- */
 .night { color: var(--red); --turn: -48deg; }
 .night:has(#f88:checked) { --turn: -88deg; }
 .night .turn { transform: rotate(var(--turn)); transform-origin: 227px 227px; transition: transform .8s cubic-bezier(.3, .7, .2, 1); }

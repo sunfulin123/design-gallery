@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "墨格视觉事务所单据套件",
     "en": "Moge Design Studio Document Suite"
   },
   "description": {
-    "zh": "把松果包装图分成青、品红、黄、黑四张网点版。报价列出每版的交付和款项，合同展示四色套印，收据每到账一期多印一色，可单独打印。",
     "en": "A pine cone in four halftone plates. The quote pairs each ink with a payment, the contract overprints all four, and each printable receipt adds the ink paid for."
   },
   "kind": "document",
@@ -14,21 +12,18 @@
     {
       "file": "quote.html",
       "title": {
-        "zh": "项目报价单",
         "en": "Project Quotation"
       }
     },
     {
       "file": "contract.html",
       "title": {
-        "zh": "服务合同首页",
         "en": "Service Contract"
       }
     },
     {
       "file": "receipt.html",
       "title": {
-        "zh": "付款收据",
         "en": "Payment Receipt"
       }
     }
@@ -43,7 +38,7 @@
     "detail",
     "report"
   ],
-  "lang": "zh",
+  "lang": "en",
   "dark": false,
   "license": "CC0-1.0",
   "author": {

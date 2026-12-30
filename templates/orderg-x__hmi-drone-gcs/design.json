@@ -2,38 +2,95 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "巡穹 GCS-7 无人机地面站",
     "en": "SkyLink GCS-7 UAV Controller HMI"
   },
   "description": {
-    "zh": "巡线无人机的手持小屏：整块屏就是飞机正看着的铁塔，切到热像，发热的线夹亮起来。飞行屏看高度、姿态和风，云台三档；航线屏在真航拍上点塔，看几点到、停多久、拍什么；载荷屏比三相温度、存缺陷单、逐个看六个电机。悬停和返航三屏同位，返航先问再飞",
     "en": "Handheld screen for a line-inspection drone. The view is the tower itself; switch to thermal and the hot clamp glows. Plan on a real aerial, log defects, check six motors. Hold and Return stay put."
   },
   "kind": "embedded",
   "size": "800x480",
   "screens": [
-    { "file": "01-flight.html", "title": { "zh": "飞行姿态", "en": "Flight HUD" } },
-    { "file": "02-mission.html", "title": { "zh": "航线规划", "en": "Waypoint mission" } },
-    { "file": "03-payload.html", "title": { "zh": "载荷自检", "en": "Payload & health" } }
+    {
+      "file": "01-flight.html",
+      "title": {
+        "en": "Flight HUD"
+      }
+    },
+    {
+      "file": "02-mission.html",
+      "title": {
+        "en": "Waypoint mission"
+      }
+    },
+    {
+      "file": "03-payload.html",
+      "title": {
+        "en": "Payload & health"
+      }
+    }
   ],
   "style": "tech",
-  "categories": ["travel", "saas"],
-  "tags": ["dashboard", "map", "detail", "data-dense"],
-  "lang": "zh",
+  "categories": [
+    "travel",
+    "saas"
+  ],
+  "tags": [
+    "dashboard",
+    "map",
+    "detail",
+    "data-dense"
+  ],
+  "lang": "en",
   "dark": false,
   "license": "CC0-1.0",
-  "author": { "login": "orderg-x", "id": 271418316 },
-  "ai": { "generated": true, "tool": "claude-opus-5-6" },
+  "author": {
+    "login": "orderg-x",
+    "id": 271418316
+  },
+  "ai": {
+    "generated": true,
+    "tool": "claude-opus-5-6"
+  },
   "assets": [
-    { "path": "assets/tower.webp", "source": "self" },
-    { "path": "assets/tower-ir.webp", "source": "self" },
-    { "path": "assets/clamp.webp", "source": "self" },
-    { "path": "assets/clamp-ir.webp", "source": "self" },
-    { "path": "assets/map.webp", "source": "self" },
-    { "path": "assets/drone.webp", "source": "self" },
-    { "path": "assets/plane.webp", "source": "self" },
-    { "path": "assets/pip-tower.webp", "source": "self" },
-    { "path": "assets/pip-map.webp", "source": "self" },
-    { "path": "assets/pip-clamp.webp", "source": "self" }
+    {
+      "path": "assets/tower.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/tower-ir.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/clamp.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/clamp-ir.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/map.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/drone.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/plane.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/pip-tower.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/pip-map.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/pip-clamp.webp",
+      "source": "self"
+    }
   ]
 }

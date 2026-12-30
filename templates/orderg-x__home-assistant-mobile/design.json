@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "Home Assistant 手机随身控",
     "en": "Home Assistant mobile companion"
   },
   "description": {
-    "zh": "仿 Home Assistant Mushroom / Tile 卡片风格的 390×844 手机随身中控（非官方）：全屋快捷（天气、芯片、场景、调光与开关）、温控与空气（圆弧温控、新风地暖除湿、PM2.5 折线）、影音与自动化；深浅色",
     "en": "Unofficial Home Assistant style 390x844 phone companion, Mushroom / Tile cards: home shortcuts, chips, scenes, dimmers; climate dial, fresh air, PM2.5 sparklines; media, automations. Light and dark"
   },
   "kind": "app",
@@ -15,21 +13,18 @@
     {
       "file": "home.html",
       "title": {
-        "zh": "全屋快捷",
         "en": "Home"
       }
     },
     {
       "file": "climate.html",
       "title": {
-        "zh": "温控与空气",
         "en": "Climate and air"
       }
     },
     {
       "file": "media.html",
       "title": {
-        "zh": "影音与自动化",
         "en": "Media and automations"
       }
     }
@@ -45,7 +40,7 @@
     "settings",
     "minimal"
   ],
-  "lang": "zh",
+  "lang": "en",
   "dark": false,
   "license": "CC0-1.0",
   "author": {

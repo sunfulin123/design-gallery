@@ -1,14 +1,14 @@
-/* 青岚小筑 · 86 盒方屏中控（Home Assistant 壁挂面板风格）设计变量
-   480×480 触控方屏，照 LVGL 画得出来的写法：纯色分层（底 → 表面 → 抬起）、1px 描边、圆弧控件、
-   左右两色的色温条；不用毛玻璃、文字阴影、径向或斜向渐变。
-   状态色沿用 Home Assistant 的实体状态色（灯琥珀、制冷蓝、制热橙、送风青、门锁绿）。
-   深浅色：<html data-theme="dark"> 改成 light 即可。 */
+/* Home · 86 Box Screen Control (Home Assistant Wallboard Style)Design Variables
+   480×480 Touch the prosecution screen, Shoot LVGL I can paint it: Pure Color Layer (Bottom → Surface → Lift), 1px Side, Circle Arc Control,
+   Two-colored hemorrhoids; No glass, Text Shadows, Radius or Gradient.
+   State Color Follow Home Assistant Entity state color (Amber, Cold blue, Heat Orange, Bring the wind, Door’s locked green).
+   Dark Light: <html lang="en" data-theme="dark"> Changed light All right.  */
 
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  /* 三档表面 + 两档描边 */
+  /* Triple surface + Two sides */
   --bg: #0c0d0f;
   --surface: #17191c;
   --raised: #23262b;
@@ -17,15 +17,15 @@
   --line-2: #3b3f46;
   --track: #2a2d32;
 
-  /* 文字 */
+  /* Text */
   --text: #f2f4f6;
   --muted: #9aa2ac;
 
-  /* 主色（选中、主操作） */
+  /* Main (Selected, Main Operation) */
   --primary: #41b6ec;
   --on-primary: #03202d;
 
-  /* 实体状态色：图标、滑块、开着的瓷砖用；每种配一档同色深底和描边，写字用 *-text 那档（对比度够） */
+  /* Entity state color: Icon, Slider, Open tiles; Each one of these pairs is the bottom of the color and the edge of the picture, Write *-text That one (That’s enough contrast) */
   --light: #ffc233;
   --light-text: #ffc233;
   --light-surface: #2a2211;
@@ -43,13 +43,13 @@
   --warn: #f0b429;
   --off: #6c747e;
 
-  /* 色温条两端（暖 → 冷） */
+  /* Both ends of the temperature bar (Warm → Cold) */
   --ct-warm: #ffae57;
   --ct-cool: #d4e6ff;
   --thumb: #ffffff;
   --thumb-line: #0c0d0f;
 
-  /* 字：一种字体、四档字号、两种字重 */
+  /* chars: Font, Four-file number, Two characters */
   --font: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   --fs-1: 14px;
   --fs-2: 18px;
@@ -58,7 +58,7 @@
   --w-regular: 500;
   --w-bold: 700;
 
-  /* 圆角两档、间距 4 的倍数、触控键至少 48 */
+  /* Two corners, Distance 4 Multiplier, Touch Key at least 48 */
   --r-s: 12px;
   --r-l: 16px;
   --gap: 12px;

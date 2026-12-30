@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=800, height=480, initial-scale=1">
 <meta name="dsh-design" content="embedded 800x480">
-<title>FFT 频谱 · 示波智仪 DSO-420</title>
+<title>FFT spectrum · WaveScope DSO-420 Oscilloscope HMI</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="hmi.css">
 </head>
@@ -21,7 +21,7 @@
       <span class="dot">·</span>
       <span class="num" data-var="fft_mem">64 kpts</span>
       <span class="dot">·</span>
-      <span class="lbl">分辨</span>
+      <span class="lbl">Differentiate</span>
       <span class="num" data-var="fft_rbw">7.63 Hz</span>
     </div>
     <div class="top-r">
@@ -31,12 +31,12 @@
   </header>
   <main class="main">
     <div class="bar" style="grid-template-columns: 190px 190px 1fr 1fr; height: 50px;">
-      <div class="cell cw"><span class="k">光标 A</span><span class="v2 num"><span data-var="cursor_a_freq">1.00 kHz</span><span data-var="cursor_a_amp">+3.4 dBV</span></span></div>
-      <div class="cell c2"><span class="k">光标 B</span><span class="v2 num"><span data-var="cursor_b_freq">3.00 kHz</span><span data-var="cursor_b_amp">-6.1 dBV</span></span></div>
-      <div class="cell cm"><span class="k">Δf（B − A）</span><span class="v num" data-var="delta_f">2.00 kHz</span></div>
-      <div class="cell cm"><span class="k">ΔA（B − A）</span><span class="v num" data-var="delta_a">-9.5 dB</span></div>
+      <div class="cell cw"><span class="k">Cursor A</span><span class="v2 num"><span data-var="cursor_a_freq">1.00 kHz</span><span data-var="cursor_a_amp">+3.4 dBV</span></span></div>
+      <div class="cell c2"><span class="k">Cursor B</span><span class="v2 num"><span data-var="cursor_b_freq">3.00 kHz</span><span data-var="cursor_b_amp">-6.1 dBV</span></span></div>
+      <div class="cell cm"><span class="k">Δf (B − A)</span><span class="v num" data-var="delta_f">2.00 kHz</span></div>
+      <div class="cell cm"><span class="k">ΔA (B − A)</span><span class="v num" data-var="delta_a">-9.5 dB</span></div>
     </div>
-    <svg class="screen-svg" width="652" height="320" viewBox="0 0 652 320" role="img" aria-label="CH1 方波 FFT 对数幅频图，奇次谐波与双光标">
+    <svg class="screen-svg" width="652" height="320" viewBox="0 0 652 320" role="img" aria-label="CH1 Fang Bo FFT Number of frequencies, Strange collage and double cursor">
       <rect x="0.5" y="0.5" width="651" height="319" rx="4" fill="#070A0F" stroke="#2A3546"/>
       <g stroke="#3A475C" stroke-width="1" stroke-dasharray="1 4"><line x1="110" y1="22" x2="110" y2="292"/><line x1="168" y1="22" x2="168" y2="292"/><line x1="226" y1="22" x2="226" y2="292"/><line x1="284" y1="22" x2="284" y2="292"/><line x1="342" y1="22" x2="342" y2="292"/><line x1="400" y1="22" x2="400" y2="292"/><line x1="458" y1="22" x2="458" y2="292"/><line x1="516" y1="22" x2="516" y2="292"/><line x1="574" y1="22" x2="574" y2="292"/><line x1="52" y1="76" x2="632" y2="76"/><line x1="52" y1="130" x2="632" y2="130"/><line x1="52" y1="184" x2="632" y2="184"/><line x1="52" y1="238" x2="632" y2="238"/></g>
       <rect x="52" y="22" width="580" height="270" fill="none" stroke="#4A5870"/>
@@ -65,22 +65,22 @@
       <polygon points="280,91.5 277,85.5 283,85.5" fill="#EDF2F7"/>
       <text x="290" y="83.6" class="svg-t" fill="#EDF2F7">ΔA -9.5dB</text>
       <text x="349" y="106.6" class="svg-t" fill="#9AA8BC">f5</text><text x="349" y="120.6" class="svg-t" fill="#F5C542">-10.6</text><text x="465" y="114.5" class="svg-t" fill="#9AA8BC">f7</text><text x="465" y="128.5" class="svg-t" fill="#F5C542">-13.5</text><text x="581" y="120.4" class="svg-t" fill="#9AA8BC">f9</text><text x="581" y="134.4" class="svg-t" fill="#F5C542">-15.7</text>
-      <text x="516" y="256.4" text-anchor="middle" class="svg-s" fill="#9AA8BC">底噪 ≈ -72 dBV</text>
+      <text x="516" y="256.4" text-anchor="middle" class="svg-s" fill="#9AA8BC">Bottom Noise ≈ -72 dBV</text>
     </svg>
     <div class="info">
-      <span class="it"><span class="k">源通道</span><span class="v c1 num" data-var="fft_source">CH1</span></span>
-      <span class="it"><span class="k">窗函数</span><span class="v" data-var="fft_window">汉宁窗</span></span>
-      <span class="it"><span class="k">点数</span><span class="v num" data-var="fft_points">64 kpts</span></span>
-      <span class="it"><span class="k">刻度</span><span class="v num" data-var="fft_scale">20 dBV/div</span></span>
-      <span class="it"><span class="k">跨度</span><span class="v num" data-var="fft_span">0–10 kHz</span></span>
+      <span class="it"><span class="k">Source Channel</span><span class="v c1 num" data-var="fft_source">CH1</span></span>
+      <span class="it"><span class="k">Window function</span><span class="v" data-var="fft_window">Hanning window</span></span>
+      <span class="it"><span class="k">Points</span><span class="v num" data-var="fft_points">64 kpts</span></span>
+      <span class="it"><span class="k">Temperature</span><span class="v num" data-var="fft_scale">20 dBV/div</span></span>
+      <span class="it"><span class="k">Range</span><span class="v num" data-var="fft_span">0–10 kHz</span></span>
     </div>
   </main>
-  <nav class="keys" aria-label="软键菜单">
-    <a class="sk" href="01-scope.html"><span class="t">时域波形</span><span class="s">YT 主视图</span></a>
-    <a class="sk is-on" href="02-fft.html" aria-current="page"><span class="t">FFT 频谱</span><span class="s">数学 · CH1</span></a>
-    <a class="sk" href="03-decode.html"><span class="t">协议解码</span><span class="s">SPI 总线</span></a>
-    <div class="sk static"><span class="t">触发配置</span><span class="s">边沿 · CH1</span></div>
-    <button class="sk" type="button"><span class="t">自动归零</span><span class="s">偏置校准</span></button>
+  <nav class="keys" aria-label="Soft Key Menu">
+    <a class="sk" href="01-scope.html"><span class="t" style="letter-spacing:-0.025em;font-size:15px">Time domain</span><span class="s">YT Main View</span></a>
+    <a class="sk is-on" href="02-fft.html" aria-current="page"><span class="t" style="letter-spacing:-0.025em;font-size:14px">FFT Spectrum</span><span class="s">Math · CH1</span></a>
+    <a class="sk" href="03-decode.html"><span class="t">Bus decode</span><span class="s">SPI Bus</span></a>
+    <div class="sk static"><span class="t">Trigger</span><span class="s">Edge · CH1</span></div>
+    <button class="sk" type="button"><span class="t">Auto zero</span><span class="s" style="letter-spacing:-0.025em;font-size:13px">Proxy Calibration</span></button>
   </nav>
 </div>
 </body>

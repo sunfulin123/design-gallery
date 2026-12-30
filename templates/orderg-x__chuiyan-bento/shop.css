@@ -146,10 +146,10 @@ body:has(.radios input:checked:not([value="0"])) .empty,body:not(:has(.radios in
 @property --food{syntax:"<integer>";inherits:true;initial-value:0}
 .ledger{--help:clamp(0,var(--food),5)}
 @property --help{syntax:"<integer>";inherits:true;initial-value:0}
-.advice:before{content:"三个人，点得挺丰盛。"}
-@container ledger style(--help: 0){.advice:before{content:"还没点菜。"}body:has(.radios:is(.i14,.i15,.i16) input:checked:not([value="0"])) .advice:before{content:"主食有了，再添两道菜。"}}
-@container ledger style(--help: 1) or style(--help: 2){.advice:before{content:"三个人，可以再添一道。"}}
-@container ledger style(--help: 3) or style(--help: 4){.advice:before{content:"三个人，这些差不多了。"}}
+.advice:before{content:"Three, Very rich. "}
+@container ledger style(--help: 0){.advice:before{content:"Not yet cooked. "}body:has(.radios:is(.i14,.i15,.i16) input:checked:not([value="0"])) .advice:before{content:"Main food has, Add two meals. "}}
+@container ledger style(--help: 1) or style(--help: 2){.advice:before{content:"Three, You can add one more. "}}
+@container ledger style(--help: 3) or style(--help: 4){.advice:before{content:"Three, These are almost the same. "}}
 .progress img{width:168px}
 .progress{align-items:flex-end;margin:15px 21px 36px}
 .progress strong{font-size:46px}
@@ -177,5 +177,5 @@ body:has(.radios input:checked:not([value="0"])) .empty,body:not(:has(.radios in
 
 .ticket input:not(:checked)+label .ready,.ticket input:checked+label .cooking{visibility:hidden;transition:visibility 0s .3s}
 
-/* Georgia 的 0 是矮的，单独出现像字母 o，为 0 时换成等高数字 */
+/* Georgia of 0 It’s short, It appears as a letter in isolation o, For 0 Time to high numeral */
 body:not(:has(.radios input:checked:not([value="0"]))) :is(.sum,.count),body:not(:has(.ticket input:checked)) .served{font-family:system-ui,sans-serif;font-style:normal}

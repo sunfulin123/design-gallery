@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "水的旅行",
     "en": "Water's Journey"
   },
   "description": {
-    "zh": "同一只玻璃缸里，水从海面出发，在冰袋下凝成水珠，落回沙坡。先猜水的去向，再拿走冰袋作比较，沿照片走完四步，最后点缸里的位置答题。",
     "en": "A glass tank becomes a miniature water cycle. Predict where the water goes, compare the lid with and without ice, trace four steps and answer three questions on the photograph."
   },
   "kind": "slides",
@@ -14,42 +12,36 @@
     {
       "file": "01-cover.html",
       "title": {
-        "zh": "封面",
         "en": "Cover"
       }
     },
     {
       "file": "02-question.html",
       "title": {
-        "zh": "先想一想",
         "en": "Warm-up question"
       }
     },
     {
       "file": "03-evaporate.html",
       "title": {
-        "zh": "蒸发",
         "en": "Evaporation"
       }
     },
     {
       "file": "04-condense.html",
       "title": {
-        "zh": "凝结成云",
         "en": "Condensation"
       }
     },
     {
       "file": "05-cycle.html",
       "title": {
-        "zh": "水循环",
         "en": "Water cycle"
       }
     },
     {
       "file": "06-quiz.html",
       "title": {
-        "zh": "小测验",
         "en": "Quiz & summary"
       }
     }
@@ -64,7 +56,7 @@
     "dark-mode",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

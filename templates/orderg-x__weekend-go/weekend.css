@@ -1,5 +1,5 @@
-/* 周末去哪：一面贴满活动海报的墙，撕一条就是报名。
-   每张海报的纸色、墨色在 .s-* 里改；墙上的位置和歪多少写在每张海报的 style 里。 */
+/* Weekend Go: A wall full of campaign posters, To tear one is to sign up.
+   Paper colour for each poster, It’s dark .s-* Rect; It’s written on every poster style in.  */
 :root {
   --marker: #d3221a;
   --cn: "PingFang SC", "HarmonyOS Sans SC", "MiSans", system-ui, sans-serif;
@@ -29,7 +29,7 @@ ul, ol { list-style: none; }
 .status i { display: flex; gap: 5px; }
 .status svg { fill: currentColor; }
 
-/* 每张海报的纸、墨、票面底色 */
+/* Paper for each poster, Ink, Background colour */
 .s-chair  { --pc: #fa4f98; --ic: #0a1a5c; --bg: #0a5fb4; --fg: #fff;    --bt: #0a1a5c; --bf: #fff;    --ff: var(--cn); }
 .s-owl    { --pc: #ffd21a; --ic: #17140f; --bg: #17140f; --fg: #ffd21a; --bt: #17140f; --bf: #ffd21a; --ff: var(--song); }
 .s-drum   { --pc: #ea452b; --ic: #120d0b; --bg: #15100e; --fg: #ffe9dc; --bt: #15100e; --bf: #fff;    --ff: var(--kai); }
@@ -38,7 +38,7 @@ ul, ol { list-style: none; }
 .s-cups   { --pc: #d1cec3; --ic: #322f9c; --bg: #3a37a8; --fg: #fff;    --bt: #322f9c; --bf: #fff;    --ff: var(--fang); }
 .s-leaves { --pc: #2832cd; --ic: #fff4e2; --bg: #ffc31f; --fg: #171d7e; --bt: #171d7e; --bf: #ffe9a8; --ff: var(--cn); }
 
-/* 海报：上面是画和字，下面一排剪开的纸条 */
+/* Posts: It’s painted and written, The next row of clipped notes */
 .poster { position: relative; display: block; width: 100%; color: var(--ic); font-family: var(--ff); }
 .body { position: relative; display: block; overflow: hidden; background: var(--pc); }
 .art { position: absolute; inset: 0; background: 0 calc(var(--sy) * var(--k) * -1) / calc(390 * var(--k)) auto no-repeat; }
@@ -70,7 +70,7 @@ ul, ol { list-style: none; }
 .st.taped { transform: perspective(260px) rotateX(calc(var(--lift, 0) * 36deg)) rotate(calc(-3.2deg + var(--lift, 0) * -3deg)) translate(1px, 3px); }
 .st.taped::after { content: ""; position: absolute; left: -16%; right: -20%; top: 3%; height: 25%; background: url(assets/tape1.webp) center / 100% 100%; transform: rotate(4deg); }
 
-/* 墙 */
+/* Wall */
 .p-wall { background: #cfd2cc; }
 .wall { position: relative; height: calc(1900 * var(--u)); background: url(assets/wall.webp) -40px -190px / 760px; counter-reset: hit; overflow: hidden; }
 .brand { position: absolute; left: calc(18 * var(--u)); top: calc(48 * var(--u)); }
@@ -126,7 +126,7 @@ ul, ol { list-style: none; }
 .mst { align-self: flex-start; display: flex; margin-top: -40px; height: 74px; }
 .mst i { width: 26px; background: var(--pc); clip-path: var(--core); transform: rotate(var(--sr)); }
 
-/* 海报近看 */
+/* Poster close by */
 .p-detail { --k: var(--u); --sy: 0; --sh: 108; background: url(assets/wall.webp) 0 -330px / 640px; }
 .top { position: absolute; z-index: 8; left: 0; right: 0; top: 0; height: 88px; pointer-events: none; }
 .back { position: absolute; left: 4px; top: 44px; width: 48px; height: 44px; display: grid; place-items: center; pointer-events: auto; }
@@ -170,7 +170,7 @@ ul, ol { list-style: none; }
 .e-cups .fine { right: auto; width: calc(186 * var(--u)); font-size: 15px; line-height: 1.42; font-weight: 700; }
 .e-leaves .fine { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
-/* 撕下来的条 */
+/* Strip */
 .p-ticket { --k: min(calc(100vw / 390), calc((100svh - 110px) / 734)); --sh: 104; --sy: 0; --m: 2; background: #0a5fb4; }
 .p-ticket .ev { position: relative; background: var(--bg); color: var(--fg); padding-bottom: 34px; flex-direction: column; }
 .p-ticket .e-chair { display: flex; }

@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "星核智算集群监控大屏",
     "en": "Starcore AI Compute NOC"
   },
   "description": {
-    "zh": "一面冰墙，一台机柜一块冰，越热化得越厉害：128 块按回液温度分五档，每块都能点开看负载、任务和处理人，四个区可筛。14 根冰凌垂多长就训到几成，断的那根写明白跑了多久。八根铜管画供回温差，五条告警标成处理好，冰、管子和条数一起变。",
     "en": "An AI data center as a wall of ice: 128 racks melt as coolant heats up, filterable by zone. 14 icicles hang as long as training progress. Eight copper pipes chart coolant rise; 5 alerts to resolve."
   },
   "kind": "bigscreen",
@@ -15,21 +13,18 @@
     {
       "file": "01-cluster.html",
       "title": {
-        "zh": "算力总览",
         "en": "Cluster Overview"
       }
     },
     {
       "file": "02-training.html",
       "title": {
-        "zh": "训练态势",
         "en": "Training Jobs"
       }
     },
     {
       "file": "03-thermal.html",
       "title": {
-        "zh": "液冷与告警",
         "en": "Cooling & Alerts"
       }
     }
@@ -47,7 +42,7 @@
     "dark-mode",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

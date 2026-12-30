@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "声浪电台",
     "en": "Shenglang FM"
   },
   "description": {
-    "zh": "把木版画里的浪剪成播客进度条。说话越响，浪头越高。点一段，红帆就驶到那句话。四档节目各有一片水，没听完的船留在原处。",
     "en": "Woodblock waves rise with each voice. Pick a chapter and a red sail carries you to the matching line. Four shows, four waters, and a fleet of unfinished episodes."
   },
   "kind": "app",
@@ -14,35 +12,30 @@
     {
       "file": "discover.html",
       "title": {
-        "zh": "今天听什么",
         "en": "Today"
       }
     },
     {
       "file": "player.html",
       "title": {
-        "zh": "正在放",
         "en": "Player"
       }
     },
     {
       "file": "transcript.html",
       "title": {
-        "zh": "文字稿",
         "en": "Transcript"
       }
     },
     {
       "file": "podcast.html",
       "title": {
-        "zh": "趁潮出门",
         "en": "Show"
       }
     },
     {
       "file": "library.html",
       "title": {
-        "zh": "接着听",
         "en": "Continue listening"
       }
     }
@@ -59,7 +52,7 @@
     "tactile",
     "eastern"
   ],
-  "lang": "zh",
+  "lang": "en",
   "dark": false,
   "license": "CC0-1.0",
   "assets": [

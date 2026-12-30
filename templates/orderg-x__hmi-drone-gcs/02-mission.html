@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=800, height=480, initial-scale=1">
 <meta name="dsh-design" content="embedded 800x480">
 <meta name="color-scheme" content="light">
-<title>航线规划 · 巡穹 GCS-7</title>
+<title>Waypoint mission · SkyLink GCS-7 UAV Controller HMI</title>
 <link rel="stylesheet" href="gcs.css">
 </head>
 <body class="mission">
-<h1 class="vh">航线规划</h1>
+<h1 class="vh">Waypoint mission</h1>
 <div class="scene"><div class="map"></div></div>
 
 <svg class="route" viewBox="0 0 800 480" aria-hidden="true">
@@ -22,119 +22,119 @@
   <path class="fan" d="M555.0 192.8L544.2 146.0A48 48 0 0 1 585.2 155.5Z"/>
   <circle class="v v1 past" cx="151.1" cy="407.2" r="6"/><circle class="v v2 past" cx="292.7" cy="331.6" r="6"/><circle class="v v3 past" cx="433.6" cy="257.4" r="6"/><circle class="v v4" cx="574.6" cy="182.4" r="6"/><circle class="v v5" cx="716.8" cy="107.5" r="6"/><circle class="v v6" cx="238.1" cy="416.5" r="6"/>
 </svg>
-<p class="tag nf"><b>禁飞区</b></p>
-<p class="tag gapn">离航线最近 323 米</p>
+<p class="tag nf"><b>No-fly zone</b></p>
+<p class="tag gapn">Nearest route 323 m</p>
 <div class="plane" style="left:555.0px;top:192.8px"></div>
 
-<section class="prog" aria-label="飞了多少">
-  <p><b>1,008 米</b>全程 2,400 米，飞了 42%<time>15:12:40</time></p>
-  <div class="bar" role="img" aria-label="进度 42%，竖线是五座塔"><u style="width:42.00%"></u><i style="left:6.75%"></i><i style="left:19.12%"></i><i style="left:31.42%"></i><i style="left:43.71%"></i><i style="left:56.08%"></i></div>
-  <p data-f="fly">还剩 1,392 米，连两次停留和降落要 6&nbsp;分&nbsp;32&nbsp;秒</p>
-  <p data-f="hold">还剩 1,392 米，悬停中，航线先停在这里</p>
-  <p data-f="home" data-w="calm">后面 1,392 米不飞了，1&nbsp;分&nbsp;31&nbsp;秒后落地</p>
-  <p data-f="home" data-w="gust">后面 1,392 米不飞了，1&nbsp;分&nbsp;54&nbsp;秒后落地</p>
-  <p class="warn" data-w="gust" data-f="fly hold">阵风 12 米/秒，横风往导线那边推，建议返航</p>
-  <p class="warn" data-w="gust" data-f="home">阵风 12 米/秒，地速压到 9.0 米/秒</p>
+<section class="prog" aria-label="How much flown">
+  <p><b>1,008 m</b>Whole 2,400 m, Fly 42%<time>15:12:40</time></p>
+  <div class="bar" role="img" aria-label="Progress 42%, The line is five towers"><u style="width:42.00%"></u><i style="left:6.75%"></i><i style="left:19.12%"></i><i style="left:31.42%"></i><i style="left:43.71%"></i><i style="left:56.08%"></i></div>
+  <p data-f="fly" style="letter-spacing:-0.025em;font-size:13px">Left 1,392 m, Two times to stop and land 6&nbsp;min&nbsp;32&nbsp;sec</p>
+  <p data-f="hold">Left 1,392 m, Pauseed, The route stops here</p>
+  <p data-f="home" data-w="calm">Back 1,392 Miley is not flying, 1&nbsp;min&nbsp;31&nbsp;Seconds to land</p>
+  <p data-f="home" data-w="gust">Back 1,392 Miley is not flying, 1&nbsp;min&nbsp;54&nbsp;Seconds to land</p>
+  <p class="warn" data-w="gust" data-f="fly hold">Wind 12 m/sec, The wind pushes to the guide line, Recommended return</p>
+  <p class="warn" data-w="gust" data-f="home">Wind 12 m/sec, Speed of pressure 9.0 m/sec</p>
 </section>
 
-<section class="wps" aria-label="航点">
-  <input type="radio" name="wp" id="w1"><label class="past" for="w1" style="left:180px;top:350px"><b>1 号塔</b><span>15:05</span></label>
-  <input type="radio" name="wp" id="w2"><label class="past" for="w2" style="left:222px;top:296px"><b>2 号塔</b><span>15:07</span></label>
-  <input type="radio" name="wp" id="w3"><label class="past" for="w3" style="left:392px;top:202px"><b>3 号塔</b><span>15:10</span></label>
-  <input type="radio" name="wp" id="w4" checked><label class="next" for="w4" style="left:520px;top:137px"><b>4 号塔</b><span data-f="fly">15:12</span></label>
-  <input type="radio" name="wp" id="w5"><label class="next" for="w5" style="left:744px;top:56px"><b>5 号塔</b><span data-f="fly">15:15</span></label>
-  <input type="radio" name="wp" id="w6"><label class="next" for="w6" style="left:262px;top:446px"><b>起降点</b><span data-f="fly">15:18</span><span data-f="home" data-w="calm">15:14</span><span data-f="home" data-w="gust">15:14</span></label>
+<section class="wps" aria-label="Point of departure">
+  <input type="radio" name="wp" id="w1"><label class="past" for="w1" style="left:180px;top:350px"><b>1 Tower</b><span>15:05</span></label>
+  <input type="radio" name="wp" id="w2"><label class="past" for="w2" style="left:222px;top:296px"><b>2 Tower</b><span>15:07</span></label>
+  <input type="radio" name="wp" id="w3"><label class="past" for="w3" style="left:392px;top:202px"><b>3 Tower</b><span>15:10</span></label>
+  <input type="radio" name="wp" id="w4" checked><label class="next" for="w4" style="left:520px;top:137px"><b>4 Tower</b><span data-f="fly">15:12</span></label>
+  <input type="radio" name="wp" id="w5"><label class="next" for="w5" style="left:744px;top:56px"><b>5 Tower</b><span data-f="fly">15:15</span></label>
+  <input type="radio" name="wp" id="w6"><label class="next" for="w6" style="left:262px;top:446px"><b>Landing point</b><span data-f="fly">15:18</span><span data-f="home" data-w="calm">15:14</span><span data-f="home" data-w="gust">15:14</span></label>
   <div class="card">
   <div class="d d1">
-    <h2>1 号塔<span>拍完了</span></h2>
-    <p>15:05:39 到，停了 1&nbsp;分&nbsp;45&nbsp;秒</p>
-    <p>离地 62 米，离塔 35 米</p>
-    <p>拍了：三相绝缘子和线夹，可见光、热像各一遍</p>
+    <h2>1 Tower<span>Photographed finished</span></h2>
+    <p>15:05:39 to, Paused 1&nbsp;min&nbsp;45&nbsp;sec</p>
+    <p>AGL 62 m, From the tower 35 m</p>
+    <p>Shot: Three insulations and thread clips, Visible, Heat every time</p>
   </div>
   <div class="d d2">
-    <h2>2 号塔<span>拍完了</span></h2>
-    <p>15:07:51 到，停了 1&nbsp;分&nbsp;50&nbsp;秒</p>
-    <p>离地 64 米，离塔 35 米</p>
-    <p>拍了：塔头和两根地线的挂点</p>
+    <h2>2 Tower<span>Photographed finished</span></h2>
+    <p>15:07:51 to, Paused 1&nbsp;min&nbsp;50&nbsp;sec</p>
+    <p>AGL 64 m, From the tower 35 m</p>
+    <p>Shot: The tower and two lines</p>
   </div>
   <div class="d d3">
-    <h2>3 号塔<span>拍完了</span></h2>
-    <p>15:10:07 到，停了 2&nbsp;分&nbsp;10&nbsp;秒</p>
-    <p>离地 71 米，离塔 35 米</p>
-    <p>拍了：三相线夹热像，横担螺栓绕着看了一圈</p>
+    <h2>3 Tower<span>Photographed finished</span></h2>
+    <p>15:10:07 to, Paused 2&nbsp;min&nbsp;10&nbsp;sec</p>
+    <p>AGL 71 m, From the tower 35 m</p>
+    <p>Shot: Three-carted heat images, The spire looks around a round</p>
   </div>
   <div class="d d4">
-    <h2>4 号塔<span data-f="fly">4 秒后到</span><span data-f="hold">悬停中</span><span data-f="home">这趟不去了</span></h2>
-    <p data-f="fly">15:12:44 到，停 2&nbsp;分&nbsp;10&nbsp;秒</p>
-    <p data-f="hold">恢复后 4 秒到</p>
-    <p data-f="hold">停 2&nbsp;分&nbsp;10&nbsp;秒，离地 69 米</p>
-    <p data-f="home">已改成返航，这座塔留到下一趟</p>
-    <p data-f="home">下一趟先补拍中层 B 相线夹</p>
-    <p data-f="fly">离地 69 米，离塔 35 米</p>
-    <p data-f="fly hold">要拍：先拍中层 B 相线夹，热像里已经到 54.2 ℃</p>
+    <h2>4 Tower<span data-f="fly">4 Seconds later</span><span data-f="hold">Pauseed</span><span data-f="home">This trip does not go</span></h2>
+    <p data-f="fly">15:12:44 to, Stop 2&nbsp;min&nbsp;10&nbsp;sec</p>
+    <p data-f="hold">After recovery 4 Seconds</p>
+    <p data-f="hold">Stop 2&nbsp;min&nbsp;10&nbsp;sec, AGL 69 m</p>
+    <p data-f="home">Changed to return, This tower stays for the next trip</p>
+    <p data-f="home">Next to refining the middle B Line</p>
+    <p data-f="fly">AGL 69 m, From the tower 35 m</p>
+    <p data-f="fly hold">To photograph: First to the middle B Line, The heat has arrived 54.2 ℃</p>
   </div>
   <div class="d d5">
-    <h2>5 号塔<span data-f="fly">2&nbsp;分&nbsp;40&nbsp;秒后到</span><span data-f="hold">悬停中</span><span data-f="home">这趟不去了</span></h2>
-    <p data-f="fly">15:15:20 到，停 1&nbsp;分&nbsp;50&nbsp;秒</p>
-    <p data-f="hold">恢复后 2&nbsp;分&nbsp;40&nbsp;秒到</p>
-    <p data-f="hold">停 1&nbsp;分&nbsp;50&nbsp;秒，离地 74 米</p>
-    <p data-f="home">已改成返航，这座塔留到下一趟</p>
-    <p data-f="home">三相绝缘子、线夹和塔基都还没拍</p>
-    <p data-f="fly">离地 74 米，离塔 35 米</p>
-    <p data-f="fly hold">要拍：三相绝缘子、线夹和塔基</p>
+    <h2>5 Tower<span data-f="fly">2&nbsp;min&nbsp;40&nbsp;Seconds later</span><span data-f="hold">Pauseed</span><span data-f="home">This trip does not go</span></h2>
+    <p data-f="fly">15:15:20 to, Stop 1&nbsp;min&nbsp;50&nbsp;sec</p>
+    <p data-f="hold">After recovery 2&nbsp;min&nbsp;40&nbsp;Seconds</p>
+    <p data-f="hold">Stop 1&nbsp;min&nbsp;50&nbsp;sec, AGL 74 m</p>
+    <p data-f="home">Changed to return, This tower stays for the next trip</p>
+    <p data-f="home">Three islands, The box and the tachi have not been shot yet</p>
+    <p data-f="fly">AGL 74 m, From the tower 35 m</p>
+    <p data-f="fly hold">To photograph: Three islands, Wire clips and Tucky</p>
   </div>
   <div class="d d6">
-    <h2>起降点<span data-f="fly">最后一个</span><span data-f="hold">悬停中</span><span data-f="home">正在回来</span></h2>
-    <p data-f="fly">15:18:44 到上空，15:19:12 落地</p>
-    <p data-f="fly">从 5 号塔直飞回来 1,054 米，落地还剩 <span data-w="calm">56%</span><span data-w="gust">46%</span> 电</p>
-    <p data-f="hold">离这里直线 717 米，按“返航”会先告诉你要飞多久</p>
-    <p data-f="home" data-w="calm">15:14:11 落地，还剩 71% 电</p>
-    <p data-f="home" data-w="gust">15:14:34 落地，还剩 67% 电</p>
-    <p data-f="home">直线飞回来 717 米</p>
-    <p>林道边的碎石空地</p>
+    <h2>Landing point<span data-f="fly">Last</span><span data-f="hold">Pauseed</span><span data-f="home">Is coming back</span></h2>
+    <p data-f="fly">15:18:44 To the sky, 15:19:12 Land</p>
+    <p data-f="fly">From 5 The Tower is back 1,054 m, Landing remains <span data-w="calm">56%</span><span data-w="gust">46%</span> Electricity</p>
+    <p data-f="hold">Direct from here 717 m, By“Return”I will tell you how long you will fly</p>
+    <p data-f="home" data-w="calm">15:14:11 Land, Left 71% Electricity</p>
+    <p data-f="home" data-w="gust">15:14:34 Land, Left 67% Electricity</p>
+    <p data-f="home">Come back straight 717 m</p>
+    <p>The rocks on the woods</p>
   </div>
   </div>
 </section>
-<nav class="pips" aria-label="换个画面">
+<nav class="pips" aria-label="Change a picture">
 <div class="pip p-tower">
-  <a data-f="fly" data-w="calm" href="01-flight.html">飞行姿态</a>
-  <a data-f="hold" data-w="calm" href="01-flight.html#hold">飞行姿态</a>
-  <a data-f="home" data-w="calm" href="01-flight.html#home">飞行姿态</a>
-  <a data-f="fly" data-w="gust" href="01-flight.html#gust">飞行姿态</a>
-  <a data-f="hold" data-w="gust" href="01-flight.html#gust-hold">飞行姿态</a>
-  <a data-f="home" data-w="gust" href="01-flight.html#gust-home">飞行姿态</a>
+  <a data-f="fly" data-w="calm" href="01-flight.html">Flight HUD</a>
+  <a data-f="hold" data-w="calm" href="01-flight.html#hold">Flight HUD</a>
+  <a data-f="home" data-w="calm" href="01-flight.html#home">Flight HUD</a>
+  <a data-f="fly" data-w="gust" href="01-flight.html#gust">Flight HUD</a>
+  <a data-f="hold" data-w="gust" href="01-flight.html#gust-hold">Flight HUD</a>
+  <a data-f="home" data-w="gust" href="01-flight.html#gust-home">Flight HUD</a>
 </div>
 <div class="pip p-clamp">
-  <a data-f="fly" data-w="calm" href="03-payload.html">载荷自检</a>
-  <a data-f="hold" data-w="calm" href="03-payload.html#hold">载荷自检</a>
-  <a data-f="home" data-w="calm" href="03-payload.html#home">载荷自检</a>
-  <a data-f="fly" data-w="gust" href="03-payload.html#gust">载荷自检</a>
-  <a data-f="hold" data-w="gust" href="03-payload.html#gust-hold">载荷自检</a>
-  <a data-f="home" data-w="gust" href="03-payload.html#gust-home">载荷自检</a>
+  <a data-f="fly" data-w="calm" href="03-payload.html" style="line-height:1.12;letter-spacing:-0.025em;font-size:12px">Payload check</a>
+  <a data-f="hold" data-w="calm" href="03-payload.html#hold">Payload check</a>
+  <a data-f="home" data-w="calm" href="03-payload.html#home">Payload check</a>
+  <a data-f="fly" data-w="gust" href="03-payload.html#gust">Payload check</a>
+  <a data-f="hold" data-w="gust" href="03-payload.html#gust-hold">Payload check</a>
+  <a data-f="home" data-w="gust" href="03-payload.html#gust-home">Payload check</a>
 </div>
 </nav>
 <i class="st fly" id="fly"></i><i class="st fly ask" id="ask"></i><i class="st hold" id="hold"></i><i class="st hold ask" id="hold-ask"></i><i class="st home" id="home"></i>
 <i class="st gust fly" id="gust"></i><i class="st gust fly ask" id="gust-ask"></i><i class="st gust hold" id="gust-hold"></i><i class="st gust hold ask" id="gust-hold-ask"></i><i class="st gust home" id="gust-home"></i>
-<section class="cmds" aria-label="悬停和返航">
-<div class="sure" data-ask="yes" role="group" aria-label="确认返航">
-  <p data-w="calm">直飞起降点要 <b>1&nbsp;分&nbsp;31&nbsp;秒</b>，<br>落地时还剩 <b>71%</b> 电。</p>
-  <p data-w="gust">横风里回去要 <b>1&nbsp;分&nbsp;54&nbsp;秒</b>，<br>落地时还剩 <b>67%</b> 电。</p>
-  <a data-w="calm" href="#home">确定返航</a>
-  <a data-w="gust" href="#gust-home">确定返航</a>
+<section class="cmds" aria-label="Pause and return">
+<div class="sure" data-ask="yes" role="group" aria-label="Confirm return">
+  <p data-w="calm">Direct flight to land <b>1&nbsp;min&nbsp;31&nbsp;sec</b>, <br>Landing remains <b>71%</b> Electricity. </p>
+  <p data-w="gust">Go back in the wind <b>1&nbsp;min&nbsp;54&nbsp;sec</b>, <br>Landing remains <b>67%</b> Electricity. </p>
+  <a data-w="calm" href="#home">Determined return</a>
+  <a data-w="gust" href="#gust-home">Determined return</a>
 </div>
-<a class="cmd go" data-f="hold" data-w="calm" href="#fly">接着飞</a>
-<a class="cmd stop" data-f="fly home" data-w="calm" href="#hold">悬停</a>
-<a class="cmd stop" data-f="fly home" data-w="gust" href="#gust-hold">悬停</a>
-<p class="cmd is" data-f="hold">已悬停</p>
-<a class="cmd rth" data-f="fly" data-w="calm" data-ask="no" href="#ask">返航</a>
-<a class="cmd rth" data-f="hold" data-w="calm" data-ask="no" href="#hold-ask">返航</a>
-<a class="cmd rth" data-f="fly" data-w="gust" data-ask="no" href="#gust-ask">返航</a>
-<a class="cmd rth" data-f="hold" data-w="gust" data-ask="no" href="#gust-hold-ask">返航</a>
-<a class="cmd no" data-f="fly" data-w="calm" data-ask="yes" href="#fly">先不返航</a>
-<a class="cmd no" data-f="hold" data-w="calm" data-ask="yes" href="#hold">先不返航</a>
-<a class="cmd no" data-f="fly" data-w="gust" data-ask="yes" href="#gust">先不返航</a>
-<a class="cmd no" data-f="hold" data-w="gust" data-ask="yes" href="#gust-hold">先不返航</a>
-<p class="cmd is" data-f="home">正在返航</p>
+<a class="cmd go" data-f="hold" data-w="calm" href="#fly">Keep flying</a>
+<a class="cmd stop" data-f="fly home" data-w="calm" href="#hold">Pause</a>
+<a class="cmd stop" data-f="fly home" data-w="gust" href="#gust-hold">Pause</a>
+<p class="cmd is" data-f="hold">Pauseed</p>
+<a class="cmd rth" data-f="fly" data-w="calm" data-ask="no" href="#ask">Return</a>
+<a class="cmd rth" data-f="hold" data-w="calm" data-ask="no" href="#hold-ask">Return</a>
+<a class="cmd rth" data-f="fly" data-w="gust" data-ask="no" href="#gust-ask">Return</a>
+<a class="cmd rth" data-f="hold" data-w="gust" data-ask="no" href="#gust-hold-ask">Return</a>
+<a class="cmd no" data-f="fly" data-w="calm" data-ask="yes" href="#fly">Stay on course</a>
+<a class="cmd no" data-f="hold" data-w="calm" data-ask="yes" href="#hold">Stay on course</a>
+<a class="cmd no" data-f="fly" data-w="gust" data-ask="yes" href="#gust">Stay on course</a>
+<a class="cmd no" data-f="hold" data-w="gust" data-ask="yes" href="#gust-hold">Stay on course</a>
+<p class="cmd is" data-f="home">Is returning</p>
 </section>
 </body>
 </html>

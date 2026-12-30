@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "星枢云原生多活架构图谱",
     "en": "StarMesh Multi-Active Diagrams"
   },
   "description": {
-    "zh": "两座亮灯的透明小楼，一层楼就是一层架构。多活架构：关掉一座，灯灭，号段、流量、票数一起变；技术路线：四步手工，门槛横着扫；年度演进：点季度看盖到哪层，横条亮到那天。虚构示例，文字都能换成自己的",
     "en": "Two lit acrylic towers, one floor per layer. Switch off a site and the photo, traffic and votes change together; four hands-on steps with gates; a 2026 roadmap that lights up by quarter. Fictional"
   },
   "kind": "diagram",
@@ -15,21 +13,18 @@
     {
       "file": "01-architecture.html",
       "title": {
-        "zh": "多活架构",
         "en": "Multi-Active Architecture"
       }
     },
     {
       "file": "02-research-flow.html",
       "title": {
-        "zh": "技术路线",
         "en": "Technical Route"
       }
     },
     {
       "file": "03-roadmap.html",
       "title": {
-        "zh": "年度演进",
         "en": "2026 Roadmap"
       }
     }
@@ -47,7 +42,7 @@
     "detail",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

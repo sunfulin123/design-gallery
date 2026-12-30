@@ -41,8 +41,8 @@ s{text-decoration:none;color:#77666f}
 .m{scroll-margin-top:52px}
 .none{display:none;padding:60px 20px;font-size:18px}
 .foot{display:flex;gap:22px;padding:0 20px;line-height:34px;border-top:1px solid var(--line);background:#eceeef}
-.all:before{content:"列出 " counter(a) " 张"}
-.c1:before{content:"要回话 " counter(o)}.c2:before{content:"等客人 " counter(w)}.c3:before{content:"拿走了 " counter(d)}
+.all:before{content:"List " counter(a) " tickets"}
+.c1:before{content:"Come in " counter(o)}.c2:before{content:"Waiting " counter(w)}.c3:before{content:"Take it " counter(d)}
 aside{color:#fff;padding:16px 16px 0;min-height:0;overflow:auto}
 aside h2{font-size:15px;line-height:1.3;margin-bottom:9px}
 .row{display:grid;grid-template-columns:0 var(--pw) minmax(0,1fr) var(--pw) minmax(0,1fr) var(--pw) minmax(0,1fr) var(--pw) minmax(0,1fr) var(--pw) minmax(0,1fr) var(--pw);grid-template-rows:var(--open) var(--beam)}

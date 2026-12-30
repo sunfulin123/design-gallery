@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "安澜体检",
     "en": "Anlan Checkup"
   },
   "description": {
-    "zh": "抽几管血，架上就摆几根真试管。换套餐，管子跟着多；套餐页说清查什么、疼不疼、要不要空腹；预约单就是管子上的签；约满的时段点不了；一把木尺画出那天早上；拎起哪根管子，下面就是它的结果；家人一人一层架，空着就该约了。",
     "en": "The rack holds the real tubes you will have drawn; a bigger package adds more. See what each tests, pick a slot, follow the morning on a ruler, then lift a tube to read its results."
   },
   "kind": "miniprogram",
@@ -14,49 +12,42 @@
     {
       "file": "home.html",
       "title": {
-        "zh": "体检预约",
         "en": "Home"
       }
     },
     {
       "file": "package.html",
       "title": {
-        "zh": "套餐详情",
         "en": "Package"
       }
     },
     {
       "file": "book.html",
       "title": {
-        "zh": "填写预约",
         "en": "Booking Form"
       }
     },
     {
       "file": "branch-sheet.html",
       "title": {
-        "zh": "院区与时段",
         "en": "Branch & Slot"
       }
     },
     {
       "file": "confirm.html",
       "title": {
-        "zh": "预约成功",
         "en": "Confirmed"
       }
     },
     {
       "file": "report.html",
       "title": {
-        "zh": "体检报告",
         "en": "Health Report"
       }
     },
     {
       "file": "me.html",
       "title": {
-        "zh": "我的体检",
         "en": "My Checkups"
       }
     }
@@ -76,7 +67,7 @@
     "profile",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

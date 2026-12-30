@@ -188,7 +188,7 @@ img {
 }
 
 /* ===========================
-   1. CERTIFICATE (结业证书)
+   1. CERTIFICATE (Completion Certificate)
    =========================== */
 
 .sheet-cert {
@@ -471,7 +471,7 @@ img {
 }
 
 /* ===========================
-   2. AWARD (荣誉奖状)
+   2. AWARD (Honorary Award)
    =========================== */
 
 .sheet-award {
@@ -723,7 +723,7 @@ img {
 }
 
 /* ===========================
-   3. TRANSCRIPT (课程成绩单)
+   3. TRANSCRIPT (Course Transcript)
    =========================== */
 
 .sheet-transcript {
@@ -1932,10 +1932,10 @@ img {
 }
 
 
-/* 标题笔画加粗一点，隔着桌子也看得清 */
+/* It’s a bit thicker, I can see it through the table */
 .cert-title-row h1 svg, .award-title-line h1 svg, .tr-title-col h1 svg { stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; overflow: visible; }
 
-/* 结业证：缝上去的布标 */
+/* Certification: Sew it up */
 @media screen and (min-width: 761px), print {
   .cert-cloth { justify-content: space-between; padding: 3.5rem 0 1rem; }
   .cert-badge-stage { width: 128rem; height: 128rem; margin: 0 -2rem; }
@@ -1947,7 +1947,7 @@ img {
 .cert-label .sheet-nav { position: relative; }
 .cert-cloth .cert-label .sheet-nav a { color: var(--ink-soft); border-bottom-color: var(--rule); }
 
-/* 奖状 */
+/* Awards */
 .award-rank-headline { color: var(--ink-soft); }
 .award-dossier { gap: 0; }
 .award-winner-zh { font-size: 21rem; letter-spacing: 0.16em; line-height: 1; }
@@ -1963,7 +1963,7 @@ img {
 .award-prize span { font-family: var(--font-serif); font-size: 7rem; }
 .award-note h2 { border-bottom: 0; padding-bottom: 0; margin-bottom: 1.2rem; }
 
-/* 成绩单：徽章直接绣在布上，不留方块；刻度补上 18 */
+/* Report card: The badge is directly on the cloth, No squares left; Fill it up 18 */
 .tr-side { padding-top: 3rem; }
 .tr-badge-stack { width: 58rem; height: 58rem; margin: 0 -2rem; border: 0; }
 .tr-ruler { width: 180.5rem; margin-right: -0.5rem; }
@@ -1971,7 +1971,7 @@ img {
 .tr-ruler span:last-child { transform: translateX(-21%); }
 .nb { white-space: nowrap; }
 
-/* 成绩单右侧：两个数各占一行 */
+/* Report Card Right: One line for both numbers */
 .tr-metrics { grid-template-columns: 1fr; gap: 0; }
 .tr-metric { display: flex; align-items: baseline; justify-content: space-between; padding: 2.6rem 0; }
 .tr-metric + .tr-metric { border-top: 0.2rem solid var(--rule-light); }

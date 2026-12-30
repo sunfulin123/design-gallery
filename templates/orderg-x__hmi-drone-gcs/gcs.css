@@ -1,5 +1,5 @@
-/* 巡穹 GCS-7 地面站，屏幕 800×480。
-   整块屏就是飞机正看着的画面；白底黑字是说明，琥珀色只给“要当心”和返航。 */
+/* Aero GCS-7 Earth stations, Screen 800×480.
+   The whole screen is what the plane’s looking at; Black on the white is an indication, Amber only“Be careful”And return.  */
 @view-transition{navigation:auto}
 :root{color-scheme:light;--ink:#0b0e0c;--amber:#ffb21a;--red:#a81400;
   --num:"DIN Alternate","Bahnschrift","Roboto Condensed","Arial Narrow",Arial,"PingFang SC","Hiragino Sans GB",sans-serif}
@@ -16,8 +16,8 @@ fieldset{border:0}
 .scene{position:absolute;inset:0;overflow:hidden}
 .logo{fill:currentColor;height:30px;width:48px}
 
-/* ---------- 飞机状态：网址 # 后面写哪个就是哪种情形，换屏时带着走 ----------
-   data-f 飞着 fly、悬停 hold、返航 home；data-w 风小 calm、风大 gust；data-ask 要不要弹返航确认 */
+/* ---------- Aircraft status: Website # That’s what’s in the back, Take it with you when you change the screen ----------
+   data-f Fly fly, Suspend hold, Return home; data-w Wind is small calm, It’s windy gust; data-ask Do you want me to check back */
 .st{position:absolute;top:0;left:0;width:1px;height:1px}
 html:not(:has(.hold:target,.home:target)) [data-f]:not([data-f~=fly]),
 html:has(.hold:target) [data-f]:not([data-f~=hold]),
@@ -27,7 +27,7 @@ html:has(.gust:target) [data-w=calm],
 html:not(:has(.ask:target)) [data-ask=yes],
 html:has(.ask:target) [data-ask=no]{display:none!important}
 
-/* ---------- 右下角：悬停、返航，三屏同一个位置 ---------- */
+/* ---------- Bottom right corner: Suspend, Return, Three screens in the same position ---------- */
 .cmds{view-transition-name:cmds;position:absolute;inset:0;z-index:9;pointer-events:none}
 .cmds>*{pointer-events:auto}
 .cmd{position:absolute;top:412px;height:58px;width:118px;display:flex;align-items:center;justify-content:center;
@@ -47,7 +47,7 @@ html:has(.ask:target) [data-ask=no]{display:none!important}
 .cmd:active,.sure a:active{transform:translateY(1px)}
 a:focus-visible,input:focus-visible+label{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 7px #fff;z-index:8}
 
-/* ---------- 左下角：另外两个画面，点一下换过去 ---------- */
+/* ---------- Bottom Left: Two more images, Light it up and change it ---------- */
 .pips{position:absolute;left:10px;top:310px;width:112px;z-index:3}
 .pip{height:75px;margin-bottom:10px;border:2px solid #fff;background:#fff 0 0/108px 46px no-repeat}
 .pip a{display:block;height:71px;padding-top:47px;text-align:center;line-height:23px;font-weight:700}
@@ -55,14 +55,14 @@ a:focus-visible,input:focus-visible+label{outline:3px solid var(--ink);outline-o
 .pip.p-map{background-image:url(assets/pip-map.webp)}
 .pip.p-clamp{background-image:url(assets/pip-clamp.webp)}
 
-/* ---------- 切换条 ---------- */
+/* ---------- Toggle bar ---------- */
 .seg{position:absolute;z-index:4;background:#fff;border:2px solid #fff}
 .seg label{display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer;position:relative}
 .seg :checked+label{background:var(--ink);color:#fff}
 
-/* ---------- 01 飞行姿态 ----------
-   水平线压在照片真的天际线上，1 度约 15 像素；线切到塔的哪里，飞机就跟哪里一样高 */
-/* 照片裁成 1000×750，按 0.8 倍铺满屏宽；--y 是云台低头后画面上移多少，--h 是天际线在屏上的高度 */
+/* ---------- 01 Flight HUD ----------
+   The horizontal line is on the real skyline of the photo, 1 Degrees 15 Pixels; Where’s the line cut to the tower, The plane is as tall as anywhere */
+/* Photo cut 1000×750, By 0.8 Multiply screen wide; --y It’s how much it moves up when the cloud’s down, --h It’s the height of the skyline on the screen */
 .flight{--y:-58px;--h:180px;--fg:var(--ink)}
 .flight:has(#t1:checked){--y:-13px;--h:225px}
 .flight:has(#t8:checked){--y:-119px;--h:119px}
@@ -80,7 +80,7 @@ body:has(#ir:checked) .scene .ir{opacity:1}
 .ladder i{left:-46px;width:92px;margin-top:-9px;text-align:center}
 .ladder i::before,.ladder i::after{content:"";position:absolute;top:7px;width:26px;height:4px;background:#fff;border:1px solid var(--ink)}
 .ladder i::before{left:0}.ladder i::after{right:0}
-/* 机身：低头 7 度，风小右倾 2 度，风大右倾 13 度；掉头以后风从左边来 */
+/* Airframe: Low head 7 °C, Wind’s small to the right 2 °C, Wind is pouring to the right 13 °C; Turn around and the wind comes from the left */
 .body{position:absolute;left:212px;top:86px;width:120px;height:40px;transform:rotate(2deg);transition:transform .45s,top .45s;overflow:visible;pointer-events:none}
 .body path{fill:none;stroke:var(--amber);stroke-width:5;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000)}
 .att{position:absolute;left:84px;top:86px;width:112px;text-align:right;font-weight:700;line-height:20px;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
@@ -124,8 +124,8 @@ html:has(.hold.gust:target) .flight .say{width:390px}
 .say b{display:block;font-size:18px;line-height:24px}
 html:has(.gust:target) .flight .say{background:var(--amber)}
 
-/* ---------- 02 航线规划 ----------
-   底图 1260 像素宽，1 像素 1.174 米；航线在线路东南侧 35 米，六段加起来 2,400 米 */
+/* ---------- 02 Waypoint mission ----------
+   Bottom 1260 Pixel width, 1 Pixels 1.174 m; The route is southeast of the route 35 m, Six paragraphs together 2,400 m */
 .map{view-transition-name:map;position:absolute;inset:0;background:url(assets/map.webp) 0 0/800px 480px}
 .route{position:absolute;inset:0}
 .route path{fill:none;stroke-linejoin:round;stroke-linecap:round}
@@ -143,7 +143,7 @@ html:has(.home:target) .route .todo,html:has(.home:target) .route .left{opacity:
 .v{fill:#fff;stroke:var(--ink);stroke-width:2.5}
 .v.past{fill:var(--ink);stroke:#fff}
 .mission:has(#w1:checked) .v1,.mission:has(#w2:checked) .v2,.mission:has(#w3:checked) .v3,.mission:has(#w4:checked) .v4,.mission:has(#w5:checked) .v5,.mission:has(#w6:checked) .v6{r:8px;fill:var(--amber);stroke:var(--ink)}
-/* 飞机停在按路程算准的点上：3 号塔再往前 254 米 */
+/* The plane is parked at the right point: 3 Tower’s moving forward 254 m */
 .plane{position:absolute;width:52px;height:52px;margin:-26px;background:url(assets/plane.webp) 0 0/52px;transform:rotate(62deg);transition:transform .45s;z-index:1}
 html:has(.home:target) .plane{transform:rotate(235deg)}
 .tag{position:absolute;padding:0 7px;line-height:24px;background:#fff}
@@ -173,7 +173,7 @@ html:has(.home:target) .plane{transform:rotate(235deg)}
 .d h2 span{font-size:16px}
 .d p{white-space:normal;text-wrap:pretty;font-size:16px;line-height:24px;margin-bottom:4px}
 
-/* ---------- 03 载荷自检 ---------- */
+/* ---------- 03 Load self-checking ---------- */
 .scene .clamp{view-transition-name:clamp;position:absolute;left:0;top:0;width:532px;height:480px;background:url(assets/clamp.webp) 0 0/532px 480px;transition:opacity .3s}
 .scene .clamp.ir{background-image:url(assets/clamp-ir.webp)}
 .payload .lens{left:10px;display:flex;width:180px}

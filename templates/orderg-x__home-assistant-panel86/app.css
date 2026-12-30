@@ -1,7 +1,7 @@
-/* 青岚小筑 · 86 盒方屏中控 · 组件样式
-   整屏 480×480 不滚动：外边距 16，分区之间 12。只用 flex、grid 和绝对定位；
-   层次靠底色 → 表面 → 抬起三档纯色和 1px 描边，按下换深一档（:active，板子上就是 pressed 样式）。
-   图标裸放、单色，跟着文字色或实体状态色走。 */
+/* Home · 86 Box Screen Control · Component Styles
+   Full Screen 480×480 Do Not Scroll: Outside margin 16, Between Divisions 12. Use only flex, grid And absolute positioning;
+   Level is bottom color → Surface → Raise three pairs of pure colors 1px Side, Press to change the depth (:active, It’s on the board pressed Styles).
+   Plain icons, Single, Follow text color or entity color.  */
 
 * { box-sizing: border-box; }
 html,
@@ -35,7 +35,7 @@ button {
 
 .panel { display: flex; flex-direction: column; gap: var(--gap); width: 480px; height: 480px; padding: var(--pad); }
 
-/* 实体键的通用底：表面色 + 1px 描边，按下抬一档 */
+/* General bottom of entity keys: Surface colour + 1px Side, Press to lift one */
 .key {
   display: flex;
   align-items: center;
@@ -52,7 +52,7 @@ button {
 .key:active { background: var(--pressed); }
 .key .ic { color: var(--muted); }
 
-/* ── 子页顶栏：返回、标题、跳到另一页、时间 ───────────── */
+/* ── Subpage Top Bar: Back, Title, Go to another page, Time ───────────── */
 .top { display: flex; flex: none; align-items: center; gap: var(--gap); height: var(--key); }
 .top .back { width: var(--key); }
 .top .back .ic { color: var(--text); }
@@ -64,7 +64,7 @@ button {
 .top .power .ic { color: var(--heat); }
 .top .time { font-size: var(--fs-2); font-weight: var(--w-bold); line-height: 24px; }
 
-/* ── 主页：大时钟 + 室内外读数 ────────────────────────── */
+/* ── Home: Big Clock + Indoor and outdoor readings ────────────────────────── */
 .hero { display: flex; flex: none; align-items: center; justify-content: space-between; height: 100px; padding: 0 4px; }
 .clock { display: flex; flex-direction: column; gap: 10px; }
 .clock .time { font-size: var(--fs-4); font-weight: var(--w-regular); line-height: 68px; letter-spacing: -0.02em; }
@@ -78,7 +78,7 @@ button {
 .env .v .u { margin-left: -4px; }
 .env .sub { color: var(--muted); white-space: nowrap; }
 
-/* 四个大设备瓷砖：开着的整块换成同色深底 + 同色描边，图标和读数用状态色 */
+/* Four large equipment tiles: Turn the whole piece open into the same colored depth + Synchronising folder, State color for icons and readings */
 .tiles { display: grid; flex: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: var(--gap); min-height: 0; }
 .tile {
   --c: var(--off);
@@ -106,7 +106,7 @@ button {
 .tile.cool .val { color: var(--c-text); }
 .tile.ok { --c: var(--ok); }
 
-/* 底部场景栏：一整条实体键，正在用的场景主色实底 */
+/* Bottom Scene Bar: A whole real key, The scene is being used on the bottom of the picture */
 .dock {
   display: grid;
   flex: none;
@@ -133,7 +133,7 @@ button {
 .dock .on { background: var(--primary); color: var(--on-primary); }
 .dock .on .ic { color: var(--on-primary); }
 
-/* ── 灯光页：三路灯竖排大滑块 + 色温条 ──────────────── */
+/* ── Light Page: Three-way lights. Big slides + Huge strips ──────────────── */
 .cols { display: grid; flex: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); min-height: 0; }
 .lamp {
   --c: var(--light);
@@ -163,13 +163,13 @@ button {
 .lamp.off .ct { opacity: 0.35; }
 .lamp.off .ct-row .v { color: var(--muted); }
 
-/* 底部快捷键：全开主色实底，其余描边 */
+/* Bottom Shortcuts: Let’s get to the bottom of it, Rest of the side */
 .keys { display: grid; flex: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); height: var(--key-l); }
 .keys .key { height: var(--key-l); border-radius: var(--r-l); font-size: var(--fs-2); font-weight: var(--w-bold); }
 .keys .key.main { border-color: var(--light); background: var(--light); color: var(--on-light); }
 .keys .key.main .ic { color: var(--on-light); }
 
-/* ── 温控页：居中圆弧环 ──────────────────────────────── */
+/* ── Temperature Page: Central Circle Arc ──────────────────────────────── */
 .stage { position: relative; flex: 1; min-height: 0; }
 .ring { position: absolute; top: 0; left: 98px; width: 252px; height: 252px; }
 .ring .trk { fill: none; stroke: var(--track); stroke-width: 18; stroke-linecap: round; }

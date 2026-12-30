@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=480,initial-scale=1">
 <meta name="dsh-design" content="embedded 480x480">
-<title>场景模式 · 栖木智控 Qimu S4</title>
+<title>Scenes · Qimu S4 smart thermostat</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -26,85 +26,85 @@
   </div>
 
   <header class="top-bar">
-    <span class="top-title">场景模式</span>
-    <span class="top-meta num"><span>屋里 19 ℃</span><span>窗外 -2 ℃</span><span class="top-clock">21:06</span></span>
+    <span class="top-title">Scenes</span>
+    <span class="top-meta num"><span>In the house 19 ℃</span><span>Outside of window -2 ℃</span><span class="top-clock">21:06</span></span>
   </header>
 
-  <div class="scene-strip" role="group" aria-label="切换场景">
-    <label class="scene-tab" for="sc-home">回家</label>
-    <label class="scene-tab" for="sc-away">离家</label>
-    <label class="scene-tab" for="sc-movie">观影</label>
-    <label class="scene-tab" for="sc-sleep">睡眠</label>
-    <label class="scene-tab" for="sc-guest">会客</label>
-    <label class="scene-tab" for="sc-wake">起床</label>
+  <div class="scene-strip" role="group" aria-label="Switch scene">
+    <label class="scene-tab" for="sc-home">Home</label>
+    <label class="scene-tab" for="sc-away">Away</label>
+    <label class="scene-tab" for="sc-movie">Movie</label>
+    <label class="scene-tab" for="sc-sleep">Sleep</label>
+    <label class="scene-tab" for="sc-guest">Guests</label>
+    <label class="scene-tab" for="sc-wake">Get up</label>
   </div>
 
   <main class="scene-detail" aria-live="polite">
     <section class="scene-card" data-s="home">
-      <div class="scene-head"><h1 class="num">升到 22 ℃</h1></div>
+      <div class="scene-head"><h1 class="num">Raise 22 ℃</h1></div>
       <dl class="scene-spec">
-        <div><dt>灯光</dt><dd><span>八成暖光</span><span class="lvl" aria-hidden="true"><i style="width:80%"></i></span></dd></div>
-        <div><dt>窗帘</dt><dd>拉合</dd></div>
-        <div><dt>地暖</dt><dd class="num">约 2 小时升到</dd></div>
-        <div><dt>新风</dt><dd>自动</dd></div>
+        <div><dt style="letter-spacing:-0.025em;font-size:12px">Lights</dt><dd><span>80% warm</span><span class="lvl" aria-hidden="true"><i style="width:80%"></i></span></dd></div>
+        <div><dt>Blind</dt><dd>Pull</dd></div>
+        <div><dt>Heat</dt><dd class="num">Book 2 Hour up</dd></div>
+        <div><dt>Air</dt><dd>Auto</dd></div>
       </dl>
     </section>
 
     <section class="scene-card" data-s="away">
-      <div class="scene-head"><h1 class="num">降到 16 ℃</h1></div>
+      <div class="scene-head"><h1 class="num">Down 16 ℃</h1></div>
       <dl class="scene-spec">
-        <div><dt>灯光</dt><dd><span>全关</span><span class="lvl" aria-hidden="true"><i style="width:0%"></i></span></dd></div>
-        <div><dt>窗帘</dt><dd>拉合</dd></div>
-        <div><dt>地暖</dt><dd class="num">约 6 小时降到</dd></div>
-        <div><dt>新风</dt><dd>1 档轻吹</dd></div>
+        <div><dt>Lights</dt><dd><span>All off</span><span class="lvl" aria-hidden="true"><i style="width:0%"></i></span></dd></div>
+        <div><dt>Blind</dt><dd>Pull</dd></div>
+        <div><dt>Heat</dt><dd class="num">Book 6 Hours down</dd></div>
+        <div><dt>Air</dt><dd>1 Quiet</dd></div>
       </dl>
     </section>
 
     <section class="scene-card" data-s="movie">
-      <div class="scene-head"><h1 class="num">升到 21 ℃</h1></div>
+      <div class="scene-head"><h1 class="num">Raise 21 ℃</h1></div>
       <dl class="scene-spec">
-        <div><dt>灯光</dt><dd><span>两成</span><span class="lvl" aria-hidden="true"><i style="width:20%"></i></span></dd></div>
-        <div><dt>窗帘</dt><dd>拉合</dd></div>
-        <div><dt>地暖</dt><dd class="num">约 1 小时 20 分</dd></div>
-        <div><dt>新风</dt><dd>1 档轻吹</dd></div>
+        <div><dt>Lights</dt><dd><span>20%</span><span class="lvl" aria-hidden="true"><i style="width:20%"></i></span></dd></div>
+        <div><dt>Blind</dt><dd>Pull</dd></div>
+        <div><dt>Heat</dt><dd class="num">Book 1 hr 20 min</dd></div>
+        <div><dt>Air</dt><dd>1 Quiet</dd></div>
       </dl>
     </section>
 
     <section class="scene-card" data-s="sleep">
-      <div class="scene-head"><h1 class="num">保持 19 ℃</h1></div>
+      <div class="scene-head"><h1 class="num">Hold 19 ℃</h1></div>
       <dl class="scene-spec">
-        <div><dt>灯光</dt><dd><span>只留夜灯</span><span class="lvl" aria-hidden="true"><i style="width:10%"></i></span></dd></div>
-        <div><dt>窗帘</dt><dd>拉合</dd></div>
-        <div><dt>地暖</dt><dd class="num">已到温度</dd></div>
-        <div><dt>新风</dt><dd>1 档轻吹</dd></div>
+        <div><dt>Lights</dt><dd><span>Only night lights</span><span class="lvl" aria-hidden="true"><i style="width:10%"></i></span></dd></div>
+        <div><dt>Blind</dt><dd>Pull</dd></div>
+        <div><dt>Heat</dt><dd class="num">Temperature</dd></div>
+        <div><dt>Air</dt><dd>1 Quiet</dd></div>
       </dl>
     </section>
 
     <section class="scene-card" data-s="guest">
-      <div class="scene-head"><h1 class="num">升到 21 ℃</h1></div>
+      <div class="scene-head"><h1 class="num">Raise 21 ℃</h1></div>
       <dl class="scene-spec">
-        <div><dt>灯光</dt><dd><span>全开</span><span class="lvl" aria-hidden="true"><i style="width:100%"></i></span></dd></div>
-        <div><dt>窗帘</dt><dd>拉合</dd></div>
-        <div><dt>地暖</dt><dd class="num">约 1 小时 20 分</dd></div>
-        <div><dt>新风</dt><dd>3 档大风</dd></div>
+        <div><dt>Lights</dt><dd><span>All open</span><span class="lvl" aria-hidden="true"><i style="width:100%"></i></span></dd></div>
+        <div><dt>Blind</dt><dd>Pull</dd></div>
+        <div><dt>Heat</dt><dd class="num">Book 1 hr 20 min</dd></div>
+        <div><dt>Air</dt><dd>3 Big wind</dd></div>
       </dl>
     </section>
 
     <section class="scene-card" data-s="wake">
-      <div class="scene-head"><h1 class="num">7 点到 22 ℃</h1></div>
+      <div class="scene-head"><h1 class="num">7 To 22 ℃</h1></div>
       <dl class="scene-spec">
-        <div><dt>灯光</dt><dd><span>慢慢亮到七成</span><span class="lvl" aria-hidden="true"><i style="width:70%"></i></span></dd></div>
-        <div><dt>窗帘</dt><dd>拉开一半</dd></div>
-        <div><dt>地暖</dt><dd class="num">5 点开始升温</dd></div>
-        <div><dt>新风</dt><dd>2 档微风</dd></div>
+        <div><dt>Lights</dt><dd><span>Slowly to 70 percent</span><span class="lvl" aria-hidden="true"><i style="width:70%"></i></span></dd></div>
+        <div><dt>Blind</dt><dd>Open the Half</dd></div>
+        <div><dt>Heat</dt><dd class="num">5 Starting to warm</dd></div>
+        <div><dt>Air</dt><dd>2 Wind</dd></div>
       </dl>
     </section>
   </main>
 
-  <nav class="dock" aria-label="主功能">
-    <a href="home.html">温控</a>
-    <a href="scenes.html" aria-current="page">场景</a>
-    <a href="air.html">新风</a>
+  <nav class="dock" aria-label="Main Functions">
+    <a href="home.html">Climate</a>
+    <a href="scenes.html" aria-current="page">Scene</a>
+    <a href="air.html">Air</a>
   </nav>
 </div>
 </body>

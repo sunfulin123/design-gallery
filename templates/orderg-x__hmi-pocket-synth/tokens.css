@@ -1,11 +1,11 @@
-/* 拾音 T4 · 口袋合成录音机 HMI · 设计令牌（320×160 的 3 倍整数像素网格） */
+/* Sound T4 · Pocket synthesis recorder HMI · Design Decorator (320×160 of 3 Multi-integer pixel grid) */
 :root {
   --bg: #09090B;
   --ink: #F4F4F0;
   --muted: #B4BAC4;
   --line: #30323A;
 
-  /* 四色编码器映射：K1 冰青 / K2 暖琥珀 / K3 珊瑚红 / K4 薄荷绿 */
+  /* Four Color Encoder Map: K1 Ice / K2 Hot amber / K3 Coral Red / K4 Mint Green */
   --k1: #38BDF8;
   --k2: #F59E0B;
   --k3: #FB7185;

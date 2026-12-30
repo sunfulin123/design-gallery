@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "回响 · Echo AI 随身助手",
     "en": "Echo Copilot"
   },
   "description": {
-    "zh": "一柜子老式图书卡片的随身助手：每次对话打成一张卡，每句话后面盖着出处的戳，点戳就抽出原件、标出是哪一行；没把握的用铅笔写；开会时打字机红字打原话、黑字打译文；找旧对话就拉开那天的抽屉",
     "en": "An assistant kept as an old library card cabinet. Each chat is a typed card, every sentence is stamped with its source, meetings are typed on a two-colour ribbon, and past chats sit in dated drawers"
   },
   "kind": "app",
@@ -14,21 +12,18 @@
     {
       "file": "01-chat.html",
       "title": {
-        "zh": "深度对话",
         "en": "Deep Chat"
       }
     },
     {
       "file": "02-voice.html",
       "title": {
-        "zh": "实时语音",
         "en": "Live Voice"
       }
     },
     {
       "file": "03-history.html",
       "title": {
-        "zh": "对话记录",
         "en": "History"
       }
     }
@@ -48,7 +43,7 @@
     "empty-state",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

@@ -41,7 +41,7 @@ time{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;
 .birds i:nth-child(2){width:28%;top:40%;left:41%;transform:rotate(12deg)}
 .birds i:last-child{width:18%;top:24%;left:82%;transform:rotate(-12deg)}
 
-/* 今天 */
+/* Today */
 .discover main{background:var(--gold)}
 .discover header{display:flex;align-items:center;justify-content:space-between;padding:57px 22px 14px}
 .discover h1{width:65%;transform:rotate(-4deg);margin-left:-5px}
@@ -67,7 +67,7 @@ time{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;
 .pick .sun{outline-offset:3px}
 .pick .sun:focus-visible{outline-color:var(--ink)}
 
-/* 播放 */
+/* Play */
 article{display:none;flex-direction:column;background:var(--sky);position:relative}
 article:has(:target){display:flex}
 .player main{background:var(--ink);--speed:12s}
@@ -128,7 +128,7 @@ details:not([open]) .speeds{visibility:hidden}
 .timer em{font-style:normal;display:var(--awake,none)}
 .timer span,.timer:has(:checked):after{display:var(--sleep,inline)}
 
-/* 文字稿 */
+/* Transcript */
 .transcript article{background:var(--paper);min-height:100svh}
 .folio{padding:4px 22px 15px}
 .folio h1{font-size:29px;letter-spacing:-.7px}
@@ -145,7 +145,7 @@ details:not([open]) .speeds{visibility:hidden}
 .line strong{align-self:flex-start;font-size:16.5px;line-height:1.6;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .line span{line-height:1.65;margin-top:4px}
 
-/* 节目 */
+/* Programmes */
 .podcast main{background:var(--gold)}
 .podcast header{position:relative;height:max(236px,31svh);padding:17px 21px}
 .podcast h1{width:65%;margin-left:-6px;transform:rotate(-5deg)}
@@ -164,7 +164,7 @@ details:not([open]) .speeds{visibility:hidden}
 .issue .jump{font-weight:550;font-size:14px;color:#136177}
 .issue time{font-family:inherit;align-self:flex-start;line-height:44px}
 
-/* 收听记录 */
+/* Listen to records */
 .library main{padding-bottom:32px;background:var(--ink);color:var(--paper)}
 .library h1{width:38%;margin:5px 22px 15px;transform:rotate(-4deg);color:var(--gold)}
 .route{display:flex;justify-content:space-between;position:relative;height:max(197px,calc((100svh - 204px)/3));padding:13px 22px 0}

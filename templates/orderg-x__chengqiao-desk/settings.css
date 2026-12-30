@@ -50,15 +50,15 @@ h1{font-size:16px}
 .rules b{font-size:15px;display:block}
 .rules span{font-size:14px;color:#4b3c46}
 .sw{position:absolute;right:0;top:50%;width:64px;height:28px;margin-top:-14px;background:#c1c8cc;box-shadow:inset 0 2px 4px #0005}
-.sw:before{content:"关";position:absolute;inset:3px auto 3px 3px;width:29px;text-align:center;line-height:22px;font-size:13px;background:var(--paper);box-shadow:0 1px 3px #0008;transition:transform .18s}
+.sw:before{content:"Off";position:absolute;inset:3px auto 3px 3px;width:29px;text-align:center;line-height:22px;font-size:13px;background:var(--paper);box-shadow:0 1px 3px #0008;transition:transform .18s}
 :checked+label .sw{background:var(--plum)}
-:checked+label .sw:before{content:"开";transform:translateX(29px)}
+:checked+label .sw:before{content:"On";transform:translateX(29px)}
 .e{display:none}
 .crew{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:10px}
 .crew li{display:grid;grid-template-columns:auto 1fr;counter-reset:hand;font-size:14px;align-items:baseline}
 .crew div{grid-row:1;grid-column:1/3;height:42px;display:flex;align-items:flex-end;gap:3px;border-bottom:3px solid #8b9298;padding-bottom:1px}
 .crew img{display:none;width:calc(var(--w)*.0305px);height:calc(var(--h)*.0305px)}
-.crew .n{text-align:right}.crew .n:before{content:counter(hand) " 台"}
+.crew .n{text-align:right}.crew .n:before{content:counter(hand) " units"}
 .moved{outline:2px solid var(--red);outline-offset:1px}
 @media (max-width:1360px),(max-height:820px){.settings{--beam:27px;--fl:290px}.tg{width:42px;height:61px;padding-top:24px}.ctl{padding-left:16px}.ctl h2{font-size:22px}.ctl .pick label{padding:0 10px}.rail{padding-left:16px}.dt{flex-basis:98px;height:143px;padding-top:51px}.dt b{font-size:24px}.dt span{font-size:12px}.ns{padding-top:12px}.ns label{line-height:25px;padding:0 6px}.days{gap:4px}.say{font-size:13px}}
 @media (max-width:1180px){.row{grid-template-columns:8px var(--pw) repeat(4,minmax(0,1fr) var(--pw)) minmax(0,1fr) var(--pw) minmax(0,48%)}.settings{--u:calc(var(--open)/1560)}.f{padding-left:3px}.tg{width:40px;height:58px;padding-top:23px;right:0}.tg b{letter-spacing:-.3px}.ctl .pick legend{display:none}.say{white-space:normal;line-height:1.15;font-size:12px}.floor{grid-template-columns:1fr}.auto{border:0;border-top:1px solid #b5bdc2;padding-left:20px}}
@@ -73,18 +73,18 @@ h1{font-size:16px}
 .settings:has(#g2-0:checked) #t2-0{display:block;counter-increment:late 1 fall 2}
 .settings:has(#g2-0:checked) .f-toaster{transform:translateY(calc(1*(var(--open) + var(--beam))));--drop:1}
 .settings:has(#g2-0:checked) .f-toaster .tg:before{background-image:url(assets/tag-r.webp)}.settings:has(#g2-0:checked) .f-toaster .tg{color:#fff}
-.settings:has(#g2-0:checked) .f-toaster .tg:after{content:"超时"}
+.settings:has(#g2-0:checked) .f-toaster .tg:after{content:"Timeout"}
 .settings:has(#g2-0:checked) .f-fan{transform:translateY(calc(1*(var(--open) + var(--beam))));--drop:1}
 .settings:has(#g2-0:checked) .f-fan .tg:before{background-image:url(assets/tag-r.webp)}.settings:has(#g2-0:checked) .f-fan .tg{color:#fff}
 .settings:has(#g2-1:checked) #t2-1{display:block;counter-increment:late 0 fall 0}
 .settings:has(#g2-2:checked) #t2-2{display:block;counter-increment:late 0 fall 0}
 .settings:has(#g1-0:checked) #t1-0{display:block;counter-increment:late 3 fall 0}
-.settings:has(#g1-0:checked) .f-dryer .tg:after{content:"超时"}
-.settings:has(#g1-0:checked) .f-kettle .tg:after{content:"超时"}
-.settings:has(#g1-0:checked) .f-heater .tg:after{content:"超时"}
+.settings:has(#g1-0:checked) .f-dryer .tg:after{content:"Timeout"}
+.settings:has(#g1-0:checked) .f-kettle .tg:after{content:"Timeout"}
+.settings:has(#g1-0:checked) .f-heater .tg:after{content:"Timeout"}
 .settings:has(#g1-1:checked) #t1-1{display:block;counter-increment:late 2 fall 0}
-.settings:has(#g1-1:checked) .f-dryer .tg:after{content:"超时"}
-.settings:has(#g1-1:checked) .f-heater .tg:after{content:"超时"}
+.settings:has(#g1-1:checked) .f-dryer .tg:after{content:"Timeout"}
+.settings:has(#g1-1:checked) .f-heater .tg:after{content:"Timeout"}
 .settings:has(#g1-2:checked) #t1-2{display:block;counter-increment:late 0 fall 0}
 .day:has(#n0-shen:checked) .w-shen,.day:has(#n0-he:checked) .w-he,.day:has(#n0-jiang:checked) .w-jiang,.day:has(#n0-luo:checked) .w-luo,.day:has(#n0-ding:checked) .w-ding{display:block}
 .day:has(#n1-shen:checked) .w-shen,.day:has(#n1-he:checked) .w-he,.day:has(#n1-jiang:checked) .w-jiang,.day:has(#n1-luo:checked) .w-luo,.day:has(#n1-ding:checked) .w-ding{display:block}

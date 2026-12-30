@@ -16,7 +16,7 @@ ul,ol{list-style:none}
 :focus-visible{outline:3px solid var(--fo);outline-offset:3px}
 .on-water,.nav{--fo:#fff}
 
-/* 导航：一根棉线，当前这屏的船停在线上 */
+/* Nav: Cotton line, The ship on this screen is parked online */
 .nav{position:absolute;z-index:9;top:0;right:0;height:52px;display:flex;align-items:flex-end;padding:0 26px 11px 0;color:#fff}
 .nav::after{content:"";position:absolute;left:-26px;right:-4px;bottom:7px;height:3px;border-radius:2px;background:repeating-linear-gradient(112deg,#f6f6f2 0 2.6px,#aeb8b4 2.6px 4.2px);box-shadow:0 2px 2px rgba(0,20,24,.45)}
 .nav a{position:relative;z-index:1;padding:8px 13px 7px;font-size:15px;line-height:20px}
@@ -25,7 +25,7 @@ ul,ol{list-style:none}
 .nav a[aria-current]::before{content:"";position:absolute;left:8px;bottom:-4px;width:44px;height:22px;background:url(assets/mini-1.webp) 0 100%/contain no-repeat;transform:rotate(13deg)}
 .nav.dark{color:var(--ink);--fo:var(--ink)}
 
-/* 纸：灰阶折痕图叠纸色 */
+/* Paper: Grey Rigged Paper Collapse */
 .pap{background:var(--pc,#fff) url(assets/crease.webp) 0 0/100% 100%;background-blend-mode:multiply}
 .pc-white{--pc:var(--p-white)}.pc-yellow{--pc:var(--p-yellow)}.pc-kraft{--pc:var(--p-kraft)}.pc-blue{--pc:var(--p-blue)}.pc-lined{--pc:var(--p-lined)}.pc-wet{--pc:var(--p-wet)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 18px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;border-radius:3px;border:0;white-space:nowrap}

@@ -1,5 +1,5 @@
-/* 我的体检：一人一层架子。空管是约好了，满管是查完了，架子空着就是该约了
-   每层高 203，第 n 层从 88 + 203n 开始；孔心 37.9 起，每孔隔 29.2 */
+/* My Checkups: One-by-one shelf. It’s an appointment, We’re done here, The shelf is empty
+   High per layer 203, No. n Layer From 88 + 203n Start; Heart of the hole 37.9 Get up, Per hole 29.2 */
 main { padding-bottom: 11rem; }
 .wall { position: relative; height: 69.7rem; background: url(assets/me.webp) top / 39rem auto no-repeat; }
 .nav { padding-left: 16px; }
@@ -30,7 +30,7 @@ h2 { font-size: 2.1rem; line-height: 2.8rem; }
 .ticket p b { display: block; font-size: 1.7rem; line-height: 2.6rem; }
 .ticket .amt { flex: none; width: 10.6rem; padding-right: 0; display: flex; align-items: center; gap: .4rem; border-right: 2px dashed #8a5a12; }
 .ticket .amt b { font-size: 3.3rem; line-height: 1; }
-/* 网址 # 后面记着选了什么：套餐 p、加项 a、院区 b、日期 d、时段 s */
+/* Website # Remember what’s in the back: Package p, Add a, Courtyards b, Date d, Period s */
 .me { --f: 0; --t: 1; --c: 0; --hh: 8; --mi: 0; --sum: calc(468 + 812 * var(--f) + 95 * var(--t) + 110 * var(--c)); }
 .me:not(:has(:target:is([id^="f-"]))) [data-p]:not([data-p~="q"]) { display: none; }
 .me:has(:target[id^="f-"]) [data-p]:not([data-p~="f"]) { display: none; }

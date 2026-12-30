@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "绛露研所深绛邮件",
     "en": "Jianglu Arcane Emails"
   },
   "description": {
-    "zh": "同一只深红木盒正俯拍贯串四封信：空盒试香纸、装入精华油与蜡烛、盖盒捆麻绳、两月半后装空瓶寄回换补充装。四封不同版式与裁切，实色深绛红配旧纸白，纯表格内联邮件",
     "en": "One deep crimson wooden box shot straight overhead across four emails: empty with blotter strip, packed with oil and candle, tied with twine, returned empty for refills. Distinct crops, table layout"
   },
   "kind": "email",
@@ -14,28 +12,24 @@
     {
       "file": "welcome.html",
       "title": {
-        "zh": "欢迎礼信",
         "en": "Welcome"
       }
     },
     {
       "file": "order-confirm.html",
       "title": {
-        "zh": "订单确认",
         "en": "Order Confirmed"
       }
     },
     {
       "file": "order-shipping.html",
       "title": {
-        "zh": "发货通知",
         "en": "Order Shipped"
       }
     },
     {
       "file": "promo.html",
       "title": {
-        "zh": "会员礼遇",
         "en": "Member Promo"
       }
     }
@@ -51,7 +45,7 @@
     "sale",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "dark": true,
   "license": "CC0-1.0",
   "author": {

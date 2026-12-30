@@ -12,7 +12,7 @@
 *{box-sizing:border-box;margin:0}
 html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{color:var(--ink);font:17px/var(--lh) "PingFang SC","Hiragino Sans GB","Noto Sans CJK SC",sans-serif;background:#dedfdd url(assets/tile.webp) var(--ox) 0/calc(var(--t)*6) calc(var(--t)*6);overflow-x:clip}
-/* 小字底下的砖缝揉掉，墙面明暗照旧，边上慢慢退回去；垫层只有字那么宽 */
+/* The bricks under the little words were sewn off, The walls are the same, Back off slowly; The mat is that wide */
 :where(.intro p,.more,.now strong,.now p,.read,.labels li,.say,.log,.ver,.call li div,.foot,.top nav a,.off,.one,.tx,.who,.x,.y,.pl b,.pl span,.intro2,.w p,.late,.tip2,.st2,.who3,.eff,.runs>b,.runs span){position:relative;isolation:isolate;max-width:max-content}
 :where(.intro p,.more,.now strong,.now p,.read,.labels li,.say,.log,.ver,.call li div,.foot,.top nav a,.off,.one,.tx,.who,.x,.y,.pl b,.pl span,.intro2,.w p,.late,.tip2,.st2,.who3,.eff,.runs>b,.runs span,.labels)::before{content:"";position:absolute;z-index:-1;inset:calc(var(--i,14px)*-.8) calc(var(--i,14px)*-1);-webkit-backdrop-filter:blur(11px) brightness(1.015);backdrop-filter:blur(11px) brightness(1.015);-webkit-mask:linear-gradient(90deg,#0000,#000 var(--i,14px) calc(100% - var(--i,14px)),#0000),linear-gradient(#0000,#000 var(--i,14px) calc(100% - var(--i,14px)),#0000);-webkit-mask-composite:source-in;mask-composite:intersect;pointer-events:none}
 .x,.y,.pl b,.read,.top nav a,.labels li,.call li div,.tip2,.runs span,.runs>b,.now p{--i:8px}
@@ -31,12 +31,12 @@ main>*{width:calc(var(--t)*var(--n))}
 body:has(#fix:checked) .ok{display:revert}
 body:has(#fix:checked) .bad{display:none}
 
-/* 招牌字：一字一格，砖缝从字上穿过去 */
+/* Sign: One word, The brick sews through the words */
 .sign{position:relative;font-size:0;line-height:0}
 .gl{display:block;--c:var(--t);-webkit-mask:linear-gradient(90deg,#0000 1.5px,#000 1.5px calc(100% - 1.5px),#0000 0) 0 0/var(--t) var(--t),linear-gradient(#0000 1.5px,#000 1.5px calc(100% - 1.5px),#0000 0) 0 0/var(--t) var(--t);-webkit-mask-composite:source-in;mask-composite:intersect}
 .gl svg{width:var(--c);height:var(--c);fill:var(--blue);opacity:.95}
 .gl .r{fill:var(--red)}.gl .q{width:calc(var(--c)/2)}
-/* 上了色的砖当按钮，也是一字一砖 */
+/* It’s a colored brick button, It’s a word and a brick */
 .tile{--c:var(--t);position:relative;display:inline-block;height:var(--c);font-size:0;line-height:0;isolation:isolate}
 .tile::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--blue);-webkit-mask:linear-gradient(90deg,#0000 1.5px,#000 1.5px calc(100% - 1.5px),#0000 0) 0 0/var(--c) var(--c),linear-gradient(#0000 1.5px,#000 1.5px calc(100% - 1.5px),#0000 0) 0 0/var(--c) var(--c);-webkit-mask-composite:source-in;mask-composite:intersect;transition:background .2s}
 .tile:hover::before{background:var(--red)}
@@ -44,7 +44,7 @@ body:has(#fix:checked) .bad{display:none}
 .more{display:inline-grid;align-items:center;min-height:44px;font-weight:700;font-size:18px;text-decoration-thickness:2px}
 .more:hover{color:var(--blue)}
 
-/* 水管零件：尺寸都按一块砖算 */
+/* Water-pipe parts: It’s based on a brick */
 .pv,.ph,.ul,.rd,.ur,.ld,.tee,.cap,.nuttop{position:absolute;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%}
 .pv{left:calc((var(--a,var(--R)) - .5)*var(--t));width:calc(var(--t)*2);background:url(assets/pipe-v.webp) 0 0/calc(var(--t)*2) calc(var(--t)*7.5167) repeat-y}
 .ph{height:calc(var(--t)*2);background:url(assets/pipe-h.webp) 0 0/calc(var(--t)*7.5167) calc(var(--t)*2) repeat-x}
@@ -57,7 +57,7 @@ body:has(#fix:checked) .bad{display:none}
 .nuttop{left:calc((var(--R) - .5)*var(--t));width:calc(var(--t)*2);height:calc(var(--t)*1.5);background-image:url(assets/nut-top.webp)}
 .floor{position:absolute;left:calc(var(--ox)*-1);width:100vw;height:calc(var(--t)*1.1111);background:url(assets/floor.webp) var(--ox) 0/calc(var(--t)*6) 100% repeat-x;pointer-events:none}
 
-/* 页头 */
+/* Header */
 .top{position:absolute;z-index:5;inset:0 0 auto;height:var(--t);display:flex;align-items:center;justify-content:space-between;padding:0 var(--t) 0 calc(var(--t)*2)}
 .logo{display:flex;height:44px;align-items:center}
 .logo svg{width:36px;height:36px;fill:var(--ink)}
@@ -66,7 +66,7 @@ body:has(#fix:checked) .bad{display:none}
 .top nav a:hover,.foot nav a:hover{text-decoration:underline}
 .top [aria-current]{color:var(--blue);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.45em}
 
-/* 首屏 */
+/* First Screen */
 .hero{position:relative;height:calc(var(--t)*10)}
 .rig{inset:0}
 .hero>*,.rig>*{position:absolute}
@@ -113,7 +113,7 @@ body:not(:has(#fix:checked)) .labels .s4::before{content:none}
 body:has(#fix:checked) .labels .two.bad{display:none}
 body:has(#fix:checked) .labels .two.ok{display:block}
 .s1{left:calc(var(--t)*3.915)}.s2{left:calc(var(--t)*5.97)}.s3{left:calc(var(--t)*8.02)}.s4{left:calc(var(--t)*10.03)}.s5{left:calc(var(--t)*12.17)}
-/* 漏的时候，第 4 步的字写在桶上贴的纸条里 */
+/* When it’s leaking, No. 4 The words of the steps are written in a note posted on the bucket */
 body:not(:has(#fix:checked)) .labels .s4{margin-top:calc(var(--t)*.77);padding:calc(var(--t)*.09) calc(var(--t)*.11) calc(var(--t)*.04);background:#fbfbf7;box-shadow:0 1px 1px rgb(31 24 12/.35),2px 4px 6px rgb(31 24 12/.35);transform:translateX(-50%) rotate(-1.6deg)}
 body:not(:has(#fix:checked)) .labels .s4 b{line-height:calc(var(--t)*.34);margin:0}
 body:not(:has(#fix:checked)) .labels .s4 span{line-height:1.32}
@@ -123,13 +123,13 @@ body:not(:has(#fix:checked)) .labels .s4::after{content:"";position:absolute;lef
 .hero .stub{display:none}
 .hero{isolation:isolate}
 
-/* 楼下几层 */
+/* How many floors downstairs */
 .lit{position:relative;background:linear-gradient(90deg,rgb(255 255 255/.18),rgb(30 24 12/.07)) calc(var(--ox)*-1) 0/100vw 100% no-repeat}
 .lit section{position:relative}
 .dn{top:0;bottom:0}
 .say{font-size:18px}
 
-/* 一页纸：贴在墙上的配置 */
+/* Page of paper: Configure on the wall */
 .paper{height:calc(var(--t)*11)}
 .paper .sign,.back .sign,.call .sign,.end .sign{position:absolute;left:calc(var(--t)*2);top:calc(var(--t)*var(--y,0))}
 .paper .sign{--y:1}
@@ -147,7 +147,7 @@ pre i{color:var(--soft)}
 mark{position:relative;background:none;color:var(--red);font-weight:700}
 mark::after{content:"";position:absolute;inset:-6px -11px -5px -9px;border:2.5px solid var(--red);border-radius:52% 48% 55% 45%/60% 48% 52% 40%;transform:rotate(-3deg)}
 
-/* 只退坏的那步：竖管旁边的运行记录 */
+/* The step to the down: Run log next to the tube */
 .back{height:calc(var(--t)*7)}
 .back .dn,.call .dn{--a:var(--L)}
 .log{position:absolute;left:calc(var(--t)*2);top:calc(var(--t)*1.5);max-width:calc(var(--t)*7.2);font-size:18px}
@@ -173,7 +173,7 @@ body:has(#fix:checked) .v18 dt{text-decoration:line-through;text-decoration-thic
 body:has(#fix:checked) .v17 :is(dt,.use){color:var(--blue)}
 .wrench{position:absolute;left:calc(var(--t)*14);top:calc(var(--t)*1);width:calc(var(--t)*2);height:calc(var(--t)*4.25);background:url(assets/wrench.webp) 0 0/100% 100%}
 
-/* 先叫该叫的人：三根支管，等得越久伸得越长 */
+/* First calling the one: Three tubes, The longer you wait, the longer you stretch */
 .call{height:calc(var(--t)*9);--T1:3.79;--T2:7.29;--T3:10.79}
 .call .sign{--y:0}
 .call .dn{bottom:auto;height:var(--t)}
@@ -194,7 +194,7 @@ body:has(#fix:checked) .v17 :is(dt,.use){color:var(--blue)}
 .st{color:var(--red);font-weight:700}
 .st.ok{color:var(--blue)}
 
-/* 收尾：水管落地 */
+/* End: Pipes fall down */
 .end{height:calc(var(--t)*6.49);isolation:isolate}
 .end .sign{--y:0}
 .end .say{position:absolute;left:calc(var(--t)*2);top:calc(var(--t)*1.12);width:calc(var(--t)*7)}
@@ -208,7 +208,7 @@ body:has(#fix:checked) .v17 :is(dt,.use){color:var(--blue)}
 .foot nav{order:-1;display:flex;gap:1.6em}
 .foot nav a{padding:0 8px;margin:0 -8px;display:grid;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
 
-/* 小一点的电脑、横放的平板 */
+/* A smaller computer, Spreading tablets */
 @media (max-width:1300px){
   body{line-height:1.6;font-size:16px}
   .say,.log{font-size:16px}
@@ -224,7 +224,7 @@ body:has(#fix:checked) .v17 :is(dt,.use){color:var(--blue)}
   .call li div{width:calc(var(--t)*2.85)}
   .foot{font-size:16px}
 }
-/* 竖放的平板：12 块砖宽，墙往左挪三块，标题占两行 */
+/* Striked tablet: 12 Brick Wide, Move the wall three pieces to the left, Title in two rows */
 @media (max-width:991px){
   :root{--n:12;--R:10.79;--t:calc(100vw/12)}
   @supports (width:round(down,1px,1px)){:root{--t:round(down,100vw/12,2px);--ox:0px}}
@@ -258,7 +258,7 @@ body:has(#fix:checked) .v17 :is(dt,.use){color:var(--blue)}
   .bucket{left:calc(var(--t)*7)}
   .foot{width:calc(var(--t)*5.8)}
 }
-/* 手机：竖构图，管子靠右一直往下 */
+/* Phone: Portrait, The pipe’s right and down */
 @media (max-width:699px){
   :root{--n:4.4;--R:3.98;--ox:16px;--t:calc((100vw - 16px)/4.4);--lh:27px}
   @supports (width:round(down,1px,1px)){:root{--t:round(down,(100vw - 16px)/4.4,2px);--ox:16px}}
@@ -287,7 +287,7 @@ body:has(#fix:checked) .v17 :is(dt,.use){color:var(--blue)}
   .read{transform:none;left:calc(var(--t)*2.68);top:calc(var(--t)*4.1);width:auto;text-align:left}
   .read b{font-size:19px;white-space:nowrap}
   .labels .how{grid-column:2/4;grid-row:2;white-space:nowrap}
-  .how::after{content:"加总后"}.add{display:none}
+  .how::after{content:"After the sum"}.add{display:none}
   body:has(#fix:checked) .labels .s4{height:auto;padding-top:8px;margin-bottom:6px}
   .tip{font-size:16px;line-height:1.4}
   .labels{position:absolute;inset:auto;left:0;top:calc(var(--t)*11.5);width:calc(var(--t)*3.45)}
@@ -342,7 +342,7 @@ body:has(#fix:checked) .v17 :is(dt,.use){color:var(--blue)}
   .hero .stub{display:block;--a:3.98;top:calc(var(--t)*10.9);bottom:0}
 }
 
-/* ================= 定价 ================= */
+/* ================= Pricing ================= */
 .pk .rd,.k,.mn .sign br{display:none}
 .riser{z-index:2;--a:var(--F);top:0;bottom:calc(var(--t)*.4)}
 .pr-page,.cu-page{--F:var(--L)}
@@ -396,14 +396,14 @@ body:has(#yr:checked) :is(.v,.pl).mo,body:not(:has(#yr:checked)) :is(.v,.pl).yr{
 .p2 .who{left:calc(var(--t)*6.4)}
 .p3 .who{left:calc(var(--t)*11);width:calc(var(--t)*4.6)}
 
-/* 色砖上的字，垫同一种颜色 */
+/* Words on Colour Bricks, Same color */
 .runs span::before,.runs>b::before,.old p::before{-webkit-backdrop-filter:none;backdrop-filter:none;background:#155ca2;transition:background .2s}
 .runs label:hover span::before{background:#0a4783}
 .runs label:has(:checked) span::before{background:var(--red)}
 .old p::before{background:#ab1a24}
 .pl span::before{inset:0 1px;--i:5px}
 
-/* 什么时候换粗的：拿瓷砖当坐标纸 */
+/* When did you change it: Use tiles as coordinates */
 .cmp{height:calc(var(--t)*11)}
 .cmp .say{position:absolute;left:calc(var(--t)*10);top:0;width:calc(var(--t)*5)}
 .mid,.slim{display:none}
@@ -426,7 +426,7 @@ body:has(#yr:checked) :is(.v,.pl).mo,body:not(:has(#yr:checked)) :is(.v,.pl).yr{
 .x{top:calc(100% + 14px);transform:translateX(-50%)}
 .y{left:calc(100% + 12px);transform:translateY(-50%)}
 
-/* 十一月的水费 */
+/* Water in November */
 .bill{height:calc(var(--t)*8)}
 .bill .say{position:absolute;left:calc(var(--t)*2);top:calc(var(--t)*1.35);width:calc(var(--t)*5.7)}
 .bill .say p+p{margin-top:.9em}
@@ -446,7 +446,7 @@ body:has(#yr:checked) :is(.v,.pl).mo,body:not(:has(#yr:checked)) :is(.v,.pl).yr{
 .pr-page .wrench{left:calc(var(--t)*12);top:calc(var(--t)*.5)}
 .pr-page .footpipe,.cu-page .footpipe{left:calc(var(--t)*(var(--F) - .5))}
 
-/* ================= 客户与安全 ================= */
+/* ================= Clients and security ================= */
 .meter,.gauge,.wheel,.body,.nuth{position:absolute;pointer-events:none;background-size:100% 100%}
 .meter{left:calc(var(--t)*(var(--m) - 3));top:calc(var(--t)*(var(--y) - 1.5));width:calc(var(--t)*6);height:calc(var(--t)*4);background-image:url(assets/meter.webp)}
 .face{position:absolute;left:calc(var(--t)*(var(--m) - 1.01));top:calc(var(--t)*(var(--y) - 1.03));width:calc(var(--t)*2);height:calc(var(--t)*2)}
@@ -499,7 +499,7 @@ body:has(#yr:checked) :is(.v,.pl).mo,body:not(:has(#yr:checked)) :is(.v,.pl).yr{
 .late .o{color:var(--red);text-decoration:line-through;text-decoration-thickness:4px}
 .late .nw{color:var(--blue)}
 
-/* 总闸 */
+/* Main gate */
 .mn{--y:6;--m:10.29;--g:4.29;height:calc(var(--t)*12)}
 .body{left:calc(var(--t)*(var(--m) - 2));top:calc(var(--Y) - var(--t)*1.5);width:calc(var(--t)*4);height:calc(var(--t)*3.5);background-image:url(assets/main-body.webp)}
 .wheel{left:calc(var(--t)*(var(--m) - 1));top:calc(var(--Y) - var(--t)*2.25);width:calc(var(--t)*2.5);height:calc(var(--t)*2.25);background-image:url(assets/main-wheel.webp);transition:transform .9s cubic-bezier(.4,0,.3,1)}
@@ -552,7 +552,7 @@ body:has(#shut:checked) .st2 b{color:var(--red)}
   .runs::after{background:linear-gradient(#b4aea3 1.5px,#0000 1.5px calc(100% - 1.5px),#b4aea3 0)}
   .runs label{border-left:3px solid #b4aea3}
   .runs label:last-child{border-right:3px solid #b4aea3}
-  /* 定价：三根管子一层一层往下排 */
+  /* Pricing: Three tubes, one floor, one level down */
   .d{display:none}
   .pk{height:calc(var(--t)*20)}
   .pay{left:calc(var(--t)*2);top:calc(var(--t)*4)}
@@ -576,7 +576,7 @@ body:has(#shut:checked) .st2 b{color:var(--red)}
   .pr-page .sign,.cu-page .sign{left:calc(var(--t)*2)}
   .pr-page .end :is(.sign,.say,.go,.foot),.cu-page .end :is(.go,.foot){left:calc(var(--t)*2)}
   .pr-page .wrench{left:calc(var(--t)*9.5)}
-  /* 客户 */
+  /* Client */
   .c1{height:calc(var(--t)*14);--y:6}
   .c1 .hx{--q:9.29}
   .intro2{left:calc(var(--t)*2);top:calc(var(--t)*3.15);width:calc(var(--t)*9)}
@@ -608,7 +608,7 @@ body:has(#shut:checked) .st2 b{color:var(--red)}
   h1 .gl{-webkit-mask-image:linear-gradient(90deg,#0006 1.5px,#000 1.5px calc(100% - 1.5px),#0006 0),linear-gradient(#0006 1.5px,#000 1.5px calc(100% - 1.5px),#0006 0);mask-image:linear-gradient(90deg,#0006 1.5px,#000 1.5px calc(100% - 1.5px),#0006 0),linear-gradient(#0006 1.5px,#000 1.5px calc(100% - 1.5px),#0006 0)}
   .pr-page .sign,.cu-page .sign,.pr-page .end :is(.sign,.say,.go,.foot),.cu-page .end :is(.go,.foot){left:0}
   .mid{display:none}.slim{display:inline}
-  /* 定价 */
+  /* Pricing */
   .riser{top:calc(var(--t)*3.1)}
   .pk .rd{display:block;left:calc(var(--t)*(var(--R) - .5));top:calc(var(--t)*1.1);bottom:auto}
   .pr-page h1 .gl{--c:calc(var(--t)*.62)}
@@ -647,7 +647,7 @@ body:has(#shut:checked) .st2 b{color:var(--red)}
   .slip{left:0;top:calc(var(--t)*3.6);width:calc(var(--t)*3.5);padding:26px 18px 30px;transform:rotate(.6deg)}
   .slip h3{font-size:19px}.slip h3 span{font-size:14px}
   .pr-page .end .say{width:calc(var(--t)*3.5)}
-  /* 客户：表竖着装，字排在管子左边 */
+  /* Client: Tighten up the table, The line is on the left side of the pipe */
   .cu-page{--R:2.98}
   .cu-page h1 .gl{--c:calc(var(--t)*.7)}
   .cu-page .nm .gl,.mn .gl{--c:calc(var(--t)/2)}

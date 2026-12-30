@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "驰境 S7 · 智能电车仪表与座舱中控",
     "en": "Stride S7 EV cluster and cockpit HMI"
   },
   "description": {
-    "zh": "一整条胡桃木饰板，字从木纹里透出来，用不着就退回木头。停着只剩时间和电量光，摸一下才亮行程；巡航时两排光点夹着车速；急刹只剩“刹车”和红光。点光柱看哪段费电，漏气写清怎么办；两边各自调温，选充到多少，光条就长到哪",
     "en": "A walnut dash whose readings glow through the grain and sink back when idle. Park, cruise or brake hard; tap light columns to see what used power; set two-zone heat and watch the charge line grow"
   },
   "kind": "embedded",
@@ -15,21 +13,18 @@
     {
       "file": "01-drive.html",
       "title": {
-        "zh": "驾驶仪表",
         "en": "Drive cluster"
       }
     },
     {
       "file": "02-energy.html",
       "title": {
-        "zh": "能耗胎压",
         "en": "Energy and tyres"
       }
     },
     {
       "file": "03-climate.html",
       "title": {
-        "zh": "座舱充电",
         "en": "Cabin and charging"
       }
     }
@@ -48,7 +43,7 @@
     "settings",
     "data-dense"
   ],
-  "lang": "zh",
+  "lang": "en",
   "dark": true,
   "license": "CC0-1.0",
   "author": {

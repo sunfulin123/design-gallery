@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "后端与分布式系统工程师简历",
     "en": "Backend Systems Engineer Resume"
   },
   "description": {
-    "zh": "七年半经历画成一张火焰图：横轴是真实月份，底下深蓝是公司，往上是系统，尖上黄的是当时手里的活。点一块，正文对应那段会亮。第二页讲三个难题，各配一张按数画的小图；求职信把其中四个月放大，从一道一天宽的白缝里讲一次凌晨排障。A4 打印一页一张。",
     "en": "Seven and a half years as a flame chart in real months: employers at the base, hands-on work at the tips. Click a block to light its text. Three fixes are charted; the letter zooms into one night."
   },
   "kind": "resume",
@@ -14,21 +12,18 @@
     {
       "file": "resume-1.html",
       "title": {
-        "zh": "简历第一页",
         "en": "Resume Page 1"
       }
     },
     {
       "file": "resume-2.html",
       "title": {
-        "zh": "简历第二页",
         "en": "Resume Page 2"
       }
     },
     {
       "file": "cover-letter.html",
       "title": {
-        "zh": "求职信",
         "en": "Cover Letter"
       }
     }
@@ -44,7 +39,7 @@
     "data-dense",
     "detail"
   ],
-  "lang": "zh",
+  "lang": "en",
   "dark": false,
   "license": "CC0-1.0",
   "author": {

@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "门口有猫",
     "en": "Doorstep Cats"
   },
   "description": {
-    "zh": "在城东里的六扇老门前，按同住和照料条件找猫。拉起卷帘、推开木门，猫会走到跟前。每填好一段领养申请，三花小麦就向门口走一步。",
     "en": "Open six neighborhood doors to meet cats, filter by care needs and read the expense ledger. A calico walks closer with each completed section of a four-part adoption form."
   },
   "kind": "web",
@@ -14,14 +12,12 @@
     {
       "file": "home.html",
       "title": {
-        "zh": "首页",
         "en": "Home"
       }
     },
     {
       "file": "apply.html",
       "title": {
-        "zh": "领养申请",
         "en": "Adoption application"
       }
     }
@@ -38,7 +34,7 @@
     "detail",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

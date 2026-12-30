@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "小画家",
     "en": "Little Painter"
   },
   "description": {
-    "zh": "画全是 6 岁朵朵的蜡笔画。上课页同一张纸一步多一层，从真蜡笔盒里抽出哪根，叶子就变成哪根的颜色，涂出边的那笔老师教她变成飘落的叶子；上过的课挂在红冰箱门上；画册放大看她四岁到六岁的自画像。",
     "en": "Every picture is six-year-old Dodo's crayon work. Pull a crayon from a real tin and the leaves turn that colour; lessons hang on a red fridge door; an album zooms into her self-portraits at 4, 5, 6."
   },
   "kind": "tablet",
@@ -14,21 +12,18 @@
     {
       "file": "courses.html",
       "title": {
-        "zh": "课程",
         "en": "Courses"
       }
     },
     {
       "file": "lesson.html",
       "title": {
-        "zh": "上课",
         "en": "Lesson"
       }
     },
     {
       "file": "album.html",
       "title": {
-        "zh": "画册",
         "en": "Album"
       }
     }
@@ -45,7 +40,7 @@
     "illustration",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

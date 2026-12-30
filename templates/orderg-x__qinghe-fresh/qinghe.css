@@ -1,13 +1,13 @@
-/* 青禾鲜市：今晚是棕底，明早是黄底；黄纸上写的都是价钱和能按的东西。位置单位是 390 宽画布的 1 px，整体跟着屏宽缩放。 */
+/* Qinghe Fresh: Tonight’s brown ground, It’s yellow tomorrow morning; It’s all about money and stuff on the yellow paper. Location is 390 Wide canvas 1 px, The whole thing follows the screen widening.  */
 :root {
   --u: calc(min(100vw, 480px) / 390);
-  --night: #46261d;       /* 铜版画的棕底 */
-  --deep: #2a130d;        /* 底栏、黄纸上的字 */
-  --card: #f6c330;        /* 价签黄 */
+  --night: #46261d;       /* Brown bottom of the bronze */
+  --deep: #2a130d;        /* Underbar, Words on Yellow Paper */
+  --card: #f6c330;        /* Prices are yellow */
   --card-lo: #dba617;
-  --cream: #f7e7cd;       /* 棕底上的字 */
+  --cream: #f7e7cd;       /* Word on the bottom of the brown */
   --cream-2: #d9bfa3;
-  --ink-2: #5a3710;       /* 黄纸上的小字 */
+  --ink-2: #5a3710;       /* Little words on yellow paper */
   --num: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "HarmonyOS Sans SC", "PingFang SC", system-ui, sans-serif;
   --spring: cubic-bezier(.3, 1.5, .5, 1);
   --ease: cubic-bezier(.2, .8, .2, 1);
@@ -32,7 +32,7 @@ fieldset { border: 0; min-width: 0; }
 .pop { fill: currentColor; flex: none; overflow: visible; }
 :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
-/* 顶上：状态栏 44 + 导航 44，右边 101 给胶囊 */
+/* Top: Status 44 + Nav 44, Right 101 For the capsule */
 .top { position: relative; z-index: 30; height: 88px; }
 .top.over { position: absolute; left: 0; right: 0; top: 0; }
 .status { height: 44px; padding: 0 22px 0 30px; display: flex; align-items: center; justify-content: space-between; font: 600 15px/1 -apple-system, "SF Pro Text", "PingFang SC", sans-serif; }
@@ -42,7 +42,7 @@ fieldset { border: 0; min-width: 0; }
 .back { width: 44px; height: 44px; margin-left: -12px; display: grid; place-items: center; }
 .ttl { font-size: 17px; font-weight: 600; }
 
-/* ---------- 01 摊子 ---------- */
+/* ---------- 01 Store ---------- */
 .p-stall { padding-bottom: 84px; }
 .when { position: absolute; z-index: 6; left: 16px; top: 88px; font-size: 15px; line-height: 22px; color: var(--cream); }
 .when b { color: var(--card); font-weight: 600; }
@@ -64,7 +64,7 @@ fieldset { border: 0; min-width: 0; }
 .hang:has(:checked) .y { display: block; }
 .hang:has(:checked) .x { display: none; }
 .hang:has(:checked) .act { background: #6d3f28; color: #fff; }
-/* 摘走的只有果子，枝叶留着 */
+/* Only the fruit was removed, Keep the branch */
 .hang:has(:checked) .fr { translate: 0 90px; opacity: 0; }
 .hang:active .tag { rotate: calc(var(--r) + 4deg); }
 .hang:has(:focus-visible) .tag { outline: 3px solid #fff; outline-offset: 3px; }
@@ -74,14 +74,14 @@ fieldset { border: 0; min-width: 0; }
 .gone .note { position: absolute; left: 24px; top: 64px; width: 150px; color: var(--cream-2); }
 .gone p { margin-top: 6px; font-size: 14px; }
 
-/* 底栏：篮子就是购物车，摘了什么从篮口冒出来 */
+/* Underbar: The basket is a shopping car, What came out of the basket */
 .dock { position: fixed; z-index: 40; left: 50%; bottom: 0; width: 100%; max-width: 480px; height: 84px; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 210px 1fr; background: var(--deep); }
 .tab { display: grid; justify-items: center; align-content: start; gap: 2px; padding-top: 8px; font-size: 12px; line-height: 16px; color: var(--cream-2); }
 .tab.on { color: var(--card); }
 .ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.800; stroke-linecap: round; stroke-linejoin: round; }
 .bk { position: relative; height: 122px; margin-top: -38px; }
 .bk::before { content: ""; position: absolute; inset: -46px 0 0; clip-path: inset(0); }
-/* 只有看得见的篮子能点，不抢旁边价签的手 */
+/* Only a visible basket, Don’t grab the hand of the next price */
 .bk { pointer-events: none; }
 .bk .bf, .bk .sum { pointer-events: auto; }
 .bk .bb, .bk .bf { position: absolute; left: 0; width: 210px; }
@@ -93,11 +93,11 @@ fieldset { border: 0; min-width: 0; }
 .p-stall:has(#pome :checked) .m-pome, .p-stall:has(#plum :checked) .m-plum, .p-stall:has(#half :checked) .m-half { opacity: 1; translate: 0 0; }
 .pk:checked { counter-increment: k 1 y var(--p) g var(--g); }
 .sum { position: absolute; left: 50%; bottom: 38px; translate: -50% 0; padding: 0 12px; height: 30px; display: grid; place-items: center; background: var(--card); color: var(--deep); font: 700 16px/1 var(--num); white-space: nowrap; box-shadow: 0 2px 4px rgb(20 6 2 / .5); }
-.has::after { content: counter(k) " 样  ¥" counter(y); white-space: pre; }
+.has::after { content: counter(k) " items  ¥" counter(y); white-space: pre; }
 .none, .p-stall:not(:has(.pk:checked)) .has { display: none; }
 .p-stall:not(:has(.pk:checked)) .none { display: block; }
 
-/* ---------- 02 梨 ---------- */
+/* ---------- 02 Pear ---------- */
 .p-pear { padding-bottom: 98px; }
 .big { position: absolute; left: calc(6 * var(--u)); top: 72px; width: calc(404 * var(--u)); transform-origin: 48% 0; }
 .big .base { width: 100%; }
@@ -142,7 +142,7 @@ body:has(#soft:checked) .d1 { --i: 5; }
 .tobk img:last-child { top: 6px; }
 .tobk .pp { width: 20px; left: 27px; top: -14px; rotate: 14deg; opacity: 0; translate: 0 -24px; transition: translate .4s var(--spring), opacity .15s; }
 .p-pear:has(#got:checked) .pp { opacity: 1; translate: 0 0; }
-/* 第几天 + 硬软 → 熟度 0–6 */
+/* Days + Soft → Creature 0–6 */
 body:has(#hard:checked):has(#d0:checked) { --s: 0; }
 body:has(#hard:checked):has(#d1:checked) { --s: 1; }
 body:has(#hard:checked):has(#d2:checked) { --s: 2; }
@@ -156,7 +156,7 @@ body:has(#hard:checked):has(#d6:checked), body:has(#soft:checked):has(:is(#e2, #
 .s0 { --i: 0; } .s1 { --i: 1; } .s2 { --i: 2; } .s3 { --i: 3; } .s4 { --i: 4; } .s5 { --i: 5; } .s6 { --i: 6; }
 body:has(#soft:checked) .best { left: calc(100% / 7 * .5); }
 
-/* ---------- 03 篮子 ---------- */
+/* ---------- 03 Basket ---------- */
 .p-basket { padding-bottom: 112px; min-height: 844px; }
 .radios { position: absolute; left: 16px; top: 420px; }
 .pile { position: relative; height: calc(344 * var(--u)); z-index: 1; }
@@ -182,7 +182,7 @@ body:has(#soft:checked) .best { left: calc(100% / 7 * .5); }
 .pay { position: fixed; z-index: 40; left: 50%; bottom: 0; width: 100%; max-width: 480px; min-height: 98px; padding: 11px 16px 34px; transform: translateX(-50%); display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--deep); }
 .tot::after { content: "¥" counter(y); font: 700 28px/32px var(--num); color: var(--card); }
 .wt { display: block; font-size: 13px; line-height: 18px; color: var(--cream-2); }
-.wt::after { content: "自提，约 " counter(g) " 克"; }
+.wt::after { content: "Self-intro, Book " counter(g) " g"; }
 .btn { display: grid; place-items: center; min-height: 52px; padding: 0 20px; background: var(--card); color: var(--deep); font-size: 17px; font-weight: 600; white-space: nowrap; transition: scale .12s; }
 .pay .y { display: none; }
 .btn:active, .go:active { scale: .98; }
@@ -269,9 +269,9 @@ body:has(#pear3:checked) .pile{--n-pear3:1}
 body:has(#half0:checked):has(#pome0:checked):has(#fig0:checked):has(#plum0:checked):has(#pear0:checked) .void{opacity:1}
 body:has(#half0:checked):has(#pome0:checked):has(#fig0:checked):has(#plum0:checked):has(#pear0:checked) .pay .x{display:none}
 body:has(#half0:checked):has(#pome0:checked):has(#fig0:checked):has(#plum0:checked):has(#pear0:checked) .pay .y{display:grid}
-body:has(#half0:checked):has(#pome0:checked):has(#fig0:checked):has(#plum0:checked):has(#pear0:checked) .wt::after{content:"还没摘"}
+body:has(#half0:checked):has(#pome0:checked):has(#fig0:checked):has(#plum0:checked):has(#pear0:checked) .wt::after{content:"Not yet"}
 
-/* ---------- 04 取货：明早，整屏是价签黄 ---------- */
+/* ---------- 04 Shipment: Tomorrow, The whole screen is priced yellow ---------- */
 html:has(.p-pickup) { background: var(--card); }
 .p-pickup { background: var(--card); color: var(--deep); height: 100vh; min-height: 760px; overflow: clip; }
 .at { display: flex; align-items: flex-end; gap: 14px; padding: 10px 16px 0; }

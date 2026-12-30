@@ -1,5 +1,5 @@
 :root{color-scheme:light;--ink:#15171b;--mute:#555b64;--floor:#e4e7ea;--dog:#1c4c9c;--cat:#bf1f2b;--f:.18rem;--s:.165rem;--h:10rem}
-/* 1rem = 画面宽的十六分之一；整张图跟着窗口等比放大缩小 */
+/* 1rem = One-six-tenth of the width of the picture; The whole picture is zooming in with the window */
 html{font-size:min(6.25vw,10vh);background:#fff}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;height:100vh;overflow:hidden;background:#fff;color:var(--ink);font:400 var(--f)/1.5 "Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;print-color-adjust:exact;-webkit-print-color-adjust:exact}
@@ -12,11 +12,11 @@ svg{display:block;overflow:visible}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);border:0;white-space:nowrap}
 .dog{color:var(--dog)}.cat{color:var(--cat)}.mute{color:var(--mute)}.nw{white-space:nowrap}
 label{cursor:pointer}
-/* 报头 */
+/* Header */
 .logo{left:.48rem;top:.2rem;width:1.36rem;color:var(--ink)}
 .logo svg{width:100%;height:auto}
 .issue{left:2.02rem;top:.27rem;font-size:var(--s);line-height:.24rem;color:var(--mute);white-space:nowrap}
-/* 目录是一根小跷跷板：正在看的那一屏沉下去 */
+/* It’s a little tablet: The screen you’re looking at is sinking */
 .nav{right:.48rem;top:.1rem;width:4.5rem;height:.46rem;transform:rotate(var(--n));transform-origin:50% 100%;border-bottom:.045rem solid var(--ink);view-transition-name:nav}
 .nav ul{display:flex;height:100%}
 .nav li{flex:1}

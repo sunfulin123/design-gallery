@@ -66,7 +66,7 @@ main{position:absolute;left:50%;top:50%;width:calc(var(--u)*1180);height:calc(va
 .lb b,.lb i{display:block}
 .lb b{font:500 calc(var(--u)*32)/1.05 var(--en)}
 .lb i{font:500 calc(var(--u)*21)/1.2 var(--zh)}
-/* 标签自己成一层：不开显卡加速时，伸到纸片外面的部分会被切掉 */
+/* Label yourself into one layer: If you don’t turn on the card, The part that goes outside the paper will be cut off */
 .e .lb{transform:translate3d(-50%,0,calc(var(--u)*2)) rotate(-3deg)}
 .lb.in{bottom:auto;top:16%}
 .lb.foot{bottom:calc(var(--u)*4);left:56%}

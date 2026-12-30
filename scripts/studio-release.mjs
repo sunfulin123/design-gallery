@@ -56,10 +56,11 @@ async function stage() {
   await renderAll({ out: 'shots', previous: [...original.designs, ...original.systems] })
   let prev = original, prevDir = 'prev/package', version = last.version
   fs.mkdirSync('release/packs', { recursive: true })
+  const history = new Map()
   for (;;) {
     version = nextVersion(version)
     const out = 'out/' + version
-    const r = await build({ out, prev, prevDir, packsVersion: version, shotsFrom: 'shots' })
+    const r = await build({ out, prev, prevDir, history, packsVersion: version, shotsFrom: 'shots' })
     const errors = r.skipped.filter(e => e.why !== 'nextBatch')
     if (errors.length || (r.skipped.length && !r.packed)) throw Error(JSON.stringify(r.skipped))
     if (r.packed) {

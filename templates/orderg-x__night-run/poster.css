@@ -1,5 +1,5 @@
-/* 城市夜跑：一块夜里的柏油路，字是标线漆。.night 是整张夜色，中间一个洞就是头灯；选 10K 还是 5K，只挪这个洞。
-   长度都用 rem，1rem 等于海报上的 100px，整张跟着屏幕等比缩放。 */
+/* City Night Run: A night’s tarmac, It’s a line paint. .night It’s all night, A hole in the middle is a headlight; Selected 10K Or 5K, Just this hole.
+   It’s all in length rem, 1rem It’s the same as the poster 100px, The whole thing goes up and down to the screen.  */
 @property --x { syntax: "<percentage>"; inherits: false; initial-value: 49%; }
 @property --y { syntax: "<percentage>"; inherits: false; initial-value: 28.5%; }
 @property --rx { syntax: "<percentage>"; inherits: false; initial-value: 61%; }

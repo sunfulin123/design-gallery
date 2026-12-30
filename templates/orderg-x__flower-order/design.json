@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "花间",
     "en": "Huajian Flowers"
   },
   "description": {
-    "zh": "花店订单邮件，把一束花拆开给你看：整束之后，18 枝按种类平铺在亚麻布上，写着几枝、能开几天；最后是同一只陶瓶的第 1、5、9、14 天，鲜花谢掉，只剩干草摆着。含手写贺卡、送达时段和合计",
     "en": "A florist order email that takes the bouquet apart: 18 stems laid flat on linen with counts and vase life, then one vase on day 1, 5, 9 and 14 until only dried grasses stay. Handwritten card, totals"
   },
   "kind": "email",
@@ -14,7 +12,6 @@
     {
       "file": "email.html",
       "title": {
-        "zh": "订单确认",
         "en": "Order confirmation"
       }
     }
@@ -29,7 +26,7 @@
     "tactile",
     "list"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

@@ -1,18 +1,18 @@
-/* 设计变量：三页共用，换主题只改这里。每屏先引 tokens.css，再引 cv.css */
+/* Design Variables: Three pages shared, This is the only place to change the subject. Each screen is quoted first tokens.css, Again cv.css */
 :root {
-  /* 纸面：A4 竖版，96dpi 下 794×1123 */
+  /* Paper: A4 Vertical, 96dpi Down 794×1123 */
   --page-w: 794px;
   --page-h: 1123px;
   --m-top: 52px;
   --m-x: 64px;
   --m-bottom: 48px;
 
-  /* 栅格：左侧节标题栏 + 细竖线 + 内容栏 */
+  /* Grid: Left section title bar + Fine vertical line + Content Bar */
   --rail: 125px;
   --gutter: 15px;
   --date-w: 128px;
 
-  /* 颜色：按角色定义。钴蓝只用在三处（姓名下细线、节序号、代表作标识） */
+  /* Color: By Role. Cobalt blue only in three places (Name is wired, Serial Number, Representative identification) */
   --color-bg: #FFFFFF;
   --color-surface: #FFFFFF;
   --color-text: #16181D;
@@ -23,14 +23,14 @@
   --color-primary: #1D4ED8;
   --color-primary-ink: #FFFFFF;
 
-  /* 字体：衬线管标题（排好版的论文），无衬线管正文，等宽字体管年份和元信息（论文源码） */
+  /* Fonts: Linepipe title (We’ve got the papers ready), Unlined Pipe Body, Equivalent font management year and meta-information (Thesis Source) */
   --font-serif-cjk: "Source Han Serif SC", "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
   --font-serif-latin: "Times New Roman", Times, "Liberation Serif", Tinos, "Nimbus Roman", Georgia, serif;
   --font-sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Segoe UI", "Noto Sans CJK SC", system-ui, sans-serif;
   --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, "Cascadia Mono", Consolas, "Roboto Mono", "PingFang SC", monospace;
   --font-display: var(--font-serif);
 
-  /* 字号阶梯：全册只用五档 */
+  /* Bytes: It’s only in five volumes */
   --text-meta: 12px;
   --text-body: 13px;
   --text-title: 14px;
@@ -43,7 +43,7 @@
   --lh-lead: 24px;
   --lh-name: 40px;
 
-  /* 间距（4 / 8 的倍数） */
+  /* Distance (4 / 8 Multiplier) */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -54,7 +54,7 @@
   --gap-entry: 13px;
   --gap-paper: 10px;
 
-  /* 形状：瑞士风格，没有圆角和阴影 */
+  /* Shapes: Swiss style, No corner and no shadow */
   --radius-sm: 0px;
   --radius-md: 0px;
   --radius-full: 0px;
@@ -62,8 +62,8 @@
   --shadow-md: none;
 }
 
-/* 中文页：汉字先取宋体，拉丁字母退到 Times；英文页相反 */
-html[lang="zh-CN"] {
+/* Chinese Page: Take the Chinese first, The Latin letters are back Times; English page is the opposite */
+html[lang="en"] {
   --font-serif: var(--font-serif-cjk), var(--font-serif-latin);
 }
 

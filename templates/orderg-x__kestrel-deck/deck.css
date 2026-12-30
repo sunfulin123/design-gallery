@@ -53,7 +53,7 @@ main:has(#v0:checked) .v0, main:has(#v1:checked) .v1, main:has(#v2:checked) .v2 
   @keyframes expand { from { transform: scaleX(.2); } }
 }
 
-/* 整羽与湿羽沿用同一个机位。 */
+/* The whole feathers and the wet feathers are in the same position.  */
 .s1 h1 { left: 66px; top: 39px; }
 .s1 svg { width: 468px; }
 .ring { position: absolute; left: 518px; top: 42px; width: 136px; mask-image: radial-gradient(ellipse, black 50%, transparent 70%); }
@@ -77,7 +77,7 @@ main:has(#v0:checked) .v0, main:has(#v1:checked) .v1, main:has(#v2:checked) .v2 
 .bar span:last-child { width: 68%; background: #ff702a; }
 .caption { width: 10.125%; margin-left: 21.875%; font-size: 28px; text-align: center; }
 
-/* 三档微距 */
+/* Three-track microscopic */
 .budget { position: absolute; right: 96px; top: 99px; }
 .budget b { font: 700 64px/1 var(--numbers); letter-spacing: -.05em; color: var(--rust); }
 .layers { position: absolute; inset: 246px 0 auto; display: flex; gap: 6px; }
@@ -89,7 +89,7 @@ main:has(#v0:checked) .v0, main:has(#v1:checked) .v1, main:has(#v2:checked) .v2 
 .layers p { font-size: 30px; margin-top: 16px; }
 .layers b { display: block; border-top: 1px solid #7e7771; margin-top: 26px; padding-top: 14px; font-size: 30px; }
 
-/* 12 px 一个块位 */
+/* 12 px One block */
 .macro { width: 546px; height: 931px; object-fit: cover; }
 .s4 h1 { top: 52px; left: 53px; padding: 20px 26px 24px; font-size: 72px; background: var(--paper); }
 .sparse { position: absolute; top: 79px; left: 615px; right: 60px; }
@@ -101,7 +101,7 @@ main:has(#v0:checked) .v0, main:has(#v1:checked) .v1, main:has(#v2:checked) .v2 
 .calc { margin: 34px 0 16px; font-size: 46px; }
 .sparse strong { font-size: 112px; display: block; margin-bottom: 28px; }
 
-/* 压测 */
+/* Pressure */
 .s5 .switch { top: 84px; right: 96px; }
 .lead { position: absolute; top: 306px; left: 89px; }
 .lead strong { font-size: 194px; }
@@ -121,7 +121,7 @@ main:has(#v0:checked) .v0, main:has(#v1:checked) .v1, main:has(#v2:checked) .v2 
 .measure+div span { background: var(--signal); }
 .measure b { font: 600 34px/1 var(--numbers); }
 
-/* 每次保留其余九根的机位 */
+/* Keep the rest of the nine at once */
 .s6 { background: #d9dce0; }
 .s6 h1 { top: 86px; }
 .molt { position: absolute; left: 96px; top: 227px; }
@@ -135,7 +135,7 @@ main:has(#v0:checked) .v0, main:has(#v1:checked) .v1, main:has(#v2:checked) .v2 
 .v1 .pin { left: 1239px; }
 .v2 .pin { left: 1304px; width: 953px; text-align: center; }
 
-/* 天平 */
+/* Scales */
 .s7 .full { top: -61px; mask-image: linear-gradient(black 94%, transparent); }
 .s7 { background: #e0e3e8; }
 .s7 h1 { font-size: 84px; }
@@ -149,7 +149,7 @@ main:has(#v0:checked) .v0, main:has(#v1:checked) .v1, main:has(#v2:checked) .v2 
 .new strong { color: var(--rust); }
 .s7 p:not(.month) { font-size: 32px; }
 
-/* 羽鞘 */
+/* Feather */
 .s8 h1 { font-size: 116px; }
 .plan { position: absolute; left: 96px; top: 234px; font-size: 39px; }
 .pins { position: absolute; width: 1052px; left: 776px; top: -28px; z-index: -1; }

@@ -64,7 +64,7 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
   stroke-linejoin: round;
 }
 
-/* 整屏实景天空 */
+/* The whole view sky */
 .sky {
   position: fixed;
   inset: 0;
@@ -106,7 +106,7 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
     linear-gradient(180deg, rgba(2, 6, 18, .2) 0%, rgba(4, 10, 24, 0) 20%, rgba(6, 14, 30, 0) 70%, rgba(2, 6, 16, .3) 100%);
 }
 
-/* 液态玻璃 */
+/* Liquid glass */
 .glass {
   position: relative;
   background: var(--glass);
@@ -143,7 +143,7 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 
-/* 状态栏 */
+/* Status */
 .status {
   position: absolute;
   top: 0;
@@ -162,7 +162,7 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
 .status svg { display: block; fill: #fff; }
 .status .ear.r { padding-right: 6px; gap: 6px; }
 
-/* 页面骨架 */
+/* Page Bone */
 .screen {
   position: relative;
   z-index: 1;
@@ -184,7 +184,7 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
 }
 .card-h .ic { font-size: 14px; stroke-width: 2; opacity: .82; }
 
-/* 实时 · Hero */
+/* Live · Hero */
 .hero {
   text-align: center;
   padding-top: 40px;
@@ -216,7 +216,7 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
 .hero .cond { font-size: 20px; font-weight: 500; line-height: 1.3; }
 .hero .hilo { font-size: 20px; font-weight: 500; line-height: 1.3; }
 
-/* 逐小时 */
+/* Hour by hour */
 .hourly { margin-top: 26px; padding: 14px 10px 8px; }
 .hourly .note {
   display: flex;
@@ -252,7 +252,7 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
   box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, .7), inset 0 -0.5px 0 rgba(255, 255, 255, .2), 0 6px 14px rgba(4, 20, 52, .16);
 }
 
-/* 双列方卡 */
+/* Double Column Card */
 .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
 .tile {
   min-height: 176px;
@@ -267,7 +267,7 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
 .tile .foot { margin-top: auto; font-size: 13px; line-height: 1.4; color: var(--ink-2); font-weight: 500; }
 .tile .sub { font-size: 15px; font-weight: 500; color: var(--ink-2); margin-top: 2px; white-space: nowrap; }
 
-/* 空气质量刻度条 */
+/* Air mass scale */
 .scale {
   position: relative;
   height: 6px;
@@ -287,14 +287,14 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
   box-shadow: 0 0 0 2px rgba(10, 40, 90, .35), 0 0 10px 2px rgba(255, 255, 255, .9);
 }
 
-/* 紫外线仪表 */
+/* Ultraviolet instrument */
 .gauge { position: relative; margin: 10px auto 0; width: 128px; }
 .gauge svg { display: block; width: 128px; height: 70px; overflow: visible; }
 .gauge .num { position: absolute; left: 0; right: 0; bottom: -2px; text-align: center; font-size: 34px; font-weight: 400; line-height: 1; }
 .tile.uv .lvl { text-align: center; font-size: 15px; font-weight: 600; margin-top: 6px; }
 .tile.uv .foot { text-align: center; }
 
-/* 双体悬浮底栏 */
+/* Double suspended bottom bar */
 .dock {
   position: fixed;
   left: 0;
@@ -344,7 +344,7 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
 }
 .fab .ic { font-size: 22px; }
 
-/* 圆形玻璃钮 */
+/* Round Glass Button */
 .round {
   flex: none;
   width: 44px;
@@ -355,7 +355,7 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
 }
 .round .ic { font-size: 20px; stroke-width: 2; }
 
-/* 趋势页 */
+/* Trends Page */
 .nav {
   display: flex;
   align-items: center;
@@ -437,7 +437,7 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
   box-shadow: 0 0 8px rgba(110, 200, 255, .55);
 }
 
-/* 城市页 */
+/* City Page */
 .page-h { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; }
 .page-h h1 { font-size: 34px; font-weight: 700; letter-spacing: .02em; line-height: 1.2; text-shadow: 0 1px 12px rgba(0, 6, 20, .4); }
 .search {

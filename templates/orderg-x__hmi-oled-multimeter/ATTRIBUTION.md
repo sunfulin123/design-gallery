@@ -1,6 +1,6 @@
-# 图标出处 / Icon credits
+# Icon Source / Icon credits
 
-这套设计本身是 CC0。`icons.svg` 里的图标路径原样取自下面的开源图标库，图标部分保留各自的 MIT 许可。
+This design itself is CC0. `icons.svg` Icon path from the open source library below, Icon partially retains each MIT Permission.
 The design itself is CC0. The icon paths in `icons.svg` are taken unchanged from the open-source icon sets below and keep their MIT license.
 
 ## Tabler Icons

@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "Home Assistant 户型图总控屏",
     "en": "Home Assistant floorplan panel"
   },
   "description": {
-    "zh": "仿 Home Assistant 建筑平面户型图交互中控的 1280×800 壁挂平板面板（非官方），默认深色：矢量户型含墙体门窗家具，亮灯房间有暖光晕，浮标显示温度、有人、门窗和灯光；侧栏调光、空调、窗帘；另有场景网格、色温曲线和时间轴",
     "en": "Unofficial Home Assistant style 1280x800 wall tablet panel with an interactive floor plan, dark: warm glow in lit rooms, room badges, light, climate and curtain controls; scenes, CT curve, automations"
   },
   "kind": "tablet",
@@ -15,14 +13,12 @@
     {
       "file": "floorplan.html",
       "title": {
-        "zh": "户型总控",
         "en": "Floorplan"
       }
     },
     {
       "file": "scenes.html",
       "title": {
-        "zh": "灯光场景",
         "en": "Lighting scenes"
       }
     }
@@ -39,7 +35,7 @@
     "data-dense",
     "settings"
   ],
-  "lang": "zh",
+  "lang": "en",
   "dark": true,
   "license": "CC0-1.0",
   "author": {

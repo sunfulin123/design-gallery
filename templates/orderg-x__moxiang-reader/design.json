@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "墨巷书屋",
     "en": "Moxiang Reader"
   },
   "description": {
-    "zh": "读书小程序：十四本布面书按页数定厚薄，1,980 页占去大半层架，64 页只有一指宽，层板上标着要读几晚。点书脊，书抽出来转成封面，能看书口、翻第一页；正文可横竖排，换字号和纸色；纸条夹在它那一页，读完放回原来的空位",
     "en": "A reading app where spine width is page count. Pull one of 14 cloth-bound books off the shelf, turn it to see cover, spine and page edge, read a full story, then slide it back"
   },
   "kind": "miniprogram",
@@ -14,35 +12,30 @@
     {
       "file": "shelf.html",
       "title": {
-        "zh": "书架",
         "en": "Shelf"
       }
     },
     {
       "file": "book.html",
       "title": {
-        "zh": "一本书",
         "en": "Book"
       }
     },
     {
       "file": "read.html",
       "title": {
-        "zh": "在读",
         "en": "Reader"
       }
     },
     {
       "file": "slips.html",
       "title": {
-        "zh": "纸条",
         "en": "Slips"
       }
     },
     {
       "file": "return.html",
       "title": {
-        "zh": "还书",
         "en": "Return"
       }
     }
@@ -61,7 +54,7 @@
     "eastern",
     "dark-mode"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

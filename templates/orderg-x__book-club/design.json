@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "书友会",
     "en": "Book Club"
   },
   "description": {
-    "zh": "一本藏蓝布面书立在番茄红桌上，五个人的书签插在各自读到的那一页：票根、银杏叶、丝带、发卡、糖纸。位置按页码算，点哪根抽高哪根，换成那个人写的话。书页能点划线看批注，读书会来几个人桌上就立几本书",
     "en": "One blue cloth book, five bookmarks, each placed by page number. Tap one and it slides up with that reader's note. Tap underlined lines on the page, or join Thursday and add your copy"
   },
   "kind": "app",
@@ -14,21 +12,18 @@
     {
       "file": "feed.html",
       "title": {
-        "zh": "动态",
         "en": "Feed"
       }
     },
     {
       "file": "book.html",
       "title": {
-        "zh": "书页",
         "en": "Book"
       }
     },
     {
       "file": "club.html",
       "title": {
-        "zh": "读书会",
         "en": "Club"
       }
     }
@@ -45,7 +40,7 @@
     "booking",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

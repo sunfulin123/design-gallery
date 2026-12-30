@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="dsh-design" content="slides">
-<title>控件解剖 · 数字交互简史讲义</title>
+<title>Window anatomy · History of Digital Interaction</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="deck.css">
 <style>
@@ -72,7 +72,7 @@
     <header class="win-titlebar">
       <div class="win-title-left">
         <span class="win-icon">S</span>
-        <span>WINDOW_SPEC.BMP — 经典桌面窗口结构解剖</span>
+        <span>WINDOW_SPEC.BMP — Classic desktop window structure anatomy</span>
       </div>
       <div class="win-buttons" aria-hidden="true">
         <span class="win-btn">_</span>
@@ -84,15 +84,15 @@
     <div class="win-body">
       <div class="slide-head">
         <div>
-          <h1>一个标准窗口里的五层视觉层级秩序</h1>
-          <p class="sub">仅靠灰阶明度与 2 像素凹凸斜边，就在单色低分辨率屏幕上建立清晰景深</p>
+          <h1>Five layers of visual order in a standard window</h1>
+          <p class="sub">Only by the gray level and 2 Pixel is shining, Create a clear depth on a monochrome low-resolution screen</p>
         </div>
         <span class="badge-tag">FIG 07 · ANATOMY</span>
       </div>
 
       <div class="anatomy-grid">
         <div class="panel-sunken diagram-panel">
-          <svg viewBox="0 0 640 410" width="100%" height="100%" role="img" aria-label="经典窗口五层结构解剖示意图">
+          <svg viewBox="0 0 640 410" width="100%" height="100%" role="img" aria-label="Classic window five-storey structure anatomy map">
             <rect x="64" y="34" width="440" height="330" fill="#D4D0C8" stroke="#000000" stroke-width="2"/>
             <line x1="66" y1="36" x2="502" y2="36" stroke="#FFFFFF" stroke-width="2"/>
             <line x1="66" y1="36" x2="66" y2="362" stroke="#FFFFFF" stroke-width="2"/>
@@ -107,7 +107,7 @@
 
             <rect x="70" y="76" width="428" height="28" fill="#D4D0C8"/>
             <line x1="70" y1="104" x2="498" y2="104" stroke="#808080" stroke-width="1.5"/>
-            <text x="86" y="95" fill="#1C1C1C" font-family="sans-serif" font-size="13">文件(F)   编辑(E)   视图(V)   工具(T)</text>
+            <text x="86" y="95" fill="#1C1C1C" font-family="sans-serif" font-size="13">Document(F)   Edit(E)   View(V)   Tools(T)</text>
 
             <rect x="82" y="118" width="404" height="158" fill="#FFFFFF" stroke="#666666" stroke-width="2"/>
             <rect x="98" y="136" width="210" height="14" fill="#1084D0"/>
@@ -115,13 +115,13 @@
             <rect x="98" y="182" width="320" height="10" fill="#CFCFCF"/>
             <rect x="98" y="202" width="340" height="10" fill="#CFCFCF"/>
             <rect x="98" y="228" width="150" height="30" fill="#E8F1FD" stroke="#000080" stroke-width="1.5"/>
-            <text x="114" y="248" fill="#000080" font-family="sans-serif" font-size="13" font-weight="700">内凹白底工作区</text>
+            <text x="114" y="248" fill="#000080" font-family="sans-serif" font-size="13" font-weight="700">The White Work Area</text>
 
             <rect x="304" y="290" width="84" height="32" fill="#D4D0C8" stroke="#000000" stroke-width="2"/>
             <rect x="308" y="294" width="76" height="24" fill="none" stroke="#000000" stroke-dasharray="2 2" stroke-width="1"/>
-            <text x="331" y="311" fill="#000000" font-family="sans-serif" font-size="13" font-weight="700">确定</text>
+            <text x="331" y="311" fill="#000000" font-family="sans-serif" font-size="13" font-weight="700">OK</text>
             <rect x="402" y="290" width="84" height="32" fill="#D4D0C8" stroke="#000000" stroke-width="2"/>
-            <text x="429" y="311" fill="#000000" font-family="sans-serif" font-size="13">取消</text>
+            <text x="429" y="311" fill="#000000" font-family="sans-serif" font-size="13">Cancel</text>
 
             <rect x="70" y="334" width="290" height="24" fill="#D4D0C8" stroke="#808080" stroke-width="1.5"/>
             <rect x="366" y="334" width="132" height="24" fill="#D4D0C8" stroke="#808080" stroke-width="1.5"/>
@@ -156,36 +156,36 @@
           <article class="spec-item">
             <span class="spec-num num">1</span>
             <div>
-              <h2>标题栏与焦点归属</h2>
-              <p>激活时深蓝渐变，失焦即降为浅灰，一眼区分焦点。</p>
+              <h2>Titlebar and Focus</h2>
+              <p>Deep Blue Gradient at Activation, The disorder is down to ash, Differentiate the focus. </p>
             </div>
           </article>
           <article class="spec-item">
             <span class="spec-num num">2</span>
             <div>
-              <h2>全局菜单与助记键</h2>
-              <p>全部命令按固定顺序排列，带下划线字母支持纯键盘高速触发。</p>
+              <h2>All-time menu and help key</h2>
+              <p>Order all commands in a fixed order, Take the line letter to support the pure keyboard high speed trigger. </p>
             </div>
           </article>
           <article class="spec-item">
             <span class="spec-num num">3</span>
             <div>
-              <h2>内凹工作画布</h2>
-              <p>上左暗边与下右亮边制造下陷感，标明可输入区域。</p>
+              <h2>Indented workpapers</h2>
+              <p>Make traps on the upper left side and the lower right side, Sign the entrance area. </p>
             </div>
           </article>
           <article class="spec-item">
             <span class="spec-num num">4</span>
             <div>
-              <h2>凸起按钮与焦点虚框</h2>
-              <p>默认回车按钮带内嵌虚线框，按下时亮暗边对调完成微交互闭环。</p>
+              <h2>The button and focus</h2>
+              <p>Default back button with the embedded false box, Press the dark side to finish the microinteraction closing ring. </p>
             </div>
           </article>
           <article class="spec-item">
             <span class="spec-num num">5</span>
             <div>
-              <h2>底部状态栏</h2>
-              <p>以低干扰灰底实时回报光标行列、编码与状态，绝不打断主视线。</p>
+              <h2>Bottom Status Bar</h2>
+              <p>Real-time return range with low interference ash bottom, Code and state, Never break the headline. </p>
             </div>
           </article>
         </div>
@@ -193,20 +193,20 @@
     </div>
 
     <div class="win-statusbar">
-      <span class="status-cell grow">解剖蓝图：经典 WIMP 界面五层结构</span>
-      <span class="status-cell">第五章 · 控件规范</span>
+      <span class="status-cell grow">Anatomy Blue: Classic WIMP 5 layer structure</span>
+      <span class="status-cell">Chapter V · Control Code</span>
     </div>
   </section>
 
   <footer class="taskbar">
     <div class="taskbar-left">
-      <span class="start-btn"><svg width="16" height="16" aria-hidden="true"><use href="art.svg#ico-flag"/></svg>开始</span>
+      <span class="start-btn"><svg width="16" height="16" aria-hidden="true"><use href="art.svg#ico-flag"/></svg>Start</span>
       <span class="task-tab">WINDOW_SPEC.BMP</span>
     </div>
-    <nav class="taskbar-nav" aria-label="幻灯片导航">
-      <a class="nav-square" href="06-chart.html">← 上一页</a>
+    <nav class="taskbar-nav" aria-label="Slide Navigator">
+      <a class="nav-square" href="06-chart.html">← Previous</a>
       <span class="tray-clock num">07 / 09</span>
-      <a class="nav-square" href="08-metrics.html">下一页 →</a>
+      <a class="nav-square" href="08-metrics.html">Next →</a>
       <span class="tray-clock num">15:02</span>
     </nav>
   </footer>

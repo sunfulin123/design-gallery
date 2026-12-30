@@ -1,4 +1,4 @@
-/* 首页：瓷砖墙、台面、架子是一张照片，管子一根根插上去 */
+/* Home: Tiles, Desktop, The shelf is a picture, Put a piece of pipe in it */
 .home { height: 100vh; min-height: 84.4rem; background: var(--cab) url(assets/home.webp) top / 39rem auto no-repeat; }
 .home:not(:has(#pf:checked)) [data-p="f"], .home:has(#pf:checked) [data-p="q"] { display: none; }
 .hd { position: relative; z-index: 3; }

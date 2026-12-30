@@ -8,7 +8,7 @@ input,select,textarea,button{font:inherit;color:inherit}
 input[type=radio],input[type=checkbox]{accent-color:var(--ink);width:16px;height:16px;margin:0;flex:none}
 .cz{display:inline-block;text-wrap:balance}
 .vh{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
-/* 焦点框一黑一白两圈，白板、灰页、深框、深琥珀上都看得见 */
+/* One black and two white circles, Whiteboard, Grey Pages, Deep Box, I can see it on the dark amber */
 :focus-visible{outline:3px solid #fff;outline-offset:0;box-shadow:0 0 0 6px #0B5BD3}
 .app{height:100vh;min-width:960px;display:grid;grid-template-rows:48px minmax(0,1fr);overflow:hidden;position:relative}
 .fr{grid-column:1/-1;display:flex;align-items:flex-end;gap:16px;background:var(--fr);color:#DDE2E4;padding:0 10px 0 16px;position:relative;z-index:3}
@@ -31,7 +31,7 @@ kbd{font:13px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 label{cursor:pointer}
 label:has(>input:focus-visible){outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #0B5BD3}
 label>input:focus-visible{outline:0;box-shadow:none}
-/* 十二块琥珀：图、安全框、字色。安全框是量原片得来的 */
+/* Twelve ambers: Fig., Security Box, Fonts. The safety box was taken from the original */
 .s-h1{--am:url(assets/h1.webp);--as:url(assets/h1s.webp);--l:20.2%;--t:16.2%;--w:63.0%;--h:61.7%;--r:2.528;--tc:#140F08}
 .s-h2{--am:url(assets/h2.webp);--as:url(assets/h2s.webp);--l:19.2%;--t:20.0%;--w:61.6%;--h:57.4%;--r:2.334;--tc:#140F08}
 .s-h3{--am:url(assets/h3.webp);--as:url(assets/h3s.webp);--l:20.6%;--t:26.6%;--w:54.7%;--h:52.7%;--r:2.301;--tc:#140F08}

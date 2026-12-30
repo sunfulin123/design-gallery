@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "星眠",
     "en": "Xingmian Sleep"
   },
   "description": {
-    "zh": "把一夜展成一幅从右往左看的手卷。水面是深睡，山坡是浅睡，山头在做梦，出云的山顶是半夜醒过。七夜叠成七重山；今晚挑好熄灯钟点，月亮就走到那时的高度，里面写着能睡几小时。",
     "en": "One night as a handscroll read right to left: water is deep sleep, slopes light sleep, a peak above cloud a waking. Seven nights stack into ranges; pick a bedtime and the moon shows your hours."
   },
   "kind": "app",
@@ -14,28 +12,24 @@
     {
       "file": "night.html",
       "title": {
-        "zh": "昨夜",
         "en": "Last Night"
       }
     },
     {
       "file": "week.html",
       "title": {
-        "zh": "这一周",
         "en": "This Week"
       }
     },
     {
       "file": "tonight.html",
       "title": {
-        "zh": "今晚",
         "en": "Tonight"
       }
     },
     {
       "file": "asleep.html",
       "title": {
-        "zh": "睡着以后",
         "en": "Asleep"
       }
     }
@@ -54,7 +48,7 @@
     "illustration",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

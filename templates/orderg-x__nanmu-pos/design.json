@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "楠木轻食",
     "en": "Nanmu Bistro POS"
   },
   "description": {
-    "zh": "轻食店站着用的收银平板。点一样菜，它就落进不锈钢托盘，搭配优惠和应收跟着算好。桌台是俯拍的店堂，点哪桌看哪桌的单。现金点面额就算出找零。过去的单各是一只小托盘，按盘里的东西找。交班照着冷柜数，数完才能交。",
     "en": "A counter tablet for a light-meal bistro. Tap a dish and it lands on the steel tray as totals add up. Tables are shot from above, cash change is worked out, and past orders are small trays."
   },
   "kind": "tablet",
@@ -15,35 +13,30 @@
     {
       "file": "order.html",
       "title": {
-        "zh": "收银点单",
         "en": "Order"
       }
     },
     {
       "file": "tables.html",
       "title": {
-        "zh": "桌台图",
         "en": "Tables"
       }
     },
     {
       "file": "checkout.html",
       "title": {
-        "zh": "快速结账",
         "en": "Checkout"
       }
     },
     {
       "file": "orders.html",
       "title": {
-        "zh": "订单记录",
         "en": "Orders"
       }
     },
     {
       "file": "shift.html",
       "title": {
-        "zh": "交班对账",
         "en": "Shift Report"
       }
     }
@@ -63,7 +56,7 @@
     "tactile",
     "business"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

@@ -1,93 +1,93 @@
 <!doctype html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=480,initial-scale=1">
 <meta name="dsh-design" content="embedded 480x800">
 <meta name="color-scheme" content="light">
-<title>风淋联锁 · 清门 CleanGate V5</title>
+<title>Airlock interlock · CleanGate V5 Cleanroom Access HMI</title>
 <link rel="stylesheet" href="gate.css">
 </head>
 <body class="p2">
 <div class="dev" id="gate">
 <header class="top">
-<p class="now"><b><span class="v v-dir-in">10:15</span><span class="v v-dir-out">10:08</span></b> 12 月 23 日周三<br>B2 光学洁净室，ISO 7 级</p>
-<nav aria-label="三个画面"><a class="n0" href="01-access.html">刷卡</a><a class="n1" href="01-access.html#alarm">刷卡</a><a class="n0" href="02-interlock.html" aria-current=page>风淋</a><a class="n1" href="02-interlock.html#alarm" aria-current=page>风淋</a><a class="n0" href="03-records.html">记录</a><a class="n1" href="03-records.html#alarm">记录</a></nav>
+<p class="now"><b><span class="v v-dir-in">10:15</span><span class="v v-dir-out">10:08</span></b> Dec 23 · Wed<br>B2 Optics · ISO 7</p>
+<nav aria-label="Gate controls"><a class="n0" href="01-access.html">Scan</a><a class="n1" href="01-access.html#alarm">Scan</a><a class="n0" href="02-interlock.html" aria-current=page>Airlock</a><a class="n1" href="02-interlock.html#alarm" aria-current=page>Airlock</a><a class="n0" href="03-records.html">Log</a><a class="n1" href="03-records.html#alarm">Log</a></nav>
 </header>
 <main>
 <div class="shot">
-<img class="i-in-1" src="assets/shower-in-1.webp" width="480" height="592" alt="外门开着，穿白色连体服的人从左边走进风淋间">
-<img class="i-in-2" src="assets/shower-in-2.webp" width="480" height="592" alt="两道门都关着，人走到风淋间中间">
-<img class="i-in-3" src="assets/shower-in-3.webp" width="480" height="592" alt="两道门都关着，人张开双臂站在中间吹风">
-<img class="i-in-4" src="assets/shower-in-4.webp" width="480" height="592" alt="内门开着，人向右走进黄光的洁净室">
-<img class="i-none" src="assets/shower-none.webp" width="480" height="592" alt="两道门都关着，风淋间里没有人">
-<img class="i-out-1" src="assets/shower-out-1.webp" width="480" height="592" alt="内门开着，人从洁净室向左走进风淋间">
-<img class="i-out-2" src="assets/shower-out-2.webp" width="480" height="592" alt="两道门都关着，人面朝外门">
-<img class="i-out-3" src="assets/shower-out-3.webp" width="480" height="592" alt="外门开着，人向左走出去">
-<img class="i-red-in" src="assets/shower-red-in.webp" width="480" height="592" alt="红灯亮着，人还在风淋间里，面朝内门">
-<img class="i-red-out" src="assets/shower-red-out.webp" width="480" height="592" alt="红灯亮着，人还在风淋间里，面朝外门">
-<img class="i-red-none" src="assets/shower-red-none.webp" width="480" height="592" alt="红灯亮着，风淋间里没有人">
+<img class="i-in-1" src="assets/shower-in-1.webp" width="480" height="592" alt="Entry open, The man in the white uniform walks into the windroom from the left">
+<img class="i-in-2" src="assets/shower-in-2.webp" width="480" height="592" alt="Both doors are closed, People go to the middle of the wind">
+<img class="i-in-3" src="assets/shower-in-3.webp" width="480" height="592" alt="Both doors are closed, People open their arms standing in the middle">
+<img class="i-in-4" src="assets/shower-in-4.webp" width="480" height="592" alt="Exit open, Man goes right into the yellow light cleaner room">
+<img class="i-none" src="assets/shower-none.webp" width="480" height="592" alt="Both doors are closed, No one in the wind">
+<img class="i-out-1" src="assets/shower-out-1.webp" width="480" height="592" alt="Exit open, People go from the cleaner room to the left">
+<img class="i-out-2" src="assets/shower-out-2.webp" width="480" height="592" alt="Both doors are closed, Face the door">
+<img class="i-out-3" src="assets/shower-out-3.webp" width="480" height="592" alt="Entry open, People go left">
+<img class="i-red-in" src="assets/shower-red-in.webp" width="480" height="592" alt="Red light is lighting, People are still in the wind, Face the inside door">
+<img class="i-red-out" src="assets/shower-red-out.webp" width="480" height="592" alt="Red light is lighting, People are still in the wind, Face the door">
+<img class="i-red-none" src="assets/shower-red-none.webp" width="480" height="592" alt="Red light is lighting, No one in the wind">
 <svg class="wind v v-t0 v-t5 v-t10" viewBox="0 0 480 592" aria-hidden="true"><defs><linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="130" x2="220"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient><linearGradient id="gr" gradientUnits="userSpaceOnUse" x1="350" x2="260"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient></defs><g fill="url(#gl)"><path d="M134 163.5L215 159.5V169.5L134 165.5z"/><path d="M150 174.5L218 170.5V180.5L150 176.5z"/><path d="M162 183.5L220 179.5V189.5L162 185.5z"/><path d="M134 282L197 278V288L134 284z"/><path d="M150 276L198 272V282L150 278z"/><path d="M162 272.5L199 268.5V278.5L162 274.5z"/><path d="M134 342.5L194 338.5V348.5L134 344.5z"/><path d="M150 327.5L195 323.5V333.5L150 329.5z"/><path d="M162 317.5L196 313.5V323.5L162 319.5z"/></g><g fill="url(#gr)"><path d="M346 163.5L265 159.5V169.5L346 165.5z"/><path d="M330 174.5L262 170.5V180.5L330 176.5z"/><path d="M318 183.5L260 179.5V189.5L318 185.5z"/><path d="M346 282L283 278V288L346 284z"/><path d="M330 276L282 272V282L330 278z"/><path d="M318 272.5L281 268.5V278.5L318 274.5z"/><path d="M346 342.5L286 338.5V348.5L346 344.5z"/><path d="M330 327.5L285 323.5V333.5L330 329.5z"/><path d="M318 317.5L284 313.5V323.5L318 319.5z"/></g></svg>
 </div>
-<div class="door da"><div class="v v-i1 v-o3 op"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9h12v9H4zM6.500 9V5.500a3.500 3.500 0 0 1 6.800-1.200" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>外门</span><b>开着</b></div><div class="v v-i2 v-t0 v-t5 v-t10 v-t15 v-i4 v-i5 v-o1 v-o2 v-o4 cl"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9h12v9H4zM6.500 9V6a3.500 3.500 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>外门</span><b>锁着</b></div><div class="va un"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9h12v9H4zM6.500 9V5.500a3.500 3.500 0 0 1 6.800-1.200" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>外门</span><b>解锁了</b></div></div>
-<div class="door db"><div class="v v-i4 v-o1 op"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9h12v9H4zM6.500 9V5.500a3.500 3.500 0 0 1 6.800-1.200" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>内门</span><b>开着</b></div><div class="v v-i1 v-i2 v-t0 v-t5 v-t10 v-t15 v-i5 v-o2 v-o3 v-o4 cl"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9h12v9H4zM6.500 9V6a3.500 3.500 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>内门</span><b>锁着</b></div><div class="va un"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9h12v9H4zM6.500 9V5.500a3.500 3.500 0 0 1 6.800-1.200" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>内门</span><b>解锁了</b></div></div>
-<p class="side sa">走廊<b>0 帕</b></p><p class="side sb">洁净室<b>+18 帕</b></p>
+<div class="door da"><div class="v v-i1 v-o3 op"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9h12v9H4zM6.500 9V5.500a3.500 3.500 0 0 1 6.800-1.200" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Outside</span><b>On</b></div><div class="v v-i2 v-t0 v-t5 v-t10 v-t15 v-i4 v-i5 v-o1 v-o2 v-o4 cl"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9h12v9H4zM6.500 9V6a3.500 3.500 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Outside</span><b>Closed</b></div><div class="va un"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9h12v9H4zM6.500 9V5.500a3.500 3.500 0 0 1 6.800-1.200" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Outside</span><b>Unlocked</b></div></div>
+<div class="door db"><div class="v v-i4 v-o1 op"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9h12v9H4zM6.500 9V5.500a3.500 3.500 0 0 1 6.800-1.200" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Inner door</span><b>On</b></div><div class="v v-i1 v-i2 v-t0 v-t5 v-t10 v-t15 v-i5 v-o2 v-o3 v-o4 cl"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9h12v9H4zM6.500 9V6a3.500 3.500 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Inner door</span><b>Closed</b></div><div class="va un"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9h12v9H4zM6.500 9V5.500a3.500 3.500 0 0 1 6.800-1.200" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Inner door</span><b>Unlocked</b></div></div>
+<p class="side sa">Corridor<b>0 By PA</b></p><p class="side sb">Clean room<b>+18 By PA</b></p>
 <div class="sign">
-<div class="v v-i1"><h1>外门开着</h1><p>林致远进来，随手把门关上</p></div>
-<div class="v v-i2"><h1>外门关好了</h1><p>站到中间，马上开吹</p></div>
-<div class="v v-t0"><h1 class="cd">还有<b>15</b>秒</h1><p>喷口 24.5 米每秒，两道门锁着</p></div>
-<div class="v v-t5"><h1 class="cd">还有<b>10</b>秒</h1><p>吹了 5 秒，张开手慢慢转</p></div>
-<div class="v v-t10"><h1 class="cd">还有<b>5</b>秒</h1><p>吹了 10 秒，后背也转过来</p></div>
-<div class="v v-t15"><h1>吹完了</h1><p>15 秒到了，内门这就开</p></div>
-<div class="v v-i4"><h1>内门开着</h1><p>林致远进洁净室，外门锁着</p></div>
-<div class="v v-i5"><h1>内门关好了</h1><p>风淋间空了，外门等人刷</p></div>
-<div class="v v-o1"><h1>内门开着</h1><p>陈叙白出来，外门锁着</p></div>
-<div class="v v-o2"><h1>内门关好了</h1><p>出来不吹风，等外门开</p></div>
-<div class="v v-o3"><h1>外门开着</h1><p>陈叙白出去，内门锁着</p></div>
-<div class="v v-o4"><h1>外门关好了</h1><p>风淋间空了，外门等人刷</p></div>
-<div class="vs va-in"><h1>两道门都能推开</h1><p>林致远，推门出来</p></div><div class="vs va-out"><h1>两道门都能推开</h1><p>陈叙白，推门出来</p></div><div class="vs va-no"><h1>两道门都能推开</h1><p>风停了，风淋间里没人</p></div>
+<div class="v v-i1"><h1>Entry open</h1><p>Lin has come in, Handfully close the door</p></div>
+<div class="v v-i2"><h1>Entry closed</h1><p>Stand in the middle, Now</p></div>
+<div class="v v-t0"><h1 class="cd">And<b>15</b>sec</h1><p>Vent 24.5 M every second, Two doors are locked</p></div>
+<div class="v v-t5"><h1 class="cd">And<b>10</b>sec</h1><p style="letter-spacing:-0.025em">Blow 5 sec, Open the hand slowly</p></div>
+<div class="v v-t10"><h1 class="cd">And<b>5</b>sec</h1><p>Blow 10 sec, Turn back too</p></div>
+<div class="v v-t15"><h1>Cycle complete</h1><p>15 Seconds are, Inside door is open</p></div>
+<div class="v v-i4"><h1>Exit open</h1><p>Go to the clean room, Outside door is locked</p></div>
+<div class="v v-i5"><h1>Exit closed</h1><p>Wind is empty, Outside door is cleaned</p></div>
+<div class="v v-o1"><h1>Exit open</h1><p>Chen is out, Outside door is locked</p></div>
+<div class="v v-o2"><h1>Exit closed</h1><p>Not to wind, Waiting for the outside door</p></div>
+<div class="v v-o3"><h1>Entry open</h1><p>Chen is out, Inner door is locked</p></div>
+<div class="v v-o4"><h1>Entry closed</h1><p>Wind is empty, Outside door is cleaned</p></div>
+<div class="vs va-in"><h1>Both doors can be opened</h1><p>Lines to Distance, Push the door out</p></div><div class="vs va-out"><h1>Both doors can be opened</h1><p>Presentation, Push the door out</p></div><div class="vs va-no"><h1>Both doors can be opened</h1><p>Wind stopped, No one in the wind</p></div>
 </div>
-<fieldset class="keys steps low d-in"><legend class="vh">进去，走到哪一步</legend>
-<input class="vh" type="radio" name="in" id="i1"><label class="key" for="i1">外门开</label>
-<input class="vh" type="radio" name="in" id="i2"><label class="key" for="i2">关门</label>
+<fieldset class="keys steps low d-in"><legend class="vh">Enter, To which step</legend>
+<input class="vh" type="radio" name="in" id="i1"><label class="key" for="i1" style="white-space:normal;overflow-wrap:anywhere">Open the door</label>
+<input class="vh" type="radio" name="in" id="i2"><label class="key" for="i2">Closed</label>
 <div class="blow">
-<input class="vh" type="radio" name="in" id="t0"><label class="key bl" for="t0">开吹</label>
-<input class="vh" type="radio" name="in" id="t5" checked><label class="key bl" for="t5">5 秒</label>
-<input class="vh" type="radio" name="in" id="t10"><label class="key bl" for="t10">10 秒</label>
-<input class="vh" type="radio" name="in" id="t15"><label class="key bl" for="t15">15 秒</label>
+<input class="vh" type="radio" name="in" id="t0"><label class="key bl" for="t0">Blow</label>
+<input class="vh" type="radio" name="in" id="t5" checked><label class="key bl" for="t5">5 sec</label>
+<input class="vh" type="radio" name="in" id="t10"><label class="key bl" for="t10">10 sec</label>
+<input class="vh" type="radio" name="in" id="t15"><label class="key bl" for="t15">15 sec</label>
 <i class="run"></i></div>
-<input class="vh" type="radio" name="in" id="i4"><label class="key" for="i4">内门开</label>
-<input class="vh" type="radio" name="in" id="i5"><label class="key" for="i5">关门</label>
+<input class="vh" type="radio" name="in" id="i4"><label class="key" for="i4" style="white-space:normal;overflow-wrap:anywhere;line-height:1.12;letter-spacing:-0.025em;font-size:13px">Open the inside door</label>
+<input class="vh" type="radio" name="in" id="i5"><label class="key" for="i5">Closed</label>
 </fieldset>
-<fieldset class="keys steps low d-out"><legend class="vh">出来，走到哪一步</legend>
-<input class="vh" type="radio" name="out" id="o1" checked><label class="key" for="o1">内门开</label>
-<input class="vh" type="radio" name="out" id="o2"><label class="key" for="o2">关门</label>
-<p class="skip">出来不吹风</p>
-<input class="vh" type="radio" name="out" id="o3"><label class="key" for="o3">外门开</label>
-<input class="vh" type="radio" name="out" id="o4"><label class="key" for="o4">关门</label>
+<fieldset class="keys steps low d-out"><legend class="vh">Out, To which step</legend>
+<input class="vh" type="radio" name="out" id="o1" checked><label class="key" for="o1">Open the inside door</label>
+<input class="vh" type="radio" name="out" id="o2"><label class="key" for="o2">Closed</label>
+<p class="skip">Not to wind</p>
+<input class="vh" type="radio" name="out" id="o3"><label class="key" for="o3">Open the door</label>
+<input class="vh" type="radio" name="out" id="o4"><label class="key" for="o4">Closed</label>
 </fieldset>
-<div class="who low"><fieldset class="keys"><legend class="vh">看哪一次过门</legend>
-<input class="vh" type="radio" name="dir" id="dir-in" checked><label class="key" for="dir-in">林致远进去<small>10:15，掌静脉</small></label>
-<input class="vh" type="radio" name="dir" id="dir-out"><label class="key" for="dir-out">陈叙白出来<small>10:08，工牌</small></label>
-</fieldset><p class="cn"><span class="v v-i1"><b>里面 6 人</b>1 个在风淋间</span><span class="v v-i2"><b>里面 6 人</b>1 个在风淋间</span><span class="v v-t0"><b>里面 6 人</b>1 个在风淋间</span><span class="v v-t5"><b>里面 6 人</b>1 个在风淋间</span><span class="v v-t10"><b>里面 6 人</b>1 个在风淋间</span><span class="v v-t15"><b>里面 6 人</b>1 个在风淋间</span><span class="v v-i4"><b>里面 6 人</b>1 个在风淋间</span><span class="v v-i5"><b>里面 6 人</b>风淋间没人</span><span class="v v-o1"><b>里面 6 人</b>1 个在风淋间</span><span class="v v-o2"><b>里面 6 人</b>1 个在风淋间</span><span class="v v-o3"><b>里面 6 人</b>1 个在风淋间</span><span class="v v-o4"><b>里面 5 人</b>风淋间没人</span></p></div>
+<div class="who low"><fieldset class="keys"><legend class="vh">See which door</legend>
+<input class="vh" type="radio" name="dir" id="dir-in" checked><label class="key" for="dir-in">Lin is going in<small>10:15, Palm veins</small></label>
+<input class="vh" type="radio" name="dir" id="dir-out"><label class="key" for="dir-out">Chen is out<small>10:08, Badge</small></label>
+</fieldset><p class="cn"><span class="v v-i1"><b>Inside 6 guests</b>1 in airlock</span><span class="v v-i2"><b>Inside 6 guests</b>1 in airlock</span><span class="v v-t0"><b>Inside 6 guests</b>1 in airlock</span><span class="v v-t5"><b>Inside 6 guests</b>1 in airlock</span><span class="v v-t10"><b>Inside 6 guests</b>1 in airlock</span><span class="v v-t15"><b>Inside 6 guests</b>1 in airlock</span><span class="v v-i4"><b>Inside 6 guests</b>1 in airlock</span><span class="v v-i5"><b>Inside 6 guests</b>No one in the wind</span><span class="v v-o1"><b>Inside 6 guests</b>1 in airlock</span><span class="v v-o2"><b>Inside 6 guests</b>1 in airlock</span><span class="v v-o3"><b>Inside 6 guests</b>1 in airlock</span><span class="v v-o4"><b>Inside 5 guests</b>No one in the wind</span></p></div>
 </main>
 <section class="pan ask" id="ask" aria-labelledby="ask-t">
-<h2 id="ask-t">确定？两道门会一起解锁，<br>洁净室压差会掉。</h2>
-<p class="two"><a class="btn red" href="#alarm">确定，两道门都开</a><a class="btn" href="#gate">先不开</a></p>
+<h2 id="ask-t">OK? The two doors will open together, <br>Clean room pressure drops. </h2>
+<p class="two"><a class="btn red" href="#alarm">OK, Both doors open</a><a class="btn" href="#gate">Not yet</a></p>
 </section>
 <section class="pan alm" id="alarm" aria-labelledby="alm-t">
-<h2 id="alm-t">里面 <span class="va-6">6</span><span class="va-5">5</span> 人，都先出来</h2>
-<p>门一开，洁净室压差就往下掉。值班台已经收到。<br>人出来以后，把两道门都关上。</p>
-<p class="two"><a class="btn" href="#reset">人都出来了，恢复联锁</a></p>
+<h2 id="alm-t">Inside <span class="va-6">6</span><span class="va-5">5</span> guests, All out first</h2>
+<p>On opening, The clean room pressure is down. The office has received. <br>After people come out, Close both doors. </p>
+<p class="two"><a class="btn" href="#reset">Everyone is out, Resume the lock</a></p>
 </section>
 <section class="pan alm" id="reset" aria-labelledby="rst-t">
-<h2 id="rst-t">风淋间没人，两道门都关好了？</h2>
-<p>恢复以后，外门又要刷手或贴工牌才会开。<br>还有人在风淋间，就先别恢复。</p>
-<p class="two"><a class="btn" href="#alarm">还没有</a><a class="btn" href="01-access.html">都好了，恢复联锁</a></p>
+<h2 id="rst-t">No one in the wind, Both doors are closed? </h2>
+<p>After recovery, The door should be cleaned or the card should be opened. <br>Someone is in the wind, Do not recover first. </p>
+<p class="two"><a class="btn" href="#alarm">Not yet</a><a class="btn" href="01-access.html">All is OK, Resume the lock</a></p>
 </section>
 <footer class="sos">
-<input class="vh" type="checkbox" id="call" aria-label="呼叫值班台"><label class="btn ink" for="call"><span class="c0">呼叫值班台</span><span class="c1">正在呼叫值班台<small>按一下挂断</small></span></label>
-<a class="btn line n0" href="#ask">紧急开门</a><strong class="btn red n1">两道门已解锁</strong>
+<input class="vh" type="checkbox" id="call" aria-label="Call desk"><label class="btn ink" for="call"><span class="c0">Call desk</span><span class="c1">Call desk<small>Press a hang</small></span></label>
+<a class="btn line n0" href="#ask">Emergency</a><strong class="btn red n1">Two doors are unlocked</strong>
 </footer>
 </div>
 </body>

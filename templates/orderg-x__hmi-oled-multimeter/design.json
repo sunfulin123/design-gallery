@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "探微表 PicoMeter D2 仪表",
     "en": "PicoMeter D2 meter HMI"
   },
   "description": {
-    "zh": "纯黑 OLED 小屏仪表界面：主读数页是超大电压读数与峰值最小值，波形页用网格折线记录电压波形并标注时基触发，设置页列出量程采样率蜂鸣背光语言并带旋钮聚焦框",
     "en": "Black OLED meter HMI: a huge voltage readout with peak and minimum on the first screen, a gridded waveform with time base and trigger on the second, and a knob focused settings list on the last"
   },
   "kind": "embedded",
@@ -15,21 +13,18 @@
     {
       "file": "read.html",
       "title": {
-        "zh": "主读数",
         "en": "Reading"
       }
     },
     {
       "file": "wave.html",
       "title": {
-        "zh": "波形记录",
         "en": "Waveform"
       }
     },
     {
       "file": "setup.html",
       "title": {
-        "zh": "仪表设置",
         "en": "Setup"
       }
     }
@@ -45,7 +40,7 @@
     "dark-mode",
     "minimal"
   ],
-  "lang": "zh",
+  "lang": "en",
   "dark": true,
   "license": "CC0-1.0",
   "author": {

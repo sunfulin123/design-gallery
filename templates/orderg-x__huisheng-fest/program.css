@@ -95,7 +95,7 @@ main{position:relative}
 .ac a:hover{background:#fff;text-decoration:underline;text-underline-offset:5px}
 .ac a:focus-visible{outline-color:#fff}
 .shelf i{font-style:normal}
-@media(max-width:1379px) and (min-width:1241px){.shelf b i{display:none}.shelf span i{font-size:0}.shelf span i::after{content:" 起";font-size:14px}.ev span{font-size:13px;letter-spacing:-.02em}.pn{gap:22px}.head p{display:none}.head{width:auto}.head h1{font-size:27px}.day{min-width:64px}}
+@media(max-width:1379px) and (min-width:1241px){.shelf b i{display:none}.shelf span i{font-size:0}.shelf span i::after{content:" Get up";font-size:14px}.ev span{font-size:13px;letter-spacing:-.02em}.pn{gap:22px}.head p{display:none}.head{width:auto}.head h1{font-size:27px}.day{min-width:64px}}
 @media(max-width:1240px){
 .program{--u:66px;--bar:50px;--z:36px;background:var(--buff)}
 .top nav{color:inherit}

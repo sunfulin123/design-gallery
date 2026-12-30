@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "慢呼吸",
     "en": "Slow Breath"
   },
   "description": {
-    "zh": "呼吸练习 App：一滴真墨落进一碗清水。吸气墨往外散，呼气墨往回收，看着墨就知道该吸该呼；4-6 和方块两种节奏，墨和大字一起变。首页选哪段，碗里就落多大一滴墨；记录页是一张宣纸，每天一个墨点，墨的面积就是那天的分钟数",
     "en": "Breathe with a drop of real ink in a bowl of water: it spreads as you inhale and gathers as you exhale. Two rhythms, with pause. The journal is xuan paper, one ink blot a day, sized by minutes"
   },
   "kind": "app",
@@ -14,21 +12,18 @@
     {
       "file": "home.html",
       "title": {
-        "zh": "今日",
         "en": "Today"
       }
     },
     {
       "file": "session.html",
       "title": {
-        "zh": "练习中",
         "en": "In session"
       }
     },
     {
       "file": "journal.html",
       "title": {
-        "zh": "记录",
         "en": "Journal"
       }
     }
@@ -43,7 +38,7 @@
     "minimal",
     "eastern"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

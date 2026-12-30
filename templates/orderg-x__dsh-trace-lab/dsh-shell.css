@@ -1,16 +1,16 @@
-/* DSH 桌面端外框（照 DSH 0.2.2 网页版 1280×800 量的）。原样复制、原样引用，别改这个文件——体检会报「外框被改动」。
-   插件只写在 data-slot 里面；插件里想跟 DSH 一个样子，就用下面这些 --dsh-* 变量。
-   深色：<html data-theme="dark">。 */
+/* DSH Desktop Out frame (Shoot DSH 0.2.2 Web version 1280×800 Volume). Copy As, Current Quote, Don’t change the file——Medical check-up report“Frame is changed”.
+   Plugin only reads: data-slot Inside; I want to talk to you in the plugin DSH One look, Here’s what we’re gonna do --dsh-* Variables.
+   Dark: <html lang="en" data-theme="dark">.  */
 :root {
-  --dsh-bg: #ffffff;          /* 主区底色 */
-  --dsh-side: #f9fafb;        /* 左侧栏底色 */
-  --dsh-card: #ffffff;        /* 卡片 / 弹窗底色 */
-  --dsh-fg: #0f1115;          /* 正文 */
-  --dsh-muted: #81858c;       /* 次要字 */
+  --dsh-bg: #ffffff;          /* Main background colour */
+  --dsh-side: #f9fafb;        /* Bottom Left Bar */
+  --dsh-card: #ffffff;        /* Card / Bottom of the window */
+  --dsh-fg: #0f1115;          /* Body */
+  --dsh-muted: #81858c;       /* Secondary Words */
   --dsh-line: rgba(0, 0, 0, 0.12);
-  --dsh-hover: #ebeef2;       /* 选中行 / 悬停 */
-  --dsh-accent: #4176e6;      /* 选中标签、链接 */
-  --dsh-btn: #0f1115;         /* 主按钮（黑底白字） */
+  --dsh-hover: #ebeef2;       /* Selected rows / Suspend */
+  --dsh-accent: #4176e6;      /* Select Tab, Link */
+  --dsh-btn: #0f1115;         /* Main Button (White on Black) */
   --dsh-btn-fg: #ffffff;
   --dsh-folder: #4176e6;
   --dsh-scrim: rgba(15, 17, 21, 0.24);
@@ -38,14 +38,14 @@
 }
 html, body { margin: 0; padding: 0; background: var(--dsh-bg); }
 
-/* ── 整个窗口 ── */
+/* ── Full Window ── */
 .dsh-app {
   position: relative; display: flex; width: 1280px; height: 800px; overflow: hidden; box-sizing: border-box;
   background: var(--dsh-bg); color: var(--dsh-fg); font: 400 14px/1.5 var(--dsh-font); text-align: left; letter-spacing: 0;
 }
 .dsh-app .dsh-i { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
 
-/* ── 左侧栏 ── */
+/* ── Left Bar ── */
 .dsh-app .dsh-side {
   position: relative; flex: none; width: 280px; height: 800px; box-sizing: border-box; padding: 0 8px;
   background: var(--dsh-side); border-right: 1px solid var(--dsh-line); display: flex; flex-direction: column;
@@ -75,11 +75,11 @@ html, body { margin: 0; padding: 0; background: var(--dsh-bg); }
 .dsh-app .dsh-acct { margin-top: auto; height: 48px; padding: 0 8px; display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--dsh-fg); }
 .dsh-app .dsh-avatar { width: 24px; height: 24px; border-radius: 50%; background: var(--dsh-hover); color: var(--dsh-muted); display: flex; align-items: center; justify-content: center; font-size: 12px; }
 
-/* ── 主区 ── */
+/* ── Main area ── */
 .dsh-app .dsh-main { position: relative; flex: 1 1 auto; min-width: 0; height: 800px; display: flex; flex-direction: column; background: var(--dsh-bg); }
 .dsh-app .dsh-bar { flex: none; height: 40px; position: relative; }
 .dsh-app .dsh-corner { position: absolute; top: 6px; right: 12px; }
-/* 会话顶栏：标题一行 + 标签一行 */
+/* Session Top Bar: Line of Title + Label Line */
 .dsh-app .dsh-head { flex: none; height: 76px; box-sizing: border-box; border-bottom: 1px solid var(--dsh-line); position: relative; padding: 0 20px; }
 .dsh-app .dsh-crumbs { position: absolute; top: 11px; left: 20px; height: 28px; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 500; white-space: nowrap; }
 .dsh-app .dsh-mode { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 400; color: var(--dsh-muted); }
@@ -88,7 +88,7 @@ html, body { margin: 0; padding: 0; background: var(--dsh-bg); }
 .dsh-app .dsh-tabs { position: absolute; left: 18px; bottom: 0; height: 35px; display: flex; gap: 12px; }
 .dsh-app .dsh-tab { height: 35px; padding: 0 8px; box-sizing: border-box; display: flex; align-items: center; font-size: 13px; font-weight: 500; color: var(--dsh-muted); border-bottom: 2px solid transparent; white-space: nowrap; }
 .dsh-app .dsh-tab.on { color: var(--dsh-accent); border-bottom-color: var(--dsh-accent); }
-/* 会话正文（占位） */
+/* Session Body (Places) */
 .dsh-app .dsh-chat { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; padding: 28px 24px 0; box-sizing: border-box; gap: 16px; overflow: hidden; }
 .dsh-app .dsh-msg-me { align-self: flex-end; max-width: 70%; padding: 8px 14px; border-radius: var(--dsh-radius-lg); background: var(--dsh-hover); font-size: 14px; }
 .dsh-app .dsh-msg-ai { align-self: stretch; font-size: 14px; color: var(--dsh-fg); }
@@ -102,13 +102,13 @@ html, body { margin: 0; padding: 0; background: var(--dsh-bg); }
 .dsh-app .dsh-cl, .dsh-app .dsh-cr { display: flex; align-items: center; gap: 12px; }
 .dsh-app .dsh-send { width: 32px; height: 32px; border-radius: 50%; background: var(--dsh-accent); opacity: 0.5; color: #fff; display: flex; align-items: center; justify-content: center; }
 
-/* ── 右侧栏 ── */
+/* ── Right Bar ── */
 .dsh-app .dsh-right { flex: none; width: 575px; height: 800px; box-sizing: border-box; border-left: 1px solid var(--dsh-line); display: flex; flex-direction: column; background: var(--dsh-bg); }
 .dsh-app .dsh-rtabs { flex: none; height: 38px; display: flex; align-items: flex-end; padding: 0 10px; gap: 4px; border-bottom: 1px solid var(--dsh-line); }
 .dsh-app .dsh-rtab { height: 28px; max-width: 160px; box-sizing: border-box; padding: 0 10px; border-radius: var(--dsh-radius-sm) var(--dsh-radius-sm) 0 0; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--dsh-muted); white-space: nowrap; overflow: hidden; }
 .dsh-app .dsh-rtab.on { background: var(--dsh-hover); color: var(--dsh-fg); }
 
-/* ── 设置弹窗 ── */
+/* ── Set window ── */
 .dsh-app .dsh-scrim { position: absolute; inset: 0; background: var(--dsh-scrim); }
 .dsh-app .dsh-modal {
   position: absolute; left: 240px; top: 24px; width: 800px; height: 752px; box-sizing: border-box; border-radius: 24px; background: var(--dsh-card);
@@ -123,7 +123,7 @@ html, body { margin: 0; padding: 0; background: var(--dsh-bg); }
 .dsh-app .dsh-stop { flex: none; height: 62px; padding: 0 16px 0 24px; display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
 .dsh-app .dsh-ghost { height: 28px; box-sizing: border-box; padding: 0 10px; border: 1px solid var(--dsh-line); border-radius: var(--dsh-radius-sm); display: flex; align-items: center; font-size: 13px; }
 
-/* ── 槽位：插件写在这里面 ── */
+/* ── Slot: The plugin is in here ── */
 .dsh-app [data-slot] { box-sizing: border-box; min-width: 0; }
 .dsh-app [data-slot="main"] { flex: 1 1 auto; min-height: 0; overflow: auto; position: relative; color: var(--dsh-fg); font: 400 14px/1.5 var(--dsh-font); }
 .dsh-app .dsh-main > [data-slot="main"] { background: var(--dsh-bg); }

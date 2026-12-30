@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1600,initial-scale=1">
 <meta name="dsh-design" content="diagram 1600x1000">
-<title>缩放律与置信带 · 棱镜智研 AI 论文图解</title>
+<title>Scaling Law · Prismwell AI Research Figures</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="figure.css">
 </head>
@@ -22,31 +22,31 @@
         <path d="M30.5 22 L44 30.4" stroke="#E6B5A7" stroke-width="1.8" stroke-linecap="round"/>
       </svg>
       <div>
-        <p class="kicker"><b>棱镜智研 Prismwell Lab</b> · PW-3.2 技术报告 · 研究配图 4 / 4</p>
-        <h1>缩放律：PW-3.2 只用 1 / 8.9 的算力到达同一损失</h1>
+        <p class="kicker"><b>Prism Prismwell Lab</b> · PW-3.2 Technical reports · Research maps 4 / 4</p>
+        <h1>Scaling Law: PW-3.2 Use only 1 / 8.9 The same amount of arithmetic</h1>
       </div>
     </div>
-    <nav class="tabs" aria-label="配图切换">
-      <a class="tab" href="01-architecture.html"><b>图 1</b>架构</a>
-      <a class="tab" href="02-attribution.html"><b>图 2</b>归因</a>
-      <a class="tab" href="03-pipeline.html"><b>图 3</b>流水线</a>
-      <a class="tab on" href="04-scaling.html" aria-current="page"><b>图 4</b>缩放律</a>
+    <nav class="tabs" aria-label="Diagram Switch">
+      <a class="tab" href="01-architecture.html"><b>Fig. 1</b>Structure</a>
+      <a class="tab" href="02-attribution.html"><b>Fig. 2</b>Reason</a>
+      <a class="tab" href="03-pipeline.html"><b>Fig. 3</b>Waterline</a>
+      <a class="tab on" href="04-scaling.html" aria-current="page"><b>Fig. 4</b>Scaling Law</a>
     </nav>
   </header>
 
   <div class="fighd">
-    <span class="figno">图 4</span>
-    <h2>验证损失与计算量</h2>
-    <p class="note">横轴对数 · 纵轴线性</p>
+    <span class="figno">Fig. 4</span>
+    <h2>Validation of loss and calculation</h2>
+    <p class="note">Trans-axis logarithm · Array Linear</p>
     <ul class="legend">
-      <li><svg width="32" height="10" viewBox="0 0 32 10" aria-hidden="true"><path d="M0 5 H32" stroke="#3A3732" stroke-width="2.25"/></svg>稠密 64B 基线</li>
-      <li><svg width="32" height="10" viewBox="0 0 32 10" aria-hidden="true"><path d="M0 5 H32" stroke="#B8422B" stroke-width="2.75"/></svg>PW-3.2 稀疏 8.4B / 64B</li>
-      <li><svg width="32" height="10" viewBox="0 0 32 10" aria-hidden="true"><path d="M0 5 H32" stroke="#3A5A78" stroke-width="2.5"/></svg>测试时推理扩展</li>
+      <li><svg width="32" height="10" viewBox="0 0 32 10" aria-hidden="true"><path d="M0 5 H32" stroke="#3A3732" stroke-width="2.25"/></svg>Huge 64B Baseline</li>
+      <li><svg width="32" height="10" viewBox="0 0 32 10" aria-hidden="true"><path d="M0 5 H32" stroke="#B8422B" stroke-width="2.75"/></svg>PW-3.2 Slender 8.4B / 64B</li>
+      <li><svg width="32" height="10" viewBox="0 0 32 10" aria-hidden="true"><path d="M0 5 H32" stroke="#3A5A78" stroke-width="2.5"/></svg>Expansification of the test</li>
     </ul>
   </div>
 
   <figure class="panel">
-    <svg width="1094" height="774" viewBox="0 0 1094 774" role="img" aria-label="验证损失随计算量变化的对数坐标缩放律与置信带">
+    <svg width="1094" height="774" viewBox="0 0 1094 774" role="img" aria-label="Verify loss scalable with logarithmic coordinates changing with calculation">
       <defs>
         <marker id="ak" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1F1E1B"/></marker>
         <marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#B8422B"/></marker>
@@ -98,75 +98,75 @@
       <circle cx="862.5" cy="638.98" r="4.5" fill="#FFFFFF" stroke="#3A5A78" stroke-width="1.75"/>
       <circle cx="936" cy="658.64" r="4.5" fill="#FFFFFF" stroke="#3A5A78" stroke-width="1.75"/>
       <path d="M645.41 52 V 700" fill="none" stroke="#6B655D" stroke-width="1" stroke-dasharray="3 4"/>
-      <text x="655.41" y="66"><tspan class="tb tr">PW-3.2 主训练</tspan><tspan class="tm"> · 4.13 × </tspan><tspan class="tm mt">10²³</tspan><tspan class="tm"> FLOPs</tspan></text>
+      <text x="655.41" y="66"><tspan class="tb tr">PW-3.2 Main training</tspan><tspan class="tm"> · 4.13 × </tspan><tspan class="tm mt">10²³</tspan><tspan class="tm"> FLOPs</tspan></text>
       <path d="M96 545.99 H 645.41" fill="none" stroke="#B8422B" stroke-width="1" stroke-dasharray="3 4"/>
       <text class="e tb tr" x="84" y="551.99">1.48</text>
       <path class="ln" d="M655.41 545.99 H 838.56" marker-end="url(#ak)"/>
       <circle cx="844.56" cy="545.99" r="4.5" fill="#3A3732"/>
       <path d="M744.98 541.99 V 438" fill="none" stroke="#6B655D" stroke-width="1"/>
-      <text class="halo" x="668" y="408"><tspan class="tb">同为 1.48：</tspan>稠密需 <tspan class="tb">8.9×</tspan> 算力</text>
-      <text class="tm halo" x="668" y="430">约 3.67 × <tspan class="mt">10²⁴</tspan> FLOPs</text>
+      <text class="halo" x="668" y="408"><tspan class="tb">Same 1.48: </tspan>Dense need <tspan class="tb">8.9×</tspan> Calculus</text>
+      <text class="tm halo" x="668" y="430">Book 3.67 × <tspan class="mt">10²⁴</tspan> FLOPs</text>
       <circle cx="645.41" cy="545.99" r="7.5" fill="#B8422B" stroke="#FFFFFF" stroke-width="2"/>
       <path d="M639.41 553.99 L 621.41 577.99" fill="none" stroke="#6B655D" stroke-width="1"/>
-      <text class="e halo" x="617.41" y="591.99"><tspan class="tb tr">实测 1.48</tspan><tspan class="tm"> = 图 3 阶段 1 终点</tspan></text>
+      <text class="e halo" x="617.41" y="591.99"><tspan class="tb tr">Actual 1.48</tspan><tspan class="tm"> = Fig. 3 Phase 1 End</tspan></text>
       <path d="M112 259.66 H 118 V 453.61 H 112" fill="none" stroke="#6B655D" stroke-width="1.25"/>
-      <text x="128" y="352.63"><tspan class="tm">差 </tspan><tspan class="tb">0.35</tspan></text>
-      <text class="tm" x="128" y="376.63"><tspan class="mt">10²¹</tspan> 处</text>
-      <text class="tm" x="108" y="688">不可约损失 <tspan class="mt">𝐸</tspan> = 1.20（渐近线）</text>
+      <text x="128" y="352.63"><tspan class="tm">Gap </tspan><tspan class="tb">0.35</tspan></text>
+      <text class="tm" x="128" y="376.63"><tspan class="mt">10²¹</tspan> Branch</text>
+      <text class="tm" x="108" y="688">Untold losses <tspan class="mt">𝐸</tspan> = 1.20 (Gradient Line)</text>
       <path d="M940 564.55 L 950 542 H 954" fill="none" stroke="#3A3732" stroke-width="1.25"/>
-      <text x="958" y="548"><tspan class="tb">1.446</tspan><tspan class="tm"> 稠密 64B</tspan></text>
+      <text x="958" y="548"><tspan class="tb">1.446</tspan><tspan class="tm"> Huge 64B</tspan></text>
       <path d="M940 579.88 L 950 584 H 954" fill="none" stroke="#B8422B" stroke-width="1.25"/>
       <text x="958" y="590"><tspan class="tb tr">1.418</tspan><tspan class="tm"> PW-3.2</tspan></text>
       <path d="M940 656.99 L 950 658 H 954" fill="none" stroke="#3A5A78" stroke-width="1.25"/>
-      <text x="958" y="664"><tspan class="tb tsl">1.278</tspan><tspan class="tm"> 推理扩展</tspan></text>
+      <text x="958" y="664"><tspan class="tb tsl">1.278</tspan><tspan class="tm"> Extension of reasoning</tspan></text>
       <rect x="120" y="54" width="300" height="132" rx="4" fill="#FFFFFF" stroke="#D6D1C7"/>
       <circle cx="146" cy="80" r="4.5" fill="#FFFFFF" stroke="#1F1E1B" stroke-width="1.75"/>
-      <text x="166" y="86">实测训练点（小规模扫描）</text>
+      <text x="166" y="86">Testing training points (Small Scan)</text>
       <circle cx="146" cy="108" r="7" fill="#B8422B" stroke="#FFFFFF" stroke-width="2"/>
-      <text x="166" y="114">PW-3.2 主训练</text>
+      <text x="166" y="114">PW-3.2 Main training</text>
       <path d="M134 136 H 158" stroke="#1F1E1B" stroke-width="2.25"/>
       <path d="M244 136 H 268" stroke="#1F1E1B" stroke-width="2.25" stroke-dasharray="7 5"/>
-      <text x="166" y="142">拟合</text>
-      <text x="276" y="142">外推</text>
+      <text x="166" y="142">Prepared</text>
+      <text x="276" y="142">Extra Push</text>
       <rect x="134" y="156" width="24" height="16" fill="#B8422B" fill-opacity="0.16"/>
-      <text x="166" y="170">95% 置信带</text>
-      <text class="c" transform="rotate(-90 30 370)" x="30" y="370">验证集交叉熵损失 <tspan class="mt">𝐿</tspan>（线性）</text>
-      <text class="c" x="516" y="762">计算量 <tspan class="mt">𝐶</tspan>（FLOPs · 对数坐标，每格 ×10）</text>
+      <text x="166" y="170">95% Trusted Belt</text>
+      <text class="c" transform="rotate(-90 30 370)" x="30" y="370">Verification of cross-cross loss <tspan class="mt">𝐿</tspan> (Linear)</text>
+      <text class="c" x="516" y="762">Calculate <tspan class="mt">𝐶</tspan> (FLOPs · Logarithmic coordinates, Every cell ×10)</text>
     </svg>
   </figure>
 
   <aside class="side">
     <section class="blk">
-      <h3>拟合公式<span class="mu">PW-3.2 稀疏</span></h3>
+      <h3>Completing formulae<span class="mu">PW-3.2 Slender</span></h3>
       <p class="formula">𝐿(𝐶) = 1.20 + (𝐶 / 𝐶₀)<span class="r">⁻⁰·⁰⁷⁸</span></p>
       <dl class="defs">
-        <div><dt>𝐸 = 1.20</dt><dd>不可约损失，所有曲线共用的渐近线</dd></div>
-        <div><dt>𝐶₀ = 3.38 × 10¹⁶ FLOPs</dt><dd>尺度常数，使 <span class="m">6𝑁D = 4.13 × 10²³</span> 处恰为 1.48</dd></div>
-        <div><dt>𝛼 = 0.078</dt><dd>可约损失 𝐿 − 𝐸 的幂指数</dd></div>
+        <div><dt>𝐸 = 1.20</dt><dd>Untold losses, Gradient lines shared by all curves</dd></div>
+        <div><dt>𝐶₀ = 3.38 × 10¹⁶ FLOPs</dt><dd>Standard, To make <span class="m">6𝑁D = 4.13 × 10²³</span> Richard 1.48</dd></div>
+        <div><dt>𝛼 = 0.078</dt><dd>Perd to the loss 𝐿 − 𝐸 Index</dd></div>
       </dl>
     </section>
     <section class="blk">
-      <h3>斜率怎么读</h3>
-      <p>双对数下 <span class="m">𝐿 − 𝐸</span> 的斜率恒为 <span class="m">−𝛼</span>：算力每 ×10，可约损失 × <span class="m">10⁻⁰·⁰⁷⁸ = 0.836</span>，少 16.4%。</p>
-      <p>在主训练点 <span class="m">d𝐿 / dlog₁₀𝐶 = −𝛼 · ln10 · 0.28 = −0.050</span>：再加 10 倍算力，只降到 1.434。</p>
+      <h3>How to read the curve rate</h3>
+      <p>Two by number <span class="m">𝐿 − 𝐸</span> Slope is constant <span class="m">−𝛼</span>: Every measure ×10, Perd to the loss × <span class="m">10⁻⁰·⁰⁷⁸ = 0.836</span>, Less 16.4%. </p>
+      <p>At the main training site <span class="m">d𝐿 / dlog₁₀𝐶 = −𝛼 · ln10 · 0.28 = −0.050</span>: More 10 Multiplier, Just drop to 1.434. </p>
     </section>
     <section class="blk">
-      <h3>三条曲线</h3>
+      <h3>Three Curves</h3>
       <table class="tbl fit">
-        <thead><tr><th>曲线</th><th><span class="m">𝛼</span></th><th><span class="m">𝐶₀</span></th><th>主点</th><th><span class="m">10²⁵</span></th></tr></thead>
+        <thead><tr><th>Curve</th><th><span class="m">𝛼</span></th><th><span class="m">𝐶₀</span></th><th>Main</th><th><span class="m">10²⁵</span></th></tr></thead>
         <tbody>
-          <tr><td><i class="dot dot-k"></i>稠密 64B</td><td>0.128</td><td>1.76 × 10²⁰</td><td>1.570</td><td>1.446</td></tr>
+          <tr><td><i class="dot dot-k"></i>Huge 64B</td><td>0.128</td><td>1.76 × 10²⁰</td><td>1.570</td><td>1.446</td></tr>
           <tr><td><i class="dot dot-r"></i>PW-3.2</td><td>0.078</td><td>3.38 × 10¹⁶</td><td>1.480</td><td>1.418</td></tr>
-          <tr><td><i class="dot dot-s"></i>推理扩展</td><td>0.400</td><td>1.71 × 10²²</td><td>1.480</td><td>1.278</td></tr>
+          <tr><td><i class="dot dot-s"></i>Extension of reasoning</td><td>0.400</td><td>1.71 × 10²²</td><td>1.480</td><td>1.278</td></tr>
         </tbody>
       </table>
     </section>
-    <p class="aside-note">阴影为 95% 置信带（1,000 次自助重采样），主训练点 <span class="m">4.13 × 10²³</span>（<span class="m">6 × 8.4B × 8.2T</span>）以右为外推。推理扩展固定主训练权重，横轴计训练 + 推理总算力。</p>
+    <p class="aside-note">Shadows 95% Trusted Belt (1,000 Self-help to take a sample), Main training point <span class="m">4.13 × 10²³</span> (<span class="m">6 × 8.4B × 8.2T</span>)Take right for extrapolation. Expanse of the fixed master training weight, Cross-axis training + Final reasoning. </p>
   </aside>
 
   <footer class="foot">
-    <p class="spec"><b>跨屏统一参数</b><span>总参数 64B</span><span>每 Token 激活 8.4B</span><span><span class="m">𝐿</span> = 48</span><span><span class="m">𝑑</span> = 6144</span><span>GQA 64H / 8KV</span><span>16 专家 Top-2</span><span>预训练 8.2T Token</span><span>上下文 128K</span></p>
-    <p>棱镜智研 Prismwell Lab · 虚构研究配图 · CC0-1.0</p>
+    <p class="spec"><b>Unified parameters</b><span>Total parameters 64B</span><span>Every Token Activate 8.4B</span><span><span class="m">𝐿</span> = 48</span><span><span class="m">𝑑</span> = 6144</span><span>GQA 64H / 8KV</span><span>16 Experts Top-2</span><span>Pre-training 8.2T Token</span><span>Context 128K</span></p>
+    <p>Prism Prismwell Lab · The fictional research map · CC0-1.0</p>
   </footer>
 </div>
 </body>

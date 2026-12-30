@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "城市夜跑",
     "en": "City Night Run"
   },
   "description": {
-    "zh": "整张海报就是跑者低头看见的那块夜路。标题、10K、5K 是刷在柏油上的标线漆，会磨损，会跟着裂缝裂开。点 10K 或 5K，头灯的光斑移过去，开跑时间、报名费和人数一起换。黄线按公里数画，掉头箭头刷在折返的地方。",
     "en": "A patch of night road seen by a runner looking down. Title, 10K and 5K are worn road paint. Pick a distance and the headlamp moves there, swapping start time, fee and cap. The yellow line is to scale."
   },
   "kind": "poster",
@@ -15,7 +13,6 @@
     {
       "file": "poster.html",
       "title": {
-        "zh": "海报",
         "en": "Poster"
       }
     }
@@ -30,7 +27,7 @@
     "tactile",
     "dark-mode"
   ],
-  "lang": "zh",
+  "lang": "en",
   "assets": [
     {
       "path": "assets/road.webp",

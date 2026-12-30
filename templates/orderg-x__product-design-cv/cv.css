@@ -1,4 +1,4 @@
-/* 三页共用：A4 纸面、页眉刻度线、节标题、经历条目、能力三列、页脚互链；案例页的线框图和英文页的签名在后面 */
+/* Three pages shared: A4 Paper, Header tic line, Section Title, Experience Entry, Capacity in three rows, Footer Interlink; Case page lines and English page signatures are at the back */
 *,
 *::before,
 *::after {
@@ -45,7 +45,7 @@ ul {
   padding: var(--m-top) var(--m-x) var(--m-bottom);
 }
 
-/* ── 页眉：刻度线 + 文档名 | 联系方式；大字姓名；职位与外文对照；两行定位 ─────── */
+/* ── Header: Ticline + Document Name | Contact; Big name; Positions versus foreign languages; Two-line positioning ─────── */
 .mast {
   flex: none;
   padding-bottom: 12px;
@@ -129,7 +129,7 @@ ul {
   white-space: nowrap;
 }
 
-/* ── 正文：节标题一行（橙色序号 / 标题 / 外文小注），下面一条细线 ────────────── */
+/* ── Body: Section Title Line (Orange serial number / Title / Little note in a foreign note), The next line ────────────── */
 .cv {
   flex: 1;
   display: flex;
@@ -175,7 +175,7 @@ ul {
   padding-top: 12px;
 }
 
-/* ── 条目：左栏等宽年份，中间单位名，右侧职位；下面是带量化指标的要点 ─────────── */
+/* ── Entry: Open Year with Left Bar, Intermediate Unit Name, Right Positions; Here’s the highlights with the quantitative indicators ─────────── */
 .entry + .entry {
   margin-top: 12px;
 }
@@ -234,7 +234,7 @@ ul {
   font-weight: 600;
 }
 
-/* 加粗的行内字行盒比常规高一像素：行高收窄一点，行距才和普通行对齐 */
+/* A thick line word box is a pixel higher than the normal: Keep it tight, Line spacing is normal line alignment */
 strong,
 .n {
   line-height: calc(100% - 2px);
@@ -246,7 +246,7 @@ strong,
   color: var(--color-primary);
 }
 
-/* ── 奖项与演讲：左栏小标签，右侧一行一条（年份 / 类别 / 题目 / 场合）────────── */
+/* ── Prizes and Speech: Small Tab in Left Bar, One line on the right (Year / Category / Title / Organisation)────────── */
 .sub {
   display: grid;
   grid-template-columns: var(--rail) minmax(0, 1fr);
@@ -292,7 +292,7 @@ strong,
   text-align: right;
 }
 
-/* ── 专业能力：三栏纯文字，栏间一条竖细线 ──────────────────────────────────── */
+/* ── Skills: Three columns of pure text, A line in the column ──────────────────────────────────── */
 .caps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -338,7 +338,7 @@ strong,
   border-top: 1px solid var(--color-line);
 }
 
-/* ── 页脚：左边一句署名，右边三页互链（当前页橙色序号），链接热区不小于 24×24 ── */
+/* ── Footer: On the left, Three pages on the right (Current Page Orange Serial Number), Link hot zone is not less than 24×24 ── */
 .foot {
   flex: none;
   display: flex;
@@ -384,7 +384,7 @@ strong,
   color: var(--color-primary);
 }
 
-/* ── 案例页：三条等高的横向栅格，左 36% 线框图，右 64% 背景 / 决策 / 结果与指标 ── */
+/* ── Case Page: Three high horizontal grids, Left 36% Line Frame Diagram, Right 64% Background / Decision / Outcomes and indicators ── */
 .cases {
   flex: 1;
   display: grid;
@@ -549,7 +549,7 @@ strong,
   line-height: 21px;
 }
 
-/* ── 案例页的矢量线框：墨线、石灰线、浅线、淡线，加一点橙 ──────────────────── */
+/* ── Vector line box for case pages: Ink Lines, Ashline, Light Lines, Light Line, Little orange ──────────────────── */
 .wf {
   fill: none;
   stroke: var(--color-line-strong);
@@ -675,7 +675,7 @@ strong,
   fill: var(--color-primary);
 }
 
-/* ── 英文页：职位与姓名同一行；影响清单和学历奖项并排；落款行右侧放手写签名 ───── */
+/* ── English Page: Position with name; Impact list and academic awards parallel; Write your signature on the right of the drop line ───── */
 html[lang="en"] {
   --gap-sec: 22px;
 }

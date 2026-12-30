@@ -1,4 +1,4 @@
-/* 晨炉焙坊：几点出炉，光就从哪边来。每张只有四样颜色，影子和没晒到的墙是同一个色：--lit 晒到的墙，--shade 影子，--num 晒到的字，--numd 影子里的字。 */
+/* Chenlu Bakery: What time is it, Where does the light come from. There’s only four colors for each one, Shadows and unstained walls are the same color: --lit Sundown wall, --shade Shadow, --num Word in the sun, --numd Words in the shadow.  */
 * { box-sizing: border-box; margin: 0; }
 html { background: #cfcac4; overflow: auto; }
 body { position: relative; width: 1080px; height: 1350px; margin: 0 auto; overflow: hidden; background: var(--shade); color: var(--text); font: 600 30px/1.5 "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; }
@@ -20,7 +20,7 @@ header { left: 56px; right: 44px; top: 46px; display: flex; align-items: center;
 .name { height: 112px; width: auto; }
 .ray { font-size: 24px; line-height: 34px; margin-top: -5px; white-space: nowrap; transform-origin: 0 100%; font-variant-numeric: tabular-nums; }
 
-/* 四炉：7、10、3、6，点一个去那一张 */
+/* Four stoves: 7, 10, 3, 6, Take one and go to that one */
 nav { display: flex; align-items: center; gap: 4px; }
 nav span { margin: 26px 12px 0 0; font-size: 24px; line-height: 34px; }
 nav a { display: grid; place-items: center; min-width: 60px; height: 60px; padding: 0 12px; color: inherit; opacity: .8; }

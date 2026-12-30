@@ -1,4 +1,4 @@
-/* 白纸、墨黑、一种红。红只给两样东西：当前版本，和删掉的东西上那道线 */
+/* White Paper, Ink black, Red one. Red only gives two things: Current Version, And the deleted thing on that line */
 :root{color-scheme:light;--ink:#121212;--soft:#575757;--hair:#c9c9c9;--c:#d8001f;--sans:"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC",system-ui,sans-serif}
 @view-transition{navigation:auto}
 @page{size:A4;margin:0}
@@ -18,7 +18,7 @@ a:hover{color:var(--c)}
 .big svg{height:var(--h);width:auto;flex:none;fill:currentColor;overflow:visible}
 .mk{width:11px;height:11px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;overflow:visible}
 
-/* 抬头 */
+/* Heads up */
 .top{display:grid;grid-template-columns:auto 1fr;column-gap:26px;align-items:end}
 .top h1{font-size:58px;line-height:1;letter-spacing:.01em;margin-left:-3px}
 .top .role{font-size:15px;font-weight:600;line-height:1.4}
@@ -26,7 +26,7 @@ a:hover{color:var(--c)}
 .reach span{margin-right:16px;white-space:nowrap}
 .say{grid-column:1/-1;font-size:15px;line-height:1.5;margin-top:10px}
 
-/* 时间轴：总宽 = 124 个月，左边距 = 月数 ÷ 124 */
+/* Time axis: General Kuan = 124 Months, Left margin = Months ÷ 124 */
 .axis{position:relative;height:70px;margin-top:10px}
 .spans li{position:absolute;top:0;height:18px;padding-left:5px;font-size:12px;line-height:18px;white-space:nowrap;color:var(--soft)}
 .spans li::after{content:"";position:absolute;left:0;right:1.5px;top:35px;height:3px;background:var(--ink)}
@@ -43,7 +43,7 @@ a:hover{color:var(--c)}
 .dots .fix,.dots .cut{top:41px}
 .years li{position:absolute;top:53px;font-size:12px;line-height:16px;color:var(--soft)}
 
-/* 记号说明，网页上点一类只看一类 */
+/* Description of markings, There’s only one thing on the web */
 .pick{display:flex;justify-content:space-between;align-items:center;margin-top:7px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);height:28px}
 .opts{display:flex;gap:0 20px;position:relative}
 .opts input{position:absolute;opacity:0;width:1px;height:1px}
@@ -54,7 +54,7 @@ a:hover{color:var(--c)}
 .said{color:var(--soft)}
 .said span{display:none}
 
-/* 一份工作一个大版本 */
+/* A big version of a job */
 .job{display:grid;grid-template:auto auto 1fr/118px 1fr;column-gap:20px;align-content:start}
 .job .big{grid-area:1/1/3/2;align-self:start;padding-bottom:12px}
 .head{grid-area:1/2}
@@ -68,12 +68,12 @@ a:hover{color:var(--c)}
 .j4 .big{color:var(--c)}
 .j3{margin-top:17px;--h:112px}
 
-/* 删掉的东西：一道红线，垫在字后面，字才看得清 */
+/* Something to delete: Red line, Behind the words, Word is clear */
 del{text-decoration:none;white-space:nowrap;padding:0 4px;margin:0 -4px;background:linear-gradient(var(--c),var(--c)) 0 .74em/100% 2px no-repeat}
 .nb{white-space:nowrap}
 p,dd{text-wrap:pretty}
 
-/* 四类条目，四种排法 */
+/* Category IV entries, Four rows */
 .e{display:grid;grid-template-columns:49px 27px 1fr;column-gap:10px;margin-top:10px}
 .e .v{line-height:18px;color:var(--soft);font-size:12px}
 .e .v b{display:block;color:var(--ink);font-size:15px}
@@ -94,7 +94,7 @@ p,dd{text-wrap:pretty}
 .ft s{font-size:17px;color:var(--soft)}
 .ft strong{font-size:31px;letter-spacing:-.02em}
 
-/* 早的两段并排，条目头写成一行 */
+/* Early two paragraphs in parallel, Write entry as a line */
 .early{display:grid;grid-template-columns:372px 1fr;column-gap:26px;margin-top:15px;border-top:1px solid var(--ink);padding-top:12px}
 .early .job{grid-template-columns:78px 1fr;align-self:start;column-gap:14px;--h:58px}
 .early .meta{width:78px}
@@ -107,7 +107,7 @@ p,dd{text-wrap:pretty}
 .none{display:none;grid-area:2/2/4/3;color:var(--soft);margin-top:9px}
 .none span{display:none}
 
-/* 第二页：三次发布，一大两小 */
+/* Page 2: Three releases, One or two */
 .top2{display:flex;align-items:flex-end;justify-content:space-between}
 .top2 h1{font-size:34px;line-height:40px;margin-left:-2px}
 .top2 p{color:var(--soft);text-align:right;line-height:18px;font-size:12px}
@@ -154,7 +154,7 @@ p,dd{text-wrap:pretty}
 .bugs h3{font-size:13px;line-height:18px;margin-top:6px}
 .bugs p{line-height:18.5px}
 
-/* 求职信：还没发布的版本只有轮廓 */
+/* Cover Letter: The unpublished version is a contours */
 .next .big{--h:214px;color:var(--c)}
 .next .big{gap:5px;margin-left:3px}
 .next .big svg{fill:#fff;stroke:var(--c);stroke-width:15;stroke-linejoin:round;paint-order:stroke}
@@ -182,7 +182,7 @@ p,dd{text-wrap:pretty}
 .foot{position:absolute;left:44px;right:44px;bottom:22px;display:flex;justify-content:space-between;color:var(--soft);font-size:12px}
 .foot a{color:var(--ink);margin-left:18px}
 
-/* 点一类只看一类；放在 screen 里，打印永远是全的 */
+/* One size only; Place at screen in, Printing is always complete */
 @media screen{
   .log:has(#k-all:checked) .s-all,.log:has(#k-add:checked) .s-add,.log:has(#k-up:checked) .s-up,.log:has(#k-fix:checked) .s-fix,.log:has(#k-cut:checked) .s-cut{display:inline}
   .log:has(#k-add:checked) .e:not(.add),.log:has(#k-up:checked) .e:not(.up),.log:has(#k-fix:checked) .e:not(.fix),.log:has(#k-cut:checked) .e:not(.cut){display:none}
@@ -191,19 +191,19 @@ p,dd{text-wrap:pretty}
   .log:has(#k-up:checked) .z-up,.log:has(#k-fix:checked) .z-fix,.log:has(#k-cut:checked) .z-cut{display:inline}
 }
 
-/* 筛完条目少了，间距放宽 */
+/* There’s fewer sifting entries, Spacing */
 @media screen and (min-width:794px){
   .log:not(:has(#k-all:checked)) .j3,.log:not(:has(#k-all:checked)) .early{margin-top:34px}
   .log:not(:has(#k-all:checked)) .e{margin-top:18px}
 }
 
-/* 电脑上看：整张纸放大，正文到 16 像素以上 */
+/* On the computer: Zoom the whole piece of paper in, Text is here 16 More than Pixels */
 @media screen and (min-width:1000px){
   body{background:#d4d4d4;padding:26px 0 40px}
   .paper{zoom:1.25}
 }
 
-/* 手机上看：重新排成一列 */
+/* Look on the phone: Reorder in one row */
 @media screen and (max-width:793px){
   body{font-size:15px;line-height:1.65}
   .paper{width:auto;height:auto;padding:24px 16px calc(24px + env(safe-area-inset-bottom));overflow:clip}

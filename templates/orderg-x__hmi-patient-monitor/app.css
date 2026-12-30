@@ -10,10 +10,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .muted { color: var(--muted); }
 .c-hr { color: var(--hr); } .c-spo2 { color: var(--spo2); } .c-resp { color: var(--resp); } .c-nibp { color: var(--nibp); } .c-temp { color: var(--temp); }
 
-/* 整屏 1024×600：信息条 40 + 主体 + 软键栏 56 */
+/* Full Screen 1024×600: Information note 40 + Subject + Soft Key Bar 56 */
 .mon { width: 1024px; height: 600px; display: grid; grid-template-rows: 40px 1fr 56px; }
 
-/* 顶部信息条 */
+/* Top message bar */
 .bar { display: flex; align-items: center; gap: 12px; padding: 0 12px; background: var(--sunken); border-bottom: 1px solid var(--line); }
 .bed { font-size: var(--fs-2); font-weight: var(--w-bold); }
 .pt { color: var(--muted); }
@@ -26,7 +26,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .sys .it { display: flex; align-items: center; gap: 4px; }
 .sys .clock { color: var(--text); font-size: var(--fs-2); }
 
-/* 底部软键栏 */
+/* Bottom Soft Keybar */
 .keys { display: grid; grid-template-columns: repeat(6, 1fr); background: var(--sunken); border-top: 1px solid var(--line); }
 .key { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--muted); border-left: 1px solid var(--line); }
 .key:first-child { border-left: 0; }
@@ -34,7 +34,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .key.on { background: var(--surface); color: var(--primary); }
 .key.on::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--primary); }
 
-/* ── 实时监护：左波形、右参数 ── */
+/* ── Live: Left Wave, Right Parameters ── */
 .live { display: grid; grid-template-columns: 1fr 352px; min-height: 0; }
 .waves { display: grid; grid-template-rows: 144px 120px 120px 120px; border-right: 1px solid var(--line); }
 .ch { position: relative; border-top: 1px solid var(--grid); }
@@ -62,7 +62,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .duo .mid { position: absolute; right: 12px; bottom: 8px; }
 .duo .lim { position: static; text-align: left; margin-top: 2px; }
 
-/* 面板 */
+/* Panel */
 .main { padding: 8px; display: grid; gap: 8px; min-height: 0; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 .ph { height: 32px; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px; border-bottom: 1px solid var(--line); color: var(--muted); }
@@ -73,7 +73,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .btn.primary:active { background: var(--primary-down); }
 
-/* ── 报警限值 ── */
+/* ── Alarm limits ── */
 .limits { grid-template-columns: 1fr 336px; }
 .lt .thead, .lt .tr { display: grid; grid-template-columns: 120px 96px 88px 88px 72px 1fr; align-items: center; gap: 8px; padding: 0 12px; }
 .lt .thead { height: 28px; flex: none; color: var(--muted); border-bottom: 1px solid var(--line); }
@@ -111,7 +111,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .slider .k { position: absolute; top: 10px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--text); border: 4px solid var(--primary); }
 .ed .actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-/* ── 趋势回顾 ── */
+/* ── Trends ── */
 .trends { grid-template-columns: 1fr 300px; }
 .tb { height: 60px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-bottom: 1px solid var(--line); }
 .seg { height: 52px; display: grid; grid-template-columns: repeat(4, 64px); padding: 3px; gap: 3px; border: 1px solid var(--line-2); border-radius: var(--r); }

@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "巷口面馆",
     "en": "Alley Noodles"
   },
   "description": {
-    "zh": "俯拍一只蓝边大碗，点什么料，碗里就落什么。点单屏有五种面、七样料，点了落进碗，再点拿走。购物车是整张桌面，几件就摆几只碗，外带盖上盖子，满减和打包费跟着算。订单屏四张照片看面做到哪一步，做好了提醒取面。",
     "en": "One bowl from above: tap a topping and it lands in the bowl. Five noodles, seven add-ins. The cart is the whole table, with lids for takeout. The order screen shows four steps in photos."
   },
   "kind": "miniprogram",
@@ -14,21 +12,18 @@
     {
       "file": "menu.html",
       "title": {
-        "zh": "点单",
         "en": "Menu"
       }
     },
     {
       "file": "cart.html",
       "title": {
-        "zh": "购物车",
         "en": "Cart"
       }
     },
     {
       "file": "order.html",
       "title": {
-        "zh": "订单",
         "en": "Order"
       }
     }
@@ -45,7 +40,7 @@
     "tactile",
     "eastern"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

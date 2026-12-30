@@ -2,30 +2,82 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "花屿集 · 六小时",
     "en": "Huayu · Six Hours"
   },
   "description": {
-    "zh": "虚构香氛品牌花屿集九页新品发布会：屏幕闻不到味，改按喷后 5 分钟、1 小时、6 小时讲清气味去向；页脚时间线贯通全套，九页随真画与玻璃瓶光影由晨白沉至夜黑，极近花瓣边配真瓶，支持三款轨迹、配方与规格切换",
     "en": "Nine-slide fragrance launch deck for fictional brand Huayu: tells scent by time at 5 min, 1 hr, and 6 hr as light shifts from dawn white to near-black using close-cropped botanicals and glass bottles"
   },
   "kind": "slides",
   "size": "1920x1080",
   "screens": [
-    { "file": "01-cover.html", "title": { "zh": "喷下 · 开场", "en": "00:00 Spray" } },
-    { "file": "02-why-time.html", "title": { "zh": "为什么按时间讲", "en": "Why by Time" } },
-    { "file": "03-min5.html", "title": { "zh": "第 5 分钟", "en": "5 Minutes" } },
-    { "file": "04-hour1.html", "title": { "zh": "第 1 小时", "en": "1 Hour" } },
-    { "file": "05-hour6.html", "title": { "zh": "第 6 小时", "en": "6 Hours" } },
-    { "file": "06-three-scents.html", "title": { "zh": "三款各停在哪一段", "en": "Three Trajectories" } },
-    { "file": "07-formula.html", "title": { "zh": "配方里有什么", "en": "Formula Breakdown" } },
-    { "file": "08-release.html", "title": { "zh": "卖多少 · 什么时候卖", "en": "Pricing & Release" } },
-    { "file": "09-closing.html", "title": { "zh": "散场 · 余味", "en": "Closing Note" } }
+    {
+      "file": "01-cover.html",
+      "title": {
+        "en": "00:00 Spray"
+      }
+    },
+    {
+      "file": "02-why-time.html",
+      "title": {
+        "en": "Why by Time"
+      }
+    },
+    {
+      "file": "03-min5.html",
+      "title": {
+        "en": "5 Minutes"
+      }
+    },
+    {
+      "file": "04-hour1.html",
+      "title": {
+        "en": "1 Hour"
+      }
+    },
+    {
+      "file": "05-hour6.html",
+      "title": {
+        "en": "6 Hours"
+      }
+    },
+    {
+      "file": "06-three-scents.html",
+      "title": {
+        "en": "Three Trajectories"
+      }
+    },
+    {
+      "file": "07-formula.html",
+      "title": {
+        "en": "Formula Breakdown"
+      }
+    },
+    {
+      "file": "08-release.html",
+      "title": {
+        "en": "Pricing & Release"
+      }
+    },
+    {
+      "file": "09-closing.html",
+      "title": {
+        "en": "Closing Note"
+      }
+    }
   ],
   "style": "editorial",
-  "categories": ["beauty", "event"],
-  "tags": ["cover", "gallery", "chart", "tactile", "minimal"],
-  "lang": "zh",
+  "categories": [
+    "beauty",
+    "event"
+  ],
+  "tags": [
+    "cover",
+    "gallery",
+    "chart",
+    "tactile",
+    "minimal"
+  ],
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "星岚策划机构活动单据套件",
     "en": "Xinglan Events Document Suite"
   },
   "description": {
-    "zh": "一栋白卡纸小楼做成三张 A4。邀请函是关着门的正面，亮灯的窗就是请他去的三间，点门能推开。议程把楼剖开，七段各占一间，点哪段哪间亮灯，时刻表每条的高矮就是时长。入场证是从楼上撕下的红门，切换嘉宾或听众，能进的房间才亮。",
     "en": "A white-card paper house on three A4 sheets. The invitation is its front, with a door that opens. The agenda cuts it open: pick a session, its room lights up. The pass is the red door, torn off."
   },
   "kind": "document",
@@ -14,21 +12,18 @@
     {
       "file": "invitation.html",
       "title": {
-        "zh": "峰会邀请函",
         "en": "VIP Invitation"
       }
     },
     {
       "file": "agenda.html",
       "title": {
-        "zh": "活动议程单",
         "en": "Event Agenda"
       }
     },
     {
       "file": "pass.html",
       "title": {
-        "zh": "嘉宾入场凭证",
         "en": "Guest Entry Pass"
       }
     }
@@ -44,7 +39,7 @@
     "detail",
     "list"
   ],
-  "lang": "zh",
+  "lang": "en",
   "dark": false,
   "license": "CC0-1.0",
   "author": {

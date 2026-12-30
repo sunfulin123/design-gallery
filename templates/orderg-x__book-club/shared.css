@@ -1,4 +1,4 @@
-/* 书友会：一本藏蓝布面书立在番茄红桌上 */
+/* Book Club: A blue-coated book is on the tomato table */
 :root{
   color-scheme:light;
   --red:#b83a28; --cream:#fff6e6; --paper:#efe5d2; --ink:#14213f; --soft:#4a4a55; --stamp:#9c2716;
@@ -17,7 +17,7 @@ a{color:inherit}
 .bar{display:flex;justify-content:space-between;align-items:center;height:44px;padding:6px 26px 0 30px;font-size:15px;font-weight:600;color:var(--cream);font-variant-numeric:tabular-nums}
 .bar svg{width:66px;height:12px;display:block}
 
-/* 书：书口、书页、书脊三段照片，纸页在照片上从 40 到 355，页数 ÷ 312 就是横向位置 */
+/* Books: Book, Book, Three photos of the ridge, ♪ Paper on the photo ♪ 40 to 355, Pages ÷ 312 It’s a horizontal position */
 .book{position:absolute;inset:0;pointer-events:none}
 .book i{position:absolute;left:0;width:100%;background-size:100% 100%;background-repeat:no-repeat}
 .b-top{top:0;height:var(--ht);background-image:url(assets/book-top.webp)}

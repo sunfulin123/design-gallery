@@ -1,81 +1,81 @@
 <!doctype html>
-<html lang="zh" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1440, initial-scale=1">
 <meta name="dsh-design" content="web 1440x900">
-<title>集群总览 · 云栖机房</title>
+<title>Cluster · Home Assistant homelab &amp; NAS monitor</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="ha.css">
 </head>
 <body>
   <div class="app">
-    <nav class="sidebar" aria-label="侧栏">
-      <button class="side-item" type="button" aria-label="展开侧栏"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-menu"/></svg></button>
-      <a class="side-item" href="#" aria-label="概览"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-home"/></svg></a>
-      <a class="side-item" href="cluster.html" aria-current="page" aria-label="机房"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-server"/></svg></a>
-      <a class="side-item" href="#" aria-label="能源"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-flash"/></svg></a>
-      <a class="side-item" href="#" aria-label="地图"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-map"/></svg></a>
-      <a class="side-item" href="#" aria-label="日志"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-logbook"/></svg></a>
-      <a class="side-item" href="#" aria-label="历史"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-history"/></svg></a>
+    <nav class="sidebar" aria-label="Sidebar">
+      <button class="side-item" type="button" aria-label="Expand Sidebar"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-menu"/></svg></button>
+      <a class="side-item" href="#" aria-label="Home"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-home"/></svg></a>
+      <a class="side-item" href="cluster.html" aria-current="page" aria-label="Room"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-server"/></svg></a>
+      <a class="side-item" href="#" aria-label="Energy"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-flash"/></svg></a>
+      <a class="side-item" href="#" aria-label="Map"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-map"/></svg></a>
+      <a class="side-item" href="#" aria-label="Log"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-logbook"/></svg></a>
+      <a class="side-item" href="#" aria-label="History"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-history"/></svg></a>
       <span class="spacer"></span>
-      <a class="side-item" href="#" aria-label="开发者工具"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-code"/></svg></a>
-      <a class="side-item" href="#" aria-label="设置，1 项更新"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-cog"/></svg><span class="count num">1</span></a>
+      <a class="side-item" href="#" aria-label="Developer Tool"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-code"/></svg></a>
+      <a class="side-item" href="#" aria-label="Settings, 1 Update"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-cog"/></svg><span class="count num">1</span></a>
       <span class="side-sep"></span>
-      <a class="side-item" href="#" aria-label="通知，2 条"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-bell"/></svg><span class="count num">2</span></a>
-      <a class="avatar" href="#" aria-label="管理员"><span>栖</span></a>
+      <a class="side-item" href="#" aria-label="Alerts, 2 items"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-bell"/></svg><span class="count num">2</span></a>
+      <a class="avatar" href="#" aria-label="Managers"><span>H</span></a>
     </nav>
 
     <div class="main">
       <header class="toolbar">
-        <h1 class="title">云栖机房</h1>
-        <nav class="tabs" aria-label="视图">
-          <a class="tab" href="cluster.html" aria-current="page"><svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-server"/></svg>集群总览</a>
-          <a class="tab" href="network.html"><svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-globe"/></svg>网络与安全</a>
-          <a class="tab" href="#"><svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-disk"/></svg>存储</a>
-          <a class="tab" href="#"><svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-cube"/></svg>容器</a>
+        <h1 class="title">Homelab</h1>
+        <nav class="tabs" aria-label="View">
+          <a class="tab" href="cluster.html" aria-current="page"><svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-server"/></svg>Cluster</a>
+          <a class="tab" href="network.html"><svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-globe"/></svg>Network</a>
+          <a class="tab" href="#"><svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-disk"/></svg>Storage</a>
+          <a class="tab" href="#"><svg class="ic s20" aria-hidden="true"><use href="icons.svg#i-cube"/></svg>Containers</a>
         </nav>
         <span class="grow"></span>
-        <span class="updated num"><i></i>实时 · 12月5日 19:42:08</span>
-        <button class="icon-btn" type="button" aria-label="搜索实体"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-search"/></svg></button>
-        <button class="icon-btn" type="button" aria-label="更多"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-dots"/></svg></button>
+        <span class="updated num"><i></i>Live · Dec 5  19:42:08</span>
+        <button class="icon-btn" type="button" aria-label="Search Entity"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-search"/></svg></button>
+        <button class="icon-btn" type="button" aria-label="More"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-dots"/></svg></button>
       </header>
 
       <main class="view">
         <div class="badges">
-          <span class="badge" style="--b: var(--success-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-globe"/></svg></span><span class="name">外网</span><span class="state">在线</span></span>
-          <span class="badge" style="--b: var(--success-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-router"/></svg></span><span class="name">软路由</span><span class="state num">41 °C</span></span>
-          <span class="badge" style="--b: var(--state-icon-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-switch"/></svg></span><span class="name">交换机</span><span class="state num">5 / 8 口</span></span>
-          <span class="badge" style="--b: var(--success-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-nas"/></svg></span><span class="name">存储池</span><span class="state num">健康 62%</span></span>
-          <span class="badge" style="--b: var(--primary-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-vm"/></svg></span><span class="name">宿主</span><span class="state num">7 台虚拟机</span></span>
-          <span class="badge" style="--b: var(--power-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-ups"/></svg></span><span class="name">UPS</span><span class="state num">市电 · 46 分</span></span>
-          <span class="badge alert" style="--b: var(--warning-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-cube"/></svg></span><span class="name">容器</span><span class="state num">18 / 19</span></span>
-          <span class="badge alert" style="--b: var(--temp-hot)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-thermometer"/></svg></span><span class="name">告警</span><span class="state num">盘 3 · 46 °C</span></span>
+          <span class="badge" style="--b: var(--success-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-globe"/></svg></span><span class="name">WAN</span><span class="state">Online</span></span>
+          <span class="badge" style="--b: var(--success-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-router"/></svg></span><span class="name">Router</span><span class="state num">41 °C</span></span>
+          <span class="badge" style="--b: var(--state-icon-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-switch"/></svg></span><span class="name">Switch</span><span class="state num">5 / 8 ports</span></span>
+          <span class="badge" style="--b: var(--success-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-nas"/></svg></span><span class="name">Pool</span><span class="state num">Health 62%</span></span>
+          <span class="badge" style="--b: var(--primary-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-vm"/></svg></span><span class="name">Host</span><span class="state num">7 VMs</span></span>
+          <span class="badge" style="--b: var(--power-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-ups"/></svg></span><span class="name">UPS</span><span class="state num">AC · 46 min</span></span>
+          <span class="badge alert" style="--b: var(--warning-color)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-cube"/></svg></span><span class="name">Containers</span><span class="state num">18 / 19</span></span>
+          <span class="badge alert" style="--b: var(--temp-hot)"><span class="bi"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-thermometer"/></svg></span><span class="name">Alerts</span><span class="state num">Disk 3 · 46 °C</span></span>
         </div>
 
         <div class="grid">
-          <section class="card span-2" aria-label="网络拓扑">
+          <section class="card span-2" aria-label="Topology">
             <header class="card-head">
-              <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#i-lan"/></svg>网络拓扑</h2>
+              <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#i-lan"/></svg>Topology</h2>
               <span class="aside">
-                <span class="pill" style="--c: var(--success-color)"><i></i>5 条链路正常</span>
-                <span class="pill num" style="--c: var(--power-color)"><i></i>UPS 供电 228 W</span>
+                <span class="pill" style="--c: var(--success-color)"><i></i>5 links up</span>
+                <span class="pill num" style="--c: var(--power-color)"><i></i>UPS Power 228 W</span>
               </span>
             </header>
             <div class="topo">
               <svg viewBox="0 0 632 280" aria-hidden="true">
                 <path class="bus" d="M50 238V246H590"/>
                 <g>
-                  <path class="wire" style="--c: var(--link-color); opacity: 0.9" d="M22 24H42"/><text class="tap-text lg" x="48" y="28">数据链路</text>
-                  <path class="bus" d="M110 24H130"/><text class="tap-text lg" x="136" y="28">UPS 供电</text>
+                  <path class="wire" style="--c: var(--link-color); opacity: 0.9" d="M22 24H42"/><text class="tap-text lg" x="48" y="28">Data</text>
+                  <path class="bus" d="M110 24H130"/><text class="tap-text lg" x="136" y="28">UPS Power</text>
                 </g>
                 <g>
                   <path class="bus" d="M186 246V236M338 246V236M520 246V236M582 246V236" style="stroke-dasharray: none"/>
                   <circle class="tap" cx="186" cy="246" r="3"/><circle class="tap" cx="338" cy="246" r="3"/><circle class="tap" cx="520" cy="246" r="3"/><circle class="tap" cx="582" cy="246" r="3"/>
-                  <text class="tap-text" x="186" y="266">软路由 18 W</text>
-                  <text class="tap-text" x="338" y="266">交换机 9 W</text>
+                  <text class="tap-text" x="186" y="266">Router 18 W</text>
+                  <text class="tap-text" x="338" y="266">Switch 9 W</text>
                   <text class="tap-text" x="512" y="266">NAS 46 W</text>
-                  <text class="tap-text" x="588" y="266">宿主 155 W</text>
+                  <text class="tap-text" x="588" y="266">Host 155 W</text>
                 </g>
 
                 <g style="--c: var(--link-wan-color)"><path class="wire" d="M86 96H146"/><path class="dots" d="M86 96H146"/></g>
@@ -83,7 +83,7 @@
                 <g style="--c: var(--link-color)"><path class="wire" d="M396 90C452 90 452 50 506 50"/><path class="dots" d="M396 90C452 90 452 50 506 50"/></g>
                 <g style="--c: var(--link-color)"><path class="wire" d="M396 102C452 102 452 161 492 161"/><path class="dots slow" d="M396 102C452 102 452 161 492 161"/></g>
 
-                <g style="--c: var(--link-wan-color)"><rect class="link-pill" x="90" y="88" width="52" height="16" rx="8"/><text class="link-text" x="116" y="100">1G 光纤</text></g>
+                <g style="--c: var(--link-wan-color)"><rect class="link-pill" x="90" y="88" width="52" height="16" rx="8"/><text class="link-text" x="116" y="100">1G Fiber</text></g>
                 <g style="--c: var(--link-color)"><rect class="link-pill" x="234" y="88" width="38" height="16" rx="8"/><text class="link-text" x="253" y="100">2.5G</text></g>
                 <g style="--c: var(--link-color)"><rect class="link-pill" x="425" y="62" width="54" height="16" rx="8"/><text class="link-text" x="452" y="74">2.5G ×2</text></g>
                 <g style="--c: var(--link-color)"><rect class="link-pill" x="430" y="124" width="38" height="16" rx="8"/><text class="link-text" x="449" y="136">2.5G</text></g>
@@ -128,84 +128,84 @@
                   <circle class="face" cx="41" cy="226" r="4"/><circle class="face" cx="59" cy="226" r="4"/>
                 </g>
               </svg>
-              <span class="node-lbl" style="left: 54px; top: 122px"><b>光纤入户</b><span class="num">千兆 · 光猫桥接</span></span>
-              <span class="node-lbl" style="left: 186px; top: 124px"><b>主软路由</b><span class="num">192.168.50.1</span><span class="st num">41 °C · 运行 63 天</span></span>
-              <span class="node-lbl" style="left: 338px; top: 116px"><b>2.5G 交换机</b><span class="num">192.168.50.2</span><span class="st num">5 口在用</span></span>
-              <span class="node-lbl" style="left: 540px; top: 86px"><b>四盘位 NAS</b><span class="num">192.168.50.10</span></span>
-              <span class="node-lbl" style="left: 540px; top: 186px"><b>虚拟化宿主</b><span class="num">192.168.50.11</span></span>
-              <span class="node-lbl left" style="left: 84px; top: 186px"><b>UPS 1500VA</b><span class="num">市电 · 负载 38%</span></span>
+              <span class="node-lbl" style="left: 54px; top: 122px"><b>Fiber</b><span class="num">GbE · ONT</span></span>
+              <span class="node-lbl" style="left: 186px; top: 124px"><b>Router</b><span class="num">192.168.50.1</span><span class="st num">41 °C · Uptime 63 days</span></span>
+              <span class="node-lbl" style="left: 338px; top: 116px"><b>2.5G Switch</b><span class="num">192.168.50.2</span><span class="st num">5 active</span></span>
+              <span class="node-lbl" style="left: 540px; top: 86px"><b>4-bay NAS</b><span class="num">192.168.50.10</span></span>
+              <span class="node-lbl" style="left: 540px; top: 186px"><b>VM host</b><span class="num">192.168.50.11</span></span>
+              <span class="node-lbl left" style="left: 84px; top: 186px"><b>UPS 1500VA</b><span class="num">AC · Load 38%</span></span>
             </div>
           </section>
 
-          <section class="card" aria-label="存储池">
+          <section class="card" aria-label="Pool">
             <header class="card-head">
-              <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#i-nas"/></svg>存储池</h2>
-              <span class="pill" style="--c: var(--success-color)"><i></i>RAID 5 · 健康</span>
+              <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#i-nas"/></svg>Pool</h2>
+              <span class="pill" style="--c: var(--success-color)"><i></i>RAID 5 · Health</span>
             </header>
             <div class="pool">
-              <div class="pool-top"><span><b class="num">13.6 TB</b> <span class="num">/ 21.8 TB</span></span><span class="num">4 × 8 TB · 已用 62%</span></div>
+              <div class="pool-top"><span><b class="num">13.6 TB</b> <span class="num">/ 21.8 TB</span></span><span class="num">4 × 8 TB · Used 62%</span></div>
               <div class="stack"><i style="--w: 36.2%; --c: var(--share-media)"></i><i style="--w: 14.2%; --c: var(--share-photo)"></i><i style="--w: 9.2%; --c: var(--share-backup)"></i><i style="--w: 2.8%; --c: var(--share-other)"></i></div>
               <div class="keys">
-                <span><i style="--c: var(--share-media)"></i>影音<b class="num">7.9 TB</b></span>
-                <span><i style="--c: var(--share-photo)"></i>照片<b class="num">3.1 TB</b></span>
-                <span><i style="--c: var(--share-backup)"></i>备份<b class="num">2.0 TB</b></span>
-                <span><i style="--c: var(--share-other)"></i>其他<b class="num">0.6 TB</b></span>
+                <span><i style="--c: var(--share-media)"></i>Media<b class="num">7.9 TB</b></span>
+                <span><i style="--c: var(--share-photo)"></i>Photos<b class="num">3.1 TB</b></span>
+                <span><i style="--c: var(--share-backup)"></i>Backup<b class="num">2.0 TB</b></span>
+                <span><i style="--c: var(--share-other)"></i>Other<b class="num">0.6 TB</b></span>
               </div>
             </div>
             <div class="bays">
               <div class="limit"><span class="num">45°</span></div>
-              <div class="bay" style="--c: var(--temp-ok); --led: var(--led-ok)"><span class="t num">38°C</span><span class="tube"><i style="--h: 51%"></i></span><small>盘 1</small></div>
-              <div class="bay" style="--c: var(--temp-ok); --led: var(--led-ok)"><span class="t num">40°C</span><span class="tube"><i style="--h: 57%"></i></span><small>盘 2</small></div>
-              <div class="bay" style="--c: var(--temp-hot); --led: var(--led-warn)"><span class="t num warn">46°C</span><span class="tube"><i style="--h: 74%"></i></span><small>盘 3</small></div>
-              <div class="bay" style="--c: var(--temp-ok); --led: var(--led-ok)"><span class="t num">39°C</span><span class="tube"><i style="--h: 54%"></i></span><small>盘 4</small></div>
+              <div class="bay" style="--c: var(--temp-ok); --led: var(--led-ok)"><span class="t num">38°C</span><span class="tube"><i style="--h: 51%"></i></span><small>Disk 1</small></div>
+              <div class="bay" style="--c: var(--temp-ok); --led: var(--led-ok)"><span class="t num">40°C</span><span class="tube"><i style="--h: 57%"></i></span><small>Disk 2</small></div>
+              <div class="bay" style="--c: var(--temp-hot); --led: var(--led-warn)"><span class="t num warn">46°C</span><span class="tube"><i style="--h: 74%"></i></span><small>Disk 3</small></div>
+              <div class="bay" style="--c: var(--temp-ok); --led: var(--led-ok)"><span class="t num">39°C</span><span class="tube"><i style="--h: 54%"></i></span><small>Disk 4</small></div>
             </div>
           </section>
 
-          <section class="card" aria-label="不间断电源">
+          <section class="card" aria-label="UPS">
             <header class="card-head">
-              <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#i-ups"/></svg>不间断电源</h2>
-              <span class="pill" style="--c: var(--success-color)"><i></i>市电供电</span>
+              <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#i-ups"/></svg>UPS</h2>
+              <span class="pill" style="--c: var(--success-color)"><i></i>AC power</span>
             </header>
             <div class="ups-top">
               <div class="half" style="--c: var(--power-color)">
                 <svg viewBox="0 0 150 88" aria-hidden="true"><path class="track" d="M11 80A64 64 0 0 1 139 80"/><path class="val" d="M11 80A64 64 0 0 1 51.4 20.5"/></svg>
-                <span class="mid"><b class="num">38%</b><span class="num">负载 · 228 W</span></span>
+                <span class="mid"><b class="num">38%</b><span class="num">Load · 228 W</span></span>
               </div>
               <div class="batt">
-                <span>电池</span>
+                <span>Battery</span>
                 <b class="num">100%</b>
                 <span class="cell"><i style="--w: 100%"></i></span>
-                <span class="num">预计备电 46 分钟</span>
+                <span class="num">Runtime 46 min</span>
               </div>
             </div>
             <div class="stats">
-              <div class="stat"><span>输入电压</span><b class="num">229 <small>V</small></b></div>
-              <div class="stat"><span>输出</span><b class="num">220 <small>V · 50 Hz</small></b></div>
-              <div class="stat"><span>电池健康</span><b class="num">92 <small>%</small></b></div>
-              <div class="stat"><span>上次停电</span><b class="num">11月28日 <small>3 分钟</small></b></div>
+              <div class="stat"><span>Input</span><b class="num">229 <small>V</small></b></div>
+              <div class="stat"><span>Output</span><b class="num">220 <small>V · 50 Hz</small></b></div>
+              <div class="stat"><span>Health</span><b class="num">92 <small>%</small></b></div>
+              <div class="stat"><span>Last outage</span><b class="num">Nov 28  <small>3 min</small></b></div>
             </div>
-            <div class="chain">低电量依次关机<em>宿主</em><svg class="ic" aria-hidden="true"><use href="icons.svg#i-chev-right"/></svg><em>NAS</em><svg class="ic" aria-hidden="true"><use href="icons.svg#i-chev-right"/></svg><em>软路由</em></div>
+            <div class="chain">Shutdown order<em>Host</em><svg class="ic" aria-hidden="true"><use href="icons.svg#i-chev-right"/></svg><em>NAS</em><svg class="ic" aria-hidden="true"><use href="icons.svg#i-chev-right"/></svg><em>Router</em></div>
           </section>
 
-          <section class="card span-2" aria-label="宿主机负载">
+          <section class="card span-2" aria-label="Host load">
             <header class="card-head">
-              <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#i-vm"/></svg>宿主机负载</h2>
+              <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#i-vm"/></svg>Host load</h2>
               <span class="aside">
-                <span>近 24 小时</span>
-                <span class="seg" role="group" aria-label="主机"><button type="button" aria-pressed="true">宿主</button><button type="button">NAS</button><button type="button">软路由</button></span>
+                <span>Last 24 hr</span>
+                <span class="seg" role="group" aria-label="Host"><button type="button" aria-pressed="true">Host</button><button type="button">NAS</button><button type="button">Router</button></span>
               </span>
             </header>
             <div class="kpis">
-              <div class="kpi"><span><i style="--c: var(--series-cpu)"></i>CPU · 8 核 · 51 °C</span><b class="num">23<small>%</small></b></div>
-              <div class="kpi"><span><i style="--c: var(--series-mem)"></i>内存</span><b class="num">41.2<small>/ 64 GB</small></b></div>
-              <div class="kpi"><span>负载 1 / 5 / 15 分</span><b class="num">1.82<small>1.64 · 1.51</small></b></div>
-              <div class="kpi"><span>虚拟机 · 容器</span><b class="num">7<small>台 · 19 个</small></b></div>
+              <div class="kpi"><span><i style="--c: var(--series-cpu)"></i>CPU · 8 cores · 51 °C</span><b class="num">23<small>%</small></b></div>
+              <div class="kpi"><span><i style="--c: var(--series-mem)"></i>RAM</span><b class="num">41.2<small>/ 64 GB</small></b></div>
+              <div class="kpi"><span>Load 1 / 5 / 15 min</span><b class="num">1.82<small>1.64 · 1.51</small></b></div>
+              <div class="kpi"><span>VMs · Containers</span><b class="num">7<small>units · 19 pcs</small></b></div>
             </div>
             <div class="chart-wrap">
-              <svg class="chart" viewBox="0 0 632 280" role="img" aria-label="宿主机近 24 小时 CPU 和内存曲线">
+              <svg class="chart" viewBox="0 0 632 280" role="img" aria-label="Hosts nearby 24 hr CPU And memory curves">
                 <rect class="band" x="225.8" y="20" width="36.8" height="104"/>
-                <text x="244.2" y="36" text-anchor="middle">校验</text>
-                <text class="lane-title" x="34" y="12">CPU 使用率</text>
+                <text x="244.2" y="36" text-anchor="middle">Check</text>
+                <text class="lane-title" x="34" y="12">CPU Usage</text>
                 <path class="grid-line" d="M34 20H624M34 72H624"/>
                 <path class="axis" d="M34 124H624"/>
                 <text x="26" y="24" text-anchor="end">100</text>
@@ -215,10 +215,10 @@
                 <path class="line" style="stroke: var(--series-cpu)" d="M34 112.5C36 111.9 38.1 111.5 40.1 110.7C42.2 109.8 44.2 108.1 46.3 106.7C48.3 105.4 50.4 104.7 52.4 102.5C54.5 100.3 56.5 91.3 58.6 88C60.6 84.7 62.7 81.9 64.7 80.6C66.8 79.2 68.8 77.8 70.9 77.8C72.9 77.8 75 79.8 77 80.3C79.1 80.8 81.1 80.8 83.2 81.5C85.2 82.2 87.3 87.5 89.3 90.8C91.4 94.1 93.4 98 95.5 101.3C97.5 104.5 99.6 110.4 101.6 110.4C103.7 110.4 105.7 107.5 107.8 107.5C109.8 107.5 111.8 109.2 113.9 109.2C115.9 109.2 118 107.8 120 107.8C122.1 107.8 124.1 110.6 126.2 110.6C128.2 110.6 130.3 108.2 132.3 108.2C134.4 108.2 136.4 111.8 138.5 111.8C140.5 111.8 142.6 111 144.6 110.3C146.7 109.7 148.7 107.7 150.8 107.7C152.8 107.7 154.9 108.2 156.9 108.8C159 109.3 161 112.3 163.1 112.3C165.1 112.3 167.2 109.6 169.2 109.6C171.3 109.6 173.3 110 175.4 110C177.4 110 179.5 105 181.5 99.9C183.5 94.8 185.6 76.6 187.6 68C189.7 59.4 191.7 46.3 193.8 46.3C195.8 46.3 197.9 74.8 199.9 84.4C202 94 204 106 206.1 107.5C208.1 109 210.2 110 212.2 110C214.3 110 216.3 109 218.4 107.9C220.4 106.7 222.5 102.2 224.5 98.9C226.6 95.7 228.6 90 230.7 88.1C232.7 86.2 234.8 84.3 236.8 84.3C238.9 84.3 240.9 84.5 243 84.7C245 84.8 247.1 85.6 249.1 85.6C251.2 85.7 253.2 85.7 255.3 85.7C257.3 85.7 259.3 91.3 261.4 94.3C263.4 97.4 265.5 102 267.5 104.3C269.6 106.6 271.6 109.7 273.7 109.7C275.7 109.7 277.8 108.2 279.8 108.2C281.9 108.2 283.9 111.8 286 111.9C288 112.1 290.1 112.1 292.1 112.1C294.2 112.1 296.2 112 298.3 111.8C300.3 111.5 302.4 107.4 304.4 107.4C306.5 107.4 308.5 108.9 310.6 109.3C312.6 109.7 314.7 109.8 316.7 110.2C318.8 110.6 320.8 111.8 322.9 111.8C324.9 111.8 327 108.1 329 107.9C331 107.6 333.1 107.7 335.1 107.5C337.2 107.3 339.2 106.6 341.3 106.6C343.3 106.6 345.4 106.8 347.4 106.8C349.5 106.8 351.5 103.2 353.6 101.2C355.6 99.2 357.7 94.9 359.7 94.9C361.8 94.9 363.8 95.3 365.9 95.9C367.9 96.4 370 99.8 372 101.3C374.1 102.7 376.1 103.4 378.2 104.8C380.2 106.2 382.3 108.8 384.3 109.7C386.4 110.7 388.4 111.4 390.5 111.8C392.5 112.1 394.6 112.5 396.6 112.5C398.7 112.5 400.7 109.2 402.8 109.2C404.8 109.2 406.8 112.5 408.9 112.5C410.9 112.5 413 112 415 111.6C417.1 111.2 419.1 109.6 421.2 109.6C423.2 109.6 425.3 111 427.3 111.2C429.4 111.3 431.4 111.3 433.5 111.5C435.5 111.6 437.6 112.3 439.6 112.3C441.7 112.3 443.7 108.9 445.8 108.9C447.8 108.9 449.9 109.5 451.9 110C454 110.4 456 112 458.1 112C460.1 112 462.2 111.9 464.2 111.9C466.3 111.8 468.3 107.9 470.4 107.9C472.4 107.9 474.5 108 476.5 108C478.5 108 480.6 107.4 482.6 107.4C484.7 107.4 486.7 108 488.8 108.6C490.8 109.1 492.9 111.3 494.9 111.3C497 111.3 499 108 501.1 108C503.1 108 505.2 111.3 507.2 111.3C509.3 111.3 511.3 107.9 513.4 107.9C515.4 107.9 517.5 110.7 519.5 110.7C521.6 110.7 523.6 108.7 525.7 108.7C527.7 108.7 529.8 108.8 531.8 108.8C533.9 108.8 535.9 111.5 538 111.5C540 111.5 542.1 107.4 544.1 107.4C546.2 107.4 548.2 109.3 550.3 109.3C552.3 109.3 554.3 107.8 556.4 107.8C558.4 107.8 560.5 108.9 562.5 109.2C564.6 109.5 566.6 110 568.7 110C570.7 110 572.8 108.5 574.8 108.5C576.9 108.5 578.9 109.6 581 109.6C583 109.6 585.1 109 587.1 108.3C589.2 107.6 591.2 104.7 593.3 103.7C595.3 102.6 597.4 102.1 599.4 101.4C601.5 100.7 603.5 99.6 605.6 99.5C607.6 99.4 609.7 99.4 611.7 99.4C613.8 99.4 615.8 101.7 617.9 101.7C619.9 101.7 622 100.6 624 100.1"/>
                 <circle class="mark" style="stroke: var(--series-cpu)" cx="193.8" cy="46.3" r="4"/>
                 <rect class="note-bg" x="87.8" y="40" width="96" height="20" rx="10"/>
-                <text class="note" x="135.8" y="54" text-anchor="middle">02:10 备份 75%</text>
+                <text class="note" x="135.8" y="54" text-anchor="middle">02:10 Backup 75%</text>
                 <circle class="mark" style="stroke: var(--series-cpu)" cx="624" cy="100.1" r="4"/>
 
-                <text class="lane-title" x="34" y="142">内存占用</text>
+                <text class="lane-title" x="34" y="142">RAM</text>
                 <path class="grid-line" d="M34 150H624M34 202H624"/>
                 <path class="axis" d="M34 254H624"/>
                 <text x="26" y="154" text-anchor="end">100</text>
@@ -229,34 +229,34 @@
                 <circle class="mark" style="stroke: var(--series-mem)" cx="624" cy="187.0" r="4"/>
 
                 <text x="41.4" y="274" text-anchor="middle">20:00</text><text x="139.7" y="274" text-anchor="middle">00:00</text><text x="238" y="274" text-anchor="middle">04:00</text><text x="336.4" y="274" text-anchor="middle">08:00</text><text x="434.7" y="274" text-anchor="middle">12:00</text><text x="533" y="274" text-anchor="middle">16:00</text>
-                <text x="624" y="274" text-anchor="end">现在</text>
+                <text x="624" y="274" text-anchor="end">Now</text>
               </svg>
             </div>
           </section>
 
-          <section class="card span-2" aria-label="容器">
+          <section class="card span-2" aria-label="Containers">
             <header class="card-head">
-              <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#i-cube"/></svg>核心容器</h2>
+              <h2><svg class="ic" aria-hidden="true"><use href="icons.svg#i-cube"/></svg>Services</h2>
               <span class="aside">
-                <span class="pill" style="--c: var(--success-color)"><i></i>18 运行</span>
-                <span class="pill" style="--c: var(--warning-color)"><i></i>1 重启中</span>
-                <span class="seg" role="group" aria-label="筛选"><button type="button" aria-pressed="true">全部</button><button type="button">异常</button></span>
+                <span class="pill" style="--c: var(--success-color)"><i></i>18 Uptime</span>
+                <span class="pill" style="--c: var(--warning-color)"><i></i>1 Restarting</span>
+                <span class="seg" role="group" aria-label="Filter"><button type="button" aria-pressed="true">All</button><button type="button">Error</button></span>
               </span>
             </header>
             <table class="tbl">
               <colgroup><col><col style="width: 120px"><col style="width: 64px"><col style="width: 150px"><col style="width: 48px"></colgroup>
-              <thead><tr><th>容器</th><th>状态</th><th>CPU</th><th>内存</th><th><span class="muted">操作</span></th></tr></thead>
+              <thead><tr><th>Containers</th><th>Status</th><th>CPU</th><th>RAM</th><th><span class="muted">Actions</span></th></tr></thead>
               <tbody>
-                <tr><td><span class="who"><i class="dot"></i><span class="nm"><b class="mono">home-core</b><span>家庭中枢</span></span></span></td><td><span class="state-txt num">运行 41 天</span></td><td class="num">3.2%</td><td><span class="meter"><span class="track"><i style="--w: 32%"></i></span><b class="num">612 MB</b></span></td><td><button class="act" type="button" aria-label="重启 home-core"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-restart"/></svg></button></td></tr>
-                <tr><td><span class="who"><i class="dot"></i><span class="nm"><b class="mono">media-server</b><span>影音服务 · 转码中</span></span></span></td><td><span class="state-txt num">运行 12 天</span></td><td class="num">8.7%</td><td><span class="meter"><span class="track"><i style="--w: 95%"></i></span><b class="num">1.9 GB</b></span></td><td><button class="act" type="button" aria-label="重启 media-server"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-restart"/></svg></button></td></tr>
-                <tr class="bad"><td><span class="who"><i class="dot" style="--c: var(--warning-color)"></i><span class="nm"><b class="mono">photo-sync</b><span>相册备份</span></span></span></td><td><span class="state-txt warn num">重启中 · 第 3 次</span></td><td class="num muted">—</td><td><span class="meter"><span class="track"><i style="--w: 0%"></i></span><b class="num muted">—</b></span></td><td><button class="act" type="button" aria-label="查看 photo-sync 日志"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-logbook"/></svg></button></td></tr>
-                <tr><td><span class="who"><i class="dot"></i><span class="nm"><b class="mono">dns-filter</b><span>DNS 过滤</span></span></span></td><td><span class="state-txt num">运行 41 天</span></td><td class="num">0.9%</td><td><span class="meter"><span class="track"><i style="--w: 7%"></i></span><b class="num">142 MB</b></span></td><td><button class="act" type="button" aria-label="重启 dns-filter"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-restart"/></svg></button></td></tr>
-                <tr><td><span class="who"><i class="dot"></i><span class="nm"><b class="mono">reverse-proxy</b><span>反向代理</span></span></span></td><td><span class="state-txt num">运行 41 天</span></td><td class="num">0.3%</td><td><span class="meter"><span class="track"><i style="--w: 3%"></i></span><b class="num">64 MB</b></span></td><td><button class="act" type="button" aria-label="重启 reverse-proxy"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-restart"/></svg></button></td></tr>
-                <tr><td><span class="who"><i class="dot"></i><span class="nm"><b class="mono">mqtt-broker</b><span>消息总线</span></span></span></td><td><span class="state-txt num">运行 41 天</span></td><td class="num">0.4%</td><td><span class="meter"><span class="track"><i style="--w: 2%"></i></span><b class="num">38 MB</b></span></td><td><button class="act" type="button" aria-label="重启 mqtt-broker"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-restart"/></svg></button></td></tr>
-                <tr><td><span class="who"><i class="dot"></i><span class="nm"><b class="mono">metrics</b><span>监控采集</span></span></span></td><td><span class="state-txt num">运行 41 天</span></td><td class="num">2.1%</td><td><span class="meter"><span class="track"><i style="--w: 19%"></i></span><b class="num">386 MB</b></span></td><td><button class="act" type="button" aria-label="重启 metrics"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-restart"/></svg></button></td></tr>
+                <tr><td><span class="who"><i class="dot"></i><span class="nm"><b class="mono">home-core</b><span>Home</span></span></span></td><td><span class="state-txt num">Uptime 41 days</span></td><td class="num">3.2%</td><td><span class="meter"><span class="track"><i style="--w: 32%"></i></span><b class="num">612 MB</b></span></td><td><button class="act" type="button" aria-label="Reboot home-core"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-restart"/></svg></button></td></tr>
+                <tr><td><span class="who"><i class="dot"></i><span class="nm"><b class="mono">media-server</b><span>Media · Encoding</span></span></span></td><td><span class="state-txt num">Uptime 12 days</span></td><td class="num">8.7%</td><td><span class="meter"><span class="track"><i style="--w: 95%"></i></span><b class="num">1.9 GB</b></span></td><td><button class="act" type="button" aria-label="Reboot media-server"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-restart"/></svg></button></td></tr>
+                <tr class="bad"><td><span class="who"><i class="dot" style="--c: var(--warning-color)"></i><span class="nm"><b class="mono">photo-sync</b><span>Photos</span></span></span></td><td><span class="state-txt warn num">Restarting · No. 3 times</span></td><td class="num muted">—</td><td><span class="meter"><span class="track"><i style="--w: 0%"></i></span><b class="num muted">—</b></span></td><td><button class="act" type="button" aria-label="View photo-sync Log"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-logbook"/></svg></button></td></tr>
+                <tr><td><span class="who"><i class="dot"></i><span class="nm"><b class="mono">dns-filter</b><span>DNS Filter</span></span></span></td><td><span class="state-txt num">Uptime 41 days</span></td><td class="num">0.9%</td><td><span class="meter"><span class="track"><i style="--w: 7%"></i></span><b class="num">142 MB</b></span></td><td><button class="act" type="button" aria-label="Reboot dns-filter"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-restart"/></svg></button></td></tr>
+                <tr><td><span class="who"><i class="dot"></i><span class="nm"><b class="mono">reverse-proxy</b><span>Proxy</span></span></span></td><td><span class="state-txt num">Uptime 41 days</span></td><td class="num">0.3%</td><td><span class="meter"><span class="track"><i style="--w: 3%"></i></span><b class="num">64 MB</b></span></td><td><button class="act" type="button" aria-label="Reboot reverse-proxy"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-restart"/></svg></button></td></tr>
+                <tr><td><span class="who"><i class="dot"></i><span class="nm"><b class="mono">mqtt-broker</b><span>Bus</span></span></span></td><td><span class="state-txt num">Uptime 41 days</span></td><td class="num">0.4%</td><td><span class="meter"><span class="track"><i style="--w: 2%"></i></span><b class="num">38 MB</b></span></td><td><button class="act" type="button" aria-label="Reboot mqtt-broker"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-restart"/></svg></button></td></tr>
+                <tr><td><span class="who"><i class="dot"></i><span class="nm"><b class="mono">metrics</b><span>Metrics</span></span></span></td><td><span class="state-txt num">Uptime 41 days</span></td><td class="num">2.1%</td><td><span class="meter"><span class="track"><i style="--w: 19%"></i></span><b class="num">386 MB</b></span></td><td><button class="act" type="button" aria-label="Reboot metrics"><svg class="ic" aria-hidden="true"><use href="icons.svg#i-restart"/></svg></button></td></tr>
               </tbody>
             </table>
-            <div class="tbl-foot"><span class="num">共 19 个容器 · 内存合计 3.6 GB / 16 GB 配额</span><a class="link-btn" href="#">全部容器<svg class="ic" aria-hidden="true"><use href="icons.svg#i-chev-right"/></svg></a></div>
+            <div class="tbl-foot"><span class="num">Total 19 services · RAM 3.6 GB / 16 GB Quota</span><a class="link-btn" href="#">All services<svg class="ic" aria-hidden="true"><use href="icons.svg#i-chev-right"/></svg></a></div>
           </section>
         </div>
       </main>

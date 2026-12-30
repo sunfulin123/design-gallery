@@ -1,4 +1,4 @@
-/* 纸片集 · 设计令牌与系统外壳 */
+/* Cardfolio · Design token and system shell */
 :root {
   --canvas: #F1F1F3;
   --surface: #FFFFFF;
@@ -11,10 +11,10 @@
   --r-sys: 20px;
   --r-card: 11px;
   --side: 20px;
-  /* 真弹簧：二阶欠阻尼 x(t)=1−e^(−ζωt)(cos ω_d t + ζω/ω_d · sin ω_d t)，56 段采样成 linear() */
-  /* snappy：ζ .73 · ω 11.2，过冲 3.5% 落稳（~480ms：滑块、按压回弹、Hero 飞升缩回） */
+  /* Real springs: In second degree x(t)=1−e^(−ζωt)(cos ω_d t + ζω/ω_d · sin ω_d t), 56 Paragraph sampled as linear() */
+  /* snappy: ζ .73 · ω 11.2, Out 3.5% Steady (~480ms: Slider, Press the bouncer, Hero Flying back) */
   --spring-snappy: linear(0, 0.0181, 0.0656, 0.1334, 0.2139, 0.3013, 0.3907, 0.4785, 0.5621, 0.6397, 0.7101, 0.7726, 0.8272, 0.874, 0.9133, 0.9456, 0.9716, 0.992, 1.0075, 1.0189, 1.0267, 1.0316, 1.0341, 1.0349, 1.0342, 1.0326, 1.0302, 1.0274, 1.0243, 1.0212, 1.0181, 1.0152, 1.0125, 1.0101, 1.0079, 1.006, 1.0044, 1.003, 1.0019, 1.001, 1.0003, 0.9997, 0.9993, 0.9991, 0.9989, 0.9988, 0.9988, 0.9988, 0.9989, 0.9989, 0.999, 0.9992, 0.9993, 0.9994, 0.9995, 0.9996, 1);
-  /* card：ζ .80 · ω 10.4，过冲 1.5% 果冻阻尼落位（~760ms：五视图大迁徙、瀑布弹开、撒牌、翻面） */
+  /* card: ζ .80 · ω 10.4, Out 1.5% Jell-O blocking position (~760ms: Five View Big Migration, Falls pop, Throw it, Flip) */
   --spring-card: linear(0, 0.0156, 0.0565, 0.1149, 0.1847, 0.2608, 0.3393, 0.4173, 0.4926, 0.5636, 0.6293, 0.6892, 0.7429, 0.7905, 0.8321, 0.868, 0.8986, 0.9243, 0.9457, 0.9632, 0.9773, 0.9884, 0.997, 1.0035, 1.0083, 1.0115, 1.0136, 1.0147, 1.0152, 1.015, 1.0145, 1.0136, 1.0126, 1.0114, 1.0103, 1.0091, 1.0079, 1.0068, 1.0058, 1.0049, 1.004, 1.0033, 1.0027, 1.0021, 1.0016, 1.0012, 1.0009, 1.0006, 1.0004, 1.0002, 1.0001, 1, 0.9999, 0.9998, 0.9998, 0.9998, 1);
   --spring: var(--spring-snappy);
   --ease: cubic-bezier(.2, .8, .2, 1);
@@ -26,7 +26,7 @@
   --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, "PingFang SC", monospace;
 }
 
-/* 跨页（我的名片 ↔ 名片夹 ↔ 详情）同源导航：整页交叉淡化，状态栏不动，底栏黑胶囊滑过去 */
+/* Cross Pages (My card ↔ Cards ↔ Details)Synchronising folder: Cross-down page, Status bar does not move, The bottom black capsule slides over */
 @view-transition { navigation: auto; }
 ::view-transition-old(root),
 ::view-transition-new(root) { animation-duration: .28s; }
@@ -58,7 +58,7 @@ a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transpar
 button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 label { -webkit-tap-highlight-color: transparent; }
 
-/* 藏起来的 radio / checkbox 钉在视口里：点 label 聚焦它时页面不会被拽回顶部 */
+/* Hided radio / checkbox It’s stuck in the eye: pt label The page is not pulled back to the top when it’s focused */
 .vh {
   position: fixed;
   top: 0;
@@ -75,7 +75,7 @@ label { -webkit-tap-highlight-color: transparent; }
 .ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .ic.solid { fill: currentColor; stroke: none; }
 
-/* 状态栏：灵动岛 y 11–45 居中留空 */
+/* Status: Illuminati y 11–45 Centred empty */
 .status { height: 54px; display: flex; align-items: center; padding-top: 2px; color: var(--ink); }
 .status .ear { flex: 1; display: flex; justify-content: center; align-items: center; gap: 6px; }
 .status .notch { flex: none; width: 126px; }
@@ -86,7 +86,7 @@ label { -webkit-tap-highlight-color: transparent; }
 .chrome .status,
 .detail > .status { view-transition-name: status; }
 
-/* 顶部外壳：状态栏 + 标题行，压一层纸灰渐隐 */
+/* Top shell: Status + Title Line, ♪ Down a layer of paper ♪ */
 .chrome {
   position: fixed;
   top: 0;
@@ -101,7 +101,7 @@ label { -webkit-tap-highlight-color: transparent; }
 .bar { height: 62px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px 0 var(--side); }
 .bar h1 { font-size: 26px; font-weight: 700; line-height: 1.2; letter-spacing: .02em; white-space: nowrap; }
 
-/* 白胶囊分段器（视图 / 纸样） */
+/* White capsule parter (View / Paper) */
 .seg {
   position: relative;
   display: flex;
@@ -132,7 +132,7 @@ label { -webkit-tap-highlight-color: transparent; }
   transition: transform .48s var(--spring-snappy);
 }
 
-/* 液态毛玻璃底栏：全模板唯一一处玻璃 */
+/* Bottom bar for liquid gross glass: The only glass in the whole template */
 .dock {
   position: fixed;
   left: 0;
@@ -173,7 +173,7 @@ label { -webkit-tap-highlight-color: transparent; }
 .dock .tab[aria-current="page"] { view-transition-name: dock-pill; }
 .dock .tab[aria-current="page"] { background: var(--ink); color: #FFFFFF; }
 
-/* 系统白卡 */
+/* System white card */
 .panel { background: var(--surface); border-radius: var(--r-sys); box-shadow: var(--shadow); }
 .cap { font-size: 13px; font-weight: 600; line-height: 18px; color: var(--ink-2); padding: 0 4px; letter-spacing: .02em; }
 
@@ -197,7 +197,7 @@ label { -webkit-tap-highlight-color: transparent; }
 .act .ic { width: 22px; height: 22px; }
 .act:active { transform: scale(.95); box-shadow: 0 2px 8px rgba(0, 0, 0, .05), 0 1px 2px rgba(0, 0, 0, .04); }
 
-/* 实体纸卡的公共质感：1.75:1、11px 模切圆角、纸缘发丝线 */
+/* The public quality of real cards: 1.75:1, 11px Modular Angle, Paper hairline */
 .print {
   position: relative;
   border-radius: var(--r-card);
@@ -222,7 +222,7 @@ label { -webkit-tap-highlight-color: transparent; }
 .art .song { font-family: var(--f-song); }
 .art .mono { font-family: var(--f-mono); }
 
-/* 落潮社小怪兽：极克制的眨眼 */
+/* The Little Beast of Destiny: Blink with great restraint */
 .blink { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 6s ease-in-out infinite; }
 .blink.b1 { animation-delay: .9s; }
 .blink.b2 { animation-delay: 2.6s; }
@@ -232,7 +232,7 @@ label { -webkit-tap-highlight-color: transparent; }
   95.5% { transform: scaleY(.08); }
 }
 
-/* ── 名片详情 ── */
+/* ── Contact ── */
 .detail .status { position: absolute; top: 0; left: 0; right: 0; z-index: 2; }
 .sheet { position: relative; padding: 56px var(--side) 40px; }
 .back { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -3px; }
@@ -283,13 +283,13 @@ label { -webkit-tap-highlight-color: transparent; }
 .met .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--dot, #7FC8FF); margin-left: 2px; }
 .met .v { margin-top: 0; }
 
-/* 错拍轻浮入场 */
+/* The wrong beats lightly floating in */
 .rise { animation: rise .56s var(--ease) both; animation-delay: calc(var(--n, 0) * 50ms); }
 .hero.rise { animation-name: rise-card; animation-duration: .7s; }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes rise-card { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
 
-/* ── 我的名片 ── */
+/* ── My card ── */
 .mine { padding: 146px var(--side) 136px; }
 .swatches .thumb { display: none; }
 .swatches label { color: transparent; }
@@ -310,7 +310,7 @@ label { -webkit-tap-highlight-color: transparent; }
 .stage { display: block; width: 100%; aspect-ratio: 1.75 / 1; perspective: 1200px; cursor: pointer; animation: hover 6s ease-in-out infinite; }
 @keyframes hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 .flipper { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .9s var(--spring-card); }
-/* 换纸样：整张卡轻轻一沉再弹回，像重新印了一张 */
+/* Change of paper: The whole card is soft and heavy and then it bounces back, It’s like a reprint */
 #p1:checked ~ .mine .flipper { animation: reprint-a .6s var(--spring-snappy); }
 #p2:checked ~ .mine .flipper { animation: reprint-b .6s var(--spring-snappy); }
 #p3:checked ~ .mine .flipper { animation: reprint-c .6s var(--spring-snappy); }
@@ -362,9 +362,9 @@ label { -webkit-tap-highlight-color: transparent; }
 #p2:checked ~ .mine .paper-row .swatch { background: #FF5A1F; }
 #p3:checked ~ .mine .paper-row .swatch { background: #17171A; }
 
-/* ── 详情待机（画廊悬停 / 打开没碰时）：凸版名片像被托在手心，3D 小角度绕一圈接光，压纹高光随之斜扫过纸面；
-   小怪兽眨眼更勤、眼珠左右张望；主按钮（电话）一圈珊瑚色光晕呼吸
-   按下页面任何地方（按钮、返回）即把 --live 锁存为 0：整页回到原样且不再循环；减少动态下一律不出现，停在原本最清晰的静止排布 */
+/* ── Waiting for details (Gallery is suspended / When you open it and don’t touch it): It’s a card that’s in the palm of my hand, 3D A little angle around the light, And the high-stress light swipes through the paper;
+   The little monster blinks harder, Eyes on the right and the left; Main Button (Phone)A circle of coral radiant breathing
+   Press page anywhere (Button, Back)That’s it --live Lock As 0: The whole page is back to normal and not recycled; No sign of any reduction dynamic, Stop at the clearest stationary layout */
 @property --live { syntax: "<number>"; inherits: true; initial-value: 1; }
 @property --ta { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --qx { syntax: "<number>"; inherits: false; initial-value: 0; }
@@ -374,7 +374,7 @@ label { -webkit-tap-highlight-color: transparent; }
 @property --gp { syntax: "<number>"; inherits: false; initial-value: 0; }
 @keyframes cf-latch { from { --live: 1; } to { --live: 0; } }
 @keyframes cf-ta { from { --ta: 0; } to { --ta: 1; } }
-/* 倾斜轴 (qx, qy) 走一个正弦圆：两条同周期、差四分之一拍 */
+/* Tilt Axis (qx, qy) Walk a sine circle: Two cycles, We’re about a quarter away */
 @keyframes cf-qx {
   0% { --qx: 0; animation-timing-function: cubic-bezier(.61, 1, .88, 1); }
   25% { --qx: 1; animation-timing-function: cubic-bezier(.37, 0, .63, 1); }

@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "品牌视觉设计师色块简历",
     "en": "Brand Designer Color-Block Resume"
   },
   "description": {
-    "zh": "品牌设计师的 A4 简历，做过的东西直接摆在纸上。第一页一条水泥台，站着书店门头、七只瓶罐和展览立牌，下面写经历、技能和获奖。第二页三个项目点开能放大看，旁边是教育和材料经验。求职信上压着两张会员卡。手机上重排，打印一页一张。",
     "en": "A brand designer CV that shows the real work: a shopfront, seven bottles and an expo sign share one concrete ledge above the job history. Page two enlarges each case. The letter holds real cards."
   },
   "kind": "resume",
@@ -14,21 +12,18 @@
     {
       "file": "resume-1.html",
       "title": {
-        "zh": "简历第一页",
         "en": "Resume Page 1"
       }
     },
     {
       "file": "resume-2.html",
       "title": {
-        "zh": "简历第二页与作品集",
         "en": "Resume Page 2 & Cases"
       }
     },
     {
       "file": "cover-letter.html",
       "title": {
-        "zh": "求职信",
         "en": "Cover Letter"
       }
     }
@@ -44,7 +39,7 @@
     "detail",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

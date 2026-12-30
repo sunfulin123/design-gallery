@@ -35,7 +35,7 @@
 .box:has(:checked){background:var(--deep);color:#fff}
 .box:has(:focus-visible){outline:4px solid var(--red);outline-offset:-6px}
 .wait{background:#3a4c45;color:#fff;font-size:18px;font-weight:500;flex-direction:column;gap:2px;line-height:26px}
-.wait b::before{content:"还有 " counter(left) " 样没数";font-size:26px;line-height:32px}
+.wait b::before{content:"And " counter(left) " No number";font-size:26px;line-height:32px}
 .shift:not(:has(#bq:checked):has(#kf:checked):has(#pn:checked):has(#qp:checked):has(#qx:checked)) #given{visibility:hidden}
 .give{display:none}
 .shift:is(:has(#bq:checked):has(#kf:checked):has(#pn:checked):has(#qp:checked):has(#qx:checked)) .give{display:flex}

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=800,initial-scale=1">
 <meta name="dsh-design" content="embedded 800x480">
-<title>锐锋数控 RF-800 · 加工参数</title>
+<title>Parameters · Ruifeng RF-800 CNC HMI</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="app.css">
 </head>
@@ -12,42 +12,42 @@
   <div class="hmi">
     <header class="bar">
       <div class="bar-l">
-        <span class="brand">锐锋 RF-800</span>
+        <span class="brand">Bull RF-800</span>
         <span class="mode">MDI</span>
-        <span class="prog"><svg class="ic s16" aria-hidden="true"><use href="icons.svg#ic-file"/></svg>程序 <b>O1024 叶轮粗铣</b></span>
+        <span class="prog"><svg class="ic s16" aria-hidden="true"><use href="icons.svg#ic-file"/></svg>Procedures <b>O1024 Roast wheels</b></span>
       </div>
-      <div class="bar-c"><i class="lamp ok"></i><span class="st-ok">就绪</span></div>
+      <div class="bar-c"><i class="lamp ok"></i><span class="st-ok">Ready</span></div>
       <div class="bar-r">
         <span class="cnt warn num"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-bell"/></svg>1</span>
         <svg class="ic" aria-hidden="true"><use href="icons.svg#ic-network"/></svg>
-        <span class="who"><svg class="ic s16" aria-hidden="true"><use href="icons.svg#ic-user"/></svg>操作员 · 2 级</span>
+        <span class="who"><svg class="ic s16" aria-hidden="true"><use href="icons.svg#ic-user"/></svg>Operator · 2 Level</span>
         <b class="clock num" data-var="clock">14:35:40</b>
       </div>
     </header>
     <main class="main params">
       <section class="panel groups">
-        <div class="ph"><b>参数组</b></div>
-        <button class="item on" type="button" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-adjust"/></svg>切削参数</button>
-        <button class="item" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-tool"/></svg>刀具补偿</button>
-        <button class="item" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-axis"/></svg>工件坐标</button>
-        <button class="item" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-spindle"/></svg>主轴设定</button>
-        <button class="item" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-droplet"/></svg>冷却润滑</button>
-        <div class="foot"><svg class="ic s16" aria-hidden="true"><use href="icons.svg#ic-lock-open"/></svg>写保护已解除</div>
+        <div class="ph"><b>Parameter Group</b></div>
+        <button class="item on" type="button" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-adjust"/></svg>Cut parameters</button>
+        <button class="item" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-tool"/></svg>Blade compensation</button>
+        <button class="item" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-axis"/></svg>Workpoint Coordinates</button>
+        <button class="item" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-spindle"/></svg>Main axis setting</button>
+        <button class="item" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-droplet"/></svg>Cool lubricant</button>
+        <div class="foot"><svg class="ic s16" aria-hidden="true"><use href="icons.svg#ic-lock-open"/></svg>Write protection is off</div>
       </section>
       <section class="panel ptable">
-        <div class="ph"><span><b>切削参数</b> · O1024</span><span class="r">第 1 / 2 页</span></div>
-        <div class="thead"><span>名称</span><span style="text-align: right">值</span><span>单位</span></div>
-          <div class="tr"><span class="nm">主轴转速<span class="sym">S</span></span><div class="field num">12000</div><span class="muted">rpm</span></div>
-          <div class="tr"><span class="nm">进给速度<span class="sym">F</span></span><div class="field num">2400</div><span class="muted">mm/min</span></div>
-          <div class="tr"><span class="nm">切削深度<span class="sym">ap</span></span><div class="field edit num"><span data-var="edit_value">1.5</span><i class="caret"></i></div><span class="muted">mm</span></div>
-          <div class="tr"><span class="nm">切削宽度<span class="sym">ae</span></span><div class="field num">6.000</div><span class="muted">mm</span></div>
-          <div class="tr"><span class="nm">半径补偿<span class="sym">D05</span></span><div class="field num">5.000</div><span class="muted">mm</span></div>
-          <div class="tr"><span class="nm">安全高度<span class="sym">Z</span></span><div class="field num">25.000</div><span class="muted">mm</span></div>
-        <div class="hint"><svg class="ic s16" aria-hidden="true"><use href="icons.svg#ic-info"/></svg>改动在下一个程序段生效</div>
+        <div class="ph"><span><b>Cut parameters</b> · O1024</span><span class="r">No. 1 / 2 pg</span></div>
+        <div class="thead"><span>Name</span><span style="text-align: right">Value</span><span>Company</span></div>
+          <div class="tr"><span class="nm">Main axis turns<span class="sym">S</span></span><div class="field num">12000</div><span class="muted">rpm</span></div>
+          <div class="tr"><span class="nm">Enter speed<span class="sym">F</span></span><div class="field num">2400</div><span class="muted">mm/min</span></div>
+          <div class="tr"><span class="nm">Cut depth<span class="sym">ap</span></span><div class="field edit num"><span data-var="edit_value">1.5</span><i class="caret"></i></div><span class="muted">mm</span></div>
+          <div class="tr"><span class="nm">Cut width<span class="sym">ae</span></span><div class="field num">6.000</div><span class="muted">mm</span></div>
+          <div class="tr"><span class="nm">Radius compensation<span class="sym">D05</span></span><div class="field num">5.000</div><span class="muted">mm</span></div>
+          <div class="tr"><span class="nm">High safety<span class="sym">Z</span></span><div class="field num">25.000</div><span class="muted">mm</span></div>
+        <div class="hint"><svg class="ic s16" aria-hidden="true"><use href="icons.svg#ic-info"/></svg>Changes effective in the next procedural paragraph</div>
       </section>
       <section class="panel pad">
         <div class="disp">
-          <div class="top"><span>切削深度 ap</span><span class="num">0.10 – 3.00 mm</span></div>
+          <div class="top"><span>Cut depth ap</span><span class="num">0.10 – 3.00 mm</span></div>
           <div class="val num"><span>1.5</span><i class="caret"></i></div>
         </div>
         <div class="keypad">
@@ -62,21 +62,21 @@
             <button class="k num" type="button">3</button>
             <button class="k num" type="button">.</button>
             <button class="k num" type="button">0</button>
-            <button class="k fn2" type="button" aria-label="退格"><svg class="ic s24" aria-hidden="true"><use href="icons.svg#ic-backspace"/></svg></button>
+            <button class="k fn2" type="button" aria-label="Reverse"><svg class="ic s24" aria-hidden="true"><use href="icons.svg#ic-backspace"/></svg></button>
         </div>
         <div class="actions">
-          <a class="btn" href="alarms.html">取消</a>
-          <button class="btn primary" type="button">确定</button>
+          <a class="btn" href="alarms.html">Cancel</a>
+          <button class="btn primary" type="button">OK</button>
         </div>
       </section>
     </main>
-    <nav class="keys" aria-label="软键">
-      <a class="key" href="spindle.html"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-gauge"/></svg>主轴监控</a>
-      <a class="key" href="alarms.html"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-alert"/></svg>报警诊断<span class="badge warn num" data-var="alarm_count">1</span></a>
-      <a class="key on" href="params.html" aria-current="page"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-adjust"/></svg>加工参数</a>
-      <button class="key" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-tool"/></svg>刀具表</button>
-      <button class="key" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-file"/></svg>程序管理</button>
-      <button class="key" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-settings"/></svg>系统设置</button>
+    <nav class="keys" aria-label="Soft Key">
+      <a class="key" href="spindle.html"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-gauge"/></svg>Spindle</a>
+      <a class="key" href="alarms.html"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-alert"/></svg>Alarms<span class="badge warn num" data-var="alarm_count">1</span></a>
+      <a class="key on" href="params.html" aria-current="page"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-adjust"/></svg>Parameters</a>
+      <button class="key" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-tool"/></svg>Knife watch</button>
+      <button class="key" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-file"/></svg>Process management</button>
+      <button class="key" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-settings"/></svg>Settings</button>
     </nav>
   </div>
 </body>

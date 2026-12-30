@@ -1,6 +1,6 @@
-/* 步单 PACESLIP · 四屏页面样式（零脚本：radio / checkbox + :checked + 关键帧） */
+/* PaceSlip PACESLIP · Four Screen Page Styles (Zero scripts: radio / checkbox + :checked + Key Frames) */
 
-/* —— 步进电机吐纸关键帧（两份同样的关键帧轮流绑定，每次点「重新打印」都从 0% 重放） —— */
+/* —— Step-in-the-meal key frame (Two of the same key frames are tied on a rotational basis, Every dot“Reprint”From 0% Replay) —— */
 @keyframes feed-a {
   0% { transform: translateY(-92%); }
   6.3% { transform: translateY(-82.8%); }
@@ -82,7 +82,7 @@
 @keyframes sw2 { 0% { transform: translateY(-16px); } 26% { transform: translateY(-10.6px); } 38% { transform: translateY(-10.6px); } 62% { transform: translateY(-5.2px); } 74% { transform: translateY(-5.2px); } 100% { transform: translateY(0); } }
 @keyframes sw3 { 0% { transform: translateY(-16px); } 26% { transform: translateY(-10.6px); } 38% { transform: translateY(-10.6px); } 62% { transform: translateY(-5.2px); } 74% { transform: translateY(-5.2px); } 100% { transform: translateY(0); } }
 
-/* ============ 共用：长票排版 ============ */
+/* ============ Shared: Long ticket layout ============ */
 .r-head { padding-top: 20px; text-align: center; }
 .r-head .stamp { margin-bottom: 12px; }
 .r-title { font-size: 20px; font-weight: 800; line-height: 28px; letter-spacing: .06em; color: var(--ink); }
@@ -123,13 +123,13 @@
 .foot { padding: 8px 0 26px; }
 .barcode { margin-top: 2px; }
 
-/* ============ 01 明细长票 ============ */
+/* ============ 01 Long receipt ============ */
 .p-receipt .paper-vp { padding-bottom: 150px; }
 .p-receipt .dash { margin: 12px 0; }
 .p-receipt .receipt, .p-photo .receipt { animation: feed-a 1.65s cubic-bezier(.32, .04, .2, 1) both; }
 #re-b:checked ~ .paper-vp .receipt { animation-name: feed-b; }
 
-/* 撕票：.roll 管撕离（过渡，可往返），.receipt 管吐纸（关键帧），两层互不打架 */
+/* I’ll kill you: .roll Rip the tube (Transition, Retrievable), .receipt Pump paper (Key Frames), They don’t fight each other */
 .p-receipt .roll {
   transform-origin: 50% 330px;
   transition: transform .6s cubic-bezier(.3, .75, .2, 1), filter .45s var(--ease);
@@ -157,7 +157,7 @@
 .c-tear::after, .c-sign::after { content: ""; position: absolute; top: 11px; right: 17px; width: 5px; height: 5px; border-radius: 50%; background: #1E1E1C; box-shadow: 0 0 0 1.5px rgba(30, 30, 28, .1); opacity: 0; transform: scale(.4); transition: opacity .2s var(--ease), transform .4s var(--spring); }
 #tear:checked ~ .dock .c-tear::after, #sign:checked ~ .dock .c-sign::after { opacity: 1; transform: none; }
 
-/* ============ 02 跑记档案 ============ */
+/* ============ 02 Run archive ============ */
 .p-runs, html:has(.p-runs) { background: var(--bg-home); }
 .p-runs .top { height: 54px; }
 .runs { position: absolute; inset: 0; }
@@ -193,7 +193,7 @@
 .sc { width: 56px; height: 40px; margin-top: 22px; fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
 .cd-km { margin-top: auto; margin-bottom: 17px; font-size: 15px; font-weight: 800; letter-spacing: .02em; color: var(--ink); }
 .tog { position: absolute; inset: 0; z-index: 2; display: none; border-radius: 10px; }
-/* 筛选：非本类直接退场，3 列网格从左上自动重排 */
+/* Filter: Non-this category exits directly, 3 Bar grid automatically rearranges from the left */
 #fo:checked ~ .runs .cell.in, #fi:checked ~ .runs .cell.out { display: none; }
 
 .menu {
@@ -229,7 +229,7 @@
 .menu a .ic { width: 20px; height: 20px; }
 .menu a .ic-s { width: 16px; height: 16px; color: var(--ink-2); }
 .menu a:active { background: rgba(20, 20, 18, .07); }
-/* 选中卡：白卡浮起到磨砂遮罩之上；其余卡沉到遮罩下面，浮层菜单边缘不会切出半截字 */
+/* Select Card: The white card floats over the sand mask; The rest of the cards are under the mask, The edge of the float menu does not cut half a crossword */
 #c1:checked ~ .runs .k1 .card, #x1:checked ~ .runs .k1 .card { box-shadow: 0 10px 24px rgba(20, 20, 18, .09), 0 1px 2px rgba(20, 20, 18, .06); background: #FFFFFF; }
 #c1:checked ~ .runs .k1 .tog { display: block; }
 #c2:checked ~ .runs .k2 .card, #x2:checked ~ .runs .k2 .card { box-shadow: 0 10px 24px rgba(20, 20, 18, .09), 0 1px 2px rgba(20, 20, 18, .06); background: #FFFFFF; }
@@ -251,7 +251,7 @@
 .grid::after { content: ""; position: absolute; z-index: 3; inset: -8px; border-radius: 16px; background: rgba(238, 238, 238, .56); -webkit-backdrop-filter: blur(2px) saturate(.7); backdrop-filter: blur(2px) saturate(.7); opacity: 0; pointer-events: none; transition: opacity .3s var(--ease); }
 .o-in:checked ~ .runs .grid::after { opacity: 1; }
 #c1:checked ~ .runs .k1, #c2:checked ~ .runs .k2, #c3:checked ~ .runs .k3, #c4:checked ~ .runs .k4, #c5:checked ~ .runs .k5, #c6:checked ~ .runs .k6, #c7:checked ~ .runs .k7, #c8:checked ~ .runs .k8, #c9:checked ~ .runs .k9 { z-index: 4; }
-/* 浮层菜单：180px，对第 1 列卡左缘、第 2 列居中、第 3 列右缘；前两行落在卡下方 8px，末行升到卡上方 8px（随筛选重排同步换位） */
+/* Layer Menu: 180px, Yeah 1 Lenca Left Edge, No. 2 Column Centre, No. 3 Column Right; The first two lines fall under the card 8px, Go to the top of the card 8px (Synchronize position as the filter reorders) */
 #fa:checked ~ #c1:checked ~ .runs .menu, #fa:checked ~ #x1:checked ~ .runs .menu { left: 16px; top: 334px; transform-origin: 26px 0; }
 #fa:checked ~ #c2:checked ~ .runs .menu, #fa:checked ~ #x2:checked ~ .runs .menu { left: 106.5px; top: 334px; transform-origin: 50% 0; }
 #fa:checked ~ #c3:checked ~ .runs .menu, #fa:checked ~ #x3:checked ~ .runs .menu { left: 197px; top: 334px; transform-origin: calc(100% - 26px) 0; }
@@ -270,7 +270,7 @@
 #fo:checked ~ #c9:checked ~ .runs .menu, #fo:checked ~ #x9:checked ~ .runs .menu { left: 16px; top: 337px; transform-origin: 26px 100%; }
 #fi:checked ~ #c4:checked ~ .runs .menu, #fi:checked ~ #x4:checked ~ .runs .menu { left: 16px; top: 334px; transform-origin: 26px 0; }
 #fi:checked ~ #c8:checked ~ .runs .menu, #fi:checked ~ #x8:checked ~ .runs .menu { left: 106.5px; top: 334px; transform-origin: 50% 0; }
-/* 选中的卡被筛掉了：菜单与遮罩一起收起 */
+/* The selected card was sifted: The menu and the mask are closed */
 #fo:checked ~ #c4:checked ~ .runs .menu, #fo:checked ~ #x4:checked ~ .runs .menu { left: 16px; top: 487px; }
 #fo:checked ~ #c8:checked ~ .runs .menu, #fo:checked ~ #x8:checked ~ .runs .menu { left: 106.5px; top: 337px; }
 #fi:checked ~ #c1:checked ~ .runs .menu, #fi:checked ~ #x1:checked ~ .runs .menu { left: 16px; top: 334px; }
@@ -304,7 +304,7 @@
   .goal-track i { animation: fill 1s cubic-bezier(.2, .9, .25, 1) .3s both; }
 }
 
-/* ============ 03 照片短票 ============ */
+/* ============ 03 Photo slip ============ */
 .p-photo .paper-vp { padding-bottom: 140px; }
 .p-photo .dash { margin: 13px 0; }
 .p-photo .foot { padding-bottom: 18px; }
@@ -353,7 +353,7 @@
 .tab.on { color: #FFFFFF; background: var(--ink); box-shadow: 0 10px 22px rgba(20, 20, 18, .16), inset 0 1px 0 rgba(255, 255, 255, .12); }
 a.tab:active { transform: scale(.97); }
 
-/* ============ 04 签章与纸材 ============ */
+/* ============ 04 Stamp and paper ============ */
 .bar-title { font-family: var(--f-ui); font-size: 17px; font-weight: 600; letter-spacing: .04em; color: var(--ink); }
 .pv-tail { bottom: auto; height: 302px; }
 .p-connect .roll { animation: feed-t 1.1s cubic-bezier(.32, .04, .2, 1) both; }
@@ -427,9 +427,9 @@ a.tab:active { transform: scale(.97); }
 #d1:checked ~ .sheet .sr-watch .radio::after, #d2:checked ~ .sheet .sr-gpx .radio::after, #d3:checked ~ .sheet .sr-belt .radio::after { transform: none; }
 .sync { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; letter-spacing: .04em; color: var(--text); }
 
-/* ============ 默认态展陈循环（素材库悬停缩略图里也一眼可见；零脚本闩锁让权） ============
-   闩锁：<body> 挂一条 1ms 的暂停关键帧把 --live 钉在 1；用户第一次按下页面任何地方（:active），
-   或重打、撕票、签名、点卡、切筛选，关键帧放行跑完并停在 --live: 0，之后哪怕回到初始态也不再自己动 */
+/* ============ Default state display loop (You can see it in the thumbnails of the library; Zero script locks) ============
+   Lock: <body> Hang up 1ms The Pause Keys --live It’s nailed 1; First user press next page anywhere (:active),
+   Or hit again, I’ll kill you, Signature, Pointcard, Cut Filter, The key frame is cleared and stopped --live: 0, And then you don’t move on your own */
 @property --live { syntax: "<number>"; inherits: true; initial-value: 1; }
 @property --sp { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --df { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
@@ -452,7 +452,7 @@ a.tab:active { transform: scale(.97); }
 @keyframes ps-latch { from { --live: 1; } to { --live: 0; } }
 @keyframes ps-scroll { from { --sp: 0; } to { --sp: 1; } }
 
-/* 01 长票：首轮沿用上电 1.65s 顿挫吐纸，随后 8.2s 一圈 —— 停稳观赏 52%（垂摆 ±.45° + 配速曲线微光）→ 撕离下滑淡出 14% → 收进槽内 10% → 十步步进吐纸 24% */
+/* 01 Long votes: The first round is on 1.65s Don’t throw up, And then 8.2s Round —— Hold your breath 52% (Snuggle ±.45° + Quick Curve Microlight)→ Tore it off and faded out 14% → Into the slot 10% → Ten steps into the paper 24% */
 @keyframes ps-loop {
   0% { --df: 0%; --dy: 0px; --dr: 0deg; --dfo: 0; animation-timing-function: ease-in-out; }
   13% { --dr: .45deg; animation-timing-function: ease-in-out; }
@@ -531,7 +531,7 @@ a.tab:active { transform: scale(.97); }
   opacity: calc(var(--hd) * var(--live));
 }
 
-/* 02 档案：浮起巡检波按卡错峰 0.45s，同时前景清晰层（c1 主卡呼吸 + 弹出菜单三项依次柔光巡检 + 目标进度微光 + 底部黑按钮轻扫与箭头微推）同步律动；一碰立刻锁存归静 */
+/* 02 Profile: We’re going to float up and check 0.45s, At the same time, the horizon is clear (c1 Main card breathes + Popup Menu 3 Soften Light Checks + Target progress light + Bottom black buttons lightly sweep and arrows softly push)Synchronization; I’ll lock it in */
 @keyframes ps-wave {
   0% { --lift: 0; --sh: 1; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
   10% { --lift: 1; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
@@ -574,7 +574,7 @@ a.tab:active { transform: scale(.97); }
   box-shadow: 0 0 0 calc(var(--pulse) * var(--live) * 6px) rgba(217, 69, 47, calc((1 - var(--pulse)) * var(--live) * .34));
 }
 
-/* 03 照片短票：#f0 隐藏初始态 8.8s 轮播四滤镜（每 2.2s 一种，竖向热敏扫光带显影 + 底部滑块同步）；点任一滤镜钮立刻锁死 */
+/* 03 Photo slip: #f0 Hide Initial State 8.8s Turn four filters (Every 2.2s One, I want you to take a look at it + Synchronise bottom slider); Lock any filter button right now */
 #f0:checked ~ .paper-vp .art-dot { display: block; }
 #f0:checked ~ .paper-vp .t-dot { display: inline; }
 #f0:checked ~ .paper-vp .nx-dot { display: grid; }
@@ -614,7 +614,7 @@ a.tab:active { transform: scale(.97); }
   .p-receipt, .p-runs { animation: ps-latch 1ms linear forwards paused; }
   .p-receipt:active, .p-receipt:has(#re-b:checked, #tear:checked, #sign:checked),
   .p-runs:active:not(:has(.grid:active)), .p-runs:has(#fo:checked, #fi:checked, input[name="sel"]:not(#c1):checked) { animation-play-state: running; }
-  /* 按在会浮动的卡格里：先原地定住（不让卡片在手指下跳走、点空），松手后由所选状态接管 */
+  /* It’s a floating Kargley: Stay where you are (Don’t let the cards jump under your fingers, Empty), When you let go, you’ll be in your chosen state */
   .p-runs .grid:active .card { animation-play-state: paused; }
   .p-receipt .roll { animation: ps-scroll linear both; animation-timeline: scroll(nearest block); }
   .p-receipt .roll .receipt { animation: feed-a 1.65s cubic-bezier(.32, .04, .2, 1) both, ps-loop 8.2s linear 1.65s infinite; }
@@ -667,7 +667,7 @@ a.tab:active { transform: scale(.97); }
   #f0:checked ~ .paper-vp .art-lcd, #f0:checked ~ .paper-vp .ph-tag .t-lcd, #f0:checked ~ .paper-vp .nx-lcd, #f0:checked ~ .dock .cf-lcd span { animation-delay: -2.9s; }
 }
 
-/* —— 减弱动态（画廊官图模式）：小票直接停在完全吐出的终点姿态，签名完整呈现 —— */
+/* —— De-motion of dynamics (Gallery Officer Chart Mode): The tickets stopped straight at the end of the whole thing, Signature Full Presentation —— */
 @media (prefers-reduced-motion: reduce) {
   .receipt, .roll, .receipt.tail, .art, .cell, .goal-track i { animation: none !important; }
   .roll, .menu, .cell, .pane { transition: none !important; }

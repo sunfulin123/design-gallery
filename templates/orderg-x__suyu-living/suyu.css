@@ -1,18 +1,18 @@
-/* 素屿器物：深绿展墙 + 真实比例器物。颜色、比例都在 :root 里改。 */
+/* Suyu Living: Deep green expanse wall + Real Scaler. Color, It’s all the same :root Rect.  */
 :root {
-  --wall: #2c3c39;        /* 展墙 */
-  --wall-lit: #4a665f;    /* 射灯打亮的墙 */
-  --wall-deep: #1f2c2a;   /* 底栏 */
+  --wall: #2c3c39;        /* Spread the wall */
+  --wall-lit: #4a665f;    /* The wall with the light on */
+  --wall-deep: #1f2c2a;   /* Underbar */
   --line: rgb(233 237 234 / .2);
   --ink-on-wall: #e9edea;
   --sub-on-wall: #a9bab4;
-  --card: #e6ebe8;        /* 展签 */
+  --card: #e6ebe8;        /* Exhibitions */
   --card-line: #c5cfca;
   --ink: #15201d;
   --sub: #4c5b56;
-  --coral: #b93513;       /* 主操作，取自珊瑚红小盅 */
+  --coral: #b93513;       /* Main Operation, It’s taken from the coral rim */
   --coral-lit: #ff8a63;
-  --cm: 7.3px;            /* 架上：1 厘米画多长 */
+  --cm: 7.3px;            /* Shelf: 1 How long are centimetres painted */
   --num: "DIN Alternate", "Bahnschrift", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
   --ease: cubic-bezier(.2, .8, .2, 1);
 }
@@ -35,7 +35,7 @@ label { cursor: pointer; }
 .ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 label:has(input:focus-visible), .p-bag:has(> input:focus-visible) .step { outline: 2px solid var(--coral-lit); outline-offset: 2px; }
 
-/* 顶栏：状态栏 44 + 导航 44，右侧 101 留给小程序胶囊 */
+/* Top Bar: Status 44 + Nav 44, Right 101 It’s a small program capsule */
 .top { position: relative; z-index: 5; height: 88px; }
 .status { height: 44px; padding: 0 22px 0 32px; display: flex; align-items: center; justify-content: space-between; font: 600 15px/1 -apple-system, "SF Pro Text", "PingFang SC", sans-serif; }
 .status i { display: flex; gap: 5px; align-items: center; }
@@ -45,14 +45,14 @@ label:has(input:focus-visible), .p-bag:has(> input:focus-visible) .step { outlin
 .back { position: absolute; left: 4px; top: 44px; width: 44px; height: 44px; display: grid; place-items: center; }
 .word { height: 26px; width: auto; fill: currentColor; }
 
-/* 底部标签栏 */
+/* Bottom Tab Bar */
 .tabs { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; height: 84px; padding-bottom: 34px; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--wall-deep); view-transition-name: tabs; }
 .tabs a { display: grid; justify-items: center; align-content: center; gap: 1px; font-size: 12px; line-height: 1.3; color: var(--sub-on-wall); transition: color .2s; }
 .tabs a.on { color: #fff; }
 .tabs .ic { transition: transform .12s; }
 .tabs a:active .ic { transform: scale(.9); }
 
-/* 01 架上 */
+/* 01 Shelf */
 .p-shelf { padding-bottom: 84px; display: flex; flex-direction: column; min-height: 100vh; }
 .uses, .seg { display: flex; gap: 6px; padding: 0 8px; height: 44px; }
 .uses label, .seg label { position: relative; display: flex; align-items: center; justify-content: center; min-width: 46px; padding: 0 8px; font-size: 15px; color: var(--sub-on-wall); transition: color .2s; }
@@ -67,30 +67,30 @@ label:has(input:focus-visible), .p-bag:has(> input:focus-visible) .step { outlin
 .strip { position: absolute; inset: 0; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scroll-padding-left: 24px; scrollbar-width: none; }
 .strip::-webkit-scrollbar { display: none; }
 .row { position: relative; height: 100%; width: max-content; min-width: 100%; display: flex; align-items: flex-end; padding: 0 28px 0 14px; }
-/* 层板：受光的前沿 + 下方投影 */
+/* Layer: Front of light + Projection Down */
 .row::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 58px; background: linear-gradient(#7d938b, #5f766e 2px, #3f544e 3px, #384b46 10px, #18221f 11px, #22302d 26px, var(--wall) 56px); }
 .it { position: relative; flex: none; height: 100%; width: calc(var(--w) * var(--cm)); margin-left: 14px; display: flex; flex-direction: column; justify-content: flex-end; scroll-snap-align: start; transition: width .42s var(--ease), margin .42s var(--ease), opacity .28s; }
 .it img { position: relative; z-index: 1; width: 100%; height: auto; margin-bottom: 54px; transform-origin: 50% 100%; transition: transform .16s var(--ease); }
 .it:active img { transform: scale(.985); }
-/* 射灯 */
+/* Fire the light */
 .it::before { content: ""; position: absolute; left: 50%; bottom: 58px; width: calc(100% + 190px); height: calc(var(--h) * var(--cm) + 130px); transform: translateX(-50%); background: radial-gradient(closest-side at 50% 58%, var(--wall-lit), transparent); opacity: 0; transition: opacity .4s; pointer-events: none; }
 .it:has(input:checked)::before { opacity: 1; }
-/* 落地影 */
+/* Falling shadow */
 .it::after { content: ""; position: absolute; left: 4%; right: -6%; bottom: 48px; height: 13px; background: radial-gradient(closest-side, rgb(8 14 12 / .75), transparent); }
 .tag { position: absolute; left: 0; bottom: 6px; z-index: 2; font-size: 12px; line-height: 1.35; white-space: nowrap; color: var(--sub-on-wall); transition: color .2s; }
 .tag .n { display: block; }
 .it:has(input:checked) .tag { color: #fff; }
-/* 高度标尺：选中才量 */
+/* Height Ruler: Can not open message */
 .hgt { position: absolute; z-index: 2; left: -8px; bottom: 58px; height: calc(var(--h) * var(--cm)); width: 6px; border: solid var(--coral-lit); border-width: 1.5px 0 1.5px 1.5px; opacity: 0; transform: scaleY(.6); transform-origin: 50% 100%; transition: opacity .2s, transform .36s var(--ease); }
 .hgt b { position: absolute; left: -2px; bottom: calc(100% + 5px); font: 400 14px/1 var(--num); color: var(--coral-lit); white-space: nowrap; }
 .it:has(input:checked) .hgt { opacity: 1; transform: none; }
 .front { margin-left: -30px; z-index: 2; }
-/* 按用途收拢：不相干的让出位置 */
+/* Convey by purpose: I don’t think so */
 .p-shelf:has(#f-tea:checked) .it:not(.tea), .p-shelf:has(#f-meal:checked) .it:not(.meal),
 .p-shelf:has(#f-stem:checked) .it:not(.stem), .p-shelf:has(#f-keep:checked) .it:not(.keep) { width: 0; margin: 0; opacity: 0; pointer-events: none; visibility: hidden; }
 .p-shelf:has(#f-tea:checked) .front { margin-left: 14px; }
 
-/* 展签 */
+/* Exhibitions */
 .labels { padding: 14px 16px 16px; }
 .label { display: none; grid-template-columns: 1fr auto; column-gap: 14px; padding: 14px 16px 16px; background: var(--card); color: var(--ink); border-radius: 3px; box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset, 0 10px 22px rgb(9 16 14 / .34), 0 2px 4px rgb(9 16 14 / .3); }
 .label h2 { font-size: 20px; line-height: 1.35; font-weight: 600; }
@@ -110,7 +110,7 @@ label:has(> input:checked) .x, label:has(> .add input:checked) .x { display: non
 .btn:has(input:checked) { background: #24443b; }
 .hint { min-height: 177px; align-content: center; }
 
-/* 02 详情 */
+/* 02 Details */
 .p-detail { padding-bottom: 92px; }
 .stage { position: relative; height: 400px; margin-top: -88px; overflow: hidden; background: radial-gradient(260px 200px at 50% 56%, var(--wall-lit), transparent), linear-gradient(var(--wall) 316px, #6d847c 316px, #5a7069 318px, #40544e 319px, #33453f 356px, #22302d 357px); }
 .view { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
@@ -158,7 +158,7 @@ label:has(> input:checked) .x, label:has(> .add input:checked) .x { display: non
 .bar .btn { min-height: 48px; font-size: 16px; }
 .bar .btn:has(input:checked) { background: #3d6156; }
 
-/* 03 釉色 */
+/* 03 Glazes */
 .p-glaze { padding-bottom: 84px; min-height: 100vh; display: flex; flex-direction: column; }
 .hero { position: relative; flex: 1 0 368px; margin-top: -88px; overflow: hidden; }
 .gz { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .36s, visibility .36s; }
@@ -177,7 +177,7 @@ label:has(> input:checked) .x, label:has(> .add input:checked) .x { display: non
 .tiles label:has(input:checked)::after { box-shadow: inset 0 0 0 3px #fff; }
 .tiles label:has(input:checked) img { transform: scale(1.12); }
 
-/* 04 袋子 */
+/* 04 Bag */
 .p-bag { padding-bottom: 153px; min-height: 100vh; display: flex; flex-direction: column; }
 .p-bag main { flex: 1; display: flex; flex-direction: column; }
 .p-bag .list { flex: 1; }
@@ -227,7 +227,7 @@ label:has(> input:checked) .x, label:has(> .add input:checked) .x { display: non
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
-/* 生成：选中哪件显示哪张展签、哪种釉 */
+/* Generate: Can not delete folder: %s: No such folder, What kind of quail */
 .p-shelf:has(#p-gourd:checked) .l-gourd,.p-shelf:has(#p-coral:checked) .l-coral,.p-shelf:has(#p-plum:checked) .l-plum,.p-shelf:has(#p-mauve:checked) .l-mauve,.p-shelf:has(#p-bamboo:checked) .l-bamboo,.p-shelf:has(#p-hare:checked) .l-hare,.p-shelf:has(#p-bottle:checked) .l-bottle,.p-shelf:has(#p-melon:checked) .l-melon,.p-shelf:has(#p-cobalt:checked) .l-cobalt,.p-shelf:has(#p-lemon:checked) .l-lemon,.p-shelf:has(#p-jar:checked) .l-jar,.p-shelf:has(#p-prunus:checked) .l-prunus,.p-shelf:has(#p-pool:checked) .l-pool { display: grid; }
 .p-shelf:has(#f-tea:checked):not(:has(.tea input:checked)) .label:not(.hint),.p-shelf:has(#f-meal:checked):not(:has(.meal input:checked)) .label:not(.hint),.p-shelf:has(#f-stem:checked):not(:has(.stem input:checked)) .label:not(.hint),.p-shelf:has(#f-keep:checked):not(:has(.keep input:checked)) .label:not(.hint) { display: none; }
 .p-shelf:has(#f-tea:checked):not(:has(.tea input:checked)) .hint,.p-shelf:has(#f-meal:checked):not(:has(.meal input:checked)) .hint,.p-shelf:has(#f-stem:checked):not(:has(.stem input:checked)) .hint,.p-shelf:has(#f-keep:checked):not(:has(.keep input:checked)) .hint { display: grid; }

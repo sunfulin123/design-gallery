@@ -1,5 +1,5 @@
-/* 青石建筑：桌上一个 1:200 的手工模型，唯一的颜色是一根红线。
-   每页按 1920×1080 摆，整页等比缩放铺满窗口。 */
+/* Cube Building: One on the table 1:200 Manual model, The only color is a red line.
+   Press each page 1920×1080 Aah, Full-page equal-scaling window.  */
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .36s; }
 
@@ -28,7 +28,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* 1920×1080 的一页，缩到窗口里放得下的最大尺寸 */
+/* 1920×1080 One page, Maximum size to fit in window */
 .deck {
   position: absolute;
   left: 50%;
@@ -54,7 +54,7 @@ label { cursor: pointer; }
   clip-path: inset(50%); white-space: nowrap;
 }
 
-/* 翻页：每页都在右上角 */
+/* Turn page: Every page is at the top right corner */
 .pager {
   position: absolute; z-index: 20; right: 64px; top: 34px;
   display: flex; align-items: center;

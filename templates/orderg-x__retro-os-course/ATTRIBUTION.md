@@ -12,7 +12,7 @@ This template is adapted from **Retro Windows** in **beautiful-html-templates**.
 
 - Split the single-file interactive deck into nine static 1280×720 HTML slides (`01-cover.html` through `09-closing.html`) sharing `tokens.css`, `deck.css`, and `art.svg`.
 - Removed Chart.js, inline slide-navigation scripts, and external web fonts; replaced with system Chinese sans/monospace font stacks and original static SVG charts and pixel-styled icons.
-- Rewrote all copy into a fictional Chinese university lecture deck on digital interaction design (南城数字设计学院 · 《数字交互简史与系统设计》).
+- Rewrote all copy into a fictional Chinese university lecture deck on digital interaction design (Southern City Digital Design School · “Digital Interaction History and System Design”).
 
 ## Original License Notice (MIT)
 

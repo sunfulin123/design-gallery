@@ -17,17 +17,17 @@ h2{font-weight:500;font-size:clamp(34px,4.2vw,72px);line-height:1.02;letter-spac
 .go:hover{background:#3a3a3a}
 .logo{height:26px;width:auto}
 
-/* 五个时刻：没选中的那几份藏起来 */
+/* Five moments: The ones you didn’t choose to hide */
 body:not(:has(#t0900:checked)) .at-0900,body:not(:has(#t1100:checked)) .at-1100,body:not(:has(#t1330:checked)) .at-1330,body:not(:has(#t1500:checked)) .at-1500,body:not(:has(#t1510:checked)) .at-1510{display:none}
 
-/* 页头 */
+/* Header */
 .top{display:flex;align-items:center;gap:clamp(18px,2.4vw,40px);padding:0 var(--m);height:68px}
 .brand{display:flex;align-items:center;height:44px}
 .top nav{display:flex;gap:clamp(16px,1.9vw,30px)}
 .top nav a{display:flex;align-items:center;min-height:44px;font-size:17px;font-weight:500;text-decoration:none}
 .top nav a:hover,.top nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}
 
-/* 首屏：一张桌子 */
+/* First Screen: Table */
 .desk{position:relative;display:grid;grid-template-columns:minmax(300px,1.25fr) 3fr;background:var(--wood)}
 .desk .top{position:absolute;z-index:4;left:0;top:0;width:41%}
 .scene{grid-column:1/-1;position:relative;overflow:hidden;height:min(56.25vw,max(calc(100svh - var(--strip)),600px));background:var(--wood)}
@@ -56,7 +56,7 @@ body:has(#t0900:checked) .shot-0900,body:has(#t1100:checked) .shot-1100,body:has
 .t:has(:focus-visible){outline:3px solid #fff;outline-offset:-6px}
 .t:has(:checked):has(:focus-visible){outline-color:var(--k)}
 
-/* 五个传感器 */
+/* Five sensors */
 .sensors{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);gap:clamp(24px,4vw,72px);padding:clamp(56px,7vw,120px) 0 clamp(48px,6vw,96px) var(--m);align-items:start}
 .words .lede{margin-top:20px;max-width:24em}
 .words fieldset{margin-top:clamp(24px,2.6vw,40px)}
@@ -80,7 +80,7 @@ body:has(#s-co2:checked) .v-co2,body:has(#s-dust:checked) .v-dust,body:has(#s-vo
 .hot{position:absolute;width:max(var(--w),46px);height:max(var(--h),46px);transform:translate(-50%,-50%);cursor:pointer;border-radius:8px}
 .hot:hover{box-shadow:0 0 0 2px var(--k)}
 
-/* 一天的曲线 */
+/* Day’s curve */
 .chart{background:var(--lite);padding:clamp(56px,6.4vw,110px) var(--m) clamp(48px,5vw,88px)}
 .plotwrap{position:relative;max-width:1720px;margin:0 auto}
 .intro{position:absolute;z-index:2;left:0;top:0;width:44%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px 24px}
@@ -125,7 +125,7 @@ body:has(#t0900:checked) .d-0900 i,body:has(#t1100:checked) .d-1100 i,body:has(#
 .table th,.table td{text-align:left;padding:7px 18px 7px 0;border-bottom:1px solid #bdbdba;font-weight:400}
 .table thead th{font-weight:700}
 
-/* 手里 */
+/* Here */
 .hand{position:relative;overflow:hidden}
 .handstage{position:relative;width:100%;aspect-ratio:1600/1000;overflow:hidden}
 .handstage>*{position:absolute;left:0;bottom:0;width:100%;height:auto;aspect-ratio:1600/1067}
@@ -135,7 +135,7 @@ body:has(#t0900:checked) .d-0900 i,body:has(#t1100:checked) .d-1100 i,body:has(#
 .facts{position:absolute;right:var(--m);top:clamp(44px,5.4vw,90px);width:21.5%;font-size:clamp(16px,1.24vw,20px)}
 .facts p+p{margin-top:1em}
 
-/* 预订 */
+/* Reserve */
 .order{background:var(--lite);padding:clamp(56px,6vw,104px) var(--m) clamp(56px,6vw,104px)}
 .line{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;min-height:clamp(200px,20vw,330px)}
 .units{display:flex;flex:1;min-width:0;margin-left:-1.3%}
@@ -165,13 +165,13 @@ body:has(#q1:checked) .u2,body:has(#q1:checked) .u3,body:has(#q1:checked) .u4,bo
 #ordered:target .pick{display:none}
 #ordered:target .done{display:block}
 
-/* 页脚：桌子的前沿 */
+/* Footer: Front of the table */
 .foot{background:var(--wood);color:var(--cream);display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap;padding:34px var(--m)}
 .foot nav{display:flex;flex-wrap:wrap;gap:4px 26px}
 .foot nav a{display:inline-flex;align-items:center;min-height:44px}
 .foot :focus-visible{outline-color:#fff}
 
-/* 规格页：三视图 */
+/* Specific Pages: III View */
 .views{padding:clamp(20px,2.4vw,40px) 0 clamp(40px,5vw,80px)}
 .views h1{padding:0 var(--m);font-weight:500;font-size:min(13.1vw,240px);line-height:.95;letter-spacing:-.055em;text-indent:-.05em;white-space:nowrap}
 .views .lede{padding:14px var(--m) 0}
@@ -185,7 +185,7 @@ body:has(#q1:checked) .u2,body:has(#q1:checked) .u3,body:has(#q1:checked) .u4,bo
 .row figcaption{position:absolute;left:11.5%;bottom:0;font-size:17px;font-weight:600}
 .row .v-side figcaption{left:23.3%}
 
-/* 拆开 */
+/* Open it */
 .parts{padding:clamp(56px,6vw,110px) var(--m) clamp(40px,5vw,80px)}
 .parts ol{--s:calc(min(100vw,1760px)/2050);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(36px,3.6vw,68px) 24px;margin-top:clamp(24px,3vw,56px)}
 .parts li{display:flex;align-items:center;gap:clamp(14px,1.4vw,26px);min-width:0}
@@ -200,7 +200,7 @@ body:has(#q1:checked) .u2,body:has(#q1:checked) .u3,body:has(#q1:checked) .u4,bo
 .pt-front{grid-column:6/13}
 .parts li.back{grid-column:1/6;align-items:flex-end;padding-bottom:28px}
 
-/* 规格表 */
+/* Specification Table */
 .table6{background:var(--lite);padding:clamp(56px,6vw,110px) var(--m)}
 .grps{margin-top:clamp(28px,3.4vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,3vw,52px) clamp(32px,4.4vw,80px)}
 .grp{border-top:2px solid var(--k);padding-top:14px}
@@ -209,7 +209,7 @@ body:has(#q1:checked) .u2,body:has(#q1:checked) .u3,body:has(#q1:checked) .u4,bo
 .grp dt{color:var(--k2)}
 .grp dd{font-weight:500}
 
-/* 两款并排：表的两列对着照片里的两台 */
+/* Two pairs: The two columns of the table are facing the two pictures */
 .two{position:relative;padding-bottom:clamp(56px,6vw,104px)}
 .pair{position:relative;aspect-ratio:1678/960;overflow:hidden}
 .pair img{position:absolute;left:0;bottom:-7%;width:100%;height:auto}
@@ -232,7 +232,7 @@ body:has(#q1:checked) .u2,body:has(#q1:checked) .u3,body:has(#q1:checked) .u4,bo
 .cmp:has(#only:focus-visible) label{outline:3px solid var(--k);outline-offset:3px}
 .cmp:has(#only:checked) .same,.cmp:has(#only:checked) .a,.cmp:has(#only:not(:checked)) .b{display:none}
 
-/* 问答 */
+/* Questions and answers */
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:30px clamp(24px,4vw,80px);padding:clamp(20px,2vw,40px) var(--m) clamp(64px,7vw,120px)}
 .faq details{border-top:2px solid var(--k)}
 .faq details:last-child{border-bottom:2px solid var(--k)}

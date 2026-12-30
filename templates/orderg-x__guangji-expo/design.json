@@ -2,25 +2,50 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "光迹尺度双年展海报",
     "en": "Guangji Exhibition Posters"
   },
   "description": {
-    "zh": "四张海报是同一块椴木版：铅笔稿、刻到一半、上满黑墨、揭起来的印样。光照到的地方就是没有墨的地方，标题、柱子和地上的光斑都照着这条排字。版上的画和字是反的，印到纸上才正过来。建筑与木刻双年展的主海报、讲座、展厅导览和票务，挂在一起画面对得齐。",
     "en": "Four posters, one basswood block: pencilled, half cut, inked, then peeled off as a print. Light is wherever there is no ink, and the type follows it. For an architecture and woodcut biennial."
   },
   "kind": "poster",
   "size": "1080x1920",
   "screens": [
-    { "file": "exhibition.html", "title": { "zh": "主展海报", "en": "Main Exhibition" } },
-    { "file": "keynote-lecture.html", "title": { "zh": "开幕讲座", "en": "Keynote Lecture" } },
-    { "file": "curated-works.html", "title": { "zh": "展厅导览", "en": "Exhibition Halls" } },
-    { "file": "workshop-pass.html", "title": { "zh": "工作坊与票务", "en": "Workshops & Pass" } }
+    {
+      "file": "exhibition.html",
+      "title": {
+        "en": "Main Exhibition"
+      }
+    },
+    {
+      "file": "keynote-lecture.html",
+      "title": {
+        "en": "Keynote Lecture"
+      }
+    },
+    {
+      "file": "curated-works.html",
+      "title": {
+        "en": "Exhibition Halls"
+      }
+    },
+    {
+      "file": "workshop-pass.html",
+      "title": {
+        "en": "Workshops & Pass"
+      }
+    }
   ],
   "style": "editorial",
-  "categories": ["event"],
-  "tags": ["cover", "calendar", "gallery", "tactile"],
-  "lang": "zh",
+  "categories": [
+    "event"
+  ],
+  "tags": [
+    "cover",
+    "calendar",
+    "gallery",
+    "tactile"
+  ],
+  "lang": "en",
   "dark": false,
   "license": "CC0-1.0",
   "author": {
@@ -32,9 +57,21 @@
     "tool": "claude-opus-5-6"
   },
   "assets": [
-    { "path": "assets/draft.webp", "source": "self" },
-    { "path": "assets/half-cut.webp", "source": "self" },
-    { "path": "assets/inked.webp", "source": "self" },
-    { "path": "assets/print.webp", "source": "self" }
+    {
+      "path": "assets/draft.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/half-cut.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/inked.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/print.webp",
+      "source": "self"
+    }
   ]
 }

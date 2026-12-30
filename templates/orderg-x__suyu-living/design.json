@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "素屿器物",
     "en": "Suyu Living"
   },
   "description": {
-    "zh": "器物小程序：十三件实拍瓷器按同一比例站在深绿展墙上，点一件就量出高矮；详情能看尺寸线、釉面微距和手机比大小；釉色页用真釉面当色卡；袋子页画出装箱图，加减数量箱里跟着变",
     "en": "Ceramics shop: 13 photographed pieces share one shelf at true relative scale. Tap to measure, zoom into glazes, compare with a phone, and see how your order packs in its box"
   },
   "kind": "miniprogram",
@@ -14,28 +12,24 @@
     {
       "file": "01-shelf.html",
       "title": {
-        "zh": "架上",
         "en": "Shelf"
       }
     },
     {
       "file": "02-detail.html",
       "title": {
-        "zh": "玫瑰紫钵",
         "en": "Detail"
       }
     },
     {
       "file": "03-glaze.html",
       "title": {
-        "zh": "釉色",
         "en": "Glazes"
       }
     },
     {
       "file": "04-bag.html",
       "title": {
-        "zh": "袋子",
         "en": "Bag"
       }
     }
@@ -53,7 +47,7 @@
     "cart",
     "list"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

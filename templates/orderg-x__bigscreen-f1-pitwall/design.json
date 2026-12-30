@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "疾轮车队 · 电动卡丁遥测指挥墙",
     "en": "Jilun Racing · Pit Wall Telemetry"
   },
   "description": {
-    "zh": "一张夜里赛道的长曝光航拍，八辆电动卡丁各拖一条光尾，长度就是过去两秒跑过的距离。第一屏点车看离前车几秒几米；第二屏把一圈拉直成两条光带，点九个弯看哪里赚哪里亏；第三屏切三种打法，余电、名次、磨胎一起变",
     "en": "A night long-exposure aerial where each kart’s light tail is the distance it covered in 2 s. Tap a kart for its gap, a corner for time won or lost, a plan for battery, finish and tyre wear"
   },
   "kind": "bigscreen",
@@ -15,21 +13,18 @@
     {
       "file": "01-timing-track.html",
       "title": {
-        "zh": "排名与赛道",
         "en": "Timing & Track"
       }
     },
     {
       "file": "02-telemetry.html",
       "title": {
-        "zh": "单圈遥测",
         "en": "Lap Telemetry"
       }
     },
     {
       "file": "03-strategy.html",
       "title": {
-        "zh": "进站策略",
         "en": "Pit & Energy Strategy"
       }
     }
@@ -47,7 +42,7 @@
     "dark-mode",
     "data-dense"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

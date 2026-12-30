@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "毛孩日记",
     "en": "Paw Diary"
   },
   "description": {
-    "zh": "摸团子的耳朵查洗护，勾完散步就能看见脚底的泥。换到芝麻另记一份，翻月份看腰间软尺收紧，选洗护看团子从泥巴里洗出来。",
     "en": "Touch a paw to log a walk and see muddy toes. Switch pets, watch a tape adjust around a corgi over six months, and preview each grooming service."
   },
   "kind": "app",
@@ -14,21 +12,18 @@
     {
       "file": "home.html",
       "title": {
-        "zh": "首页",
         "en": "Home"
       }
     },
     {
       "file": "health.html",
       "title": {
-        "zh": "健康",
         "en": "Health"
       }
     },
     {
       "file": "booking.html",
       "title": {
-        "zh": "预约洗护",
         "en": "Book grooming"
       }
     }
@@ -43,7 +38,7 @@
     "booking",
     "gallery"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

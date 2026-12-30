@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "科研基金申报图谱",
     "en": "Grant Research Diagrams"
   },
   "description": {
-    "zh": "一只机器手捏着草莓，三张申报图都围着它讲。总体框架把 18 毫秒的一圈信号画在手上，点子课题亮起对应那段；技术路线用四张连拍排四个阶段和过关门槛；进度图点年份，看那年年底到了哪一步。课题虚构，A4 横向可打印。",
     "en": "One robot hand holding a strawberry ties three grant figures together: an 18 ms loop drawn on the hand, four stages as four frames with pass marks, and a 2027–2030 schedule by year. Fictional."
   },
   "kind": "diagram",
@@ -15,21 +13,18 @@
     {
       "file": "01-framework.html",
       "title": {
-        "zh": "总体框架",
         "en": "Framework"
       }
     },
     {
       "file": "02-roadmap.html",
       "title": {
-        "zh": "技术路线",
         "en": "Technical Route"
       }
     },
     {
       "file": "03-milestones.html",
       "title": {
-        "zh": "进度与成果",
         "en": "Milestones"
       }
     }
@@ -46,7 +41,7 @@
     "data-dense",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

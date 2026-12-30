@@ -44,7 +44,7 @@ header nav a{position:relative;justify-content:center;min-width:44px}
  .read:hover svg,footer a:hover svg{translate:5px}
  footer a:hover .back{translate:-5px}
 }
-/* 环行封面 */
+/* Ring Cover */
 .mast{position:absolute;bottom:calc(50% + 4.7*var(--v));left:3.3%;right:3.3%;display:flex;justify-content:space-between;color:var(--blue);pointer-events:none}
 .mast svg{width:32.5%;height:min(17vw,var(--v)*28);stroke:currentColor;stroke-width:1.25px;overflow:hidden}
 .route{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -66,7 +66,7 @@ footer{position:absolute;bottom:calc(var(--v)*2.6);left:var(--pad);right:var(--p
 footer a{gap:16px;font-weight:600;width:fit-content}
 footer a:last-child{justify-self:end}
 footer span{letter-spacing:.12em}
-/* 用水面、桥面和栏杆接住纬线 */
+/* Water, The bridge surface and the rails catch the latitude line */
 .window .display{width:min(30.5vw,42 * var(--v));top:50%;transform:translate(-50%,-63%)}
 .window .display:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 3px #08090655,inset 0 4px 14px #08090655}
 .bridge .display{width:min(47vw,94 * var(--v));top:50%;transform:translate(-50%,-50%)}
@@ -88,7 +88,7 @@ footer span{letter-spacing:.12em}
  .bridge .arrow{width:24px}
 }
 
-/* 特稿 */
+/* Feature */
 .story main{display:grid;grid-template-columns:49% 51%;position:relative;padding-top:var(--head);align-items:start}
 .study{height:calc(var(--v)*90);position:sticky;top:5vh;margin-left:var(--pad);overflow:hidden;background:#d6e3f5}
 .glass{position:absolute;inset:0;overflow:hidden}
@@ -107,7 +107,7 @@ article{padding:0 6.5vw 10vh 6vw}
 .copy p{margin:0 0 1em}
 .copy h2{font-size:1.25em;color:var(--blue);margin:1.7em 0 .5em}
 .copy .read{margin-top:2em}
-/* 两件器物 */
+/* Two instruments */
 .compare .folio{--row:calc(4.2*var(--v));--cm:min(1.23*var(--v),(41vw - 224px)/24.2)}
 .compare h1,.issue h1{position:absolute;top:calc(var(--v)*11);font:800 min(4vw,6 * var(--v))/1.2 var(--serif);color:var(--blue)}
 .compare h1{left:50%;transform:translateX(-50%)}
@@ -118,7 +118,7 @@ article{padding:0 6.5vw 10vh 6vw}
 section:has([value=lamp]:checked) .lamp,section:has([value=jar]:checked) .jar,section:has([value=pot]:checked) .pot{display:block}
 .spec h2{position:absolute;top:20%;width:100%;text-align:center;color:var(--blue);font:800 min(2.55vw,3.9 * var(--v))/1.2 var(--serif)}
 .spec h2 span{display:block;font:500 16px/1.6 var(--digits);color:var(--ink)}
-/* 三件器物用同一把尺：--cm 是一厘米画多大 */
+/* Three devices with the same foot: --cm How big is a centimetre */
 .spec.lamp{--size:28.4}.spec.jar{--size:13}.spec.pot{--size:16.2}
 .spec .piece{position:absolute;left:50%;top:calc(var(--line) + var(--v)*var(--shift));transform:translate(-50%,-50%);height:calc(var(--size)*var(--cm));width:auto;max-width:none}
 .spec .lon{top:50%}
@@ -135,11 +135,11 @@ section:has([value=lamp]:checked) .lamp,section:has([value=jar]:checked) .jar,se
 .folio:has([value=lamp]:checked):has([value=jar]:checked) .lj,
 .folio:has([value=lamp]:checked):has([value=pot]:checked) .lp,
 .folio:has([value=jar]:checked):has([value=pot]:checked) .jp,
-.folio:has([name=左][value=lamp]:checked):has([name=右][value=lamp]:checked) .both,
-.folio:has([name=左][value=jar]:checked):has([name=右][value=jar]:checked) .both,
-.folio:has([name=左][value=pot]:checked):has([name=右][value=pot]:checked) .both{display:block}
+.folio:has([name=Left][value=lamp]:checked):has([name=Right][value=lamp]:checked) .both,
+.folio:has([name=Left][value=jar]:checked):has([name=Right][value=jar]:checked) .both,
+.folio:has([name=Left][value=pot]:checked):has([name=Right][value=pot]:checked) .both{display:block}
 .note{position:absolute;top:57%;width:100%;text-align:center;color:var(--blue);font-size:16px}
-/* 季刊书架 */
+/* Quarterly shelf */
 .issue h1{left:var(--pad);top:13%}
 .issue .wire b:first-child{left:1%;font-size:14px;padding:0 5px}
 .rack{position:absolute;left:max(6%,65px);top:50%;width:min(50%,84 * var(--v));display:flex;align-items:center;justify-content:space-between;transform:translateY(-50%)}
@@ -283,7 +283,7 @@ section:has([value=lamp]:checked) .lamp,section:has([value=jar]:checked) .jar,se
  .spec h2 span{display:block;margin:0;font-size:14px}
  .pair section:first-child .lon,.pair section:last-child .lon{top:32.5%;left:50%;right:auto;transform:translate(-50%,-50%);white-space:nowrap;background:transparent}
  .compare .wire b:first-child{left:50%;transform:translate(-50%,-50%)}
- .compare .folio:has([name=左][value=pot]:checked) .wire b{display:none}
+ .compare .folio:has([name=Left][value=pot]:checked) .wire b{display:none}
  .spec dl,.key{top:66%;font-size:14px;line-height:1.3}
  .spec dl{width:78%}
  .pair section:first-child dl{left:3%}

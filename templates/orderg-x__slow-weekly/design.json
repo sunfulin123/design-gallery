@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "慢生活周报",
     "en": "Slow Living Weekly"
   },
   "description": {
-    "zh": "生活周报第 47 期，点子是同一张旧木桌过了七天：机位不动，周一只有一只碗，每天添一样东西，就是那天的短文和一个能照做的办法。七张图大小裁法各不相同，封面是周日满了的桌子；附本周天气目录",
     "en": "Issue 47 of a home newsletter built on one old table over seven days: same camera, one new object a day, each with a short piece and a practical tip. Every crop differs; the cover is the full Sunday"
   },
   "kind": "email",
@@ -14,7 +12,6 @@
     {
       "file": "email.html",
       "title": {
-        "zh": "第 47 期周报",
         "en": "Issue 47"
       }
     }
@@ -29,7 +26,7 @@
     "article",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

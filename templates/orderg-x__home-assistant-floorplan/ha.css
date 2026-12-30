@@ -1,7 +1,7 @@
-/* 松庭之家 · 户型图总控屏组件样式
-   照 Home Assistant 壁挂平板的 kiosk 视图拆：顶栏视图标签、平面图卡（picture-elements 那种浮标）、
-   房间更多信息侧栏（调光条、温控、窗帘）、场景按钮、场景网格、节律曲线、自动化时间轴。颜色全部取 tokens.css。
-   平板上能点的东西一律不小于 44×44。 */
+/* Pine House · Homechart Master Screen Component Style
+   Shoot Home Assistant Walled tablet kiosk View Dismantling: Top Bar View Tab, Plane Card (picture-elements That kind of buoy),
+   Additional information sidebar for rooms (Lights, Climate, Curtains), Scene Button, Scene Grid, Moderate Curve, Automation Axis. Colours All tokens.css.
+   Nothing on the tablet is less than that 44×44.  */
 
 *,
 *::before,
@@ -41,7 +41,7 @@ button {
 .muted { color: var(--secondary-text-color); }
 .num { font-variant-numeric: tabular-nums; }
 
-/* ── 顶栏 ─────────────────────────────────────────────── */
+/* ── Top Bar ─────────────────────────────────────────────── */
 .app { display: flex; flex-direction: column; height: 800px; overflow: hidden; }
 .toolbar {
   display: flex;
@@ -125,7 +125,7 @@ button {
   text-align: center;
 }
 
-/* ── 视图与卡片 ───────────────────────────────────────── */
+/* ── View and Card ───────────────────────────────────────── */
 .view {
   display: grid;
   flex: 1;
@@ -167,7 +167,7 @@ button {
 }
 .more-link:hover { background: var(--control-background-color); }
 
-/* 分段切换（平板：44 高） */
+/* Subsection Toggle (Tablet: 44 High) */
 .seg {
   display: flex;
   flex: none;
@@ -190,7 +190,7 @@ button {
 .seg button .ic { width: 18px; height: 18px; }
 .seg button[aria-pressed="true"] { background: var(--card-background-color); color: var(--primary-text-color); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28); }
 
-/* ── 平面图卡 ─────────────────────────────────────────── */
+/* ── Plane Card ─────────────────────────────────────────── */
 .plan-card { overflow: hidden; }
 .plan-head { display: flex; align-items: center; gap: 16px; height: 66px; padding: 0 10px 0 18px; border-bottom: 1px solid var(--divider-color); }
 .plan-head h2 { display: flex; align-items: baseline; gap: 8px; font-size: var(--ha-font-size-l); font-weight: var(--ha-font-weight-medium); white-space: nowrap; }
@@ -215,7 +215,7 @@ button {
 .stage { position: relative; width: 830px; height: 620px; }
 .stage > svg { position: absolute; inset: 0; width: 830px; height: 620px; overflow: visible; }
 
-/* 平面图 SVG 的各层 */
+/* Plane SVG Levels */
 .bp-line { fill: none; stroke: var(--fp-grid); stroke-width: 1; }
 .fl-wood { fill: var(--fp-wood); }
 .fl-tile { fill: var(--fp-tile); }
@@ -247,7 +247,7 @@ button {
 .airflow { fill: none; stroke: var(--state-climate-heat-color); stroke-width: 1.4; stroke-linecap: round; opacity: 0.55; }
 .sel { fill: color-mix(in srgb, var(--fp-selected) 6%, transparent); stroke: var(--fp-selected); stroke-width: 1.6; stroke-dasharray: 6 5; }
 
-/* 灯光暖晕：只在开着灯的房间里，按房间形状裁掉，叠加在地面上 */
+/* Lights are warm: Only in the room with the lights on, Cut it in the shape of the room, On the ground */
 .glow { mix-blend-mode: var(--fp-glow-blend); }
 .s-warm-0 { stop-color: var(--ct-2700); stop-opacity: var(--fp-glow-strength); }
 .s-warm-1 { stop-color: var(--ct-2700); stop-opacity: calc(var(--fp-glow-strength) * 0.32); }
@@ -259,14 +259,14 @@ button {
 .s-neu-1 { stop-color: var(--ct-4000); stop-opacity: calc(var(--fp-glow-neutral-strength) * 0.3); }
 .s-neu-2 { stop-color: var(--ct-4000); stop-opacity: 0; }
 
-/* 灯具：开着的亮芯 + 光圈，关着的只剩空心圈 */
+/* Lights: It’s a bright core + Aperture, There’s nothing left but an empty circle */
 .fx-off { fill: none; stroke: var(--fp-fixture-off); stroke-width: 1.2; }
 .fx-off-x { fill: none; stroke: var(--fp-fixture-off); stroke-width: 1; }
 .fx-halo { fill: var(--c); opacity: 0.28; }
 .fx-core { fill: #fff6e6; stroke: var(--c); stroke-width: 2; }
 .strip { fill: none; stroke: var(--ct-2200); stroke-width: 3; stroke-linecap: round; }
 
-/* 人：头像圈 + 有人时的呼吸圈 */
+/* guests: Head circle + A man’s sometimes breathing circle */
 .pulse { fill: none; stroke: var(--state-person-home-color); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: pulse 2.4s var(--ease-out) infinite; }
 .pulse.late { animation-delay: 1.2s; }
 @keyframes pulse { from { transform: scale(0.75); opacity: 0.9; } to { transform: scale(1.9); opacity: 0; } }
@@ -274,7 +274,7 @@ button {
 .av-text { fill: var(--avatar-text-color); font-family: var(--ha-font-family-body); font-size: 12px; font-weight: 600; text-anchor: middle; }
 .motion { fill: none; stroke: var(--state-person-home-color); stroke-width: 1.4; stroke-linecap: round; }
 
-/* 标注：尺寸线、房间名、指北针 */
+/* Description: Dimension Lines, Room name, Pointer */
 .dim { fill: none; stroke: var(--fp-dim); stroke-width: 1; }
 .dim-text { fill: var(--fp-dim); font-family: var(--ha-font-family-body); font-size: 11px; text-anchor: middle; letter-spacing: 0.02em; }
 .rm { fill: var(--fp-label); font-family: var(--ha-font-family-body); font-size: 12px; font-weight: 500; text-anchor: middle; }
@@ -282,7 +282,7 @@ button {
 .north { fill: var(--secondary-text-color); }
 .north-ring { fill: none; stroke: var(--fp-dim); stroke-width: 1; }
 
-/* 房间浮标 */
+/* Room buoys */
 .pin {
   position: absolute;
   display: flex;
@@ -317,7 +317,7 @@ button {
 .pin-ic .ic.open { color: var(--state-binary_sensor-opening-color); opacity: 1; }
 .pin-ic .ic.locked { color: var(--state-lock-locked-color); opacity: 1; }
 
-/* 图例（平面图左下角的空地） */
+/* Legend (The empty area at the lower left corner of the plan) */
 .legend {
   position: absolute;
   left: 8px;
@@ -334,7 +334,7 @@ button {
 .legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent); }
 .legend i.dash { width: 14px; height: 0; border-radius: 0; border-top: 2px dashed var(--c); background: none; box-shadow: none; }
 
-/* ── 右侧：房间控制 ───────────────────────────────────── */
+/* ── Right: Room control ───────────────────────────────────── */
 .side { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
 .room { flex: 1; }
 .room-head { display: flex; align-items: center; gap: 12px; height: 68px; padding: 0 6px 0 14px; border-bottom: 1px solid var(--divider-color); }
@@ -360,7 +360,7 @@ button {
 .sec-head .val { color: var(--secondary-text-color); white-space: nowrap; }
 .sec-head .val b { color: var(--primary-text-color); font-weight: var(--ha-font-weight-medium); }
 
-/* 调光条：HA tile 卡下面那根大滑条 */
+/* Lights: HA tile The slider down there */
 .dimmer {
   position: relative;
   display: flex;
@@ -411,7 +411,7 @@ button {
 .ct-bar { position: relative; height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--ct-2200), var(--ct-2700) 14%, var(--ct-3000) 22%, var(--ct-4000) 42%, var(--ct-5000) 65%, var(--ct-6500)); }
 .ct-bar i { position: absolute; top: 50%; left: var(--x); width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 3px solid var(--card-background-color); border-radius: 50%; background: var(--ct-2700); box-shadow: 0 0 0 1px var(--fp-furniture); }
 
-/* 温控：小圆弧 + 加减 */
+/* Climate: Little Arc + Increase or decrease */
 .thermo { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: 8px; }
 .round {
   display: grid;
@@ -451,7 +451,7 @@ button {
 .mode[aria-pressed="true"] { background: color-mix(in srgb, var(--c) 20%, transparent); color: var(--primary-text-color); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, transparent); }
 .mode[aria-pressed="true"] .ic { color: var(--c); }
 
-/* 窗帘 */
+/* Curtains */
 .cover { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 44px); gap: 6px; align-items: center; }
 .drapes {
   position: relative;
@@ -483,7 +483,7 @@ button {
 }
 .sq .ic { width: 20px; height: 20px; }
 
-/* 一键场景 */
+/* Key scene */
 .quick { flex: none; }
 .quick .card-head { min-height: 48px; padding-top: 2px; }
 .scene-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 0 12px 12px; }
@@ -503,7 +503,7 @@ button {
 .sc .ic { width: 22px; height: 22px; color: var(--c); }
 .sc[aria-pressed="true"] { border-color: color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 16%, transparent); }
 
-/* ── 场景页 ───────────────────────────────────────────── */
+/* ── Scene Page ───────────────────────────────────────────── */
 .view.scenes { grid-template-columns: minmax(0, 1fr) 404px; }
 .col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 2px 12px 12px; }
@@ -565,7 +565,7 @@ button {
 .mini .wall { fill: none; stroke: var(--card-background-color); stroke-width: 7; }
 .mini .edge { fill: none; stroke: color-mix(in srgb, var(--secondary-text-color) 45%, transparent); stroke-width: 6; }
 
-/* 节律曲线 */
+/* Moderate Curve */
 .rhythm { flex: 1; }
 .rhythm .chart-wrap { padding: 0 16px; }
 .chart { display: block; width: 100%; overflow: visible; }
@@ -610,7 +610,7 @@ button {
 .foot .sw-bri { width: 18px; border-top: 2px dashed var(--secondary-text-color); }
 .foot .ic { width: 16px; height: 16px; }
 
-/* 自动化时间轴 */
+/* Automation Axis */
 .timeline { padding: 0 8px 0 0; }
 .ev {
   position: relative;

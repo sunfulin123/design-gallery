@@ -1,20 +1,20 @@
-/* 纸片集 · 名片牌组：一副 16 张（B → Z 各一张，与右侧索引一一对应），五种物理摆法 + 原地 Hero 详情
-   全靠 radio / checkbox + 滚动驱动时间轴，零脚本 */
+/* Cardfolio · Business Card Group: One pair 16 tickets (B → Z One each, Corresponds to Right Index One), Five kinds of physics + In situ Hero Details
+   All of it radio / checkbox + Scroll Drive Axis, Zero scripts */
 
 @property --sy { syntax: "<length>"; inherits: true; initial-value: 0px; }
 @property --hit { syntax: "<number>"; inherits: true; initial-value: 1; }
 @property --hz { syntax: "<integer>"; inherits: false; initial-value: 1; }
 @property --tk { syntax: "<number>"; inherits: false; initial-value: 0; }
-/* 单叠翻叠进度：0 = B 在最前 … 15 = Z 在最前，跟着单叠牌组的滚动连续走（小数 = 正在翻） */
+/* Collapse Progress: 0 = B At the top … 15 = Z At the top, Walk straight after the stacking group (Decimal = It’s flipping) */
 @property --p { syntax: "<number>"; inherits: true; initial-value: 0; }
 
-/* 页面滚动做成一条具名时间轴：索引浮标、全展流压栈、Hero 落槽都挂在它上面 */
-/* 页面滚动平滑：点右侧字母（同页锚点 #k1–#k16）时顺滑滑过去，不瞬移 */
+/* Scroll the page into a famous time axis: Index buoys, Full throttle, Hero They’re all hanging on top of it */
+/* Page Scroll Smooth: Point Right Letter (Same-page anchor #k1–#k16)♪ The times slip through ♪, Not a moment */
 html { scrollbar-width: none; scroll-timeline: --deck-scroll block; scroll-behavior: smooth; }
 html:has(:is(#dopen, #o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked) { overflow: hidden; }
 
-/* --sy = 此刻滚了多少 px（0–10000px 一比一映射）。Hero 飞升据此在任何滚动位置都落进同一个槽
-   --p = 单叠翻到第几张（单叠牌组自己的滚动，每 100px 一张）；挂在 body 上，牌组和右侧索引一起读 */
+/* --sy = How much is this px (0–10000px One to one map). Hero Fly up and fall in the same slot at any rolling position
+   --p = Fold to number one (Scroll for the stack group itself, Every 100px One); Hang on body Up, Card group read with right index */
 body {
   timeline-scope: --v1-scroll;
   animation: sy linear both, v1p linear both;
@@ -33,7 +33,7 @@ body {
   padding: var(--P) 0 130px;
   overflow: clip;
 }
-/* 选中第几张：牌组和右侧索引同时知道（单叠里索引浮标靠它弹簧跳到对应字母） */
+/* Can not open message: The team knows the right index at the same time (The index buoy in the single stack jumps to the corresponding letter with its spring) */
 #f1:checked ~ :is(.deck, .index) { --f: 0; --sel: 1; }
 #f2:checked ~ :is(.deck, .index) { --f: 1; --sel: 1; }
 #f3:checked ~ :is(.deck, .index) { --f: 2; --sel: 1; }
@@ -50,10 +50,10 @@ body {
 #f14:checked ~ :is(.deck, .index) { --f: 13; --sel: 1; }
 #f15:checked ~ :is(.deck, .index) { --f: 14; --sel: 1; }
 #f16:checked ~ :is(.deck, .index) { --f: 15; --sel: 1; }
-/* 详情打开：牌组禁用底层点击，只有 Hero 卡自身 z-index 70 飞在详情幕布之上 */
+/* Open Details: Cards Disable Bottom Click, Only Hero Cut yourself z-index 70 Fly on the screen */
 :is(#dopen, #o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked ~ .deck { pointer-events: none; }
 
-/* ── 一张卡 = 外层定位壳（摆法 / Hero 飞升）+ 内层纸卡（螺旋 / 压栈 / 按压） ── */
+/* ── Card = Outer layer positioning shell (Ahem / Hero Flying up)+ Inner layer card (Spiral / Barracks / Pressure to) ── */
 .card {
   --cw: 336px;
   --ch: 192px;
@@ -89,7 +89,7 @@ body {
 }
 .card:active > .print { scale: .975; }
 @keyframes settle { from { opacity: 0; transform: translateY(18px) scale(.95); } }
-/* 车票那张是真模切：纸底透明，两侧检票缺口和打孔透出后面的桌面 / 卡片 */
+/* The ticket was a real cut: Paper-based Transparency, Two-sided vote gaps and piercing of the back desktop / Card */
 .print.die { background: transparent; }
 .print.die::after { box-shadow: none; }
 
@@ -104,8 +104,8 @@ body {
   cursor: default;
 }
 
-/* 16 个同页锚点 #k1–#k16（右侧字母、单叠彩边点过来就滚到这里）：零尺寸、看不见，位置按视图换算成「这张卡该停的滚动位置」
-   卡包：第 i 张 = 整页可滚距离 × i/15（和索引浮标同一把尺子，#k1 顶 0、#k16 到底） */
+/* 16 Same page anchor #k1–#k16 (Right Letter, I’ll roll over here when I get here): Zero Dimensions, Not seen, Position as View“The rolling position where this card should stop”
+   Card: No. i tickets = Rollable distance for the entire page × i/15 (Same ruler as the index buoy, #k1 Top 0, #k16 In the end) */
 .anc {
   position: absolute;
   left: 0;
@@ -117,7 +117,7 @@ body {
 :is(#v3, #v4):checked ~ .deck .anc { display: none; }
 .card .jump { display: none; position: absolute; inset: 0; z-index: 3; border-radius: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
-/* 三层点击：hit 选中这张 / open 勾 #dopen 原地展开 / pick 一步直开（螺旋、全展流） */
+/* Three clicks: hit Select this one / open Check #dopen Expand in situ / pick One step straight (Spiral, Full Stream) */
 .card .hit,
 .card .open,
 .card .pick {
@@ -130,7 +130,7 @@ body {
 .card .open,
 .card .pick { z-index: 4; visibility: hidden; }
 .card .pick { scale: var(--hit); }
-/* 卡面常态 100% 干净：直接点卡本身就飞进详情。只有桌面端鼠标停在已选中那张上，右上角才浮出一枚极淡磨砂小圆提示可点 */
+/* Card Normal 100% Clean: The cards go straight into the details. Only desktop mouse stops on selected, It’s only the upper right corner that gives us a little hint of light sand */
 .card .go {
   position: absolute;
   top: 9px;
@@ -157,7 +157,7 @@ body {
 }
 :is(#dopen, #o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked ~ .deck .card .go { opacity: 0; visibility: hidden; transform: scale(.7); }
 
-/* 选中的那张：不排队、立刻动；再点一下就原地展开 */
+/* Selected one: No queues, Move now; Just a little bit more and it’s going to spread */
 :is(#v1, #v2, #v4):checked ~ #f1:checked ~ .deck .c1,
 :is(#v1, #v2, #v4):checked ~ #f2:checked ~ .deck .c2,
 :is(#v1, #v2, #v4):checked ~ #f3:checked ~ .deck .c3,
@@ -210,9 +210,9 @@ body {
 :is(#v1, #v2, #v4):checked ~ #f16:checked ~ .deck .c16 .open,
 #v1:checked ~ #f0:checked ~ .deck .c1 .open { visibility: visible; }
 
-/* 1 · 单叠：最前一张稳在屏幕中位，后面四张露出阶梯彩边；其余 11 张实心收在第 4 道彩边正后方（越深越小越靠下，整张被盖住），切卡包时全实心顺滑扇开
-   --r = 这张离最前还差几张（0 最前 · 1–4 露边 · 4–15 收底 · 15–16 正被抛走）；老引擎按点了哪张（--f）算整数，新引擎按滚动进度（--p）连续算
-   层级：最前 28，露边四张 27–24，藏在后面的 23–13（全部 < 详情幕布退场的 24），正被抛走的那张 29 */
+/* 1 · Mono: The front one’s in the middle of the screen, There are four sides to the ladder; Rest 11 Jang’s heart is in place 4 Right behind the bouquet (Deeper, smaller, leaner, Whole one’s covered), Cut the card wraps with all your heart
+   --r = This one’s a few pieces from the front (0 Front · 1–4 I’ll show you · 4–15 Close it · 15–16 He’s being thrown away); Which one did the old engine press (--f)Count the whole number, New engine to scroll progress (--p)Continuous
+   Level: Front 28, Four on the side 27–24, It’s in the back 23–13 (All < The details are off the curtain 24), The one that’s being thrown away 29 */
 #v1:checked ~ .deck { height: 100vh; }
 #v1:checked ~ .deck .card {
   --r: mod(var(--i) - var(--f) + 16, 16);
@@ -228,11 +228,11 @@ body {
   opacity: calc(var(--in) + var(--out) * clamp(0, (1 - var(--u)) * 4, 1));
   z-index: calc(var(--in) * (28 - var(--r)) + var(--out) * 29);
 }
-/* 1′ · 真·手指翻叠：单叠牌组本身是全屏强吸附滚动视口（每 100px 一张，和 3D 螺旋同一把尺子，两视图来回切停在同一张）
-   外层卡壳 sticky 钉在「起手时的姿态」上（合成线程托住，零抖，只管切视图的弹簧过渡）；内层纸卡按实时进度 --p 补上差值（不挂过渡 → 每帧跟手）
-   手指 / 滚轮一动，最前那张跟手往上剥离抛走淡出，后面四道彩边连续上浮放大补位，回滑原路飞回；慢拖逐张吸附，快甩一口气连翻几张再稳稳吸回卡心
-   点露出的彩边 = 平滑翻到那张；点最前那张一步直开原地 Hero
-   老引擎（没有滚动时间轴）和「减少动态」下都退回上面的点击抽卡单叠 */
+/* 1′ · True·Finger folding: The stacking group itself is the full screen adsorb to the scrolling view (Every 100px One, and 3D Spiral with the same ruler, The two viewes stop on the same one)
+   Outer layer shell sticky It’s nailed“♪ The gestures of the hands ♪”Up (Synthetic thread holding, Zero shakes, Just cut the spring transition of the view); Inside card at real-time progress --p Fill the margin (No transition → Every frame and hand)
+   Fingers / Wheel moves, The one with the most recent hands went up and down, There’s a four-way line of color going up and up, We’re back on the slide; Slow drag-and-sort, Come on, let’s roll a couple of them and suck them back
+   ♪ I’ll show you ♪ = Slip to that one; Take the first step straight ahead Hero
+   Old engine (No scrolling axes)and“Reduction of dynamics”Back down to the top of the click card */
 @supports (animation-timeline: scroll()) {
 @media (prefers-reduced-motion: no-preference) {
   #v1:checked ~ .deck {
@@ -243,11 +243,11 @@ body {
     scrollbar-width: none;
     scroll-timeline: --v1-scroll block;
   }
-  /* 卡片要在整段滚动里一直钉得住：牌组内容往下再续 1500px（看不见，滚进这段永远被吸回最后一张） */
+  /* The card must be nailed throughout the roll: Group contents continue down 1500px (Not seen, Get in this piece and get the last one back) */
   #v1:checked ~ .deck::after { content: ""; display: block; height: 1500px; }
   #v1:checked ~ :is(#dopen, #o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked ~ .deck { overflow: hidden; }
   #v1:checked ~ .deck .anc { top: calc(var(--i) * 100px); scroll-snap-align: start; scroll-snap-stop: normal; }
-  /* 在卡包 / 散落里选中了哪张，切到单叠时牌组就直接从那张起手（它在最前，浮标停在它的字母上） */
+  /* In the bag / Which one did you pick in the scatter, When you cut to a single stack, you start with that card (It’s at the top, The buoy stops on its letter) */
   #v1:checked ~ #f1:checked ~ .deck #k1,
   #v1:checked ~ #f2:checked ~ .deck #k2,
   #v1:checked ~ #f3:checked ~ .deck #k3,
@@ -267,9 +267,9 @@ body {
   #v1:checked ~ .deck .card {
     position: sticky;
     top: calc(var(--i) * var(--step));
-    /* 外层：起手那一刻的姿态，和滚动无关（不认 scroll-initial-target 的引擎永远从 B 起手） */
+    /* Outer layer: ♪ The gesture of the moment I started ♪, It’s not about rolling (I don’t think so scroll-initial-target ♪ The engine will always be ♪ B Here we go) */
     --r: var(--i);
-    /* 实时：这张此刻离最前还差几张 */
+    /* Live: This one’s a couple of times away from the top */
     --lr: mod(var(--i) - var(--p) + 16, 16);
     --lout: clamp(0, (var(--lr) - 15) * 1000, 1);
     --lin: calc(1 - var(--lout));
@@ -278,7 +278,7 @@ body {
     --lu: calc(var(--lout) * (16 - var(--lr)));
     --ls: calc(var(--lin) * (1 - var(--la) * .045 - var(--lb) * .005) + var(--lout) * (1 + var(--lu) * .03));
     --hit: clamp(0, (.5 - min(var(--lr), 16 - var(--lr))) * 1000, 1);
-    /* Hero 公式按「此刻真实姿态」补偿（外层 + 内层合起来就是最前那张的姿态） */
+    /* Hero Formula“At this moment of truth”Compensation (Outer layer + The inner layer is the most advanced gesture) */
     --hy: calc(-205.15px + .0506 * (var(--ty) - var(--S) + var(--flow)));
     z-index: calc(var(--lin) * (28 - var(--lr)) + var(--lout) * 29);
   }
@@ -290,22 +290,22 @@ body {
     opacity: calc(var(--lin) + var(--lout) * clamp(0, (1 - var(--lu)) * 4, 1));
     transition: box-shadow .4s var(--ease), scale .48s var(--spring-snappy);
   }
-  /* 外层卡壳停在起点姿态、看不见：只让真正画出来的内层纸卡接点击 */
+  /* The outer layer of the shell stops at the starting position, Not seen: Only click on the really painted inner layer card */
   #v1:checked ~ .deck .card { pointer-events: none; }
   #v1:checked ~ .deck .card > .print { pointer-events: auto; }
   #v1:checked ~ :is(#dopen, #o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked ~ .deck .card > .print { pointer-events: none; }
   #v1:checked ~ .deck .card :is(.hit, .open) { pointer-events: none; }
   #v1:checked ~ .deck .card .pick { visibility: visible; }
   #v1:checked ~ .deck .card .jump { display: block; }
-  /* 认得 scroll-initial-target 的引擎：牌组从选中那张起手，外层起点姿态也按它算（--f），切进来那一刻内外层严丝合缝 */
+  /* Yes scroll-initial-target Engines: The team starts with the card, It’s the outer-level starting posture (--f), The moment you cut in, the inner and external layers were sewn together */
   @supports (scroll-initial-target: nearest) {
     #v1:checked ~ .deck .card { --r: mod(var(--i) - var(--f) + 16, 16); }
   }
 }
 }
 
-/* 2 · 卡包：负边距叠放，每张露顶约 32%；从单叠切过来上下全实心单调扇开，零半透明压脸
-   层级：背景卡 1–16，选中 26（都避开详情幕布退场的 24） */
+/* 2 · Card: Negative margin stack, Every show 32%; Slice up and down from a single stack, Zero-and-a-half-open face
+   Level: Background card 1–16, Selected 26 (They’re avoiding the scenery 24) */
 #v2:checked ~ .deck { height: calc(var(--P) + 6px + 15 * 64px + 336px / 1.75 + var(--sel) * 150px + 150px); }
 #v2:checked ~ .deck .card {
   --push: calc(var(--sel) * clamp(0, var(--i) - var(--f), 1) * 150px);
@@ -331,7 +331,7 @@ body {
 #v2:checked ~ #f15:checked ~ .deck .c15,
 #v2:checked ~ #f16:checked ~ .deck .c16 { z-index: 26; }
 
-/* 3 · 3D 螺旋：牌组变成全屏强吸附滚动视口，滚轮 / 触控板 / 拖滑一松手，永远稳稳吸在卡心；16 张沿「右下远 → 正中近 → 左上远」连续飞掠 */
+/* 3 · 3D Spiral: Card group becomes full screen sorbent to rolling view, Wheel / Touchboard / Take it easy, ♪ Forever sucking steady in the heart ♪; 16 Zhang Xian“Bottom Right → Approaching → Top Left”It’s a continuous flight */
 @supports (animation-timeline: view()) {
   #v3:checked ~ .deck {
     height: 100vh;
@@ -371,8 +371,8 @@ body {
   #v3:checked ~ .deck .card .pick { visibility: visible; }
 }
 @keyframes v3in { from { opacity: 0; transform: translateY(46px) scale(.9); } }
-/* perspective 写进每一帧第一项：滚动容器会把 3D 拍平，透视得跟着卡自己走
-   离卡心 d% 的姿态 = 指数趋近饱和：卡心附近角度 / 位移近似线性（≈2.9°/%，邻卡约 24°），远端仍收进 70° 深景 */
+/* perspective Write the first in every frame: The roller container will put 3D Cut, You have to follow the card
+   Centrifuge d% ♪ The gestures ♪ = Index near saturation: An angle near the heart / Offset close to linear (≈2.9°/%, Neighbor Cayo 24°), Remote is still in 70° Deep view */
 @keyframes helix {
   0% { transform: perspective(1000px) translate3d(150px, -150px, -420px) rotateY(-70deg) rotateZ(5deg) scale(0.6); opacity: 0; }
   6% { transform: perspective(1000px) translate3d(142.3px, -116.2px, -392.7px) rotateY(-66.4deg) rotateZ(4.74deg) scale(0.626); opacity: 0.12; }
@@ -392,7 +392,7 @@ body {
   94% { transform: perspective(1000px) translate3d(-142.3px, 116.2px, -392.7px) rotateY(66.4deg) rotateZ(-4.74deg) scale(0.626); opacity: 0.12; }
   100% { transform: perspective(1000px) translate3d(-150px, 150px, -420px) rotateY(70deg) rotateZ(-5deg) scale(0.6); opacity: 0; }
 }
-/* 层级跟着离正中的远近走（写入 --hz 变量，避免 animation 压死开页态的 z-index: 70）；正中 ±8% 内可点且退场保持 ≥25 压在幕布 24 之上 */
+/* The hierarchy follows the distance from the center (Write --hz Variables, Avoid animation It’s a page-opener z-index: 70); Bingo ±8% You can count on it and get out of here ≥25 Down on the curtain 24 Up */
 @keyframes helix-z {
   0% { --hz: 1; --hit: 0; }
   41.5% { --hz: 22; --hit: 0; }
@@ -402,7 +402,7 @@ body {
   58.5% { --hz: 22; --hit: 0; }
   100% { --hz: 1; --hit: 0; }
 }
-/* 螺旋视口底边收口：远景卡在毛玻璃底栏下方柔和消散进纸灰，不硬戳屏底 */
+/* Shut down at the bottom of the spiral: Soft and dissipated paper ash below the bottom bar of the fluffy glass, Do not comb the bottom of the screen */
 .dock::before {
   content: "";
   position: absolute;
@@ -417,7 +417,7 @@ body {
   transition: opacity .42s var(--ease);
 }
 #v3:checked ~ .dock::before { opacity: 1; }
-/* 老引擎没有滚动时间轴：退回点击切焦点的 3D 螺旋 */
+/* The old engine doesn’t have a rolling timeline: Back click to focus 3D Spiral */
 @supports not (animation-timeline: view()) {
   #v3:checked ~ .deck { height: 100vh; perspective: 1100px; perspective-origin: 50% 416px; }
   #v3:checked ~ .deck .card {
@@ -486,8 +486,8 @@ body {
 #v3:checked ~ #f0:checked ~ .deck .c1 .open { visibility: visible; }
 }
 
-/* 4 · 桌面散落：自然倾角撒在纸灰桌面上（全部躲开顶部胶囊区与底栏）；点一张回正浮起，其余微缩退后
-   层级：散落 1–16，浮起 26 */
+/* 4 · Desk: Natural inclinations on the paper ash desktop (Clear the top capsule area and the bottom bar); ♪ Pointing one back and back ♪, The rest of it, back off
+   Level: Disperse 1–16, Floating 26 */
 #v4:checked ~ .chrome { background: none; }
 #v4:checked ~ .deck { height: 100vh; }
 .c1 { --px: 94; --py: 681; --sr: -6; --sz: 4; }
@@ -556,8 +556,8 @@ body {
 #v4:checked ~ #f15:checked ~ .deck .c15 > .print,
 #v4:checked ~ #f16:checked ~ .deck .c16 > .print { box-shadow: 0 24px 52px rgba(0, 0, 0, .16), 0 6px 16px rgba(0, 0, 0, .07); }
 
-/* 5 · 全展流：完整单列粘在顶部，下一张推上来时上一张微缩变暗被压进身后
-   层级 1–16；Hero 收回时先在 70 停 .46s（详情幕布这时已淡完）再落回原层，全程锐利不过雾 */
+/* 5 · Full Stream: Full separate column glued to top, When the next one was pushed up, the last microtension was pushed into the back
+   Level 1–16; Hero Take it back first 70 Stop .46s (It’s all over now)Back to the ground, It’s so sharp, it’s not foggy */
 #v5:checked ~ .deck .card {
   position: sticky;
   top: calc(128px + var(--i) * 5px);
@@ -593,12 +593,12 @@ body {
 @keyframes tuck { from { --tk: 0; } to { --tk: 1; } }
 #v5:checked ~ .deck .card .hit { visibility: hidden; }
 #v5:checked ~ .deck .card .pick { visibility: visible; }
-/* 全展流的底只续到「最后一张停在底栏上方」：整页正好可滚 15 × 184px，第 i 张的锚点 = 184px × i，和索引浮标同一把尺子
-   于是停在哪张（它的上沿从顶部 128 匀速走到底部 458），右侧就亮哪个字母，中段不再快一个字母 */
+/* The bottom of the full stream continues“Last one is parked above the bottom bar”: The whole page is rolling 15 × 184px, No. i Chang’s anchor = 184px × i, Same ruler as the index buoy
+   Which one did it (It’s on top of the top 128 Let’s go to the bottom 458), The letter on the right, The middle part is not faster than a letter */
 #v5:checked ~ .deck { padding-bottom: calc(100vh - 650px); }
 #v5:checked ~ .deck .anc { top: calc(var(--i) * 184px); }
 
-/* ── 原地 Hero：就是这张卡本身（z 70）飞在详情幕布（z 60）之上，背景 15 张卡保持不透明被纯色幕布统一遮住，零双重曝光 ── */
+/* ── In situ Hero: It’s the card itself (z 70)Fly on the screen (z 60)Up, Background 15 The lack of transparency of a card is covered by a single colour screen, Zero dual exposure ── */
 :is(#dopen, #o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked ~ .deck .card > .print { scale: .96; transition: box-shadow .4s var(--ease), scale .44s var(--spring-snappy); }
 :is(#v1, #v2, #v3, #v4):checked ~ #f1:checked ~ #dopen:checked ~ .deck .c1,
 :is(#v1, #v2, #v3, #v4):checked ~ #f2:checked ~ #dopen:checked ~ .deck .c2,
@@ -639,7 +639,7 @@ body {
   opacity: 1;
   z-index: 70;
 }
-/* 落定详情顶部：散落时的强悬浮影平滑收回成详情页同款柔影，像厚纸片稳稳落在桌面上 */
+/* Set Details Top: The strong suspension smooths back to the same softness on the detailed page, It’s like a thick piece of paper on the table */
 :is(#v1, #v2, #v3, #v4):checked ~ #f1:checked ~ #dopen:checked ~ .deck .c1 > .print,
 :is(#v1, #v2, #v3, #v4):checked ~ #f2:checked ~ #dopen:checked ~ .deck .c2 > .print,
 :is(#v1, #v2, #v3, #v4):checked ~ #f3:checked ~ #dopen:checked ~ .deck .c3 > .print,
@@ -678,7 +678,7 @@ body {
   box-shadow: var(--shadow);
   transition: box-shadow .56s var(--ease), scale .4s var(--ease), filter .4s var(--ease);
 }
-/* 螺旋里改由内层纸卡起飞：外层是吸附目标，一动 Chrome 就会追着它重新吸附 */
+/* The spiral will take off with an inner card: The outer layer is adsorbed, Move Chrome I’ll catch it and re-sort it */
 @supports (animation-timeline: view()) {
   #v3:checked ~ :is(#o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked ~ .deck .card { translate: none; scale: none; }
   #v3:checked ~ #o1:checked ~ .deck .c1 > .print,
@@ -704,7 +704,7 @@ body {
   #v3:checked ~ .deck .card > .print { transition: box-shadow .4s var(--ease), translate .54s var(--spring-snappy), scale .54s var(--spring-snappy); }
 }
 
-/* 详情页外壳跟着让位 */
+/* Let’s go for the details */
 .chrome,
 .dock { transition: opacity .32s var(--ease) .12s, visibility 0s; }
 :is(#dopen, #o1, #o2, #o3, #o4, #o5, #o6, #o7, #o8, #o9, #o10, #o11, #o12, #o13, #o14, #o15, #o16):checked ~ :is(.chrome, .index, .dock) {
@@ -713,7 +713,7 @@ body {
   transition: opacity .22s var(--ease), visibility 0s linear .22s;
 }
 
-/* 详情幕布退场压到 24：低于 V1 顶卡 28 / 选中卡 26 / 螺旋正中 25，高于全部背景卡（≤ 23），Hero 返回全程锐利 */
+/* The curtains are down 24: Below V1 Cap card 28 / Select Card 26 / Helix is in the middle 25, Higher than all background cards (≤ 23), Hero Return to full sharpness */
 .detail-sheet {
   position: fixed;
   inset: 0;
@@ -784,7 +784,7 @@ body {
     transform .62s var(--spring-card) calc(.16s + var(--n, 0) * 55ms);
 }
 
-/* 视图胶囊的黑色滑块 */
+/* The black slide of the view capsule */
 #v1:checked ~ .chrome .seg .thumb { transform: translateX(0px); }
 #v2:checked ~ .chrome .seg .thumb { transform: translateX(44px); }
 #v3:checked ~ .chrome .seg .thumb { transform: translateX(88px); }
@@ -796,8 +796,8 @@ body {
 #v4:checked ~ .chrome .seg label[for="v4"],
 #v5:checked ~ .chrome .seg label[for="v5"] { color: #FFFFFF; }
 
-/* 右侧索引条：16 个字母对 16 张卡。卡包 / 全展流里浮标跟着页面滚动从 B 滑到 Z；单叠里跟着翻叠进度走；3D 与散落时淡出
-   字母照旧是 svg 画的；上面盖 16 枚透明热区（每格 28×15），点哪个字母就平滑滚到那张卡（同页锚点，零脚本） */
+/* Right Index Bar: 16 It’s a letter 16 Card. Card / The buoys in the full stream scroll with the page from B Slip to Z; Follow the folding process in a single stack; 3D Fade with scattering
+   Letter remains the same svg It’s a painting; Top cover 16 Transparent hot zone (Every cell 28×15), If you order a letter, you roll to that card (Same-page anchor, Zero scripts) */
 .index {
   --f: 0;
   position: fixed;
@@ -812,7 +812,7 @@ body {
   pointer-events: none;
 }
 .index > svg { display: block; width: 100%; height: 100%; overflow: visible; }
-/* 热区是纯透明叠层（opacity 0 照样能点）：竖向 15px 是 16 个字母排进 240px 的上限，和 iOS 通讯录的分区索引同一个做法 */
+/* The hot zone is pure transparency (opacity 0 It’s still better): Vertical 15px Yes 16 Alphabets 240px Cap, and iOS It’s the same partition index for the newsletter */
 .ix-hit {
   position: absolute;
   right: -3px;
@@ -862,7 +862,7 @@ body {
 #v1:checked ~ #f16:checked ~ .index text:nth-of-type(16) { fill: var(--ink); font-weight: 700; }
 #v3:checked ~ .index,
 #v4:checked ~ .index { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .35s var(--ease), visibility 0s linear .35s; }
-/* 新引擎的单叠：浮标和亮字都挂在单叠自己的滚动上，翻到哪张实时滑到哪个字母（合成线程跑，跟手） */
+/* A single stack of new engines: Floats and bright words hang on to their own scrolls, Which letter did you slip in real time (Synthetic Thread Run, Follow me) */
 @supports (animation-timeline: scroll()) {
 @media (prefers-reduced-motion: no-preference) {
   #v1:checked ~ .index .buoy {
@@ -879,7 +879,7 @@ body {
 }
 }
 
-/* 减少动态：滚动驱动的螺旋 / 压栈 / 索引都停掉；Hero 直接钉进槽位（不靠 --sy 补偿） */
+/* Reduction of dynamics: Scroll-driven spiral / Barracks / Index’s all stopped; Hero Pin it straight into the slot (Apart --sy Compensation) */
 @media (prefers-reduced-motion: reduce) {
   :is(#v1, #v2, #v3, #v4):checked ~ #f1:checked ~ #dopen:checked ~ .deck .c1,
   :is(#v1, #v2, #v3, #v4):checked ~ #f2:checked ~ #dopen:checked ~ .deck .c2,
@@ -926,9 +926,9 @@ body {
   }
 }
 
-/* ── 待机呼吸（画廊悬停 / 打开页面没碰时）：卡包从上往下用拇指翻拨一遍、索引浮标跟着滑；桌面主卡浮起呼吸 + 箔光斜扫，其余散卡各自轻轻起伏
-   一碰就把舞台还给你：视图 / 选中 / 展开任何一项偏离默认（或按住顶栏、索引、底栏）→ --live 锁存为 0，回到原样且不再循环；
-   按住牌组时原地定住；有鼠标的设备悬在卡上、页面滚走时只暂停（移开 / 滚回顶又接着呼吸）。只挂在默认组合上，减少动态下一律不出现 */
+/* ── Hold your breath (Gallery is suspended / When you open the page without touching it): The bag flipped from top to bottom with its thumb, Index buoys slide along; Desktop master card floats and breathes + Glitter slant, The rest of the cards will rise and fall
+   I’ll give you back the stage once I touch it: View / Selected / Expand any deviation default (Or hold the topbar, Index, Underbar)→ --live Lock As 0, Back to normal without recycling;
+   Stay where you are when the cards are pressed; The device with the mouse is stuck on the card, Pause only when page rolls (Move / Go back to the top and breathe). Hang on to the default combination only, No sign of any reduction dynamic */
 @property --live { syntax: "<number>"; inherits: true; initial-value: 1; }
 @property --sn { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --rk { syntax: "<number>"; inherits: false; initial-value: 0; }
@@ -940,13 +940,13 @@ body {
 @property --br { syntax: "<number>"; inherits: false; initial-value: 0; }
 @keyframes cf-latch { from { --live: 1; } to { --live: 0; } }
 @keyframes cf-sn { from { --sn: 0; } to { --sn: 1; } }
-/* 翻拨：收紧到 4.8s 节奏（10 张错开 0.26s 连续推进，歇息 ≤1s，悬停随时能撞见翻拨波） */
+/* Flip: Tighten it 4.8s Rhythm (10 Osculating 0.26s Keep moving, Rest ≤1s, We’ll be able to hit the roller any minute) */
 @keyframes cf-riffle {
   0% { --rk: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   9% { --rk: 1; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
   23%, 100% { --rk: 0; }
 }
-/* 浮标与浪峰同拍从 B 滑到第 10 个字母，到站轻轻一胀，再缓缓回到 B */
+/* The buoys and the peaks of the wave B Slide to the first 10 Letter, It’s a little light at the station, And then we’ll go back B */
 @keyframes cf-buoy {
   0% { --bk: 0; --bq: 0; animation-timing-function: linear; }
   49% { --bk: 9; --bq: 0; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
@@ -983,7 +983,7 @@ body {
   .deck { --hv: 1; }
   @media (hover: hover) { .deck:has(.card:hover) { --hv: 0; } }
 
-  /* 卡包 · 前 10 张拇指翻拨 */
+  /* Card · Before 10 Pop your thumb */
   #v2:checked ~ #f0:checked ~ #o0:checked ~ #dopen:not(:checked) ~ .deck :is(.c1, .c2, .c3, .c4, .c5, .c6, .c7, .c8, .c9, .c10) > .print {
     --g: calc(var(--rk) * var(--live) * var(--hv) * (1 - var(--sn)));
     animation: settle .64s cubic-bezier(.2, .8, .2, 1) backwards, cf-riffle 4.8s linear infinite;
@@ -999,7 +999,7 @@ body {
     r: calc(2.4px + var(--bq) * var(--g) * 1.5px);
   }
 
-  /* 桌面 · 主卡（落潮社）浮起呼吸 + 箔光；其余 15 张各按自己的周期轻轻起伏 */
+  /* Desktop · Main Card (Flood Agency)♪ Floating and breathing ♪ + Light; Rest 15 Jang’s up and down according to his cycle */
   #v4:checked ~ #f7:checked ~ #o0:checked ~ #dopen:not(:checked) ~ .deck .c7 > .print {
     --g: calc(var(--live) * var(--hv));
     animation: settle .64s cubic-bezier(.2, .8, .2, 1) backwards, cf-hero 5.2s linear 1.1s infinite;
@@ -1028,7 +1028,7 @@ body {
     translate: 0 calc(var(--by) * var(--g) * 7px);
     rotate: calc(var(--br) * var(--g) * 1.5deg);
   }
-  /* 按住牌组时原地定住（卡不在手指下跳走、点不空），松手后由所选状态接管并锁存 */
+  /* Stay where you are when the cards are pressed (It’s not stuck under your finger, It’s not empty), When you let go, you take over and lock in the selected state */
   #v2:checked ~ #f0:checked ~ #o0:checked ~ #dopen:not(:checked) ~ .deck:active .card > .print,
   #v4:checked ~ #f7:checked ~ #o0:checked ~ #dopen:not(:checked) ~ .deck:active .card > .print,
   #v4:checked ~ #f7:checked ~ #o0:checked ~ #dopen:not(:checked) ~ .deck:active .c7 > .print::before { animation-play-state: paused; }

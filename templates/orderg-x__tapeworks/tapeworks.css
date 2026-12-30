@@ -1,5 +1,5 @@
 @view-transition{navigation:auto}
-/* 秒数要取整才能进计数器：注册成整数，calc 出来的小数自动四舍五入 */
+/* The second number has to be rounded to the counter: Registered integer, calc The decimals are automatically rounded */
 @property --m{syntax:"<integer>";inherits:false;initial-value:0}
 @property --n{syntax:"<integer>";inherits:false;initial-value:0}
 @property --t{syntax:"<integer>";inherits:true;initial-value:0}
@@ -19,7 +19,7 @@ input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidde
 .n::before{--n:var(--v);counter-reset:n var(--n);content:counter(n)}
 .hw{fill:currentColor;overflow:visible}
 .m1::before{--m:calc(var(--v)*10);--n:calc((var(--m) - 4.5)/10);counter-reset:a var(--n) b calc(var(--m) - 10*var(--n));content:counter(a)"."counter(b)}
-/* 顶栏直接印在面板上 */
+/* The top bar is printed directly on the panel */
 .bar{height:var(--bar);display:flex;align-items:center;padding:0 24px;position:relative;z-index:6;border-bottom:1px solid var(--line);box-shadow:0 1px 0 #ffffff40}
 .dots{flex:none;width:52px;height:12px;margin-right:20px;background:radial-gradient(circle at 6px,var(--ink) 5.5px,transparent 6px) 0 0/20px 12px;opacity:.36}
 .logo{height:36px;fill:var(--ink)}

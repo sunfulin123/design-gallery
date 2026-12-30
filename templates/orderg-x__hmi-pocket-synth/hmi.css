@@ -1,4 +1,4 @@
-/* 拾音 T4 · 口袋合成录音机 HMI · 骨架与控件（四档字号 14/18/24/34 · 两个字重 500/700） */
+/* Sound T4 · Pocket synthesis recorder HMI · Bones and controls (Four-file number 14/18/24/34 · Two words 500/700) */
 
 * { box-sizing: border-box; }
 
@@ -18,7 +18,7 @@ body {
 a { color: inherit; text-decoration: none; }
 svg { display: block; }
 
-/* 整屏 960×480：侧栏 72 + 主区 888；主区 = 顶栏 48 + 舞台 312 + 编码器 120 */
+/* Full Screen 960×480: Sidebar 72 + Main area 888; Main area = Top Bar 48 + Stage 312 + Encoder 120 */
 .hmi {
   display: grid;
   grid-template-columns: 72px 888px;
@@ -33,7 +33,7 @@ svg { display: block; }
   height: 480px;
 }
 
-/* ── 文字 ─────────────────────────────────────────────── */
+/* ── Text ─────────────────────────────────────────────── */
 .t14  { font: 500 var(--fs-1)/18px var(--font-sans); color: var(--muted); white-space: nowrap; }
 .t14w { font: 500 var(--fs-1)/18px var(--font-sans); color: var(--ink); white-space: nowrap; }
 .m14  { font: 500 var(--fs-1)/18px var(--font-mono); color: var(--muted); white-space: nowrap; }
@@ -48,7 +48,7 @@ svg { display: block; }
 .c3 { color: var(--k3); }
 .c4 { color: var(--k4); }
 
-/* ── SVG 着色（纯色描边 / 填充） ──────────────────────── */
+/* ── SVG Color (Pure Colour Side / Fill) ──────────────────────── */
 .sw  { stroke: var(--ink); fill: none; }
 .sw2 { stroke: var(--ink); stroke-width: 2; fill: none; }
 .sl  { stroke: var(--line); fill: none; }
@@ -70,7 +70,7 @@ svg { display: block; }
 .sv.c1f { font-weight: 700; fill: var(--k1); }
 .sv.wf  { font-weight: 700; fill: var(--ink); }
 
-/* ── 侧栏：品牌 + 四屏切换 + 电量 ─────────────────────── */
+/* ── Sidebar: Brand + Four screen switch + Battery ─────────────────────── */
 .rail {
   display: grid;
   grid-template-rows: 48px repeat(4, 78px) 120px;
@@ -109,7 +109,7 @@ svg { display: block; }
   border-top: 1px solid var(--line);
 }
 
-/* ── 顶栏 ─────────────────────────────────────────────── */
+/* ── Top Bar ─────────────────────────────────────────────── */
 .top {
   position: relative;
   display: flex;
@@ -147,7 +147,7 @@ svg { display: block; }
   background: var(--ink);
 }
 
-/* ── 舞台 ─────────────────────────────────────────────── */
+/* ── Stage ─────────────────────────────────────────────── */
 .stage { display: grid; height: 312px; }
 .st-tape  { grid-template-columns: 480px 408px; }
 .st-synth { grid-template-columns: 312px 576px; }
@@ -175,7 +175,7 @@ svg { display: block; }
 }
 .cap-l, .cap-r { display: flex; align-items: center; gap: 9px; }
 
-/* 01 磁带 */
+/* 01 Tape */
 .tp-row {
   display: flex;
   align-items: center;
@@ -192,7 +192,7 @@ svg { display: block; }
   height: 57px;
 }
 
-/* 02 合成 */
+/* 02 Synthetic */
 .sub {
   display: flex;
   align-items: center;
@@ -207,7 +207,7 @@ svg { display: block; }
   padding: 0 18px;
 }
 
-/* 03 音序 */
+/* 03 Sequence */
 .lane-l {
   position: absolute;
   left: 18px;
@@ -217,7 +217,7 @@ svg { display: block; }
   width: 108px;
 }
 
-/* 04 混音 */
+/* 04 Mix */
 .fd-h {
   position: absolute;
   top: 45px;
@@ -239,7 +239,7 @@ svg { display: block; }
 .f3b { background: var(--k3); }
 .f4b { background: var(--k4); }
 
-/* ── 编码器条：四个实体旋钮的颜色 = 中央图里对应元素的颜色 ── */
+/* ── Encoder Bar: Color of four entity knobs = The color of the corresponding elements in the central map ── */
 .enc {
   display: grid;
   grid-template-columns: repeat(4, 222px);

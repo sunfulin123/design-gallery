@@ -1,5 +1,5 @@
-/* 安澜体检：抽几管血，架上就摆几根管子。
-   1rem = 390 宽手机上的 10px，照片和照片上的字都按它走。选中的东西是一块黑釉砖，要按的是管帽黄。 */
+/* Anlan Checkup: Take some blood, Just a couple of tubes on the shelf.
+   1rem = 390 It’s on the wide phone 10px, The pictures and the words on them go with it. What’s selected is a black brick, You have to press the cap yellow.  */
 @property --hh { syntax: "<integer>"; inherits: true; initial-value: 0; }
 @property --mi { syntax: "<integer>"; inherits: true; initial-value: 0; }
 @property --sum { syntax: "<integer>"; inherits: true; initial-value: 0; }
@@ -28,7 +28,7 @@ b, h1, h2, h3 { font-weight: 600; }
 .back { position: absolute; left: 2px; top: 0; width: 44px; height: 44px; display: grid; place-items: center; }
 .back svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* 标签栏：柜子最下面那条不锈钢踢脚 */
+/* Tab Bar: The stainless steel kicks the bottom of the closet */
 .tabs { position: fixed; z-index: 30; left: 50%; bottom: 0; width: min(100%, 430px); height: 84px; padding: 4px 12px 34px; transform: translateX(-50%); display: flex; gap: 6px; background: #c9cac9 url(assets/steel.webp) center / 100% auto; box-shadow: inset 0 1px 0 #f6f6f5, 0 -1px 0 #8f908f; view-transition-name: tabs; }
 .tabs a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 5px; font-size: 14px; font-weight: 500; }
 .tabs svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -38,7 +38,7 @@ b, h1, h2, h3 { font-weight: 600; }
 .go .fig { margin: 0 .3em; font-weight: 700; }
 .do { position: fixed; z-index: 30; left: 50%; bottom: 0; width: min(100%, 430px); min-height: 92px; padding: 10px 16px 34px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; background: #c9cac9 url(assets/steel.webp) center / 100% auto; box-shadow: inset 0 1px 0 #f6f6f5, 0 -1px 0 #8f908f; }
 
-/* 管子：外框不动，里面那根会抬起来、会装满 */
+/* Pipe: Frame does not move, The one in there will lift it, It’ll fill up */
 .tube { position: absolute; display: block; }
 .tube::before { content: ""; position: absolute; left: 14%; right: 12%; bottom: -.6%; height: 3.4%; border-radius: 50%; background: radial-gradient(closest-side, rgb(30 32 36 / .5), rgb(30 32 36 / 0)); }
 .tube span { position: absolute; inset: 0; transition: transform .45s cubic-bezier(.3, 1.3, .5, 1); }

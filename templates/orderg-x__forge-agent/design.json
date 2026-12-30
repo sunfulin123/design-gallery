@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "锻炉 AI 工作台",
     "en": "Forge Agent Desk"
   },
   "description": {
-    "zh": "一个任务就是一块铁：刚派出去亮黄，做一步冷一截，做完是能挂上墙的黑铁钩。炉膛里一眼看完六个编程助手各到第几步；对话页点哪一步，铁就变回那一步的颜色和形状；代码评审里要改的三行裂了口，采纳后锻合，测试从 41 条过到 42 条。",
     "en": "Every task is a bar of iron. It starts yellow-hot, cools with each step and ends as a black hook on the wall. In review, three risky lines crack the bar; take the fix and it welds shut."
   },
   "kind": "desktop",
@@ -16,21 +14,18 @@
     {
       "file": "workspace.html",
       "title": {
-        "zh": "智能体对话",
         "en": "Agent Chat"
       }
     },
     {
       "file": "review.html",
       "title": {
-        "zh": "代码评审",
         "en": "Code Review"
       }
     },
     {
       "file": "fleet.html",
       "title": {
-        "zh": "模型编排",
         "en": "Agent Fleet"
       }
     }
@@ -48,7 +43,7 @@
     "data-dense",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

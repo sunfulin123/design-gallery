@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "沧澜蓝碳学术海报",
     "en": "Canglan Blue Carbon Poster"
   },
   "description": {
-    "zh": "四根海底取上来的泥芯并排立着，越黑碳越多，一句大标题说完结论，芯边是真厘米刻度。经典版把真鳗草种在泥芯上，方法、图表、文献三栏读完。数据补充把 18 个站标在退潮航拍上，点一条断面，图、表、误差一起亮。能打印。",
     "en": "Four real mud cores side by side: darker mud, more carbon, on a true 50 cm scale. A classic poster rooted in an eelgrass, and 18 stations on an aerial photo: pick a transect, map and table light up."
   },
   "kind": "poster",
@@ -15,21 +13,18 @@
     {
       "file": "classic-poster.html",
       "title": {
-        "zh": "经典三栏海报",
         "en": "Classic 3-Column"
       }
     },
     {
       "file": "better-poster.html",
       "title": {
-        "zh": "核心结论版海报",
         "en": "BetterPoster Edition"
       }
     },
     {
       "file": "data-supplement.html",
       "title": {
-        "zh": "方法与图表详版",
         "en": "Methods & Data"
       }
     }
@@ -45,7 +40,7 @@
     "map",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "dark": false,
   "license": "CC0-1.0",
   "author": {

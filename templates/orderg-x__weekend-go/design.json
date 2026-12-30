@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "周末去哪",
     "en": "Weekend Go"
   },
   "description": {
-    "zh": "一面贴满活动海报的街墙，撕一条就是报名。七张海报七种手法：孔版、复印拼贴、丝网、大字红纸、土豆印、油印、剪纸。按哪天、远近、要不要钱挑，不合的揭下来只剩胶带；选几位就翘起几条，撕下来能翻到背面看路线",
     "en": "A street wall of event posters in seven print techniques. Tear a strip to book a seat: pick how many people and that many strips lift, then flip your torn strips to find the way"
   },
   "kind": "miniprogram",
@@ -14,21 +12,18 @@
     {
       "file": "discover.html",
       "title": {
-        "zh": "发现",
         "en": "Discover"
       }
     },
     {
       "file": "detail.html",
       "title": {
-        "zh": "活动详情",
         "en": "Event detail"
       }
     },
     {
       "file": "ticket.html",
       "title": {
-        "zh": "电子票",
         "en": "E-ticket"
       }
     }
@@ -44,7 +39,7 @@
     "illustration",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

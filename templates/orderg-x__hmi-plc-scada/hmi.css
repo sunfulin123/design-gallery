@@ -1,7 +1,7 @@
-/* 智控水站，设备屏 1280×800，三屏共用。
-   主角是四根真玻璃水柱；平时只有灰和水的颜色，黄留给预警、红留给报警和停机。
-   状态全在网址 # 后面：<i id=q…> 普通态（data-k=0），<i id=a…> 停机确认弹框态（data-k=1）；
-   页面上随状态变的字带 data-p（相态/膜状态）data-m（自动/手动）data-l（主泵）data-0…3（记录确认没）data-h（消音没）。 */
+/* Water station, mind control, Device Screen 1280×800, Three screens shared.
+   The main character is the four real glass poles; It’s usually just ash and water, Yellow leaves the warning, Red’s for alarms and shutdowns.
+   Status is all over the site # Back: <i id=q…> Normal (data-k=0), <i id=a…> Stop and check the frame (data-k=1);
+   A tape with status on the page data-p (Normal/Membrane status)data-m (Auto/Manual)data-l (Main pump)data-0…3 (Any confirmation on the record)data-h (Are you quiet).  */
 :root{color-scheme:light;
   --ink:#18222c;--ink2:#38434d;--dim:#47525c;--wall:#e2e4e5;--line:#c9cdd0;
   --water:#1a78b0;--water-ink:#146699;--drain:#6a4b2a;--warn:#855100;--warnbg:#ffd34d;--alarm:#c4161c;
@@ -23,7 +23,7 @@ input:focus-visible+label{outline:3px solid var(--ink);outline-offset:2px;box-sh
 .bad{color:var(--alarm)}
 .dim{color:var(--dim)}
 
-/* ---------- 状态：网址里是哪个锚点，就只留下带着同一组标记的元素 ---------- */
+/* ---------- Status: Which anchor is it, Just the same set of markings ---------- */
 html:not(:has(.links>i:target)) [data-k]:not([data-k="0"]),
 html:has(.links>i[data-k="0"]:target) [data-k]:not([data-k="0"]),
 html:has(.links>i[data-k="1"]:target) [data-k]:not([data-k="1"]),
@@ -56,7 +56,7 @@ html:not(:has(.links>i:target)) [data-3]:not([data-3~="n"]),
 html:has(.links>i[data-3=y]:target) [data-3]:not([data-3~="y"]),
 html:has(.links>i[data-3=n]:target) [data-3]:not([data-3~="n"]){display:none!important}
 
-/* ---------- 表头（三屏同位）：导航、手/自动、报警 ---------- */
+/* ---------- Header (Same three screens): Nav, Hand/Auto, Alarm ---------- */
 .tab,a.np,a.nr,a.na{position:absolute;top:8px;width:102px;height:52px;display:flex;align-items:center;justify-content:center;
   font-size:18px;font-weight:700;border:2px solid var(--ink);background:#fff}
 .tab.on{background:var(--ink);color:#fff}
@@ -68,7 +68,7 @@ a.np,a.nr,a.na{background:transparent;border-color:transparent}
   font-size:18px;font-weight:700;border:2px solid var(--ink);background:#fff}
 .seg>b[data-m=A]{left:0}.seg>b[data-m=M]{left:81px}
 .seg>b.on{background:var(--ink);color:#fff}
-a.mA::after{content:"自动"}a.mM::after{content:"手动"}
+a.mA::after{content:"Auto"}a.mM::after{content:"Manual"}
 .s1 a.mA{left:1104px;top:66px}.s1 a.mM{left:1185px;top:66px}
 .s2 a.mA,.s3 a.mA{left:786px;top:4px}.s2 a.mM,.s3 a.mM{left:867px;top:4px}
 .chip{position:absolute;background:#fff;border:2px solid var(--ink);padding:2px 8px;line-height:22px;white-space:nowrap}
@@ -88,28 +88,28 @@ a.mA::after{content:"自动"}a.mM::after{content:"手动"}
 .stat>span{display:block}
 .plate{position:absolute;background:#fff;padding:6px 10px}
 
-/* ---------- 右下角：停机、消音，三屏同一个位置 ---------- */
+/* ---------- Bottom right corner: Stop, Mute, Three screens in the same position ---------- */
 a.stop,.btn.stop,a.bw,a.go,.btn.idle{position:absolute;display:flex;align-items:center;justify-content:center;height:66px;
   font-size:22px;font-weight:700;border:2px solid var(--ink);cursor:pointer}
 a.stop,.btn.stop.off{left:1077px;top:722px;width:83px;height:66px}
 a.stop{background:var(--alarm);color:#fff;border-color:#8e0d12}
-a.stop::after{content:"停机"}
+a.stop::after{content:"Stop"}
 .btn.stop.off{background:#fff;color:var(--ink2);border:2px dashed var(--dim);font-size:18px;cursor:default}
 a.mu{position:absolute;left:1170px;top:722px;width:83px;height:66px;display:flex;align-items:center;justify-content:center;
   font-size:22px;font-weight:700;border:2px solid var(--ink);background:#fff}
-a.mu::after{content:"消音"}
+a.mu::after{content:"Mute"}
 a.mu.on{background:var(--warnbg)}
-a.mu.off::after{content:"已消音";font-size:18px}
+a.mu.off::after{content:"Muted";font-size:18px}
 a.bw,a.go,.btn.idle{left:12px;top:722px;width:192px;background:var(--ink);color:#fff}
-a.bw::after{content:"反洗"}
-a.go::after{content:"开机"}
+a.bw::after{content:"Reverse"}
+a.go::after{content:"Power on"}
 .btn.idle{background:#fff;color:var(--ink);border-style:dashed;cursor:default}
 a.stop:active,a.bw:active,a.go:active,a.mu:active,a.ok:active,a.no:active{transform:translateY(1px)}
 .horn{position:absolute;left:1077px;top:690px;width:176px;text-align:center;font-size:15px;line-height:22px}
 .horn span{display:inline-block;padding:0 8px;color:var(--ink2)}
 .horn .on{background:var(--warnbg);color:var(--ink);font-weight:700}
 
-/* 停机二次确认：纯锚点 data-k=1 控制，点空白不关闭，打开时背后控件彻底不可聚焦 */
+/* Second stop confirmed: Pure anchor data-k=1 Control, Blank does not close, The control behind it is completely unfocused when it is opened */
 .veil{position:absolute;inset:0;z-index:40;display:none;background:rgba(232,234,235,.88)}
 html:has(.links>i[data-k="1"]:target) .veil{display:block}
 html:has(.links>i[data-k="1"]:target) input{visibility:hidden!important}
@@ -120,11 +120,11 @@ html:has(.links>i[data-k="1"]:target) a.mu{z-index:45}
 a.no,a.ok{position:absolute;top:506px;height:60px;z-index:45;display:flex;align-items:center;justify-content:center;
   font-size:22px;font-weight:700}
 a.no{left:418px;width:190px;background:#fff;color:var(--ink);border:2px solid var(--ink)}
-a.no::after{content:"先不停"}
+a.no::after{content:"Not to stop first"}
 a.ok{left:636px;width:226px;background:var(--alarm);color:#fff;border:2px solid #8e0d12}
-a.ok::after{content:"确定停机"}
+a.ok::after{content:"Shut down"}
 
-/* ---------- 01 工艺组态 ---------- */
+/* ---------- 01 Process group ---------- */
 .scene{position:absolute;inset:0;overflow:hidden}
 .ph{position:absolute;inset:0;background:0 0/1280px 800px no-repeat;opacity:0;transition:opacity .5s}
 .ph.a{background-image:url(assets/cols.webp)}.ph.b{background-image:url(assets/cols-bad.webp)}.ph.c{background-image:url(assets/cols-empty.webp)}
@@ -173,7 +173,7 @@ a.e1,a.e0{position:absolute;left:664px;top:728px;width:200px;height:62px}
 .tank .col>i.water{top:var(--dy);bottom:auto;height:267px;clip-path:inset(24.3125% 29% calc(12.6875% + var(--dy)) 26.5625%)}
 .tank .col>i.fill{top:auto;left:29%;right:26.5625%;bottom:12.6875%;height:var(--tint);background:rgba(34,134,192,.22)}
 .tank .col>i.lvl{left:21%;right:19%;top:auto;bottom:calc(12.6875% + var(--lvl));height:2px;background:var(--ink)}
-/* 管线上的设备与白底名牌 */
+/* Device on the pipe and nameplate */
 .dev,.dev>.lp{position:absolute}
 .dev>.lp{inset:0}
 .dev.pump{left:575px;top:482px;width:66px;height:44px}
@@ -196,7 +196,7 @@ a.e1,a.e0{position:absolute;left:664px;top:728px;width:200px;height:62px}
 .dev.v202 .dtag.inl{left:-4px;transform:none}
 .dev.pump.bw .dtag.inl{left:12px;transform:none}
 .dev.v201 .dtag.inl{top:-27px}
-/* 管线白底读数 */
+/* Lined white bottom readings */
 .pl{position:absolute;text-align:center;white-space:nowrap}
 .pl.a1{left:328px;top:454px;width:124px}
 .pl.b1{left:575px;top:446px;width:128px}
@@ -207,7 +207,7 @@ a.e1,a.e0{position:absolute;left:664px;top:728px;width:200px;height:62px}
 .pl b{display:block;font-size:15px;line-height:20px;color:var(--ink)}
 .pl b.dim{color:var(--dim)}
 .pl span>span{display:block;font-size:15px;line-height:19px;color:var(--ink2)}
-/* 左下压差面板 */
+/* Lower left pressure differential panel */
 .plate.dp{padding:6px 10px}
 .dp .lb{display:block;font-size:15px;line-height:20px;color:var(--ink2);white-space:nowrap}
 .dp .big{display:block;font:700 34px/38px var(--num)}
@@ -225,7 +225,7 @@ a.e1,a.e0{position:absolute;left:664px;top:728px;width:200px;height:62px}
 .dp .scale .mk{position:absolute;top:-11px;width:0;height:0;border:6px solid transparent;border-top-color:var(--ink);transform:translateX(-6px)}
 .dp .nt{display:block;margin-top:4px;font-size:15px;line-height:20px;color:var(--ink)}
 
-/* ---------- 02 泵阀趋势 ---------- */
+/* ---------- 02 Pump valve trend ---------- */
 .s2 .pump{position:absolute;top:64px;width:486px;height:254px;background:#fff}
 .s2 .pimg{position:absolute;left:15px;top:12px;width:300px;height:206px}
 .s2 .pimg img{width:300px;height:206px;object-fit:contain}
@@ -243,23 +243,23 @@ a.e1,a.e0{position:absolute;left:664px;top:728px;width:200px;height:62px}
 .s2 .row{display:block;font-size:17px;line-height:26px}
 .s2 .cap{position:absolute;left:16px;top:322px;width:988px;text-align:center;font-size:16px;line-height:22px;color:var(--ink2);white-space:nowrap}
 .s2 .cap>span{display:block}
-/* 切泵热区：.la 切到左边 P-101，.lb 切到右边 P-102 */
+/* Pump hot zone: .la Cut to the left P-101, .lb Cut to the right P-102 */
 .s2 .links>i[data-p=r0]>.la,.s2 .links>i[data-p=r0]>.lb{position:absolute;top:64px;width:486px;height:254px;z-index:6}
 .s2 .links>i[data-p=r0]>.la{left:16px}.s2 .links>i[data-p=r0]>.lb{left:518px}
-.s2 .links>i[data-p=r0]>.la::after,.s2 .links>i[data-p=r0]>.lb::after{content:"点一下，换成它运行";position:absolute;left:0;right:0;bottom:10px;
+.s2 .links>i[data-p=r0]>.la::after,.s2 .links>i[data-p=r0]>.lb::after{content:"Just a bit, It’ll run";position:absolute;left:0;right:0;bottom:10px;
   text-align:center;font-size:18px;font-weight:700;background:#fff;padding:2px 0}
 .s2 .links>i[data-p=r0]>.la:focus-visible,.s2 .links>i[data-p=r0]>.lb:focus-visible{outline-offset:-6px}
 .s2 .links>i:not([data-p=r0])>.la,.s2 .links>i:not([data-p=r0])>.lb{position:absolute;left:1020px;top:88px;width:244px;height:56px;z-index:6;
   display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;font-size:17px;font-weight:700}
-.s2 .links>i:not([data-p=r0])>.la::after{content:"下次运行让 P-101 先跑"}
-.s2 .links>i:not([data-p=r0])>.lb::after{content:"下次运行让 P-102 先跑"}
+.s2 .links>i:not([data-p=r0])>.la::after{content:"Next Run Jean P-101 Run first"}
+.s2 .links>i:not([data-p=r0])>.lb::after{content:"Next Run Jean P-102 Run first"}
 .s2 .side{position:absolute;left:1020px;top:64px;width:244px;font-size:15px;line-height:22px}
 .lb{display:block;font-size:15px;line-height:20px;color:var(--ink2);font-weight:700}
 .s2 .how{margin-top:4px}
 .s2 .note{margin-top:64px;background:#fff;padding:8px 12px}
 .s2 .note p+p,.s2 .note p+div{margin-top:4px}
 .s2 .note div>p{margin-top:4px}
-/* 时间切换按钮：高 56px（内高 52px），input:checked + label 正确高亮 */
+/* Time Switch button: High 56px (Upper 52px), input:checked + label Correct Highlights */
 .s2 .rng{position:absolute;left:0;top:274px;width:244px;height:56px;display:flex;border:2px solid var(--ink);background:#fff}
 .s2 .rng label{flex:1;height:52px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;cursor:pointer}
 .s2 .rng input:checked+label{background:var(--ink);color:#fff}
@@ -294,7 +294,7 @@ body:has(#r2:checked) .c12{display:none}
 .tbl .st{font-weight:700}
 .tbl td>span{display:inline-block}
 
-/* ---------- 03 报警联锁 ---------- */
+/* ---------- 03 Call the police ---------- */
 .s3 .shot{position:absolute;left:16px;top:68px;width:640px;height:427px;overflow:hidden}
 .s3 .skid{width:640px;height:427px}
 .hl{position:absolute;display:none;border:3px solid var(--ink);box-shadow:0 0 0 900px rgba(236,238,239,.8);pointer-events:none}
@@ -339,8 +339,8 @@ body:has(#b0:checked) .db0,body:has(#b1:checked) .db1,body:has(#b2:checked) .db2
   border:2px dashed var(--dim);color:var(--ink2);font-size:20px}
 .s3 a.k0,.s3 a.k1,.s3 a.k2,.s3 a.k3{position:absolute;left:1000px;top:616px;width:248px;height:56px;visibility:hidden;z-index:3;
   display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;font-size:20px;font-weight:700}
-.s3 a.k0::after,.s3 a.k1::after,.s3 a.k2::after,.s3 a.k3::after{content:"确认这条记录"}
-/* 严格按膜状态隔离 a 组（膜好 data-0=x）与 b 组（膜破 data-p=r1/w1/s1），绝不串台覆盖 */
+.s3 a.k0::after,.s3 a.k1::after,.s3 a.k2::after,.s3 a.k3::after{content:"Confirm this record"}
+/* Isolation by membrane a Group (Good data-0=x)and b Group (Imbrane break data-p=r1/w1/s1), Never cover the stage */
 html:has(.links>i[data-p=r1]:target,.links>i[data-p=w1]:target,.links>i[data-p=s1]:target) body:has(#b0:checked) .k0,
 html:not(:has(.links>i:target)) body:has(#a1:checked) .k1,
 html:has(.links>i[data-0=x]:target) body:has(#a1:checked) .k1,

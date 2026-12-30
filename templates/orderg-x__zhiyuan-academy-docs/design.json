@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "知远研习院横版证书与成绩单",
     "en": "Zhiyuan Academy Certificate Suite"
   },
   "description": {
-    "zh": "六门课是六色绣线，修完绣成徽章。结业证把成品徽章铺在亚麻布上配厚纸双语文案；奖状加绣一圈金线并写清作品与评审意见；成绩单竖排六只线轴，每学时拉出 1 厘米真比例线，可切换进度同步变花瓣与均分，支持横版 A4 单页打印。",
     "en": "Six courses are six threads stitched into one badge: linen-mounted bilingual certificate, gold-ring award with jury notes, and a printable 1 cm/hour transcript with 6-step CSS progress."
   },
   "kind": "document",
@@ -15,21 +13,18 @@
     {
       "file": "certificate.html",
       "title": {
-        "zh": "结业证书",
         "en": "Completion Certificate"
       }
     },
     {
       "file": "award.html",
       "title": {
-        "zh": "荣誉奖状",
         "en": "Honorary Award"
       }
     },
     {
       "file": "transcript.html",
       "title": {
-        "zh": "课程成绩单",
         "en": "Course Transcript"
       }
     }
@@ -44,7 +39,7 @@
     "report",
     "bilingual"
   ],
-  "lang": "zh",
+  "lang": "en",
   "dark": false,
   "license": "CC0-1.0",
   "assets": [

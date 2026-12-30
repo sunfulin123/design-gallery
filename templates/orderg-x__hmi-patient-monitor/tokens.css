@@ -1,5 +1,5 @@
-/* 安脉监护 AM-10 · 临床监护（hmi-medical）
-   纯黑底、参数分色：每个参数一个固定颜色，标签、数值、上下限、波形同色；颜色只表达状态 */
+/* Anxiety custody AM-10 · Clinical supervision (hmi-medical)
+   Pure Dark Bottom, Parameter Color: A fixed colour for each parameter, Label, Value, Top and Bottom limit, Wave homogeneity; Colour only expresses state */
 :root {
   --bg: #05080A;
   --sunken: #000000;

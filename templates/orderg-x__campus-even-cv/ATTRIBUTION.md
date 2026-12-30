@@ -1,19 +1,19 @@
-# 出处与署名 / Attribution
+# Origin and Signature / Attribution
 
-本模板借用开源 JSON Resume 主题 **jsonresume-theme-even** 的经典版式结构（浅灰居中 Masthead 页眉、左窄节标题配右宽内容网格、竖线圆点时间轴与轻灰技能标签胶囊），重制为纯静态中文应届毕业生一页 A4 简历与求职信套组。
+This template is open source JSON Resume Theme **jsonresume-theme-even** A classic layout structure (In the ash Masthead Header, Left narrow section header with right wide content grid, A vertical dot time axis and a light ash skill label capsule), Re-edited to pure static Chinese graduate one page A4 Recording and job search group.
 
-- **原作名称**：jsonresume-theme-even
-- **原作者**：Rafael Bardini（rbardini）
-- **原作链接**：https://github.com/rbardini/jsonresume-theme-even
-- **参考提交**：c612ed7092a65e72b955e17fcc1e1cfccb9427f6
-- **原作许可**：MIT License
+- **Original name**: jsonresume-theme-even
+- **Original author**: Rafael Bardini (rbardini)
+- **Original Link**: https://github.com/rbardini/jsonresume-theme-even
+- **References**: c612ed7092a65e72b955e17fcc1e1cfccb9427f6
+- **Original permission**: MIT License
 
-## 改写说明
+## Rewrite notes
 
-1. 保留居中浅灰页眉、左侧固定节标题列配右侧竖线时间轴及浅灰标签胶囊的核心视觉语言，移除外部字体与交互脚本，改写为纯静态 HTML/CSS 与中文系统字体栈，调深松石青主色以保证高对比度，并锁定 A4 794x1123 一页成稿画幅。
-2. 替换为虚构软件工程应届毕业生的中文教育、两段核心实习与两项实战项目内容，新增同风格求职信页，并配以原创首字母圆环徽章与签名 SVG。
+1. Keep the mid-sized gray edge, Left fixed section title column with right vertical time axis and shallow ash tab capsule core visual language, Remove external fonts and interactive script, Rewrite to Pure Static HTML/CSS A font store with Chinese system, Deep pinestone main color to ensure high contrast, And lock A4 794x1123 A page of painting.
+2. Replacement of Chinese education for graduates of the Fine Software Engineering, Two core stages and two real war projects, Add new style job search page, With the original letter ring badge and signature SVG.
 
-## 原作许可全文 / Original License
+## Original full permission / Original License
 
 MIT License
 

@@ -90,7 +90,7 @@ a:focus-visible, label:has(input:focus-visible), summary:focus-visible {
 
 .word { width: auto; height: auto; fill: currentColor; }
 
-/* 页脚 6 小时时间线 */
+/* Footer 6 Hour time line */
 .timeline {
   position: absolute;
   left: 0;
@@ -156,7 +156,7 @@ a:focus-visible, label:has(input:focus-visible), summary:focus-visible {
 .tl-stops a.on .t { color: var(--accent); }
 .tl-stops .t { font-family: var(--num); font-variant-numeric: tabular-nums; font-size: 24px; letter-spacing: .01em; }
 
-/* 行动链接按钮 */
+/* Action Link Button */
 .go-link {
   display: inline-flex;
   align-items: center;
@@ -187,7 +187,7 @@ a:focus-visible, label:has(input:focus-visible), summary:focus-visible {
   color: #fff;
 }
 
-/* ── 01 封面：左极近白百合瓣边 · 右立金色瓶 · 晨白底 ── */
+/* ── 01 Cover: The left extreme is near White Lily · Right Golden Bottle · At dawn ── */
 .p1-petal {
   position: absolute;
   left: -230px;
@@ -282,7 +282,7 @@ a:focus-visible, label:has(input:focus-visible), summary:focus-visible {
   color: var(--sub);
 }
 
-/* ── 02 为什么按时间讲（重做）：左下极近白蔷薇瓣边 · 左上主宣言 · 右三阶递进时间梯 ── */
+/* ── 02 Why by Time (Redo): The bottom left is near the white violet · Top Left Declaration · Right third step in the time ladder ── */
 .p2-rose-frame {
   position: absolute;
   left: 0;
@@ -377,7 +377,7 @@ a:focus-visible, label:has(input:focus-visible), summary:focus-visible {
   color: var(--sub);
 }
 
-/* ── 03 第 5 分钟（重做）：右满高极近青柠剖面扇边 · 金瓶稳立净地 · 左饱满数据 ── */
+/* ── 03 No. 5 min (Redo): The right side is full of the polar near-crylic profile · The gold bottle is steady · Left Full Data ── */
 .p3-citrus {
   position: absolute;
   left: 1078px;
@@ -459,7 +459,7 @@ a:focus-visible, label:has(input:focus-visible), summary:focus-visible {
   color: var(--ink);
 }
 
-/* ── 04 第 1 小时：左满高含羞草花丝柔融底色 · 中轴虹彩瓶稳立 · 右大字 ── */
+/* ── 04 No. 1 hr: ♪ On the left ♪ ♪ With the hives of shame ♪ · Mid-axis rainbow bottle steady · Big right word ── */
 .p4-art {
   position: absolute;
   left: 0;
@@ -555,7 +555,7 @@ a:focus-visible, label:has(input:focus-visible), summary:focus-visible {
   font-weight: 700;
 }
 
-/* ── 05 第 6 小时：暗场深蓝羽纹瓶稳立 + 右侧暗谷流星报春柔融 ── */
+/* ── 05 No. 6 hr: The dark blue feather bottle is steady + It’s the right side of the valley ── */
 .p5-art {
   position: absolute;
   right: 0;
@@ -650,7 +650,7 @@ a:focus-visible, label:has(input:focus-visible), summary:focus-visible {
   color: var(--ink);
 }
 
-/* ── 06 三款各停在哪一段：同比例三瓶（零叠字）+ 严格等距 0-6h 刻度带 ── */
+/* ── 06 Three Trajectories: Three bottles of the same scale (Zero Collapse)+ Strict Equivalence 0-6h Temperature ── */
 .p6-head {
   position: absolute;
   left: 72px;
@@ -694,7 +694,7 @@ a:focus-visible, label:has(input:focus-visible), summary:focus-visible {
   align-items: stretch;
 }
 
-/* 左侧同比例展台：1 cm = 27 px → 12.4cm=335px, 13.4cm=362px, 16.5cm=446px */
+/* Left share stand: 1 cm = 27 px → 12.4cm=335px, 13.4cm=362px, 16.5cm=446px */
 .p6-shelf {
   position: relative;
   display: flex;
@@ -883,7 +883,7 @@ a:focus-visible, label:has(input:focus-visible), summary:focus-visible {
   color: var(--ink);
 }
 
-/* ── 07 配方里有什么：左黑底熟李微距无缝融底 · 右带真实 0-40% 标尺的配比表 ── */
+/* ── 07 Formula Breakdown: The left dark side is very familiar with Lee’s microchip · Right belt is real 0-40% Match table for the ruler ── */
 .p7-art {
   position: absolute;
   left: 0;
@@ -1020,7 +1020,7 @@ a:focus-visible, label:has(input:focus-visible), summary:focus-visible {
 .p7-item .pct { font-family: var(--num); font-size: 32px; font-weight: 700; text-align: right; color: var(--ink); }
 .p7-item .role { font-size: 24px; color: var(--sub); text-align: right; }
 
-/* ── 08 卖多少什么时候卖：左 1888 瓷瓶与暗林幽兰 · 右大字价目与规格切换 ── */
+/* ── 08 How much is it: Left 1888 The china bottle and the dark forest ghost · Switch right large word entries to specification ── */
 .p8-orchid {
   position: absolute;
   left: 0;
@@ -1160,7 +1160,7 @@ a:focus-visible, label:has(input:focus-visible), summary:focus-visible {
   color: var(--ink);
 }
 
-/* ── 09 散场：几乎全暗，只剩花瓣微光与沉入夜色的蓝瓶 ── */
+/* ── 09 Dismissed: Almost all dark, Only petals of light and blue bottles sank into the night ── */
 .p9-art {
   position: absolute;
   right: -20px;

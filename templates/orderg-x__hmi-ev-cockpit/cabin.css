@@ -15,7 +15,7 @@ b{font-weight:500}
 .board i{background:url(assets/wood-day.webp) 0 0/1024px 600px}
 .board i+i{background-image:url(assets/wood-night.webp);opacity:var(--night);transition:opacity .9s}
 
-/* 透光：亮色在下，木纹暗线（veil）压在字身上，滤镜让边上发橙、往外渗 */
+/* Light: ♪ The light’s down ♪, Woodprint Dark Lines (veil)Put it on the word, The filter makes the side orange, Infiltration */
 svg{position:absolute;inset:0;width:1024px;height:600px;pointer-events:none;fill:url(#lit)}
 rect.lit{fill:var(--lit)} rect.low{fill:var(--low)} rect.warn{fill:var(--warn)}
 rect.tl,rect.tr,rect.lit,rect.low{transition:fill .5s}
@@ -33,13 +33,13 @@ rect.tl,.cl{fill:var(--tl);stop-color:var(--tl)} rect.tr,.cr{fill:var(--tr);stop
 .t.r{text-align:right} .t.c{text-align:center} .t.num,.t b{font-variant-numeric:tabular-nums}
 .t.near b{font-size:30px;line-height:36px;margin:0 2px} .t.near{line-height:36px} .t.date{line-height:28px;margin-top:-28px}
 .t.list{line-height:36px;font-size:20px}
-/* 车速、限速、警告：实字，不透木纹 */
+/* Speed, Limit, Warning: Real, I can’t get through the wood */
 .sure{fill:var(--sure);filter:drop-shadow(0 0 1px rgb(255 150 60/.8)) drop-shadow(0 0 10px rgb(255 122 34/.28))}
 .solid{position:absolute;color:var(--sure);font-size:18px;line-height:26px;font-weight:500;text-align:center;text-shadow:0 0 9px rgb(255 122 34/.35)}
 .solid.r{text-align:right}
 .amber{color:var(--warn);fill:url(#warn)} .solid.amber{text-shadow:0 0 7px rgb(255 140 30/.2)} .sure.amber{fill:var(--warn)}
 
-/* 状态：只有选中的那份亮着 */
+/* Status: Only the bright one */
 .v{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 .sc{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s,visibility 0s .7s}
 :root:has(#park:checked) .sc.park,
@@ -84,7 +84,7 @@ rect.tl,.cl{fill:var(--tl);stop-color:var(--tl)} rect.tr,.cr{fill:var(--tr);stop
 .ok,.bad,.yes,.no{transition:opacity .3s}
 :root:not(:has(#leak:checked)) .bad,:root:has(#leak:checked) .ok,:root:not(:has(#go:checked)) .yes,:root:has(#go:checked) .no{display:none}
 
-/* 最下面一排：小孔就是灯，亮的是当前这个 */
+/* Bottom row: Pong is the light, The bright one is the current one */
 .bar{position:absolute;left:0;right:0;bottom:0;height:62px;color:var(--off)}
 .bar nav,.bar .demo,.bar .sky{position:absolute;top:4px;display:flex;gap:10px}
 .bar nav{left:34px} .bar .demo{left:432px;align-items:center} .bar .sky{right:34px}
@@ -103,20 +103,20 @@ rect.tl,.cl{fill:var(--tl);stop-color:var(--tl)} rect.tr,.cr{fill:var(--tr);stop
 :focus-visible{outline:3px dotted var(--sure);outline-offset:-2px}
 input:focus-visible+label{outline:3px dotted var(--sure);outline-offset:-3px}
 
-/* 01 驾驶 */
+/* 01 Drive */
 .battery{transition:opacity .5s}
 .lane circle{transition:opacity .3s calc(var(--i)*14ms)}
 :root:not(:has(#cruise:checked)) .lane circle{opacity:0;transition:none}
 .touch{position:absolute;inset:0 0 62px;display:none;cursor:pointer}
 #wake{position:absolute;opacity:0;width:1px;height:1px;left:50%;top:50%;margin:0;display:none}
 :root:has(#park:checked) :is(.t-wake,#wake),:root:has(#brake:checked) .t-back{display:block}
-/* 急刹：底下那排和整屏都点不动，免得慌乱中误触；只有右上角这一小块能退出演示 */
+/* Scratch: The bottom row and the whole screen won’t move, In case of panic; Only a small piece of the top right corner can exit the presentation */
 .t-back{position:absolute;right:34px;top:14px;height:56px;padding:14px;display:none;cursor:pointer;color:var(--off);font-size:18px;line-height:28px}
 :root:has(#brake:checked) .bar{pointer-events:none}
 :root:has(#brake:checked) .bar :is(a,.sky,label,b){visibility:hidden}
 :root:has(#brake:focus-visible) .t-back{outline:3px dotted var(--sure);outline-offset:-4px}
 #wake:focus-visible+.t-wake{outline-offset:-10px}
-/* 停着没人碰、急刹时，下面这排也退回木头，只剩小孔；手一靠近再亮 */
+/* No one’s touching it, In a hurry, And this row back to the wood, It’s just a small hole; Your hands will shine as soon as they get closer */
 :root:is(:has(#park:checked):not(:has(#wake:checked)),:has(#brake:checked)):not(:has(.bar:hover)):not(:has(.bar :focus-visible)) .bar{--sure:transparent}
 :root:is(:has(#park:checked):not(:has(#wake:checked)),:has(#brake:checked)):not(:has(.bar:hover)):not(:has(.bar :focus-visible)) .bar :is(span,b){opacity:0}
 :root:is(:has(#park:checked):not(:has(#wake:checked)),:has(#brake:checked)):not(:has(.bar:hover)):not(:has(.bar :focus-visible)) .bar :is(a,label)::after{background:var(--pin);box-shadow:0 .5px 0 rgb(255 214 170/.22)}
@@ -128,7 +128,7 @@ input:focus-visible+label{outline:3px dotted var(--sure);outline-offset:-3px}
 .red::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:#ff5a3a}
 @keyframes hit{50%{opacity:.35}}
 
-/* 02 能耗胎压 */
+/* 02 Energy and tyres */
 .pick label{position:absolute;cursor:pointer} .pick input{position:absolute;opacity:0;width:1px;height:1px;margin:0;left:60px;top:300px}
 .t.two{white-space:normal;line-height:27px}
 .leak .solid{left:576px;top:424px;width:296px;text-align:left;white-space:nowrap}
@@ -136,7 +136,7 @@ input:focus-visible+label{outline:3px dotted var(--sure);outline-offset:-3px}
 .leak label::after{content:"";position:absolute;left:14px;right:14px;bottom:9px;height:3px;border-radius:2px;background:var(--warn);box-shadow:0 0 8px rgb(255 150 40/.6)}
 .leak input{position:absolute;left:900px;top:450px;opacity:0;width:1px;height:1px;margin:0}
 
-/* 03 座舱充电 */
+/* 03 Cabin and charging */
 :root:has(#d1:checked){--tl:#dfeaff;--rl:#a3b8dc;--hl:#6388c4;--sl:0.2}
 :root:has(#d2:checked){--tl:#edf2ff;--rl:#c0c0cf;--hl:#8d9cc0;--sl:0.32}
 :root:has(#d3:checked){--tl:#fff6e6;--rl:#ffb469;--hl:#ff8a3a;--sl:1}

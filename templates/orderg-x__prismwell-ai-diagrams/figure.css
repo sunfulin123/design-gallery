@@ -1,4 +1,4 @@
-/* 棱镜智研 · AI 论文图解 · 画幅 1600×1000 · 版式与部件 */
+/* Prism · AI Paper describes · Paint 1600×1000 · Layouts and Parts */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; width: 1600px; height: 1000px; overflow: hidden; background: var(--paper); }
 body {
@@ -22,7 +22,7 @@ sub { vertical-align: -0.28em; }
 .s { color: var(--slate); }
 .mu { color: var(--muted); }
 
-/* 顶栏：题签 + 四屏切换 */
+/* Top Bar: Title + Four screen switch */
 .top {
   position: absolute; left: 0; top: 0; width: 1600px; height: 88px; padding: 0 32px;
   display: flex; align-items: center; justify-content: space-between;
@@ -45,7 +45,7 @@ sub { vertical-align: -0.28em; }
 .tab.on { background: var(--ink); color: #FFFFFF; }
 .tab.on b { color: var(--rust-100); }
 
-/* 图题行 */
+/* Figure Line */
 .fighd {
   position: absolute; left: 32px; top: 100px; width: 1096px; height: 40px;
   display: flex; align-items: center; gap: 14px; white-space: nowrap;
@@ -57,14 +57,14 @@ sub { vertical-align: -0.28em; }
 .legend li { display: flex; align-items: center; gap: 8px; color: var(--ink-2); white-space: nowrap; }
 .legend svg { display: block; flex: none; }
 
-/* 主图区（左 72%） */
+/* Main Chart Area (Left 72%) */
 .panel {
   position: absolute; left: 32px; top: 152px; width: 1096px; height: 776px;
   background: var(--card); border: 1px solid var(--rule); border-radius: 4px;
 }
 .panel > svg { position: absolute; left: 0; top: 0; display: block; overflow: visible; }
 
-/* 边注栏（右 28%） */
+/* Sidenote Bar (Right 28%) */
 .side {
   position: absolute; left: 1152px; top: 100px; width: 416px; height: 828px; padding-left: 24px;
   border-left: 1px solid var(--rule);
@@ -76,32 +76,32 @@ sub { vertical-align: -0.28em; }
 .side .blk > h3 { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
 .side .aside-note { padding-top: 12px; border-top: 1px solid var(--rule); color: var(--ink-2); }
 
-/* 记号表 */
+/* Mark Table */
 .defs { display: grid; grid-template-columns: 1fr; row-gap: 10px; }
 .defs dt { font-family: var(--font-math); font-size: var(--fs-m); line-height: 26px; color: var(--ink); white-space: nowrap; }
 .defs dd { color: var(--muted); line-height: 22px; white-space: nowrap; }
 
-/* 超参 2×2 */
+/* Super-sink 2×2 */
 .hp { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; row-gap: 16px; }
 .hp section h4 { margin: 0 0 4px; font-size: var(--fs-s); line-height: 24px; font-weight: 600; color: var(--rust-ink); white-space: nowrap; }
 .hp table { width: 100%; }
 .hp td { height: 28px; border-top: 1px solid var(--rule-soft); white-space: nowrap; color: var(--muted); }
 .hp td + td { text-align: right; color: var(--ink); font-weight: 600; }
 
-/* 通用数据表 */
+/* Common Data Sheets */
 .tbl { width: 100%; }
 .tbl th { height: 30px; color: var(--muted); font-weight: 400; border-bottom: 1px solid var(--rule); white-space: nowrap; }
 .tbl td { height: 32px; border-bottom: 1px solid var(--rule-soft); white-space: nowrap; color: var(--ink-2); }
 .tbl .rt { text-align: right; }
 .tbl tr.sum td { border-bottom: 0; border-top: 1px solid var(--ink); font-weight: 600; color: var(--ink); }
 
-/* 图例行（边注里） */
+/* Figure Routine (In the bet) */
 .keys li { display: flex; align-items: center; gap: 12px; height: 32px; white-space: nowrap; color: var(--ink-2); }
 .keys svg { display: block; flex: none; }
 .keys .k { width: 76px; color: var(--ink); font-weight: 600; }
 .keynote { margin-top: 8px; }
 
-/* 页脚：跨屏统一参数 */
+/* Footer: Unified parameters */
 .foot {
   position: absolute; left: 32px; top: 944px; width: 1536px; height: 56px;
   display: flex; align-items: center; justify-content: space-between;
@@ -111,7 +111,7 @@ sub { vertical-align: -0.28em; }
 .foot .spec { display: flex; gap: 18px; }
 .foot .spec span { color: var(--ink-2); }
 
-/* SVG 文本与线型 */
+/* SVG Text and Linear */
 svg text { font-family: var(--font-sans); font-size: 16px; fill: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
 svg .tm { fill: var(--muted); }
 svg .tb { font-weight: 600; }
@@ -136,7 +136,7 @@ svg .e { text-anchor: end; }
 .box-t { fill: var(--tint); stroke: var(--ink); stroke-width: 1.25; }
 .box-g { fill: #FFFFFF; stroke: var(--rule); stroke-width: 1; }
 
-/* 图 3 · 阶段卡（主图区内的浅底分区） */
+/* Fig. 3 · Phase card (The shallow subsector in the main map) */
 .stage {
   position: absolute; top: 20px; width: 318px; height: 340px; padding: 14px 16px 0;
   background: var(--paper); border-top: 2px solid var(--ink); z-index: 2;
@@ -156,7 +156,7 @@ svg .e { text-anchor: end; }
 .stage li::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 10px 2px 0; background: var(--rust); vertical-align: middle; }
 .panel > svg.under { z-index: 1; }
 
-/* 边注里的堆叠条与口径表 */
+/* Stack bars and calculators in the notes */
 .mixhd { height: 26px; color: var(--muted); white-space: nowrap; }
 .mixhd b { color: var(--ink); }
 .mix { display: block; margin: 2px 0 8px; }
@@ -170,7 +170,7 @@ svg .e { text-anchor: end; }
 .spec-tbl td { height: 30px; border-bottom: 1px solid var(--rule-soft); white-space: nowrap; color: var(--muted); }
 .spec-tbl td:first-child { width: 112px; color: var(--ink); font-weight: 600; }
 
-/* 图 4 · 拟合公式边注 */
+/* Fig. 4 · Computation Formula Side Note */
 .formula { margin-bottom: 8px; font-family: var(--font-math); font-size: 28px; line-height: 44px; color: var(--ink); white-space: nowrap; }
 .formula .r { color: var(--rust-ink); }
 .side .blk p + p { margin-top: 8px; }

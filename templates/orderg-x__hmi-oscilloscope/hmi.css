@@ -28,7 +28,7 @@ svg { display: block; }
 
 .num { font-family: var(--font-mono); font-weight: var(--fw-1); white-space: nowrap; }
 
-/* 顶栏 */
+/* Top Bar */
 .top {
   grid-column: 1 / -1;
   display: flex;
@@ -54,7 +54,7 @@ svg { display: block; }
 .acq .dot { color: var(--c-muted); }
 .trig { font-size: var(--fs-2); color: var(--c-text); }
 
-/* 主区 */
+/* Main area */
 .main {
   display: flex;
   flex-direction: column;
@@ -68,7 +68,7 @@ svg { display: block; }
 .svg-s { font-family: var(--font-sans); font-size: 12px; font-weight: 500; }
 .svg-b { font-weight: 700; }
 
-/* 底部信息条 */
+/* Bottom message bar */
 .bar {
   flex: none;
   display: grid;
@@ -133,7 +133,7 @@ svg { display: block; }
 .info .v { color: var(--c-text); font-size: var(--fs-2); }
 .info .v.c1 { color: var(--c-ch1); }
 
-/* 解码帧表 */
+/* Decoding Frame */
 .frames {
   flex: none;
   height: 166px;
@@ -177,7 +177,7 @@ svg { display: block; }
 }
 .cfg .v { color: var(--c-text); }
 
-/* 右侧实体软键对齐栏 */
+/* Right Entity Soft Key Alignment Bar */
 .keys {
   display: flex;
   flex-direction: column;

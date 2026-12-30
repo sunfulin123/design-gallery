@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "声鉴 R2R-900 解码条屏",
     "en": "Auralis R2R-900 DAC Bar HMI"
   },
   "description": {
-    "zh": "一块香槟铝前脸，两只暖光指针表。拧旋钮，指针跟着起落，过零红灯亮；进度槽上三段能跳。均衡屏十根真推子停在几分贝就是几分贝，前置衰减跟着算。掀开盖子看信号从哪个口进、过哪块板、从哪出，十六只继电器哪几只吸住也看得见。",
     "en": "A champagne aluminium face with two warm-lit needle meters. Turn the knob and the needles follow; past zero the red lamp lights. Ten real faders sit at true dB. Lift the lid to trace the signal path."
   },
   "kind": "embedded",
@@ -15,21 +13,18 @@
     {
       "file": "01-play.html",
       "title": {
-        "zh": "双表播放",
         "en": "Dual VU"
       }
     },
     {
       "file": "02-eq.html",
       "title": {
-        "zh": "参量均衡",
         "en": "Parametric EQ"
       }
     },
     {
       "file": "03-route.html",
       "title": {
-        "zh": "信号路由",
         "en": "Signal chain"
       }
     }
@@ -45,7 +40,7 @@
     "settings",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "dark": false,
   "license": "CC0-1.0",
   "assets": [

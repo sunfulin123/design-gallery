@@ -1,22 +1,22 @@
 <!doctype html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1024,initial-scale=1">
 <meta name="dsh-design" content="embedded 1024x600">
-<title>安脉监护 AM-10 · 趋势回顾</title>
+<title>Trends · Anmai AM-10 patient monitor</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
   <div class="mon">
     <header class="bar">
-      <span class="bed">ICU-3 床</span>
-      <span class="pt">林晓雯 · 女 · 58 岁</span>
-      <span class="tag">成人</span>
-      <div class="msg low"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-info"/></svg>NIBP 下次自动测量 14:40</div>
+      <span class="bed">ICU-3 Bed</span>
+      <span class="pt">X. Lin · F · 58 yrs</span>
+      <span class="tag">Adult</span>
+      <div class="msg low"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-info"/></svg>NIBP Next reading 14:40</div>
       <div class="sys">
-        <span class="it"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-bell"/></svg>报警开</span>
+        <span class="it"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-bell"/></svg>Alarms on</span>
         <span class="it num"><svg class="ic s24" aria-hidden="true"><use href="icons.svg#ic-battery"/></svg>86 %</span>
         <svg class="ic" aria-hidden="true"><use href="icons.svg#ic-wifi"/></svg>
         <b class="clock num" data-var="clock">14:31:15</b>
@@ -28,9 +28,9 @@
           <div class="seg num"><button type="button">1 h</button><button type="button">4 h</button><button type="button" class="on" aria-pressed="true">8 h</button><button type="button">24 h</button></div>
           <span class="muted">12-04 08:00 – 16:00</span>
           <div class="cur-ctl">
-            <button type="button" aria-label="游标左移"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-left"/></svg></button>
-            <span class="t num">游标 12:30</span>
-            <button type="button" aria-label="游标右移"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-right"/></svg></button>
+            <button type="button" aria-label="Left shift"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-left"/></svg></button>
+            <span class="t num">Cursor 12:30</span>
+            <button type="button" aria-label="Move Cursor Right"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-right"/></svg></button>
           </div>
         </div>
         <div class="charts">
@@ -42,25 +42,25 @@
         </div>
       </section>
       <section class="panel vals">
-        <div class="ph"><span><b>游标 12:30</b> 的数值</span></div>
+        <div class="ph"><span><b>Cursor 12:30</b> Value</span></div>
         <div class="row"><span class="lb c-hr"><b>HR</b>bpm</span><span class="v num c-hr">88</span></div>
         <div class="row"><span class="lb c-spo2"><b>SpO2</b>%</span><span class="v num c-spo2">96</span></div>
         <div class="row"><span class="lb c-nibp"><b>NIBP</b>mmHg</span><span class="v num c-nibp">124/80<small>(93)</small></span></div>
         <div class="row"><span class="lb c-resp"><b>RESP</b>rpm</span><span class="v num c-resp">18</span></div>
         <div class="row"><span class="lb c-temp"><b>TEMP</b>°C</span><span class="v num c-temp">37.1</span></div>
-        <div class="ev-h">报警事件 · 3 条</div>
-        <div class="ev"><i class="dot hi"></i><span class="tm num">11:45</span><span class="num">HR 过高 128</span></div>
-        <div class="ev"><i class="dot low"></i><span class="tm num">13:40</span><span>SpO2 探头脱落</span></div>
-        <div class="ev"><i class="dot hi"></i><span class="tm num">14:28</span><span class="num">HR 过高 132</span></div>
+        <div class="ev-h">Alerts · 3 items</div>
+        <div class="ev"><i class="dot hi"></i><span class="tm num">11:45</span><span class="num">HR High 128</span></div>
+        <div class="ev"><i class="dot low"></i><span class="tm num">13:40</span><span>SpO2 Probe off</span></div>
+        <div class="ev"><i class="dot hi"></i><span class="tm num">14:28</span><span class="num">HR High 132</span></div>
       </section>
     </main>
-    <nav class="keys" aria-label="软键">
-      <a class="key" href="monitor.html"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-home"/></svg>主界面</a>
-      <a class="key" href="limits.html"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-limits"/></svg>报警限值</a>
-      <a class="key on" href="trends.html" aria-current="page"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-trend"/></svg>趋势回顾</a>
-      <button class="key" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-silence"/></svg>报警静音</button>
-      <button class="key" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-nibp"/></svg>无创测量</button>
-      <button class="key" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-freeze"/></svg>冻结波形</button>
+    <nav class="keys" aria-label="Soft Key">
+      <a class="key" href="monitor.html"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-home"/></svg>Home</a>
+      <a class="key" href="limits.html"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-limits"/></svg>Alarm limits</a>
+      <a class="key on" href="trends.html" aria-current="page"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-trend"/></svg>Trends</a>
+      <button class="key" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-silence"/></svg>Mute</button>
+      <button class="key" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-nibp"/></svg>NIBP</button>
+      <button class="key" type="button"><svg class="ic" aria-hidden="true"><use href="icons.svg#ic-freeze"/></svg>Freeze</button>
     </nav>
   </div>
 </body>

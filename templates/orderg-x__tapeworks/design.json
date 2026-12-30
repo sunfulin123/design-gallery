@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "Tapeworks 播客剪辑",
     "en": "Tapeworks"
   },
   "description": {
-    "zh": "真磁带剪播客。四轨是四条棕色磁带，波形用白蜡笔画，一个音节一笔。划掉一句台词，带子就斜着剪开、贴上白胶带，剪下的卷儿掉在台面上，时长、章节、带盘一起变。剧集库是一架手写盒脊的磁带盒，点哪只抽哪只。",
     "en": "Podcast editing on real tape. Cross out a line of dialogue and its tape is cut, spliced and dropped on the bench."
   },
   "kind": "desktop",
@@ -14,14 +12,12 @@
     {
       "file": "editor.html",
       "title": {
-        "zh": "剪辑",
         "en": "Editor"
       }
     },
     {
       "file": "library.html",
       "title": {
-        "zh": "剧集库",
         "en": "Library"
       }
     }

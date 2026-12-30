@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "行序任务",
     "en": "Xingxu Tasks"
   },
   "description": {
-    "zh": "任务管理做成木头小火车的编组站。四条轨道是四个状态，一节车厢一个任务，车型就是任务类型，哪条轨道堵了一眼看见。能推着车换轨，勾一件子任务就往平板车上码一块木头。燃尽图是一天一列真车，越短越快收完，还能挑几节卸到下一趟，看周五赶不赶得上发车。",
     "en": "A task manager as a wooden train yard: four tracks are four states, each wagon a task. Push wagons on, load a block per subtask, and watch the burndown as shrinking trains."
   },
   "kind": "desktop",
@@ -15,28 +13,24 @@
     {
       "file": "list.html",
       "title": {
-        "zh": "任务清单",
         "en": "Task List"
       }
     },
     {
       "file": "board.html",
       "title": {
-        "zh": "看板视图",
         "en": "Kanban Board"
       }
     },
     {
       "file": "detail.html",
       "title": {
-        "zh": "任务详情",
         "en": "Task Detail"
       }
     },
     {
       "file": "sprint.html",
       "title": {
-        "zh": "迭代燃尽",
         "en": "Sprint Analytics"
       }
     }
@@ -54,7 +48,7 @@
     "data-dense",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

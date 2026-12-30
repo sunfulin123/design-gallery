@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "小账本",
     "en": "Pocket Ledger"
   },
   "description": {
-    "zh": "信封分钱的记账桌面软件，两屏。桌上八只信封，露出的纸条一张当一百；点一只抽出来，看花了哪几笔、够用到几号，没分的钱可以试着放进去。流水是真表格，按信封筛，选一行右边出小票或便条，明细等于总额。信封、小票和桌面是生成的图片，字都是网页写的。",
     "en": "Envelope budgeting for desktop, two screens. Each paper slip is 100; pull an envelope to see its spending and how long it lasts. Entries is a real table with matching receipts. Images are AI-made."
   },
   "kind": "desktop",
@@ -14,14 +12,12 @@
     {
       "file": "overview.html",
       "title": {
-        "zh": "总览",
         "en": "Overview"
       }
     },
     {
       "file": "entries.html",
       "title": {
-        "zh": "流水",
         "en": "Entries"
       }
     }
@@ -38,7 +34,7 @@
     "report",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

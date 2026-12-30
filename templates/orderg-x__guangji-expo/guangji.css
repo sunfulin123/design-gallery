@@ -1,5 +1,5 @@
-/* 光迹尺度：四张海报是同一块木版，铅笔稿、下刀、上墨、揭印。光照到的地方就是没有墨的地方。
-   坐标都按 1080×1920 写，乘 --u 等比缩放；板上的画四张对得齐，挪字不要挪图。 */
+/* Traces of Light: Four posters are the same wood, Draft, Carve, Ink, Print. The light is where there is no ink.
+   All coordinates 1080×1920 Write, By --u Equivalent Zoom; Four right on the board, Move the word and don’t move the chart.  */
 :root { color-scheme: light; --ink: #1b1713; --wood: #f0cd96; --paper: #ece6df; --indigo: #1d3a70; --table: #2a2521; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { min-height: 100vh; display: grid; place-items: center; background: var(--table); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -10,7 +10,7 @@ body { min-height: 100vh; display: grid; place-items: center; background: var(--
 .sr { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 ul { list-style: none; }
 
-/* 翻页：字小，点得到的范围大 */
+/* Turn page: Small, It’s a big scale */
 nav { inset: auto calc(48 * var(--u)) calc(34 * var(--u)); display: flex; justify-content: space-between; pointer-events: none; }
 nav a { pointer-events: auto; padding: calc(62 * var(--u)) calc(14 * var(--u)) calc(16 * var(--u)); color: inherit; font-size: calc(34 * var(--u)); line-height: 1.4; text-decoration: none; white-space: nowrap; }
 nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
@@ -19,7 +19,7 @@ nav a:focus-visible span { outline: calc(4 * var(--u)) solid currentColor; outli
 
 .inked nav { right: calc(116 * var(--u)); }
 
-/* 1 铅笔稿 */
+/* 1 Draft */
 .title { inset: 0; width: 100%; height: 100%; fill: var(--ink); fill-rule: evenodd; }
 .title .lit { fill: #f7dfb2; fill-opacity: .82; stroke: var(--ink); stroke-width: 13; stroke-linejoin: bevel; }
 .draft .kind { left: calc(970 * var(--u)); top: calc(1078 * var(--u)); writing-mode: vertical-rl; font-size: calc(50 * var(--u)); line-height: 1.2; letter-spacing: .03em; white-space: nowrap; }
@@ -31,7 +31,7 @@ nav a:focus-visible span { outline: calc(4 * var(--u)) solid currentColor; outli
 .draft .fare { right: calc(130 * var(--u)); }
 .draft .addr { left: calc(376 * var(--u)); top: calc(1748 * var(--u)); font-size: calc(38 * var(--u)); }
 
-/* 2 刻了一半：竖排的每一列都从光柱下沿挂下来 */
+/* 2 It was half carved: Every row in the vertical row hangs down from below the light column */
 .back { left: calc(856 * var(--u)); top: calc(452 * var(--u)); height: calc(157 * var(--u)); }
 .half .back { color: #4a4037; }
 .half .name { left: calc(768 * var(--u)); top: calc(752 * var(--u)); height: calc(1036 * var(--u)); }
@@ -44,7 +44,7 @@ nav a:focus-visible span { outline: calc(4 * var(--u)) solid currentColor; outli
 .c4 { left: calc(286 * var(--u)); top: calc(1424 * var(--u)); }
 .c5 { left: calc(90 * var(--u)); top: calc(1506 * var(--u)); }
 
-/* 3 上墨：柱子近大远小，厅名刻在柱子上；光斑里从左到右对着三根柱子 */
+/* 3 Ink: The pillars are so far away, The hall’s name is inscribed on the pillars; Three columns from left to right in the flare */
 .inked { color: var(--wood); }
 .inked .name { left: calc(58 * var(--u)); top: calc(146 * var(--u)); height: calc(54 * var(--u)); }
 .inked .sub { left: calc(60 * var(--u)); top: calc(212 * var(--u)); font-size: calc(36 * var(--u)); }
@@ -63,7 +63,7 @@ nav a:focus-visible span { outline: calc(4 * var(--u)) solid currentColor; outli
 .wall { left: calc(984 * var(--u)); top: calc(556 * var(--u)); writing-mode: vertical-rl; font-size: calc(36 * var(--u)); font-weight: 700; line-height: 1.2; letter-spacing: .06em; white-space: nowrap; }
 .way { left: calc(60 * var(--u)); top: calc(1742 * var(--u)); height: calc(64 * var(--u)); }
 
-/* 4 揭印：靛青只在这张用 */
+/* 4 Print: It’s only for this one */
 .print .back { left: calc(148 * var(--u)); }
 .print .name { left: calc(66 * var(--u)); top: calc(1002 * var(--u)); height: calc(110 * var(--u)); color: var(--indigo); }
 .since { left: calc(540 * var(--u)); top: calc(1006 * var(--u)); font-size: calc(37 * var(--u)); line-height: 1.42; white-space: nowrap; }

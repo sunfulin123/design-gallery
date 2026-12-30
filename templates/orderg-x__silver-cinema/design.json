@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "银幕纪",
     "en": "Silver Cinema"
   },
   "description": {
-    "zh": "先坐下，再买票。左右滑看三部染色老照片拍成的虚构电影，点选八排十二座里的空位，银幕和前排人影随视角改变。可选双人连座，出票后还能翻阅往年票根。",
     "en": "Try a seat before buying. Each seat changes the 3D view of a tinted archival still and the audience in front. Book one or two adjacent seats and leaf through old stubs."
   },
   "kind": "miniprogram",
@@ -14,35 +12,30 @@
     {
       "file": "showing.html",
       "title": {
-        "zh": "正在放",
         "en": "Now Showing"
       }
     },
     {
       "file": "movie.html",
       "title": {
-        "zh": "影片详情",
         "en": "Film"
       }
     },
     {
       "file": "seats.html",
       "title": {
-        "zh": "试坐",
         "en": "Try a Seat"
       }
     },
     {
       "file": "ticket.html",
       "title": {
-        "zh": "入场票",
         "en": "Admission"
       }
     },
     {
       "file": "me.html",
       "title": {
-        "zh": "我看过的",
         "en": "Ticket Drawer"
       }
     }
@@ -60,7 +53,7 @@
     "tactile",
     "checkout"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

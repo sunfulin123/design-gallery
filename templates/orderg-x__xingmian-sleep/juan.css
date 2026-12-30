@@ -1,14 +1,14 @@
-/* == 底子 == */
+/* == Bottom == */
 @view-transition { navigation: auto; }
 @property --t { syntax: "<number>"; inherits: true; initial-value: 1382; }
 :root {
-  --night: #0a131d;      /* 页底 */
-  --top: #080d17;        /* 天顶 */
-  --ink: #ebe6d8;        /* 字，月色 */
-  --soft: #a9bac1;       /* 次要的字 */
+  --night: #0a131d;      /* Bottom */
+  --top: #080d17;        /* Roof */
+  --ink: #ebe6d8;        /* chars, Moon */
+  --soft: #a9bac1;       /* Minor Words */
   --line: rgb(235 230 216 / .16);
-  --lamp: #e6b47c;       /* 灯火，只给正在看的那一处 */
-  --bar: 84px;           /* 底部三个词 */
+  --lamp: #e6b47c;       /* Lights, Just the one you’re looking at */
+  --bar: 84px;           /* Three words at the bottom */
   --thin: 200;
   color-scheme: dark;
 }
@@ -41,8 +41,8 @@ button, label { cursor: pointer; }
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
-/* == end 底子 == */
-/* == 昨夜 == */
+/* == end Bottom == */
+/* == Last Night == */
 .p-night { timeline-scope: --juan; }
 .p-night main { display: flex; flex-direction: column; height: calc(100% - var(--bar)); }
 .stage { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--top); }
@@ -105,8 +105,8 @@ button, label { cursor: pointer; }
 @keyframes cap { from, to { visibility: visible; } }
 @keyframes frame { from { right: 0.82%; } to { right: 82.38%; } }
 @keyframes ridge {0.00%{transform:translateY(-321px)}0.86%{transform:translateY(-310px)}1.72%{transform:translateY(-305px)}2.59%{transform:translateY(-298px)}3.45%{transform:translateY(-287px)}4.31%{transform:translateY(-267px)}5.17%{transform:translateY(-221px)}6.03%{transform:translateY(-206px)}6.90%{transform:translateY(-187px)}7.76%{transform:translateY(-168px)}8.62%{transform:translateY(-161px)}9.48%{transform:translateY(-157px)}10.34%{transform:translateY(-150px)}11.21%{transform:translateY(-147px)}12.07%{transform:translateY(-140px)}12.93%{transform:translateY(-121px)}13.79%{transform:translateY(-114px)}14.66%{transform:translateY(-114px)}15.52%{transform:translateY(-114px)}16.38%{transform:translateY(-114px)}17.24%{transform:translateY(-114px)}18.10%{transform:translateY(-114px)}18.97%{transform:translateY(-114px)}19.83%{transform:translateY(-127px)}20.69%{transform:translateY(-169px)}21.55%{transform:translateY(-199px)}22.41%{transform:translateY(-208px)}23.28%{transform:translateY(-223px)}24.14%{transform:translateY(-229px)}25.00%{transform:translateY(-228px)}25.86%{transform:translateY(-221px)}26.72%{transform:translateY(-215px)}27.59%{transform:translateY(-208px)}28.45%{transform:translateY(-205px)}29.31%{transform:translateY(-204px)}30.17%{transform:translateY(-209px)}31.03%{transform:translateY(-218px)}31.90%{transform:translateY(-217px)}32.76%{transform:translateY(-212px)}33.62%{transform:translateY(-203px)}34.48%{transform:translateY(-170px)}35.34%{transform:translateY(-114px)}36.21%{transform:translateY(-114px)}37.07%{transform:translateY(-114px)}37.93%{transform:translateY(-114px)}38.79%{transform:translateY(-114px)}39.66%{transform:translateY(-114px)}40.52%{transform:translateY(-114px)}41.38%{transform:translateY(-140px)}42.24%{transform:translateY(-156px)}43.10%{transform:translateY(-172px)}43.97%{transform:translateY(-182px)}44.83%{transform:translateY(-191px)}45.69%{transform:translateY(-188px)}46.55%{transform:translateY(-192px)}47.41%{transform:translateY(-192px)}48.28%{transform:translateY(-213px)}49.14%{transform:translateY(-247px)}50.00%{transform:translateY(-267px)}50.86%{transform:translateY(-284px)}51.72%{transform:translateY(-293px)}52.59%{transform:translateY(-297px)}53.45%{transform:translateY(-302px)}54.31%{transform:translateY(-301px)}55.17%{transform:translateY(-284px)}56.03%{transform:translateY(-270px)}56.90%{transform:translateY(-251px)}57.76%{transform:translateY(-246px)}58.62%{transform:translateY(-241px)}59.48%{transform:translateY(-218px)}60.34%{transform:translateY(-130px)}61.21%{transform:translateY(-114px)}62.07%{transform:translateY(-114px)}62.93%{transform:translateY(-114px)}63.79%{transform:translateY(-114px)}64.66%{transform:translateY(-114px)}65.52%{transform:translateY(-177px)}66.38%{transform:translateY(-194px)}67.24%{transform:translateY(-202px)}68.10%{transform:translateY(-210px)}68.97%{transform:translateY(-218px)}69.83%{transform:translateY(-212px)}70.69%{transform:translateY(-210px)}71.55%{transform:translateY(-210px)}72.41%{transform:translateY(-216px)}73.28%{transform:translateY(-225px)}74.14%{transform:translateY(-241px)}75.00%{transform:translateY(-244px)}75.86%{transform:translateY(-236px)}76.72%{transform:translateY(-228px)}77.59%{transform:translateY(-218px)}78.45%{transform:translateY(-209px)}79.31%{transform:translateY(-191px)}80.17%{transform:translateY(-213px)}81.03%{transform:translateY(-226px)}81.90%{transform:translateY(-237px)}82.76%{transform:translateY(-241px)}83.62%{transform:translateY(-233px)}84.48%{transform:translateY(-214px)}85.34%{transform:translateY(-206px)}86.21%{transform:translateY(-218px)}87.07%{transform:translateY(-224px)}87.93%{transform:translateY(-244px)}88.79%{transform:translateY(-243px)}89.66%{transform:translateY(-235px)}90.52%{transform:translateY(-231px)}91.38%{transform:translateY(-220px)}92.24%{transform:translateY(-210px)}93.10%{transform:translateY(-208px)}93.97%{transform:translateY(-221px)}94.83%{transform:translateY(-232px)}95.69%{transform:translateY(-229px)}96.55%{transform:translateY(-227px)}97.41%{transform:translateY(-260px)}98.28%{transform:translateY(-291px)}99.14%{transform:translateY(-303px)}100.00%{transform:translateY(-308px)}}
-/* == end 昨夜 == */
-/* == 这一周 == */
+/* == end Last Night == */
+/* == This Week == */
 .p-week { --a: 92px; --b: 62px; --y: 584px; --e: max(0px, 195px - 50vw); --u: 0px; --v: 0px; min-height: 796px; background: url(assets/week.webp) 50% calc(0px - var(--u)) / 430px auto no-repeat, linear-gradient(var(--top) 60px, var(--night) 60px); }
 .p-week main { position: relative; left: 50%; width: 390px; height: 100%; margin-left: -195px; }
 .field, .tell { position: absolute; inset: 0; pointer-events: none; }
@@ -148,13 +148,13 @@ button, label { cursor: pointer; }
 .p-week:has(#f:checked) .told.f { visibility: visible; opacity: 1; }
 .p-week:has(#g:checked) { --a: 92px; --b: 62px; --y: 584px; }
 .p-week:has(#g:checked) .told.g { visibility: visible; opacity: 1; }
-/* == end 这一周 == */
-/* == 今晚 == */
+/* == end This Week == */
+/* == Tonight == */
 .p-tonight { --mx: 51px; --my: 191px; background: #090d16; }
 .p-tonight .sky, .p-tonight .ink { position: absolute; left: 50%; width: 430px; margin-left: -215px; opacity: 0; transition: opacity .6s; pointer-events: none; }
 .p-tonight .sky { bottom: -88px; height: 932px; background-size: 430px 932px; }
 .p-tonight { --h: clamp(720px, 100dvh, 932px); }
-.p-tonight .ink { --ih: 680px; z-index: 2; height: 500px; bottom: 180px; -webkit-mask: radial-gradient(circle at calc(215px + var(--mx)) calc(var(--my) - var(--h) + var(--ih)), rgb(0 0 0 / .16) 58px, #000 70px); mask: radial-gradient(circle at calc(215px + var(--mx)) calc(var(--my) - var(--h) + var(--ih)), rgb(0 0 0 / .16) 58px, #000 70px); }  /* 月亮照着的地方竹叶淡下去，里面的字才看得清 */
+.p-tonight .ink { --ih: 680px; z-index: 2; height: 500px; bottom: 180px; -webkit-mask: radial-gradient(circle at calc(215px + var(--mx)) calc(var(--my) - var(--h) + var(--ih)), rgb(0 0 0 / .16) 58px, #000 70px); mask: radial-gradient(circle at calc(215px + var(--mx)) calc(var(--my) - var(--h) + var(--ih)), rgb(0 0 0 / .16) 58px, #000 70px); }  /* Where the moon shines, the bamboo leaves fade, The words in it are clear */
 .p-tonight .ink.s-brook { --ih: 598px; bottom: 98px; }
 .p-tonight .ink.s-bell { --ih: 756px; width: 460px; height: 535px; margin-left: -216px; bottom: 221px; }
 .arc { position: absolute; left: 50%; top: 0; margin-left: -195px; overflow: visible; fill: none; stroke: rgb(235 230 216 / .5); stroke-dasharray: 1 5; stroke-linecap: round; stroke-width: 1.4; }
@@ -201,8 +201,8 @@ button, label { cursor: pointer; }
 .p-tonight:has(#td:checked) .d { display: block; }
 .p-tonight:has(#te:checked) { --mx: -105px; --my: 261px; }
 .p-tonight:has(#te:checked) .e { display: block; }
-/* == end 今晚 == */
-/* == 睡着以后 == */
+/* == end Tonight == */
+/* == Asleep == */
 .p-asleep { background: #03060a; }
 html:has(.p-asleep) { background: #03060a; }
 .p-asleep main { position: absolute; inset: 0; }
@@ -227,4 +227,4 @@ main:has(#wake:checked) .acts, .acts:focus-within { visibility: visible; opacity
 main:has(#wake:focus-visible) .hint { outline: 2px solid var(--lamp); border-radius: 3px; }
 main:has(#wake:checked:focus-visible) .acts { outline: 2px solid var(--lamp); border-radius: 3px; }
 @media (prefers-reduced-motion: reduce) { .sway { animation: none; opacity: 0; } }
-/* == end 睡着以后 == */
+/* == end Asleep == */

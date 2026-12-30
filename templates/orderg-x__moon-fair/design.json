@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "月满市集",
     "en": "Moon Fair"
   },
   "description": {
-    "zh": "中秋夜市海报。月亮就是一块切了角的月饼，刀还没擦，缺口里写着九月十五。底下有四段节目、一道能猜的灯谜和自己压月饼的摊子",
     "en": "Mid-Autumn night market poster. The moon is a real mooncake with a slice cut out, and the date sits in the gap. Below: the evening programme, a lantern riddle and a press-your-own-mooncake stall"
   },
   "kind": "poster",
@@ -15,7 +13,6 @@
     {
       "file": "poster.html",
       "title": {
-        "zh": "海报",
         "en": "Poster"
       }
     }
@@ -29,7 +26,7 @@
     "eastern",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "assets": [
     {
       "path": "mooncake.webp",

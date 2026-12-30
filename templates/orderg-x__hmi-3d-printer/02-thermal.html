@@ -1,56 +1,56 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=480">
 <meta name="color-scheme" content="dark">
 <meta name="dsh-design" content="embedded 480x320">
-<title>温控耗材 · 刻核 CoreBox X4</title>
+<title>Thermal &amp; spools · CoreBox X4 3D Printer HMI</title>
 <link rel="stylesheet" href="hmi.css">
 </head>
 <body>
 <main class="hmi thermal">
-<h1 class="vh">温控耗材</h1>
+<h1 class="vh">Temperature and filament</h1>
 <img class="full" src="assets/table.webp" width="480" height="320" alt="">
-<fieldset class="spools"><legend class="vh">看哪一卷</legend>
-<input class="vh" type="radio" name="reel" id="r1" aria-label="A1 曜石黑"><input class="vh" type="radio" name="reel" id="r2" aria-label="A2 钛灰"><input class="vh" type="radio" name="reel" id="r3" aria-label="A3 信号橙" checked><input class="vh" type="radio" name="reel" id="r4" aria-label="A4 米白">
-<label class="spool s1" for="r1" style="left:8px;top:3px"><img src="assets/spool-1.webp" width="144" height="144" alt="A1 曜石黑"><span style="translate:1.9px 0.3px">A1</span></label>
-<label class="spool s2" for="r2" style="left:130px;top:3px"><img src="assets/spool-2.webp" width="144" height="144" alt="A2 钛灰"><span style="translate:1.1px 0.4px">A2</span></label>
-<label class="spool s3" for="r3" style="left:8px;top:125px"><img src="assets/spool-3.webp" width="144" height="144" alt="A3 信号橙"><span style="translate:-0.3px 0.3px">A3<small class="in-run in-ask-run in-pause in-ask-pause">在用</small></span></label>
-<label class="spool s4" for="r4" style="left:130px;top:125px"><img src="assets/spool-4.webp" width="144" height="144" alt="A4 米白"><span style="translate:-0.7px 0.3px">A4</span></label>
+<fieldset class="spools"><legend class="vh">Look at that</legend>
+<input class="vh" type="radio" name="reel" id="r1" aria-label="A1 Sunday of Black"><input class="vh" type="radio" name="reel" id="r2" aria-label="A2 Ash"><input class="vh" type="radio" name="reel" id="r3" aria-label="A3 Signal Orange" checked><input class="vh" type="radio" name="reel" id="r4" aria-label="A4 By MIB">
+<label class="spool s1" for="r1" style="left:8px;top:3px"><img src="assets/spool-1.webp" width="144" height="144" alt="A1 Sunday of Black"><span style="translate:1.9px 0.3px">A1</span></label>
+<label class="spool s2" for="r2" style="left:130px;top:3px"><img src="assets/spool-2.webp" width="144" height="144" alt="A2 Ash"><span style="translate:1.1px 0.4px">A2</span></label>
+<label class="spool s3" for="r3" style="left:8px;top:125px"><img src="assets/spool-3.webp" width="144" height="144" alt="A3 Signal Orange"><span style="translate:-0.3px 0.3px">A3<small class="in-run in-ask-run in-pause in-ask-pause">In use</small></span></label>
+<label class="spool s4" for="r4" style="left:130px;top:125px"><img src="assets/spool-4.webp" width="144" height="144" alt="A4 By MIB"><span style="translate:-0.7px 0.3px">A4</span></label>
 </fieldset>
-<section class="reel e1" aria-label="A1 曜石黑"><input class="vh" type="checkbox" id="o1" aria-label="抽出 A1"><h2>A1 曜石黑</h2><p>PLA，还剩约</p><p class="big g">660<i>克</i></p><div class="in"><div class="in-run in-ask-run in-pause in-ask-pause"><p class="v">够，但颜色接不上</p><p>还要 54 克。换上它，上半截就是黑的</p></div><div class="in-done in-ask-done"><p class="v">够打一件黑的</p><p>一件要 104 克，打完约剩 560 克</p></div><label class="key" for="o1">抽出这卷</label></div><div class="outx"><p class="v">A1 松开了</p><p class="in-run in-ask-run in-pause in-ask-pause">往外抽就行，这件没用到它</p><p class="in-done in-ask-done">往外抽就行</p><label class="key" for="o1">装回去</label></div></section>
-<section class="reel e2" aria-label="A2 钛灰"><input class="vh" type="checkbox" id="o2" aria-label="抽出 A2"><h2>A2 钛灰</h2><p>PETG，还剩约</p><p class="big g">590<i>克</i></p><div class="in"><div class="in-run in-ask-run in-pause in-ask-pause"><p class="v">够，但粘不牢</p><p>PETG 叠在 PLA 上，层间容易裂开</p></div><div class="in-done in-ask-done"><p class="v">够打一件灰的</p><p>PETG 一件约 107 克，打完约剩 480 克</p></div><label class="key" for="o2">抽出这卷</label></div><div class="outx"><p class="v">A2 松开了</p><p class="in-run in-ask-run in-pause in-ask-pause">往外抽就行，这件没用到它</p><p class="in-done in-ask-done">往外抽就行</p><label class="key" for="o2">装回去</label></div></section>
-<section class="reel e3" aria-label="A3 信号橙"><input class="vh" type="checkbox" id="o3" aria-label="抽出 A3"><h2>A3 信号橙</h2><p>PLA，还剩约</p><p class="big g in-run in-ask-run in-pause in-ask-pause">880<i>克</i></p><p class="big g in-done in-ask-done">830<i>克</i></p><div class="in"><div class="in-run in-ask-run in-pause in-ask-pause"><p class="v">够打完这件</p><p>还要 54 克，打完约剩 830 克</p></div><div class="in-done in-ask-done"><p class="v">再打一件也够</p><p>一件要 104 克，打完约剩 730 克</p></div><label class="key" for="o3">抽出这卷</label></div><div class="outx"><div class="in-run in-ask-run"><p class="v">先别抽，正用着</p><p>现在抽，喷嘴就断料了。先暂停再换</p><div class="two"><a class="key" href="01-print.html#pause-x-48">去暂停</a><label class="key b" for="o3">算了</label></div></div><div class="in-pause in-ask-pause"><p class="v">A3 松开了</p><p>往外抽。换好了回打印那屏点继续</p><label class="key" for="o3">装回去</label></div><div class="in-done in-ask-done"><p class="v">A3 松开了</p><p>往外抽就行，件已经打完了</p><label class="key" for="o3">装回去</label></div></div></section>
-<section class="reel e4" aria-label="A4 米白"><input class="vh" type="checkbox" id="o4" aria-label="抽出 A4"><h2>A4 米白</h2><p>PVA，还剩约</p><p class="big g">400<i>克</i></p><div class="in"><div class="in-run in-ask-run in-pause in-ask-pause"><p class="v">打不了这件</p><p>PVA 泡水会化，只拿来做支撑</p></div><div class="in-done in-ask-done"><p class="v">只能做支撑</p><p>PVA 泡水会化，单打一件没法用</p></div><label class="key" for="o4">抽出这卷</label></div><div class="outx"><p class="v">A4 松开了</p><p class="in-run in-ask-run in-pause in-ask-pause">往外抽就行，这件没用到它</p><p class="in-done in-ask-done">往外抽就行</p><label class="key" for="o4">装回去</label></div></section>
-<div class="heat in-run"><svg width="246" height="68" viewBox="0 0 246 68" role="img" aria-label="13:10 开始加热，喷嘴 4 分钟到 220 度，热床 7 分钟到 60 度，之后一直稳着">
+<section class="reel e1" aria-label="A1 Sunday of Black"><input class="vh" type="checkbox" id="o1" aria-label="Draw A1"><h2>A1 Sunday of Black</h2><p>PLA, There is a deal</p><p class="big g">660<i>g</i></p><div class="in"><div class="in-run in-ask-run in-pause in-ask-pause"><p class="v">Yes, The color cannot be received</p><p>Left 54 g. Put it on, The first half is black</p></div><div class="in-done in-ask-done"><p class="v">It is enough to hit a black</p><p>One thing 104 g, Finish the deal 560 g</p></div><label class="key" for="o1">Take this volume</label></div><div class="outx"><p class="v">A1 Released</p><p class="in-run in-ask-run in-pause in-ask-pause">Smoking out, This won’t work</p><p class="in-done in-ask-done">Smoking out</p><label class="key" for="o1">To be back</label></div></section>
+<section class="reel e2" aria-label="A2 Ash"><input class="vh" type="checkbox" id="o2" aria-label="Draw A2"><h2>A2 Ash</h2><p>PETG, There is a deal</p><p class="big g">590<i>g</i></p><div class="in"><div class="in-run in-ask-run in-pause in-ask-pause"><p class="v">Yes, But not firm</p><p>PETG Collapse PLA Up, It is easy to break</p></div><div class="in-done in-ask-done"><p class="v">It is enough to hit a gray</p><p>PETG Deal 107 g, Finish the deal 480 g</p></div><label class="key" for="o2">Take this volume</label></div><div class="outx"><p class="v">A2 Released</p><p class="in-run in-ask-run in-pause in-ask-pause">Smoking out, This won’t work</p><p class="in-done in-ask-done">Smoking out</p><label class="key" for="o2">To be back</label></div></section>
+<section class="reel e3" aria-label="A3 Signal Orange"><input class="vh" type="checkbox" id="o3" aria-label="Draw A3"><h2>A3 Signal Orange</h2><p>PLA, There is a deal</p><p class="big g in-run in-ask-run in-pause in-ask-pause">880<i>g</i></p><p class="big g in-done in-ask-done">830<i>g</i></p><div class="in"><div class="in-run in-ask-run in-pause in-ask-pause"><p class="v">Enough to finish this</p><p>Left 54 g, Finish the deal 830 g</p></div><div class="in-done in-ask-done"><p class="v">One more</p><p>One thing 104 g, Finish the deal 730 g</p></div><label class="key" for="o3" style="line-height:1.12">Take this volume</label></div><div class="outx"><div class="in-run in-ask-run"><p class="v">Don’t smoke, Is being used</p><p>Now, The mouth was dismissed. Stop and change</p><div class="two"><a class="key" href="01-print.html#pause-x-48">Time out</a><label class="key b" for="o3">Counted</label></div></div><div class="in-pause in-ask-pause"><p class="v">A3 Released</p><p>Smoking out. Replace the screen and continue</p><label class="key" for="o3">To be back</label></div><div class="in-done in-ask-done"><p class="v">A3 Released</p><p>Smoking out, We’re done</p><label class="key" for="o3">To be back</label></div></div></section>
+<section class="reel e4" aria-label="A4 By MIB"><input class="vh" type="checkbox" id="o4" aria-label="Draw A4"><h2>A4 By MIB</h2><p>PVA, There is a deal</p><p class="big g">400<i>g</i></p><div class="in"><div class="in-run in-ask-run in-pause in-ask-pause"><p class="v">I can not beat this</p><p>PVA Water will be, Just get support</p></div><div class="in-done in-ask-done"><p class="v">Only support</p><p>PVA Water will be, One single one cannot be used</p></div><label class="key" for="o4">Take this volume</label></div><div class="outx"><p class="v">A4 Released</p><p class="in-run in-ask-run in-pause in-ask-pause">Smoking out, This won’t work</p><p class="in-done in-ask-done">Smoking out</p><label class="key" for="o4">To be back</label></div></section>
+<div class="heat in-run"><svg width="246" height="68" viewBox="0 0 246 68" role="img" aria-label="13:10 Start heating, Nozzle 4 Minute 220 °C, Bed 7 Minute 60 °C, After that, it was stable">
 <path class="tg" d="M0 7.8H246M0 38.5H246"/><path class="st" d="M30.0 2V50"/>
 <polyline class="bd" points="0.0,45.8 6.0,43.1 12.0,40.6 18.0,38.9 21.0,38.4 24.0,38.5 246.0,38.5"/><polyline class="nz" points="0.0,45.8 3.0,32.4 6.0,19.7 9.0,10.1 12.0,7.6 15.0,7.8 246.0,7.8"/>
-<text x="14.0" y="65">13:20 开打</text><text x="246" y="65" text-anchor="end">14:32</text></svg><div><p>喷嘴 220 ℃，目标 220</p><p class="bdt">热床 60 ℃，目标 60</p><p>腔温 38 ℃，风扇 80%</p><p>速度 280 毫米/秒</p></div></div>
-<div class="heat in-pause"><svg width="246" height="68" viewBox="0 0 246 68" role="img" aria-label="13:10 开始加热，喷嘴 4 分钟到 220 度，热床 7 分钟到 60 度，之后一直稳着">
+<text x="14.0" y="65">13:20 Fight</text><text x="246" y="65" text-anchor="end">14:32</text></svg><div><p>Nozzle 220 ℃, Goal 220</p><p class="bdt">Bed 60 ℃, Goal 60</p><p>Heat 38 ℃, Fan 80%</p><p>Speed 280 mm/sec</p></div></div>
+<div class="heat in-pause"><svg width="246" height="68" viewBox="0 0 246 68" role="img" aria-label="13:10 Start heating, Nozzle 4 Minute 220 °C, Bed 7 Minute 60 °C, After that, it was stable">
 <path class="tg" d="M0 7.8H246M0 38.5H246"/><path class="st" d="M30.0 2V50"/>
 <polyline class="bd" points="0.0,45.8 6.0,43.1 12.0,40.6 18.0,38.9 21.0,38.4 24.0,38.5 246.0,38.5"/><polyline class="nz" points="0.0,45.8 3.0,32.4 6.0,19.7 9.0,10.1 12.0,7.6 15.0,7.8 246.0,7.8"/>
-<text x="14.0" y="65">13:20 开打</text><text x="246" y="65" text-anchor="end">14:32</text></svg><div><p>喷嘴 220 ℃，目标 220</p><p class="bdt">热床 60 ℃，目标 60</p><p>腔温 38 ℃，风扇停了</p><p>停住了，速度 0</p></div></div>
-<div class="heat in-done"><svg width="246" height="68" viewBox="0 0 246 68" role="img" aria-label="13:10 开始加热，喷嘴 4 分钟到 220 度，热床 7 分钟到 60 度，之后一直稳着">
+<text x="14.0" y="65">13:20 Fight</text><text x="246" y="65" text-anchor="end">14:32</text></svg><div><p>Nozzle 220 ℃, Goal 220</p><p class="bdt">Bed 60 ℃, Goal 60</p><p>Heat 38 ℃, Fan stopped</p><p>Paused, Speed 0</p></div></div>
+<div class="heat in-done"><svg width="246" height="68" viewBox="0 0 246 68" role="img" aria-label="13:10 Start heating, Nozzle 4 Minute 220 °C, Bed 7 Minute 60 °C, After that, it was stable">
 <path class="tg" d="M0 7.8H246M0 38.5H246"/><path class="st" d="M15.4 2V50"/>
 <polyline class="bd" points="0.0,45.8 3.1,43.1 6.2,40.6 9.2,38.9 10.8,38.4 12.3,38.5 246.0,38.5"/><polyline class="nz" points="0.0,45.8 1.5,32.4 3.1,19.7 4.6,10.1 6.2,7.6 7.7,7.8 246.0,7.8"/>
-<text x="0.0" y="65">13:20 开打</text><text x="246" y="65" text-anchor="end">15:50</text></svg><div><p>喷嘴 220 ℃，加热关了</p><p class="bdt">热床 60 ℃，加热关了</p><p>腔温 38 ℃，风扇停了</p><p>打完了，正在放凉</p></div></div>
+<text x="0.0" y="65">13:20 Fight</text><text x="246" y="65" text-anchor="end">15:50</text></svg><div><p>Nozzle 220 ℃, Heating is closed</p><p class="bdt">Bed 60 ℃, Heating is closed</p><p>Heat 38 ℃, Fan stopped</p><p>Ended, Is cooling</p></div></div>
 <i id="x-pause"></i><i id="x-done"></i>
-<i id="run" hidden></i><a class="stop in-run" href="#ask-run">急停</a>
-<div class="band q in-ask-run"><p><b>确定急停？</b><br>喷嘴和热床马上断电，件停在第 150 层。</p></div>
-<i id="ask-run" hidden></i><a class="no in-ask-run" href="#run">不停</a>
-<a class="stop sure in-ask-run" href="01-print.html#off-x-48">确定<br>急停</a>
-<i id="pause" hidden></i><a class="stop in-pause" href="#ask-pause">急停</a>
-<div class="band q in-ask-pause"><p><b>确定急停？</b><br>喷嘴和热床马上断电，件停在第 150 层。</p></div>
-<i id="ask-pause" hidden></i><a class="no in-ask-pause" href="#pause">不停</a>
-<a class="stop sure in-ask-pause" href="01-print.html#offp-x-48">确定<br>急停</a>
-<i id="done" hidden></i><a class="stop in-done" href="#ask-done">急停</a>
-<div class="band q in-ask-done"><p><b>确定急停？</b><br>喷嘴和热床马上断电，件已经打完，不受影响。</p></div>
-<i id="ask-done" hidden></i><a class="no in-ask-done" href="#done">不停</a>
-<a class="stop sure in-ask-done" href="01-print.html#off-x-100">确定<br>急停</a>
-<nav class="rail nav-run" aria-label="换屏"><a href="01-print.html">打印</a><b aria-current="page">耗材</b><a href="03-leveling.html">调平</a></nav>
-<nav class="rail nav-pause" aria-label="换屏"><a href="01-print.html#pause-x-48">打印</a><b aria-current="page">耗材</b><a href="03-leveling.html#x-pause">调平</a></nav>
-<nav class="rail nav-done" aria-label="换屏"><a href="01-print.html#run-x-100">打印</a><b aria-current="page">耗材</b><a href="03-leveling.html#x-done">调平</a></nav>
+<i id="run" hidden></i><a class="stop in-run" href="#ask-run" style="line-height:1.12">Stop</a>
+<div class="band q in-ask-run"><p><b>Stop now? </b><br>Cut power to nozzle and bed, Stop at 150 Level. </p></div>
+<i id="ask-run" hidden></i><a class="no in-ask-run" href="#run">Continue</a>
+<a class="stop sure in-ask-run" href="01-print.html#off-x-48">OK<br>Stop</a>
+<i id="pause" hidden></i><a class="stop in-pause" href="#ask-pause">Stop</a>
+<div class="band q in-ask-pause"><p><b>Stop now? </b><br>Cut power to nozzle and bed, Stop at 150 Level. </p></div>
+<i id="ask-pause" hidden></i><a class="no in-ask-pause" href="#pause">Continue</a>
+<a class="stop sure in-ask-pause" href="01-print.html#offp-x-48">OK<br>Stop</a>
+<i id="done" hidden></i><a class="stop in-done" href="#ask-done">Stop</a>
+<div class="band q in-ask-done"><p><b>Stop now? </b><br>Cut power to nozzle and bed, Done, Not affected. </p></div>
+<i id="ask-done" hidden></i><a class="no in-ask-done" href="#done">Continue</a>
+<a class="stop sure in-ask-done" href="01-print.html#off-x-100">OK<br>Stop</a>
+<nav class="rail nav-run" aria-label="Change screen"><a href="01-print.html">Print</a><b aria-current="page" style="white-space:normal;overflow-wrap:anywhere">Feed</b><a href="03-leveling.html">Level</a></nav>
+<nav class="rail nav-pause" aria-label="Change screen"><a href="01-print.html#pause-x-48">Print</a><b aria-current="page">Feed</b><a href="03-leveling.html#x-pause">Level</a></nav>
+<nav class="rail nav-done" aria-label="Change screen"><a href="01-print.html#run-x-100">Print</a><b aria-current="page">Feed</b><a href="03-leveling.html#x-done">Level</a></nav>
 </main>
 </body>
 </html>

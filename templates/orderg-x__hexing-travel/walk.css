@@ -31,7 +31,7 @@ nav a[aria-current] {color:var(--accent);font-weight:bold}
 nav a:active .icon {transform:translateY(-2px)}
 nav::after {content:"";position:absolute;width:128px;left:50%;transform:translateX(-50%);height:5px;border-radius:4px;bottom:8px;background:currentColor}
 
-/* 日程 */
+/* Schedule */
 .today {--base:#182a37;--shade:24,42,55;transition:background .38s}
 .today:has(#wind:checked) {--base:#58301e;--shade:88,48,30;--accent:#ffdc91}
 .today:has(#snow:checked) {--base:#262b3c;--shade:38,43,60;--accent:#bfe4ff}
@@ -62,7 +62,7 @@ nav::after {content:"";position:absolute;width:128px;left:50%;transform:translat
 .days span {font-size:13px}
 .days label:has(:checked) {box-shadow:inset 0 2px;color:var(--accent);font-weight:650;border-color:currentColor}
 
-/* 全程 */
+/* Tokaido */
 .road {--base:#162c41}
 .road main {padding-top:var(--top);display:flex;flex-direction:column;min-height:calc(100dvh - var(--bar))}
 .roadhead {display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:18px 23px 20px}
@@ -94,7 +94,7 @@ nav::after {content:"";position:absolute;width:128px;left:50%;transform:translat
 .scroll summary {list-style:none;font-size:17px;font-weight:600;min-height:52px}
 summary::-webkit-details-marker {display:none}
 .scroll summary span {margin-top:4px;font-weight:400}
-.scroll summary span::after {content:"＋";margin-left:8px}
+.scroll summary span::after {content:"+";margin-left:8px}
 .scroll details[open] summary span::after {content:"－"}
 .scroll details[open] {padding:14px 0}
 .scroll section:has(details[open]) img {mask-image:linear-gradient(90deg,transparent,#0002 27%,#000 78%)}
@@ -107,7 +107,7 @@ summary::-webkit-details-marker {display:none}
 .scroll .next img {object-position:50% 100%}
 .scroll .after img {object-position:50% 80%}
 
-/* 关宿 */
+/* Seki */
 .seki {--base:#252d33;background:#e6e4db}
 .view,.shower {position:relative;isolation:isolate;overflow:hidden}
 .view {height:45dvh;min-height:275px;background:#262520}
@@ -132,7 +132,7 @@ dd p {color:#4c4a42;font-size:14px;margin-top:4px}
 .go,.count a {display:flex;align-items:center;gap:10px;min-height:46px;font-weight:600}
 .go {border-top:1px solid #27333848;justify-content:space-between;color:#1b4661}
 
-/* 行囊 */
+/* Packing list */
 .pack {--base:#123557;--accent:#ffd89b}
 .pack main {min-height:calc(100dvh - var(--bar));display:flex;flex-direction:column}
 .shower {height:38dvh;min-height:235px}
@@ -163,7 +163,7 @@ dd p {color:#4c4a42;font-size:14px;margin-top:4px}
 .list span {margin-left:auto;font-size:14px}
 .count {display:flex;align-items:center;gap:8px;padding:0 23px 13px}
 .pack:has(.list input:nth-child(6 of :checked)) .count span {display:none}
-.pack:has(.list input:nth-child(6 of :checked)) .count::before {content:"全部装好"}
+.pack:has(.list input:nth-child(6 of :checked)) .count::before {content:"All set"}
 .count b {font:500 19px var(--numbers)}
 .count i {display:none;font-style:normal;color:var(--accent);font-size:32px}
 .pack:not(:has(.list :checked)) .count .n0,

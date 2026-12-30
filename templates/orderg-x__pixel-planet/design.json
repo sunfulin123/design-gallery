@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "像素星球",
     "en": "Pixel Planet"
   },
   "description": {
-    "zh": "独立游戏发布会的六页幻灯片，主角是一颗用发光小方块搭成的星球。劈开能逐层点亮七层地底，三个微缩场景讲玩法；做到哪步就搭到哪步，没做的还是一堆散方块；测试数据一颗颗摞成柱，最后转到背面，亮着七扇窗。",
     "en": "Six launch slides for an indie game about one planet built from glowing cubes. Light up its seven layers, switch three dioramas, see unbuilt milestones as loose cubes, count players as cubes."
   },
   "kind": "slides",
@@ -14,42 +12,36 @@
     {
       "file": "01-cover.html",
       "title": {
-        "zh": "封面",
         "en": "Cover"
       }
     },
     {
       "file": "02-world.html",
       "title": {
-        "zh": "世界观",
         "en": "World"
       }
     },
     {
       "file": "03-features.html",
       "title": {
-        "zh": "三种玩法",
         "en": "Gameplay"
       }
     },
     {
       "file": "04-roadmap.html",
       "title": {
-        "zh": "上线时间线",
         "en": "Roadmap"
       }
     },
     {
       "file": "05-numbers.html",
       "title": {
-        "zh": "测试数据",
         "en": "Playtest"
       }
     },
     {
       "file": "06-end.html",
       "title": {
-        "zh": "星球见",
         "en": "See you"
       }
     }
@@ -64,7 +56,7 @@
     "tactile",
     "dark-mode"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

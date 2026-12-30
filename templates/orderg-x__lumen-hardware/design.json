@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "光澜 Lumen 硬件官网",
     "en": "Lumen Hardware Storefront"
   },
   "description": {
-    "zh": "虚构笔记本品牌官网，零件都是实拍。首页整机拆在橙色台面上，点哪块哪块抬起来报价，往下滚合成一台。规格页三台并排，只照亮有差别的零件。定制页换零件，总价、重量、续航用纯 CSS 跟着算。",
     "en": "Site for a fictional laptop brand, built from photographed parts. Click a part for its price and screw count; scroll and thirteen parts join into one machine. Configurator totals run in pure CSS."
   },
   "kind": "web",
@@ -14,21 +12,18 @@
     {
       "file": "home.html",
       "title": {
-        "zh": "首页",
         "en": "Home"
       }
     },
     {
       "file": "specs.html",
       "title": {
-        "zh": "技术规格",
         "en": "Tech specs"
       }
     },
     {
       "file": "configure.html",
       "title": {
-        "zh": "定制选购",
         "en": "Configure"
       }
     }
@@ -47,7 +42,7 @@
     "tactile",
     "data-dense"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

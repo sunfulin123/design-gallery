@@ -371,7 +371,7 @@ label:has(> .vh:focus-visible) {
   color: var(--ink);
 }
 
-/* 一米尺旁的真实高矮：--cm 是地上高度，--g 是图里露出地面的那一截占多少 */
+/* Real heights by a metre: --cm It’s the height of the ground, --g It’s the one that showed up on the ground */
 .true-size {
   margin-top: auto;
 }
@@ -1013,7 +1013,7 @@ label:has(> .vh:focus-visible) {
   border-bottom-color: var(--indigo);
 }
 
-/* 花木站在同一条地平线上：--h 画多高，--g 地上部分占多少 */
+/* Hanaki is standing on the same horizon: --h How tall are you, --g What’s on the ground */
 .meadow-wrap {
   --u: calc(min(1360px, 100vw - 80px) / 1360);
   position: relative;

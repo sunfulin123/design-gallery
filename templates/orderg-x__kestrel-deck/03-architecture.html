@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dsh-design" content="slides">
-<title>三层解耦架构 · 隼翼分布式推理引擎架构路演</title>
+<title>Three-layer architecture · Kestrel Inference Engine Deck</title>
 <link rel="stylesheet" href="deck.css">
 </head>
 <body><div class="frame">
 <main class="s3">
-<h1>一条请求，三层接力</h1>
-<p class="budget">集群里，一条请求的首字预算　<b>460 ms</b></p>
-<div class="layers"><section><img class="z1" src="assets/z1.webp" alt="羽轴支撑整片羽毛"><h2>调度<span>羽轴</span></h2><p>按前缀匹配结果分队列，<br>把请求交给预填充节点。</p><b>调度 20 + 排队 120 ms</b></section><section><img class="z2" src="assets/z2.webp" alt="羽枝从羽轴两侧伸出"><h2>预填充<span>羽枝</span></h2><p>两个节点按 8K 词元分段处理，<br>将算好的 KV 块传给解码节点。</p><b>预填充 240 + 交接 35 ms</b></section><section><img class="z3" src="assets/z3.webp" alt="相邻羽枝上的羽小枝通过小钩互锁"><h2>解码<span>羽小枝</span></h2><p>四个节点接收 KV，逐步生成词元，<br>每生成一个就回传给请求方。</p><b>首步解码 45 ms</b></section></div>
-<footer><span>隼翼　集群配置　　2 个预填充节点，4 个解码节点，另有 2 个热备节点。各段是预算，不是实测的 P99。</span>
-<nav aria-label="翻页"><a href="02-problem.html" aria-label="上一页">←</a><b>3 / 8</b><a href="04-sparse-kv.html" aria-label="下一页">→</a></nav>
+<h1>One request, Three-storey relay</h1>
+<p class="budget">In the group, One requested initial budget <b>460 ms</b></p>
+<div class="layers"><section><img class="z1" src="assets/z1.webp" alt="The wing supports the whole wing"><h2>Movement control<span>Feather</span></h2><p>Queue by prefix match result, <br>Give request to prefill node. </p><b>Movement control 20 + Line up 120 ms</b></section><section><img class="z2" src="assets/z2.webp" alt="The plume stretches out from both sides of the axis"><h2>Prefill<span>Yue</span></h2><p>Two nodes are 8K The word processing, <br>It’ll be fine KV Block to Decrypt Node. </p><b>Prefill 240 + Handover 35 ms</b></section><section><img class="z3" src="assets/z3.webp" alt="The small branches on the neighboring branches are locked through the small bonds"><h2>Decoding<span>Xiao Xiang Yu</span></h2><p>Four Node Acceptance KV, Gradually generate the word, <br>Each one is returned to the requesting party. </p><b>First Step Decoding 45 ms</b></section></div>
+<footer><span>Kestrel Group configuration  2 Prefill Node, 4 Decoding Node, Also 2 Hot node. Paragraphs are budget, Not tested P99. </span>
+<nav aria-label="Turn page"><a href="02-problem.html" aria-label="Previous">←</a><b>3 / 8</b><a href="04-sparse-kv.html" aria-label="Next">→</a></nav>
 </footer>
 </main>
 </div></body>

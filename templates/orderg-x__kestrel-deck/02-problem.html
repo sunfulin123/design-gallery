@@ -1,22 +1,22 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dsh-design" content="slides">
-<title>长上下文推理瓶颈 · 隼翼分布式推理引擎架构路演</title>
+<title>Long-context bottlenecks · Kestrel Inference Engine Deck</title>
 <link rel="stylesheet" href="deck.css">
 </head>
 <body><div class="frame">
 <main class="s2">
-<img class="full" src="assets/wet.webp" alt="同一根飞羽浸湿后，羽枝粘成一绺一绺。">
-<h1>上下文越长，<br>缓存挤得越满。</h1>
-<div class="memory"><strong>68<i>%</i></strong><p>单卡显存用于 KV 缓存</p></div>
-<div class="allocation"><p>传统引擎同时处理 14 路 128K 请求，单卡 80 GB 刚好用尽。</p>
-<div class="bar"><span>权重 17.5 GB</span><span>8.1 GB</span><span>KV 缓存 54.4 GB</span></div>
-<div class="caption">激活与缓冲</div></div>
-<footer><span>隼翼　长上下文推理　　同样的并发量，64K 时 KV 只占 27.2 GB。数值为示例模型的设定。</span>
-<nav aria-label="翻页"><a href="01-cover.html" aria-label="上一页">←</a><b>2 / 8</b><a href="03-architecture.html" aria-label="下一页">→</a></nav>
+<img class="full" src="assets/wet.webp" alt="The same flower is wet, The feathers are sticky. ">
+<h1>Longer the above, <br>The cache is full. </h1>
+<div class="memory"><strong>68<i>%</i></strong><p>Card visible for KV Cache</p></div>
+<div class="allocation"><p>Traditional engine simultaneously 14 Lou 128K Request, Single card 80 GB Just finished. </p>
+<div class="bar"><span>Weight 17.5 GB</span><span>8.1 GB</span><span>KV Cache 54.4 GB</span></div>
+<div class="caption">Activate and push</div></div>
+<footer><span>Kestrel Rise to reasoning  Same comb, 64K hr KV Only 27.2 GB. Value for example model settings. </span>
+<nav aria-label="Turn page"><a href="01-cover.html" aria-label="Previous">←</a><b>2 / 8</b><a href="03-architecture.html" aria-label="Next">→</a></nav>
 </footer>
 </main>
 </div></body>

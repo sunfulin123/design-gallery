@@ -35,7 +35,7 @@ small { font-size: calc(3.18*var(--u)); color: var(--soft) }
 .top nav a[aria-current] { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink) }
 .pg { display: none }
 
-/* 检验结论：断面撑满纸宽 */
+/* Test findings: It’s full of paper */
 .section { position: relative; margin: calc(2*var(--u)) calc(-6*var(--u)) 0 }
 .ph { position: relative }
 .ph img { width: 100%; height: auto }
@@ -78,7 +78,7 @@ small { font-size: calc(3.18*var(--u)); color: var(--soft) }
 .more { display: flex; gap: calc(8*var(--u)); margin-top: calc(1.4*var(--u)); font-weight: 700; color: var(--blue) }
 .more a { padding: calc(1*var(--u)) 0 }
 
-/* 力学数据 */
+/* Mechanical data */
 .p2:not(:has(#s1:checked)) .v1, .p2:not(:has(#s2:checked)) .v2, .p2:not(:has(#s3:checked)) .v3 { display: none }
 .ttl { display: flex; align-items: center; justify-content: space-between; margin-top: calc(2.6*var(--u)) }
 .ttl h1 svg { height: calc(8.4*var(--u)); width: auto }
@@ -152,7 +152,7 @@ small { font-size: calc(3.18*var(--u)); color: var(--soft) }
 .frac img { width: 100%; height: calc(25*var(--u)); object-fit: cover; margin: calc(1.6*var(--u)) 0 calc(1.8*var(--u)) }
 .cond { margin-top: calc(1.6*var(--u)); color: var(--soft) }
 
-/* 符合性声明：断缝就是中英文的分界 */
+/* Conformity: Breaking is the Chinese-English divide */
 .band { margin: calc(1*var(--u)) calc(-8*var(--u)) 0 }
 .band img { width: 100%; height: auto }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: calc(14*var(--u)); margin-top: calc(.5*var(--u)); line-height: 1.5 }
@@ -206,7 +206,7 @@ small { font-size: calc(3.18*var(--u)); color: var(--soft) }
   .rule s { height: 8px }
   .rl small { margin: 4px 0 0 6% }
   .req { order: 2; padding-top: 4px }
-  .req::before { content: "要求 "; color: var(--soft) }
+  .req::before { content: "Request "; color: var(--soft) }
   .mg { order: 3; padding-top: 4px; font-size: 15px }
   .sample { grid-template-columns: 1fr; margin-top: 8px; padding-top: 14px; border-top-width: 3px }
   .sample div { gap: 12px; line-height: 1.5; padding: 4px 0 }
@@ -238,7 +238,7 @@ small { font-size: calc(3.18*var(--u)); color: var(--soft) }
   .yt em { left: 7px; top: -4px }
   .xt span { top: 6px }
   .xt em { display: none }
-  .xt span:first-child::before { content: "应变 " }
+  .xt span:first-child::before { content: "Reaction " }
   .under { height: 48px }
   .dsk { display: none }
   .mob { display: block }
@@ -280,7 +280,7 @@ small { font-size: calc(3.18*var(--u)); color: var(--soft) }
   .std tr, .eqp tr { display: grid; padding: 10px 0; border-bottom: 1px solid var(--alu) }
   .std th, .std td, .eqp th, .eqp td { padding: 0 0 2px; border: 0; line-height: 1.5; white-space: normal !important }
   .std td[lang] { text-wrap: pretty; font-size: 14px }
-  .std td:last-child::before { content: "用来测" }
+  .std td:last-child::before { content: "For testing" }
   .eqp tr { grid-template-columns: 1fr 1fr; column-gap: 12px }
   .eqp th, .eqp .nm { grid-column: 1 / -1 }
   .eqp td[data-k]::before { content: attr(data-k) " "; color: var(--soft) }

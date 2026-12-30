@@ -5,35 +5,30 @@
   "size": "1280x800",
   "style": "minimal",
   "dark": false,
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "title": {
-    "zh": "舷窗浏览器扩展 · 拾光网页摘录",
     "en": "Porthole Extension · LumenClip"
   },
   "description": {
-    "zh": "在网页上划一句，这句话就印进一块透光的琥珀里。弹窗里选颜色、放夹子、写批注，按“收下”；侧栏按颜色和新旧翻 48 句，点一块，正文里那句跟着亮；设置页改字号、存放和提醒，左边整块琥珀马上跟着变。",
     "en": "Select a sentence and it is printed inside backlit amber. A popup to colour and file it, a side panel to filter 48 clips and light up the source line, and options with a live amber preview."
   },
   "screens": [
     {
       "file": "01-popup.html",
       "title": {
-        "zh": "弹窗摘录",
         "en": "Clip popup"
       }
     },
     {
       "file": "02-sidepanel.html",
       "title": {
-        "zh": "侧栏笔记",
         "en": "Margin notes"
       }
     },
     {
       "file": "03-options.html",
       "title": {
-        "zh": "规则设置",
         "en": "Clipping rules"
       }
     }

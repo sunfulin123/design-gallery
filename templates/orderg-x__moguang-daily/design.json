@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "墨光日报",
     "en": "Moguang Daily"
   },
   "description": {
-    "zh": "一份真报纸摊在黄色早餐桌上。点“剪下来”，头条真的被剪走，报上留个洞；收藏是散在桌上的剪报，折角的没读完；订几叠，报纸就叠多厚；这一周读了多久，按分钟摞成一座报纸塔。",
     "en": "A newspaper on a yellow breakfast table. Cut out the lead and it leaves a hole. Saved stories are clippings, dog-eared if unread. Subscriptions thicken the bundle; minutes read stack into a tower."
   },
   "kind": "app",
@@ -14,49 +12,42 @@
     {
       "file": "home.html",
       "title": {
-        "zh": "头条",
         "en": "Top Stories"
       }
     },
     {
       "file": "article.html",
       "title": {
-        "zh": "文章",
         "en": "Article"
       }
     },
     {
       "file": "interests.html",
       "title": {
-        "zh": "兴趣",
         "en": "Interests"
       }
     },
     {
       "file": "bookmarks.html",
       "title": {
-        "zh": "收藏",
         "en": "Bookmarks"
       }
     },
     {
       "file": "search.html",
       "title": {
-        "zh": "发现",
         "en": "Search"
       }
     },
     {
       "file": "drawer.html",
       "title": {
-        "zh": "版面目录",
         "en": "Sections"
       }
     },
     {
       "file": "profile.html",
       "title": {
-        "zh": "我的",
         "en": "Profile"
       }
     }
@@ -73,7 +64,7 @@
     "profile",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

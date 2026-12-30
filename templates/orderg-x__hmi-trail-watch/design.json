@@ -2,39 +2,102 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "峰迹 R7 圆屏越野运动表",
     "en": "Fengji R7 Round Trail Watch"
   },
   "description": {
-    "zh": "表盘就是那座山：几点就从哪边打光，走过的路亮着。主表盘切五个钟点，太阳沿表圈走，还剩多少天光一眼看清；心率屏把 90 分钟画成山脊，点哪个区亮哪几段；海拔屏拿真山脊当剖面，点山看前面的坡；夜视屏只有红和黑，罗盘指着营地",
     "en": "The dial is the mountain: pick an hour, the light swings round and the trail behind you glows. Plus a heart-rate ridge, a real skyline as elevation profile, and a red night compass pointing to camp."
   },
   "kind": "embedded",
   "size": "454x454",
   "screens": [
-    { "file": "01-watchface.html", "title": { "zh": "越野主表盘", "en": "Trail watchface" } },
-    { "file": "02-hr-zones.html", "title": { "zh": "心率区间", "en": "HR zones & pace" } },
-    { "file": "03-elevation.html", "title": { "zh": "海拔剖面", "en": "Elevation profile" } },
-    { "file": "04-night-red.html", "title": { "zh": "夜视红模式", "en": "Night-vision red" } }
+    {
+      "file": "01-watchface.html",
+      "title": {
+        "en": "Trail watchface"
+      }
+    },
+    {
+      "file": "02-hr-zones.html",
+      "title": {
+        "en": "HR zones & pace"
+      }
+    },
+    {
+      "file": "03-elevation.html",
+      "title": {
+        "en": "Elevation profile"
+      }
+    },
+    {
+      "file": "04-night-red.html",
+      "title": {
+        "en": "Night-vision red"
+      }
+    }
   ],
   "style": "sport",
-  "categories": ["health", "travel"],
-  "tags": ["dashboard", "chart", "map", "dark-mode", "tactile"],
-  "lang": "zh",
+  "categories": [
+    "health",
+    "travel"
+  ],
+  "tags": [
+    "dashboard",
+    "chart",
+    "map",
+    "dark-mode",
+    "tactile"
+  ],
+  "lang": "en",
   "dark": true,
   "license": "CC0-1.0",
   "assets": [
-    { "path": "assets/m0630.webp", "source": "self" },
-    { "path": "assets/m0842.webp", "source": "self" },
-    { "path": "assets/m1200.webp", "source": "self" },
-    { "path": "assets/m1630.webp", "source": "self" },
-    { "path": "assets/m2100.webp", "source": "self" },
-    { "path": "assets/ridge.webp", "source": "self" },
-    { "path": "assets/slope.webp", "source": "self" },
-    { "path": "assets/rock-tier.webp", "source": "self" },
-    { "path": "assets/rock-lit.webp", "source": "self" },
-    { "path": "assets/night.webp", "source": "self" }
+    {
+      "path": "assets/m0630.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/m0842.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/m1200.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/m1630.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/m2100.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/ridge.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/slope.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/rock-tier.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/rock-lit.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/night.webp",
+      "source": "self"
+    }
   ],
-  "author": { "login": "orderg-x", "id": 271418316 },
-  "ai": { "generated": true, "tool": "claude-opus-5-6" }
+  "author": {
+    "login": "orderg-x",
+    "id": 271418316
+  },
+  "ai": {
+    "generated": true,
+    "tool": "claude-opus-5-6"
+  }
 }

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="dsh-design" content="slides 1920x1080">
-<title>工期与造价概算 · 青石建筑滨江老厂房更新提案</title>
+<title>Schedule &amp; budget · Qingshi Mill Adaptive Reuse Deck</title>
 <link rel="stylesheet" href="qingshi.css">
 <style>
   .shot { left: 0; top: -110px; width: 1920px; height: 1250px; opacity: 0; z-index: 0; transition: opacity 0s .6s; }
@@ -27,7 +27,7 @@
   .ruler li span { position: absolute; left: -2px; top: -34px; }
   .ruler li b { position: absolute; left: -2px; top: -62px; }
   .base { position: absolute; left: 0; right: 0; top: 46px; height: 2px; background: rgba(26, 27, 28, .55); }
-  /* 红线从页面左边进来，走到哪天就停在哪天 */
+  /* The red line comes from the left side of the page, When you walk, you stop */
   .thread { position: absolute; left: -500px; top: 16px; height: 64px; overflow: hidden; transition: width .8s var(--ease); width: 500px; }
   .thread img { position: absolute; right: 0; top: 0; max-width: none; }
   .deck:has(#s1:checked) .thread { width: calc(509px + 1744px * 122 / 427); }
@@ -41,26 +41,26 @@
 </head>
 <body>
 <main class="deck">
-<input class="vh" type="radio" name="step" id="s1" aria-label="第一步，加固老墙" checked><input class="vh" type="radio" name="step" id="s2" aria-label="第二步，立木屋架"><input class="vh" type="radio" name="step" id="s3" aria-label="第三步，封屋面"><input class="vh" type="radio" name="step" id="s4" aria-label="第四步，铺院子">
+<input class="vh" type="radio" name="step" id="s1" aria-label="Step one, Stretch the old wall" checked><input class="vh" type="radio" name="step" id="s2" aria-label="Step two, Staircase"><input class="vh" type="radio" name="step" id="s3" aria-label="Step three, Cover the house"><input class="vh" type="radio" name="step" id="s4" aria-label="Step four, Garden">
 <div class="shots">
-<img class="photo shot p1" src="assets/model-shell.webp" width="1920" height="1250" alt="第一步的模型：屋顶拆光，只剩一圈老砖墙">
-<img class="photo shot p2" src="assets/model-frame.webp" width="1920" height="1250" alt="第二步的模型：四道锯齿木屋架立起来了">
-<img class="photo shot p3" src="assets/model-roof.webp" width="1920" height="1250" alt="第三步的模型：屋面和天窗玻璃都装好了，院子还空着">
-<img class="photo shot p4" src="assets/model-whole.webp" width="2400" height="1562" alt="第四步的模型：院子里种了四棵树，红线从马路牵到江边">
+<img class="photo shot p1" src="assets/model-shell.webp" width="1920" height="1250" alt="The first step model: Open the roof, Only a single old wall">
+<img class="photo shot p2" src="assets/model-frame.webp" width="1920" height="1250" alt="A second-step model: Four sawhouses standing up">
+<img class="photo shot p3" src="assets/model-roof.webp" width="1920" height="1250" alt="The Third Step Model: The roof and window glass are all ready, Garden is empty">
+<img class="photo shot p4" src="assets/model-whole.webp" width="2400" height="1562" alt="The Fourth Step Model: Four trees in the yard, The red line takes from the road to the river">
 </div>
-<h1 class="at head"><svg class="word" viewBox="0 0 350 207" width="350" height="207" role="img" aria-label="427 天，分四步"><path d="M32.3 84.5V42Q32.3 38.8 32.5 34.4Q32.7 30 32.8 26.6H32.4Q31.1 29.6 29.7 32.6Q28.2 35.6 26.7 38.6L17.1 54.4H54.9V66.3H2.1V55.6L27.7 13.2H46.8V84.5ZM61.5 84.5V75.6Q70.8 67.1 77.7 59.9Q84.5 52.7 88.2 46.5Q91.9 40.2 91.9 34.9Q91.9 31.5 90.7 29.1Q89.6 26.7 87.3 25.4Q85.1 24.1 81.9 24.1Q78.1 24.1 75.1 26.2Q72 28.3 69.3 31.3L60.8 22.8Q65.9 17.4 71.2 14.6Q76.5 11.9 84 11.9Q90.8 11.9 96 14.6Q101.1 17.4 104 22.4Q106.8 27.4 106.8 34.1Q106.8 40.3 103.7 46.8Q100.5 53.4 95.4 59.8Q90.2 66.2 84.3 72.2Q87 71.9 90.2 71.6Q93.5 71.3 95.9 71.3H110.1V84.5ZM132.5 84.5Q133 75.5 134.1 67.8Q135.3 60.2 137.3 53.4Q139.4 46.6 142.8 39.9Q146.2 33.3 151.2 26.2H119.9V13.2H167.9V22.7Q161.8 30.1 158.1 36.9Q154.4 43.6 152.4 50.6Q150.4 57.6 149.6 65.8Q148.7 74 148.2 84.5ZM248.8 44.5Q253.4 57.8 263.2 67.2Q273 76.5 288.8 80.5Q287.3 82 285.6 84Q284 86.1 282.5 88.4Q281 90.6 280 92.4Q268.7 88.8 260.5 82.6Q252.3 76.4 246.6 67.6Q240.9 58.8 236.9 47.5ZM204.1 8.8H280.5V21.9H204.1ZM200.4 37.5H284.3V50.7H200.4ZM234.8 13.2H248.4V31.4Q248.4 37.3 247.5 44Q246.6 50.7 244.2 57.6Q241.7 64.4 236.9 70.9Q232.1 77.5 224.4 83.1Q216.7 88.7 205.2 92.7Q204.4 91.2 202.9 89.1Q201.5 87 199.9 85Q198.2 82.9 196.9 81.8Q207.1 78.3 213.9 73.6Q220.8 68.9 224.9 63.5Q229.1 58.1 231.2 52.4Q233.4 46.8 234.1 41.3Q234.8 35.8 234.8 31.2ZM310 98.5 306.6 90Q312.8 88.3 316 85.1Q319.2 81.8 319.2 78L318.8 68.2L324.2 77.2Q322.9 78.1 321.5 78.7Q320 79.3 318.3 79.3Q314.6 79.3 311.6 76.9Q308.5 74.5 308.5 70.2Q308.5 66 311.5 63.5Q314.5 61.1 318.6 61.1Q324 61.1 326.8 64.8Q329.7 68.5 329.7 74.9Q329.7 83.1 324.5 89.5Q319.3 95.8 310 98.5ZM18.9 149H70V161.6H18.9ZM65.9 149H79.2Q79.2 149 79.2 150Q79.1 151 79.1 152.3Q79.1 153.6 79 154.4Q78.7 165 78.2 172.7Q77.8 180.4 77.2 185.5Q76.6 190.7 75.8 193.7Q75 196.8 73.7 198.3Q71.8 200.8 69.6 201.8Q67.4 202.8 64.5 203.2Q62 203.6 58.2 203.7Q54.3 203.7 50.2 203.6Q50 200.8 48.9 197.1Q47.7 193.4 46 190.8Q49.8 191.1 53.1 191.2Q56.4 191.2 58.2 191.2Q60.7 191.2 62 189.9Q63.1 188.7 63.8 184.5Q64.5 180.3 65 172.2Q65.5 164.1 65.9 151.2ZM29.1 115.1 42.8 118.9Q39.5 127.3 34.8 135.2Q30.1 143 24.8 149.7Q19.4 156.3 13.6 161.2Q12.5 159.7 10.5 157.8Q8.4 155.9 6.4 154Q4.3 152.2 2.7 151Q8.4 147 13.3 141.3Q18.3 135.6 22.4 128.9Q26.4 122.2 29.1 115.1ZM66.5 114.9Q68.7 119.3 71.8 124.2Q74.9 129 78.5 133.6Q82.2 138.1 86.1 142.2Q90 146.3 93.8 149.5Q92.2 150.7 90.2 152.6Q88.2 154.5 86.4 156.5Q84.7 158.6 83.4 160.3Q79.6 156.4 75.6 151.7Q71.6 147 67.8 141.6Q64 136.2 60.6 130.7Q57.2 125.1 54.5 119.5ZM34.5 152.6H47.9Q47.2 160.7 45.7 168.4Q44.3 176.1 40.8 182.9Q37.2 189.7 30.7 195.3Q24.1 200.9 13.3 205Q12.7 203.2 11.3 201.2Q9.9 199.1 8.4 197Q6.8 195 5.3 193.6Q15 190.5 20.6 186Q26.2 181.6 29 176.3Q31.8 170.9 32.8 164.9Q33.9 158.9 34.5 152.6ZM103 122H184.8V200.7H171.4V134.2H115.9V201.5H103ZM109.8 183.1H178.5V195.4H109.8ZM127.1 130.8H139.6Q139.5 140.1 139 147.6Q138.4 155.1 136.8 161.1Q135.1 167.1 131.7 171.7Q128.4 176.3 122.5 179.5Q121.9 177.9 120.7 176Q119.4 174 117.9 172.3Q116.4 170.5 115 169.3Q119.4 166.8 121.9 163.4Q124.3 159.9 125.4 155.3Q126.5 150.7 126.8 144.6Q127.1 138.5 127.1 130.8ZM147.8 132.3H159.6V158.7Q159.6 161.1 160 162.2Q160.3 163.3 161.6 163.3Q162 163.3 162.8 163.3Q163.5 163.3 164.3 163.3Q165 163.3 165.7 163.3Q166.5 163.3 166.9 163.3Q168.3 163.3 170.2 163.1Q172 162.9 173.2 162.6Q173.4 165.2 173.5 168Q173.7 170.7 174 173.1Q172.9 173.6 171 173.7Q169.1 173.9 167.3 173.9Q166.7 173.9 165.6 173.9Q164.5 173.9 163.4 173.9Q162.2 173.9 161.2 173.9Q160.2 173.9 159.6 173.9Q154.7 173.9 152.2 172.2Q149.7 170.5 148.8 167Q147.8 163.6 147.8 158.3ZM217 155.6 229.2 159.8Q226.5 164.2 222.8 168.3Q219.2 172.5 215.1 176.2Q211.1 179.8 207.2 182.6Q206.1 181.3 204.4 179.6Q202.8 177.8 200.9 176Q199.1 174.1 197.7 173.1Q203.1 170 208.4 165.3Q213.7 160.6 217 155.6ZM266.7 156.3 279.2 162Q273.6 172.1 266 179.4Q258.4 186.6 248.9 191.5Q239.3 196.4 227.7 199.6Q216.1 202.8 202.6 204.7Q201.6 201.9 199.9 198.5Q198.1 195.1 196.1 192.6Q213.1 190.6 226.8 186.6Q240.5 182.6 250.6 175.3Q260.6 168.1 266.7 156.3ZM196.6 141.2H283.4V153.3H196.6ZM244.9 121H277.1V132.9H244.9ZM235.8 114H249.5V148.3H235.8ZM209.4 119.9H222.3V147.2H209.4ZM234.1 150.2H247.8V180.8H234.1Z"/></svg></h1>
-<p class="at total"><b>总概算 2,880 万元</b><br>每平方米 4,500 元，含设计咨询 216 万<br>和预备费 144 万</p>
-<div class="at step d1"><h2>加固老墙</h2><p>2027 年 3 月 1 日<br>到 6 月 30 日</p><p><span class="num">122</span> 天<br><span class="num">576</span> 万元</p><p class="why">朽坏的屋面和楼板拆光，老砖墙灌浆，补上缺口。</p></div>
-<div class="at step d2"><h2>立木屋架</h2><p>2027 年 7 月 1 日<br>到 9 月 30 日</p><p><span class="num">92</span> 天<br><span class="num">336</span> 万元</p><p class="why">先搭临时雨棚，再立屋架、铺二层楼板。锯齿照原坡度重做。</p></div>
-<div class="at step d3"><h2>封屋面</h2><p>2027 年 10 月 1 日<br>到 12 月 31 日</p><p><span class="num">92</span> 天<br><span class="num">816</span> 万元</p><p class="why">屋面、天窗和门窗 384 万，机电 432 万。</p></div>
-<div class="at step d4"><h2>铺院子</h2><p>2028 年 1 月 1 日<br>到 4 月 30 日</p><p><span class="num">121</span> 天<br><span class="num">792</span> 万元</p><p class="why">冬天水位低，先做临江那段，春节停工算在内。室内 576 万，院子和步道 216 万。</p></div>
+<h1 class="at head"><svg class="word" viewBox="0 0 350 207" width="350" height="207" role="img" aria-label="427 days, Four steps"><text x="8.75" y="118.7" font-size="46.05" font-family="Georgia,serif" font-weight="700" textLength="332.5" lengthAdjust="spacingAndGlyphs" fill="currentColor" stroke="none">427 days, Four steps</text></svg></h1>
+<p class="at total"><b>Total estimates 2,880 ×10k CNY</b><br>Per square metre 4,500 CNY, Design Consultancy 216 ×10k<br>And reserve 144 ×10k</p>
+<div class="at step d1"><h2>Stretch the old wall</h2><p>Mar 1, 2027 <br>to 6 mo 30 day</p><p><span class="num">122</span> days<br><span class="num">576</span> ×10k CNY</p><p class="why">The ruins of the floors and floors, Old brick wall pours, Fill the gap. </p></div>
+<div class="at step d2"><h2>Staircase</h2><p>Jul 1, 2027 <br>to 9 mo 30 day</p><p><span class="num">92</span> days<br><span class="num">336</span> ×10k CNY</p><p class="why">First to the rainfall, Again the house, Two floors. The teeth are re-worked. </p></div>
+<div class="at step d3"><h2>Cover the house</h2><p>Oct 1, 2027 <br>to 12 mo 31 day</p><p><span class="num">92</span> days<br><span class="num">816</span> ×10k CNY</p><p class="why">Roof, Window and window 384 ×10k, Mechanical power 432 ×10k. </p></div>
+<div class="at step d4"><h2>Garden</h2><p>Jan 1, 2028 <br>to 4 mo 30 day</p><p><span class="num">121</span> days<br><span class="num">792</span> ×10k CNY</p><p class="why">Winter water is low, First to the Gigi, Spring Day is closed. Indoor 576 ×10k, Garden and Walk 216 ×10k. </p></div>
 <div class="at ruler">
-  <ol><li class="y" style="left:0.0px"><span>3 月</span><b>2027 年</b></li><li style="left:126.6px"><span>4 月</span></li><li style="left:249.1px"><span>5 月</span></li><li style="left:375.8px"><span>6 月</span></li><li style="left:498.3px"><span>7 月</span></li><li style="left:624.9px"><span>8 月</span></li><li style="left:751.5px"><span>9 月</span></li><li style="left:874.0px"><span>10 月</span></li><li style="left:1000.7px"><span>11 月</span></li><li style="left:1123.2px"><span>12 月</span></li><li class="y" style="left:1249.8px"><span>1 月</span><b>2028 年</b></li><li style="left:1376.4px"><span>2 月</span></li><li style="left:1494.9px"><span>3 月</span></li><li style="left:1621.5px"><span>4 月</span></li></ol>
+  <ol><li class="y" style="left:0.0px"><span>3 mo</span><b>2027 yr</b></li><li style="left:126.6px"><span>4 mo</span></li><li style="left:249.1px"><span>5 mo</span></li><li style="left:375.8px"><span>6 mo</span></li><li style="left:498.3px"><span>7 mo</span></li><li style="left:624.9px"><span>8 mo</span></li><li style="left:751.5px"><span>9 mo</span></li><li style="left:874.0px"><span>10 mo</span></li><li style="left:1000.7px"><span>11 mo</span></li><li style="left:1123.2px"><span>12 mo</span></li><li class="y" style="left:1249.8px"><span>1 mo</span><b>2028 yr</b></li><li style="left:1376.4px"><span>2 mo</span></li><li style="left:1494.9px"><span>3 mo</span></li><li style="left:1621.5px"><span>4 mo</span></li></ol>
   <div class="base"></div>
   <div class="thread"><img src="assets/thread-long.webp" width="2400" height="64" alt=""></div>
-  <label class="k1" for="s1" style="left:0.0px;width:498.3px">加固老墙</label><label class="k2" for="s2" style="left:498.3px;width:375.8px">立木屋架</label><label class="k3" for="s3" style="left:874.0px;width:375.8px">封屋面</label><label class="k4" for="s4" style="left:1249.8px;width:494.2px">铺院子，接到江边</label>
+  <label class="k1" for="s1" style="left:0.0px;width:498.3px">Stretch the old wall</label><label class="k2" for="s2" style="left:498.3px;width:375.8px">Staircase</label><label class="k3" for="s3" style="left:874.0px;width:375.8px">Cover the house</label><label class="k4" for="s4" style="left:1249.8px;width:494.2px">Garden, Catch the river</label>
 </div>
-<nav class="pager" aria-label="翻页"><span>6 / 8</span><a href="05-program.html" rel="prev"><u>上一页</u></a><a href="07-sustainability.html" rel="next"><u>下一页</u></a></nav>
+<nav class="pager" aria-label="Turn page"><span>6 / 8</span><a href="05-program.html" rel="prev"><u>Previous</u></a><a href="07-sustainability.html" rel="next"><u>Next</u></a></nav>
 </main>
 </body>
 </html>

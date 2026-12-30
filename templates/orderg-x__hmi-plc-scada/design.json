@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "智控 GridCore P10 工业组态屏",
     "en": "GridCore P10 PLC SCADA HMI"
   },
   "description": {
-    "zh": "超滤水站设备屏：整屏是四根真玻璃水柱，从河水到反洗排水，哪一步没滤干净看水就知道。工艺屏在柱子之间接管线，正常和膜破了切换时水、数、管线一起变；泵屏换主备、看趋势；报警屏把报警挂到设备照片上逐条确认。",
     "en": "Water-station HMI built on four real glass columns. Toggle a broken membrane and water, numbers and pipes change together; swap lead pumps, read trends, acknowledge alarms pinned to the skid photo."
   },
   "kind": "embedded",
@@ -15,21 +13,18 @@
     {
       "file": "01-pid.html",
       "title": {
-        "zh": "工艺组态",
         "en": "P&ID mimic"
       }
     },
     {
       "file": "02-pumps.html",
       "title": {
-        "zh": "泵阀趋势",
         "en": "Pumps & trends"
       }
     },
     {
       "file": "03-alarms.html",
       "title": {
-        "zh": "报警联锁",
         "en": "Alarms & interlocks"
       }
     }
@@ -43,7 +38,7 @@
     "chart",
     "data-dense"
   ],
-  "lang": "zh",
+  "lang": "en",
   "dark": false,
   "license": "CC0-1.0",
   "author": {

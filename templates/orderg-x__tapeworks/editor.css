@@ -1,10 +1,10 @@
-/* 尺寸：--p 每秒多少像素，--th 带宽，--o 斜口的水平偏移（tan 60 度上下），--rv 带盘露出多少 */
+/* Size: --p How many pixels per second, --th Bandwidth, --o Horizontal offset of slash (tan 60 Up and down), --rv How much do I show you */
 .edit{--th:clamp(44px,6.6vh,78px);--tg:clamp(21px,2.75vh,32px);--lane:calc(var(--th) + var(--tg));--o:calc(var(--th)*.5);--rv:clamp(150px,15.4vw,330px);--p:calc((100vw - 2*var(--rv))/80);--rul:28px;--deck:calc(var(--rul) + 4*var(--lane) + 38px);animation:run 40s steps(40) infinite paused;height:100vh;overflow:hidden;display:flex;flex-direction:column}
 main{flex:1;min-height:0;display:flex;flex-direction:column}
 .edit:has(#play:checked){animation-play-state:running}
 @keyframes run{from{--t:0}to{--t:40}}
 @keyframes slide{to{transform:translateX(calc(-40*var(--p)))}}
-/* 计时 */
+/* Timer */
 .clock{position:absolute;left:50%;top:0;height:100%;display:flex;align-items:center;transform:translateX(-134px)}
 .play{width:44px;height:44px;margin-right:12px;display:grid;place-items:center;border-radius:50%;background:url(assets/knob.webp) 50%/104%;box-shadow:3px 4px 5px #1a231d73}
 .play svg{width:20px;height:20px;fill:#14190f}
@@ -14,7 +14,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 .ep{margin-left:auto;padding:0 22px 0 18px;height:34px;display:flex;align-items:center;background:url(assets/cloth.webp);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
 .ep .hw{height:26px}
 .shelve{margin-left:14px}
-/* 带轨 */
+/* Track */
 .deck{position:relative;overflow-x:clip;height:var(--deck);flex:none}
 .run{position:absolute;inset:0;overflow:hidden}
 .ch{position:absolute;left:0;right:0;top:calc(var(--rul) + var(--tg) + var(--r)*var(--lane) - 2px);height:calc(var(--th) + 4px);background:#22301f2b;box-shadow:inset 0 2px 4px #1a231d80,inset 0 -1px 0 #ffffff4d}
@@ -38,11 +38,11 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 .g-pre .maya,.g-pre .theo{right:auto;width:calc(12*var(--p) + var(--o))}
 .g-pre .sting{left:calc(16*var(--p) - var(--o)/2)}
 .g-pre .sting .w{background-position-x:calc(var(--o)/2)}
-/* 接口：两头各盖半块白胶带，拼在一起是一整块 */
+/* Interface: Half a piece of white tape on each side, Together, it’s a whole piece */
 .tp::before,.tp::after{content:"";position:absolute;z-index:2;top:0;bottom:0;--w:calc(var(--th)*.34);width:calc(var(--o) + var(--w));background:url(assets/cloth.webp);clip-path:polygon(var(--o) 0,100% 0,calc(100% - var(--o)) 100%,0 100%);opacity:var(--pl);transition:opacity .16s linear .62s}
 .tp::before{left:calc(var(--w)/-2)}
 .tp::after{right:calc(var(--w)/-2);opacity:var(--pr)}
-/* 选中的那段：黄蜡笔标出入点出点 */
+/* Selected paragraph: Checkpoint for yellow crayons */
 .tp u{position:absolute;z-index:3;top:3%;height:94%;width:16px;background:url(assets/mark.webp) 50%/16px 100% no-repeat;opacity:var(--on);transform:skewX(-26.57deg);transition:opacity .15s}
 .tp u:nth-of-type(1){left:calc(var(--o)/2 - 4px)}
 .tp u:nth-of-type(2){right:calc(var(--o)/2 - 4px)}
@@ -59,7 +59,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 .mute{font-size:13px;font-weight:700;padding:2px 7px;border:1px solid var(--soft);line-height:1.15}
 .mute:hover{background:var(--ink);color:#f3f2ea}
 .mute:has(:checked){background:var(--red);border-color:var(--red);color:#fff}
-/* 带盘：带卷外径 = √(芯² + (满² − 芯²) × 秒 ÷ 4000)，2500 英尺一盘在 19 cm/s 下正好放 4000 秒 */
+/* Plate: Roll radius = √(Throat ² + (Full ² − Throat ²) × sec ÷ 4000), 2500 One inch 19 cm/s It’s just right down 4000 sec */
 .reel{--D:calc(4*var(--lane) + 44px);--pack:calc(50%*sqrt(.1006 + (.7056 - .1006)*var(--sec)/4000));position:absolute;z-index:3;top:calc(var(--rul) + 2*var(--lane) + var(--tg)/2 - var(--D)/2 + 2px);width:var(--D);height:var(--D);filter:drop-shadow(5px 7px 6px #1a231d8c);pointer-events:none}
 .reel.lft{left:calc(var(--rv) - var(--D))}
 .reel.rgt{right:calc(var(--rv) - var(--D))}
@@ -74,7 +74,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 .left-on{position:absolute;bottom:9px;font-size:14px;z-index:4;white-space:nowrap}
 .left-on.lft{left:calc(var(--rv)*.86)}
 .left-on.rgt{right:calc(var(--rv)*.86)}
-/* 下半：稿纸、台面、旋钮 */
+/* Second half: Paper, Desktop, Knob */
 .table{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,2.05fr) minmax(0,1fr) minmax(0,1.06fr);gap:clamp(16px,1.8vw,34px);padding:8px 24px 0}
 h1,h2{font-size:16px;line-height:1.25;font-weight:700}
 .script{background:var(--paper);box-shadow:4px 5px 9px #1a231d66,1px 1px 1px #1a231d4d;display:flex;flex-direction:column;min-height:0;overflow:auto;padding:0 20px 10px 0}
@@ -107,7 +107,7 @@ h1,h2{font-size:16px;line-height:1.25;font-weight:700}
 .tool{position:absolute;height:auto;pointer-events:none}
 .tool.kn{width:104px;right:2%;top:1%;transform:rotate(9deg)}
 .tool.wx{width:min(212px,66%);right:0;bottom:5%;transform:rotate(-7deg)}
-/* 每根碎条占台面上固定的一格：--cx --cy 是格心，标签落在格心，图围着它摆又不出台面 */
+/* Each piece takes a fixed bar on the table: --cx --cy It’s the heart, The label falls in the heart, It’s all around it and it doesn’t come out */
 .tr{--W:calc(var(--w)*var(--z,1)*1px);--H:calc(var(--h)*var(--z,1)*1px)}
 .tr img{position:absolute;left:clamp(-14px,calc(var(--cx) - var(--W)/2),calc(100% - var(--W) + 14px));top:clamp(0px,calc(var(--cy) - var(--H) + 40px*var(--z,1)),calc(100% - var(--H)));width:var(--W);height:auto}
 .tr span{position:absolute;z-index:2;left:var(--cx);top:var(--cy);width:78px;margin-left:-39px;text-align:center;font-size:13px;font-weight:700;line-height:20px;white-space:nowrap;background:#b5beac;color:var(--ink)}
@@ -145,7 +145,7 @@ h1,h2{font-size:16px;line-height:1.25;font-weight:700}
 .chaps [aria-current]{font-weight:700}
 .chaps [aria-current] .t{color:inherit}
 
-/* 以下由数据生成：剪掉哪句，--x 变 1；--b 是它前面一共剪掉多少秒 */
+/* The following is generated by data: Cut which one, --x Change 1; --b How many seconds before it */
 body{--xk1:0;--xk2:0;--xk3:0;--xq1:0;--xk4:0;--xk5:0;--xk6:0;--xk7:0;--xq2:0;--xk8:0;--xk9:0;--xk10:0;--xq3:0;--xk11:0;--xk12:0;--xk13:0;
 --bk1:calc(0 + 6*var(--xk1));
 --bk2:calc(var(--bk1) + 6*var(--xk2));
@@ -286,7 +286,7 @@ body:has(#k13:checked) .ins13 .live,body:not(:has(#k13:checked)) .ins13 .away{di
 label:has(#q1:checked) .is0,label:has(#q1:not(:checked)) .is1{display:none}
 label:has(#q2:checked) .is0,label:has(#q2:not(:checked)) .is1{display:none}
 label:has(#q3:checked) .is0,label:has(#q3:not(:checked)) .is1{display:none}
-/* 小一号的窗口 */
+/* A small one window */
 @media (max-width:1380px),(max-height:860px){
 .heap{--z:.8}.script{font-size:14px}.ln{flex-basis:25px}.pick{width:120px;gap:6px}.tc,.sec{font-size:13px}
 .table{grid-template-columns:minmax(0,1fr) clamp(214px,18.6vw,300px) minmax(312px,24.5vw);gap:18px}

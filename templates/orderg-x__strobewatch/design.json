@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "Strobewatch 服务监控",
     "en": "Strobewatch"
   },
   "description": {
-    "zh": "把服务监控拍成频闪照片：24 个服务，每个每 5 分钟闪一次，落成一排钢珠；越慢的珠子越落后、越大，坏掉的那行一眼就看出来。出了事故，就是一只摔碎的玻璃杯拍成十一帧，点哪一帧，看那一刻谁做了什么、错误率多少、日志写了什么。",
     "en": "Service monitoring as strobe photography. 24 services flash as steel balls; slow ones lag and swell. An incident is a dropped glass in 11 exposures: pick one for who did what, the 5xx rate and logs."
   },
   "kind": "desktop",
@@ -15,14 +13,12 @@
     {
       "file": "overview.html",
       "title": {
-        "zh": "总览",
         "en": "Overview"
       }
     },
     {
       "file": "incident.html",
       "title": {
-        "zh": "事故",
         "en": "Incident"
       }
     }

@@ -63,8 +63,8 @@ input:checked+.k>span{z-index:2}
 input:checked+.k+.pan{display:block}
 .pan .big i{position:absolute;inset:0}
 .pan .big{display:block;width:302px;height:302px;margin-bottom:12px;position:relative}
-.pan .was2::before{content:""!important}.pan .was0::before{content:"停机，这一格空着"!important}
-.pan .was::before{content:"冻实时有这么大";z-index:1;position:absolute;inset:9px;border:2px dashed #6d7d87;padding:6px 10px;font-size:20px;line-height:24px;color:var(--ice2)}
+.pan .was2::before{content:""!important}.pan .was0::before{content:"Stop, This is empty"!important}
+.pan .was::before{content:"So big is the freezing";z-index:1;position:absolute;inset:9px;border:2px dashed #6d7d87;padding:6px 10px;font-size:20px;line-height:24px;color:var(--ice2)}
 .pan h2{font:600 30px/40px var(--num);display:flex;justify-content:space-between;align-items:baseline}
 .pan h2 small{font:400 22px/1 var(--sans);color:var(--ice2)}
 .pan .t{font:600 92px/92px var(--num);margin:8px 0 4px -3px;height:92px;white-space:nowrap}.pan .t small{font-size:44px;margin-left:6px}

@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "鎏声室内乐季邮件",
     "en": "Liusheng Chamber Emails"
   },
   "description": {
-    "zh": "四封信四件弦乐器微距海报：大提琴音孔压群青、中提琴琴头压朱红、小提琴琴马四弦压芥黄、琴弓弓根压墨绿，信尾揭晓乐器与乐手。表格内联邮件，含座位图、报销收据与演前时刻表",
     "en": "Four chamber season emails as solid-color posters bleeding macro cello f-hole, viola scroll, violin bridge, and bow frog onto bold hues, revealed at the footer. Table layout with seat map and receipt"
   },
   "kind": "email",
@@ -14,28 +12,24 @@
     {
       "file": "invite.html",
       "title": {
-        "zh": "开幕邀请",
         "en": "Opening Invite"
       }
     },
     {
       "file": "confirm.html",
       "title": {
-        "zh": "席位确认",
         "en": "Seat Confirmation"
       }
     },
     {
       "file": "invoice.html",
       "title": {
-        "zh": "购票收据",
         "en": "Ticket Receipt"
       }
     },
     {
       "file": "update.html",
       "title": {
-        "zh": "演前提醒",
         "en": "Pre-Show Update"
       }
     }
@@ -50,7 +44,7 @@
     "calendar",
     "cover"
   ],
-  "lang": "zh",
+  "lang": "en",
   "dark": false,
   "license": "CC0-1.0",
   "author": {

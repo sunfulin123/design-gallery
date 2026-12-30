@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "明鉴检测 · 材料检验报告套件",
     "en": "Veritas Lab Test Report Suite"
   },
   "description": {
-    "zh": "三张 A4 材料检验报告。同一片铝试样从完好到拉断，四个瞬间竖挂在应力应变曲线下，各自连着那一刻的读数。结论页在型材断面上标壁厚，余量画成刻度线；力学页切换三片试样，图和数一起变；声明页以断缝为界，左中文右英文。",
     "en": "Three A4 lab pages. One aluminium specimen, intact to broken, hangs under its stress-strain curve in four moments. Switch S1 to S3 and every figure follows. The break splits Chinese from English."
   },
   "kind": "document",
@@ -14,21 +12,18 @@
     {
       "file": "01-summary.html",
       "title": {
-        "zh": "检验结论与样品档案",
         "en": "Test Summary & Sample Record"
       }
     },
     {
       "file": "02-mechanics.html",
       "title": {
-        "zh": "力学试验曲线与原始记录",
         "en": "Mechanical Test Curves & Raw Data"
       }
     },
     {
       "file": "03-certificate.html",
       "title": {
-        "zh": "符合性声明与计量溯源",
         "en": "Statement of Conformity & Traceability"
       }
     }
@@ -46,7 +41,7 @@
     "bilingual",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "dark": false,
   "license": "CC0-1.0",
   "author": {

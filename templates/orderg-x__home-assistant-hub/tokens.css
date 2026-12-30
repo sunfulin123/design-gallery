@@ -1,11 +1,11 @@
-/* 澄屿之家 · 全屋中控屏（Home Assistant Sections 视图风格）设计变量
-   变量名照 Home Assistant 前端的主题变量起：转成真主题时，冒号前面的名字可以原样写进 themes.yaml。
-   深浅色：改 <html data-theme="light"> 为 dark 即可，组件样式里不写死颜色。 */
+/* Home · All-house controls (Home Assistant Sections View Style)Design Variables
+   Variable Images Home Assistant Theme variable for frontend: When turning to the real theme, The name before the colon can be written as it is themes.yaml.
+   Dark Light: Edit <html lang="en" data-theme="light"> For dark All right, No dead color in component style.  */
 
 :root {
   color-scheme: light;
 
-  /* 底色与卡片 */
+  /* Bottom and Card */
   --primary-background-color: #f3f4f6;
   --secondary-background-color: #e9ebef;
   --card-background-color: #ffffff;
@@ -22,12 +22,12 @@
   --sidebar-selected-icon-color: var(--primary-color);
   --sidebar-selected-background-color: #e3f0f8;
 
-  /* 文字 */
+  /* Text */
   --primary-text-color: #1b1e22;
   --secondary-text-color: #5c636d;
   --text-primary-color: #ffffff;
 
-  /* 主色与控件 */
+  /* Main Color and Control */
   --primary-color: #0570b0;
   --accent-color: #ff9800;
   --state-icon-color: #44739e;
@@ -41,7 +41,7 @@
   --avatar-text-color: #ffffff;
   --camera-frame-color: #0e131a;
 
-  /* 状态色：实体开着、在动作时图标和控件用这些颜色 */
+  /* Status Color: Entity’s open, Use these colours for icons and controls during actions */
   --state-light-active-color: #f59f00;
   --state-light-ambient-color: #5a8ef0;
   --state-climate-cool-color: #2b8de8;
@@ -66,7 +66,7 @@
   --color-temp-neutral: #fff3e3;
   --color-temp-cool: #cfe2ff;
 
-  /* 字体：只用系统字体；数字一律等宽 */
+  /* Fonts: System font only; The numbers are always wide */
   --ha-font-family-body: Roboto, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --ha-font-size-s: 12px;
   --ha-font-size-m: 14px;
@@ -78,7 +78,7 @@
   --ha-font-weight-medium: 500;
   --ha-font-weight-bold: 600;
 
-  /* 尺寸 */
+  /* Size */
   --ha-space-1: 4px;
   --ha-space-2: 8px;
   --ha-space-3: 12px;

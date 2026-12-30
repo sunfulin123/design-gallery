@@ -21,7 +21,7 @@ fieldset{border:0;min-width:0}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sm{display:none}
 
-/* 状态：谁顶班、换没换班、几个人、怎么付 */
+/* Status: Who’s on the shift, No change of shift, Some people, How to pay */
 body:has(#c0:checked) :is(.on1,.on2,.on3,.no0),
 body:has(#c1:checked) :is(.on0,.on2,.on3,.no1),
 body:has(#c2:checked) :is(.on0,.on1,.on3,.no2),
@@ -34,15 +34,15 @@ body:has(#n45:checked) :is(.n8,.n20),
 body:has(#by:checked) .bm,
 body:has(#bm:checked) .by{display:none!important}
 
-/* 字：一根根横线 */
+/* chars: Line */
 .wl{fill:none;stroke:currentColor;stroke-linecap:round;height:1em;width:auto;max-width:none;flex:none;overflow:visible}
 .t0{color:var(--indigo)} .t1{color:var(--ochre)} .t3{color:var(--moss)}
 
-/* 织纹条 */
+/* Weaving strips */
 .st{--h:24px;display:block;height:var(--h);background:url(assets/weave.webp) 0 calc(var(--c)*var(--h)*-1)/auto calc(var(--h)*6);box-shadow:0 1px 2px #0005}
 .c0{--c:0} .c1{--c:1} .c2{--c:2} .c3{--c:3} .c4{--c:4} .c5{--c:5}
 
-/* 按钮 */
+/* Button */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:var(--indigo);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;transition:background .15s}
 .btn:hover{background:#16304f}
 .btn.inv{background:var(--wall);color:var(--ink)}
@@ -50,7 +50,7 @@ body:has(#bm:checked) .by{display:none!important}
 .tx{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
-/* 页头 */
+/* Header */
 .top{display:flex;align-items:center;justify-content:space-between;height:76px;view-transition-name:top}
 .logo{display:flex;align-items:center;min-height:44px}
 .mark{height:25px}
@@ -59,7 +59,7 @@ body:has(#bm:checked) .by{display:none!important}
 .top nav a:hover,.top nav a[aria-current]{text-decoration:underline}
 .top nav a:last-child{font-weight:700}
 
-/* 首屏 */
+/* First Screen */
 .hero{--gut:96px;--hr:62px;--pick:312px;--gap:26px}
 h1 .h{display:flex;flex-wrap:wrap;gap:0 .3em;font-size:calc((min(100cqw,1480px) - 2*var(--pad))/14.85)}
 .lede{display:flex;align-items:center;justify-content:space-between;gap:40px;margin:14px 0 20px}
@@ -81,7 +81,7 @@ body:has(#c1:checked) .m1,body:has(#c2:checked) .m2,body:has(#c3:checked) .m3{cl
 .hs li{left:calc(100% + 16px);font-weight:400;font-size:16px}
 .hs li span[class^=on]{font-weight:700}
 
-/* 选人 */
+/* Choose */
 .pick{padding-top:2px}
 .pick legend{font-weight:700;font-size:21px;line-height:1.2;letter-spacing:-.01em;padding-bottom:8px;text-wrap:balance}
 .opt{position:relative}
@@ -108,7 +108,7 @@ body:has(#c1:checked) .m1,body:has(#c2:checked) .m2,body:has(#c3:checked) .m3{cl
 .big b{font-size:27px;letter-spacing:-.02em}
 .say{margin-top:6px;font-size:16px;line-height:1.45;text-wrap:pretty}
 
-/* 一周的表 */
+/* Week’s watch */
 .week{--gut:96px;--day:calc((min(100cqw,1480px) - 2*var(--pad) - 96px - 62px - 312px - 26px)/7);padding-top:112px}
 .hd{display:grid;grid-template-columns:5fr 6fr;gap:20px 60px;align-items:end;margin-bottom:34px}
 .hd p{max-width:62ch}
@@ -139,7 +139,7 @@ body:has(#c1:checked) .m1,body:has(#c2:checked) .m2,body:has(#c3:checked) .m3{cl
 .gap.on0 b{color:var(--brick)}
 .fine{margin-top:14px;font-size:15px;color:var(--mut)}
 
-/* 换班 */
+/* Change of shift */
 .swaps{margin-top:120px;background:var(--indigo);color:#fff}
 .swaps .wrap{display:grid;grid-template-columns:360px 1fr;gap:56px 72px;padding-block:88px 80px}
 .swaps :focus-visible{outline-color:#fff}
@@ -166,7 +166,7 @@ body:has(#sw:checked) .sl img{translate:72.4% 0}
 .chk{grid-column:1/-1;display:grid;grid-template-columns:360px 1fr 1fr;gap:12px 72px;border-top:2px solid #fff;padding-top:26px}
 .chk li{padding-bottom:6px}
 
-/* 加班 */
+/* Overtime */
 .ot{padding-top:112px;display:grid;grid-template-columns:1fr 380px;gap:0 84px;align-items:start}
 .ot .hd{grid-column:1/-1;margin-bottom:92px}
 .chart{position:relative;padding-bottom:34px}
@@ -189,7 +189,7 @@ body:has(#sw:checked) .sl img{translate:72.4% 0}
 .mini{margin-top:10px;font-weight:700}
 .mini a{display:inline-flex;min-height:44px;align-items:center}
 
-/* 三家店：三条宽色带 */
+/* Three shops: Three broad ribbons */
 .shops{margin-top:120px}
 .shop{display:grid;min-height:392px;align-items:stretch}
 .shop img{width:100%;height:100%;object-fit:cover}
@@ -206,7 +206,7 @@ body:has(#sw:checked) .sl img{translate:72.4% 0}
 .shop.hotel .nm{order:-1;text-align:right}
 .shop.hotel img{object-position:62% 40%}
 
-/* 收尾 */
+/* End */
 .end{padding-block:104px 96px;display:grid;grid-template-columns:7fr 5fr;gap:20px 60px;align-items:center}
 .end h2{font-size:56px;grid-row:1/3}
 .end .btn{justify-self:start}
@@ -218,7 +218,7 @@ body:has(#sw:checked) .sl img{translate:72.4% 0}
 .cut{width:100%;filter:drop-shadow(0 2px 2px #0005)}
 .foot .c{margin-top:18px;font-size:14px;color:var(--mut)}
 
-/* 价格 */
+/* Pricing */
 .price{--q:372px;--gap:56px;--k:calc((min(100cqw,1480px) - 2*var(--pad) - var(--q) - var(--gap))/45);display:grid;grid-template-columns:minmax(0,1fr) var(--q);gap:0 var(--gap);align-items:start}
 .price h1{grid-column:1/-1}
 .h2l{display:grid;gap:.02em;font-size:min(5.6cqw,80px)}
@@ -262,7 +262,7 @@ body:has(:is(#n20,#n45):checked) .plan.s .pr b{color:var(--brick);font-size:21px
 body:has(#n8:checked) .plan.s,body:has(:is(#n20,#n45):checked) .plan.t{border-top:0;padding-top:21px;background:url(assets/weave.webp) 0 0/auto 60px no-repeat;background:linear-gradient(var(--wall),var(--wall)) 0 10px/100% 100% no-repeat,url(assets/weave.webp) 0 0/auto 60px repeat-x}
 .rec{grid-column:1/-1;font-size:24px;line-height:1.35;letter-spacing:-.01em;font-weight:500;margin-top:26px;max-width:46ch;min-height:4.05em;text-wrap:pretty}
 
-/* 对比表 */
+/* Comparison Table */
 .cmp{padding-top:112px}
 .ct{width:100%;border-collapse:collapse;table-layout:fixed}
 .ct thead td{width:34%}
@@ -278,7 +278,7 @@ body:has(#n8:checked) .plan.s,body:has(:is(#n20,#n45):checked) .plan.t{border-to
 .ct td.y span{color:var(--ink);font-weight:500}
 .ct td .st{position:absolute;--h:42px;inset:8px 0 auto}
 
-/* 问答 */
+/* Questions and answers */
 .faq{margin-top:120px;background:#cf942b}
 .faq .wrap{display:grid;grid-template-columns:4fr 8fr;gap:30px 60px;padding-block:84px}
 .faq h2{font-size:52px}

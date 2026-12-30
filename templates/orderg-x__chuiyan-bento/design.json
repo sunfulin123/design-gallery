@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "炊烟小馆",
     "en": "Chuiyan Kitchen"
   },
   "description": {
-    "zh": "堂食点菜，菜名写在一面木牌墙上。按口味和出菜时间翻牌，点好的菜挂到六号桌。调份量、算菜钱，上桌一道就翻一块。",
     "en": "Choose dishes from a wall of hand-lettered wooden signs. Flip by heat or wait, hang your picks at table six, adjust portions and turn each sign over as the food arrives."
   },
   "kind": "miniprogram",
@@ -14,28 +12,24 @@
     {
       "file": "home.html",
       "title": {
-        "zh": "今日水牌",
         "en": "Menu wall"
       }
     },
     {
       "file": "dish.html",
       "title": {
-        "zh": "红烧肉",
         "en": "Braised pork"
       }
     },
     {
       "file": "table.html",
       "title": {
-        "zh": "六号桌",
         "en": "Table six"
       }
     },
     {
       "file": "kitchen.html",
       "title": {
-        "zh": "上菜了",
         "en": "Kitchen"
       }
     }
@@ -51,7 +45,7 @@
     "checkout",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

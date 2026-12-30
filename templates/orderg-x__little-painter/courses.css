@@ -52,7 +52,7 @@ a.sheet:focus-visible .pp { outline: 3px solid var(--ink); outline-offset: 3px; 
 
 /* opened drawing: taken off the door and held up close */
 .view { display: none; position: fixed; inset: 0; z-index: 10; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 36px; align-items: center; padding: 40px 48px; }
-/* 大图开着时，门上的画退出键盘和点击 */
+/* When the big picture is open, Draw on the door exits the keyboard and clicks */
 :root:has(.view:target) .door a { visibility: hidden; }
 .view:target { display: grid; animation: lift .3s ease-out both; }
 .scrim { position: absolute; inset: 0; background: rgba(54, 8, 11, .96); cursor: default; }

@@ -1,4 +1,4 @@
-/* 拾光书店：木框绿、灯黄、街面蓝灰、纸白 */
+/* Shiguang Books: Wood frame green, Light yellow, Street blue ash, Paper */
 @view-transition{navigation:auto}
 @property --lx{syntax:'<number>';inherits:true;initial-value:1094}
 @property --gx{syntax:'<number>';inherits:true;initial-value:1018}
@@ -29,7 +29,7 @@ p,dd{text-wrap:pretty}
 .mm{white-space:nowrap}
 .by{color:var(--soft);font-size:15px;line-height:1.6}
 
-/* 橱窗。所有位置都按照片像素写：1 份 --u 是照片上 1 像素 */
+/* Window. All locations are written in pixels: 1 orders --u It’s on the photo 1 Pixels */
 .front{--span:2400;--u:calc(100vw/var(--span));--top:0;--deep:1086;--lx:1094;--ly:703;--gx:1018;transition:--lx .7s cubic-bezier(.3,.1,.2,1),--ly .7s,--gx .7s}
 .front:has(#b-whale:checked){--lx:565;--ly:765;--gx:655}
 .front:has(#b-salt:checked){--lx:816;--ly:757;--gx:655}
@@ -54,7 +54,7 @@ p,dd{text-wrap:pretty}
 .k-salt{--x:724;--y:628;--bw:184;--bh:259;--on:#f7d9a2;--off:#a9805a}
 .k-salt .w{width:calc(33*var(--u));left:calc(34*var(--u));top:calc(28*var(--u))}
 .k-fog{--x:984;--y:553;--bw:221;--bh:299;--on:#1b2b2a;--off:#0b1215}
-/* 白书布面反光最强，没照到它时压一层暗 */
+/* White books have the strongest reflections, It’s dark when it’s not taken */
 .view .k-fog{background:#060d1130;transition:color .5s,background .5s}
 .view .k-fog:hover,.view .k-fog:has(:checked){background:#060d1100}
 .k-fog .w{width:calc(43*var(--u));right:calc(30*var(--u));top:calc(34*var(--u))}
@@ -87,7 +87,7 @@ p,dd{text-wrap:pretty}
 .t .note{width:430px;height:252px;padding:54px 44px 0 38px;margin-top:-52px;transform:rotate(-1.4deg)}
 .note .w{position:absolute;right:52px;bottom:34px;height:30px;color:#1d3d6b}
 
-/* 护封：封面照片加网页排的书名 */
+/* Cover: The title of the cover photo with the list of pages */
 .jk{position:relative;display:block;overflow:hidden;aspect-ratio:3/4;box-shadow:0 1px 2px #0004,8px 14px 22px -8px #14251f66}
 .jk img{width:100%;height:100%;object-fit:cover}
 .jk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0003,#fff3 1.6%,#0000 3%,#0003 4.6%,#fff1 6%,#0000 8%)}
@@ -104,7 +104,7 @@ p,dd{text-wrap:pretty}
 .jk.fog .w{width:17%;right:10%;top:8%;color:#1d2f33}
 .jk.fog::after{content:none}
 
-/* 新书：封面宽度 = 毫米 × --mm */
+/* New book: Cover width = mm × --mm */
 .new{--mm:min(2.02px,calc((100vw - 240px)/530));display:flex;justify-content:space-between;align-items:flex-start;padding:118px var(--pad) 0}
 .col{display:grid;gap:64px;width:calc(var(--cw)*var(--mm));--cw:150}
 .col:first-child{--cw:210;gap:52px}
@@ -133,7 +133,7 @@ p,dd{text-wrap:pretty}
 .three .big p:not(.by){font:21px/1.85 var(--song)}
 .three .w{height:36px;margin-top:18px;color:#1d3d6b}
 
-/* 读书会：桌子按照片像素摆席卡 */
+/* Book club: The table is set on a table in pixels */
 .read{display:grid;grid-template-columns:4.4fr 7.6fr;column-gap:64px;padding:128px var(--pad) 0}
 .table{--s:calc(100vw/1672);grid-column:1/-1;margin:0 calc(var(--pad)*-1) 48px;height:calc(469*var(--s));position:relative;overflow:hidden;background:var(--wood-d)}
 .tb{position:absolute;top:0;left:calc(50vw - 836*var(--s));width:calc(1672*var(--s))}
@@ -174,7 +174,7 @@ dt{color:var(--soft)}dd{margin:0}
 .foot p:last-child{display:flex;flex-wrap:wrap;gap:0 28px}
 .foot a{min-height:44px;display:inline-flex;align-items:center}
 
-/* 详情 */
+/* Details */
 .bar{display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 var(--pad);background:var(--wood-d) url(assets/window-night.webp) 50% -96px/2000px auto;color:var(--gilt)}
 .home-link .w{height:32px;filter:drop-shadow(0 2px 0 #06201a)}
 .home-link{display:flex;align-items:center;min-height:44px}

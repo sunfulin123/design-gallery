@@ -11,7 +11,7 @@ i{font-style:normal}
 .full{position:absolute;left:0;top:0;display:block}
 :focus-visible{outline:3px solid #fff;outline-offset:-3px}
 
-/* 右边一列：换屏在上，急停永远在右下角 */
+/* Right row: Change the screen, The rush is always at the lower right corner */
 .rail{position:absolute;right:0;top:2px;width:66px;z-index:5;display:none}
 .rail>*{display:grid;place-items:center;height:50px;font-size:18px;font-weight:400;color:#c9cdd1}
 .rail>b{font-weight:700;color:#fff}
@@ -26,7 +26,7 @@ i{font-style:normal}
 .big{font:700 58px/56px var(--num);letter-spacing:-1px}
 .big.zh{font:700 36px/46px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:0}
 
-/* 底下一条：时刻，或者要你拿主意的话 */
+/* Next line: Time, Or if you want to make a decision */
 .strip{position:absolute;left:4px;bottom:0;width:392px;height:50px;z-index:4;display:flex}
 .strip>*{flex:1;height:48px;margin-top:2px;text-align:center;color:#c9cdd1;padding-top:4px}
 .strip b{display:block;font:700 18px/20px var(--num);font-weight:700}
@@ -35,7 +35,7 @@ i{font-style:normal}
 .band p{font-size:15px;line-height:23px}
 .band b{font-size:18px}
 
-/* 01 打印监控 */
+/* 01 Live print */
 .cam,.cam .case,.cam .ghost{position:absolute;left:0;top:0;width:480px;height:320px}
 .cam::after{content:"";position:absolute;inset:0;z-index:4;background:linear-gradient(90deg,rgba(6,7,9,.93) 0 88px,rgba(6,7,9,.5) 122px,rgba(6,7,9,0) 150px),linear-gradient(270deg,rgba(6,7,9,var(--rs,.9)) 0 52px,rgba(6,7,9,0) 84px),linear-gradient(0deg,rgba(6,7,9,.9) 0 44px,rgba(6,7,9,0) 64px)}
 .case{opacity:0;z-index:0;transition:opacity 0s .5s}
@@ -61,7 +61,7 @@ i{font-style:normal}
 .in-warn p{line-height:46px}
 .print:has(:is([id^="ask"],[id^="off"],[id^="warn"]):target) .strip{display:none}
 
-/* 02 温控耗材 */
+/* 02 Temperature Consumers */
 .spool{position:absolute;width:118px;height:118px;border-radius:50%;transition:scale .3s}
 .spool img{position:absolute;left:-13px;top:-13px;filter:brightness(.74);transition:filter .25s}
 .spool span{position:absolute;inset:0;display:grid;place-content:center;font:700 15px/15px var(--num);text-align:center}
@@ -87,7 +87,7 @@ i{font-style:normal}
 .tg{stroke-width:1;stroke-dasharray:3 3;opacity:.6}
 .st{stroke-width:1;opacity:.45}
 
-/* 03 调平移动 */
+/* 03 Move flatly */
 .steps{transition:opacity .35s}
 .level:has(#v-move:checked) .steps{opacity:0}
 .level .strip{background:none}
@@ -123,7 +123,7 @@ i{font-style:normal}
 .level:has(#v-look:checked) .vl,.level:has(#v-move:checked) .vm{color:#fff;box-shadow:inset 0 -4px #fff}
 .level:has(#v-look:focus-visible) .vl,.level:has(#v-move:focus-visible) .vm{outline:3px solid #fff;outline-offset:-3px}
 
-/* 状态：地址栏 #阶段-时刻 决定画面和字 */
+/* Status: Address Bar #Phase-Time It’s all about the image and the words */
 .hmi [class*="in-"]{display:none}
 .print:has([id$="-0"]:target){--x:268.3px;--y:239.3px;--px:381.4px;--py:222.6px}
 .print:has([id$="-0"]:target) .k0{display:block}

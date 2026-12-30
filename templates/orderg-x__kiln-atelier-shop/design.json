@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "窑作 Kiln Atelier 器物旗舰站",
     "en": "Kiln Atelier Storefront"
   },
   "description": {
-    "zh": "刚开窑的三层硼板，点器物读窑位和火候，售出的只留一圈足印。侧把壶转四面看落灰，购物袋里拿掉一件，稻草里就空出一个窝。",
     "en": "Select pots in a freshly opened kiln to read firing notes. A sold bowl leaves a foot ring. Turn a teapot to compare ash deposits and unpack a straw-lined crate piece by piece."
   },
   "kind": "web",
@@ -14,21 +12,18 @@
     {
       "file": "home.html",
       "title": {
-        "zh": "冬季上新",
         "en": "New for winter"
       }
     },
     {
       "file": "product.html",
       "title": {
-        "zh": "器物详情",
         "en": "Product detail"
       }
     },
     {
       "file": "cart.html",
       "title": {
-        "zh": "购物袋",
         "en": "Shopping bag"
       }
     }
@@ -46,7 +41,7 @@
     "sale",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

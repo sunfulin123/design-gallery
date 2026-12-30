@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "隼翼分布式推理引擎架构路演",
     "en": "Kestrel Inference Engine Deck"
   },
   "description": {
-    "zh": "沿着一根隼羽，从羽轴放大到互锁的羽小枝，讲清分布式推理的三个环节。数一百根羽枝算 KV 占用，切换压测指标，逐步换羽演示灰度发布，最后用天平比较成本。数据为虚构评审示例。",
     "en": "A falcon feather unfolds into three layers of inference. Count 100 barbs to size the KV cache, toggle benchmark charts and follow a phased rollout through molt. Illustrative data."
   },
   "kind": "slides",
@@ -14,56 +12,48 @@
     {
       "file": "01-cover.html",
       "title": {
-        "zh": "封面",
         "en": "Cover"
       }
     },
     {
       "file": "02-problem.html",
       "title": {
-        "zh": "长上下文推理瓶颈",
         "en": "Long-context bottlenecks"
       }
     },
     {
       "file": "03-architecture.html",
       "title": {
-        "zh": "三层解耦架构",
         "en": "Three-layer architecture"
       }
     },
     {
       "file": "04-sparse-kv.html",
       "title": {
-        "zh": "块级稀疏与混合精度",
         "en": "Sparse KV & mixed precision"
       }
     },
     {
       "file": "05-benchmark.html",
       "title": {
-        "zh": "基准吞吐与延迟压测",
         "en": "Throughput & latency"
       }
     },
     {
       "file": "06-rollout.html",
       "title": {
-        "zh": "容错机制与灰度发布",
         "en": "Rollout & fault tolerance"
       }
     },
     {
       "file": "07-cost.html",
       "title": {
-        "zh": "单百万词元成本测算",
         "en": "Cost per million tokens"
       }
     },
     {
       "file": "08-roadmap.html",
       "title": {
-        "zh": "下季度路线图与致谢",
         "en": "Roadmap & Q&A"
       }
     }
@@ -80,7 +70,7 @@
     "tactile",
     "cover"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

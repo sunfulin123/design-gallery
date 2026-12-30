@@ -1,5 +1,5 @@
-/* 体检报告：三根查完的管子就是三个标签页。拎起哪根，下面就是哪根的结果
-   1u = 照片上 2.6 像素；孔心 116.5 / 195.2 / 273.8，管子宽 66.5、高 360 */
+/* Health Report: The three tubes that were checked are the three tabs. Pick up which one, What’s down there
+   1u = On the photo 2.6 Pixels; Heart of the hole 116.5 / 195.2 / 273.8, Tube is wide 66.5, High 360 */
 main { padding-bottom: 11rem; }
 .rack { position: relative; height: 57rem; background: url(assets/report.webp) top / 39rem auto no-repeat; }
 .nav { padding-left: 16px; }
@@ -19,7 +19,7 @@ main { padding-bottom: 11rem; }
 h2 { font-size: 2.1rem; line-height: 2.8rem; text-wrap: balance; }
 .sm { font-size: 1.5rem; color: var(--sub); }
 
-/* 刻度条：深色一段是参考范围，圆点是这次的数 */
+/* Temperature: The dark section is the reference, The dot is this time */
 .bar { position: relative; display: block; height: 1.4rem; }
 .bar::before { content: ""; position: absolute; inset: .5rem 0; background: linear-gradient(90deg, #c9c9c4 var(--l), #7b8085 var(--l) var(--r), #c9c9c4 var(--r)); }
 .bar::after { content: ""; position: absolute; left: var(--x); top: 0; width: 1.4rem; height: 1.4rem; margin-left: -.7rem; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--cab); }

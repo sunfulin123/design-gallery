@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "绯物集",
     "en": "Feiwu Atelier"
   },
   "description": {
-    "zh": "先挑料子，再挑版型。翻开六块织物实拍布样，看盘扣短褂和立领长裙如何对花。沿衣身标线改尺寸，到裁床上看用料与余布。",
     "en": "Choose from six photographed textiles, try them on a knotted jacket or a long dress, adjust the garment along its seams, then see the cutting layout and the fabric left over."
   },
   "kind": "app",
@@ -14,28 +12,24 @@
     {
       "file": "wall.html",
       "title": {
-        "zh": "挑料子",
         "en": "Cloth wall"
       }
     },
     {
       "file": "try.html",
       "title": {
-        "zh": "试版型",
         "en": "Fitting"
       }
     },
     {
       "file": "size.html",
       "title": {
-        "zh": "定尺寸",
         "en": "Measurements"
       }
     },
     {
       "file": "cut.html",
       "title": {
-        "zh": "裁剪单",
         "en": "Cutting plan"
       }
     }
@@ -52,7 +46,7 @@
     "checkout",
     "eastern"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

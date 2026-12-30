@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "焙屿烘焙所品牌文具与对账单",
     "en": "Beiyu Roastery Stationery & Statement"
   },
   "description": {
-    "zh": "名片就是豆袋上那张天蓝标签：贴在牛皮纸豆袋上是标签，揭下来是 90×54 毫米的名片，贴到信纸上就是信头。三张都是能直接打印的 A4，名片按原大排。十月送了 52 袋，对账单上就码 52 袋，一个周四一堆，明细、折让和应付都对得上。",
     "en": "The sky-blue label on a kraft coffee bag is also the business card and the letterhead. Three print-ready A4 pages, card at actual size. October's 52 bags are stacked by delivery day on the statement."
   },
   "kind": "document",
@@ -14,21 +12,18 @@
     {
       "file": "business-card.html",
       "title": {
-        "zh": "品牌名片正反面",
         "en": "Business Card Proof"
       }
     },
     {
       "file": "letterhead.html",
       "title": {
-        "zh": "信笺抬头",
         "en": "Official Letterhead"
       }
     },
     {
       "file": "statement.html",
       "title": {
-        "zh": "月度对账单",
         "en": "Monthly Statement"
       }
     }
@@ -44,7 +39,7 @@
     "report",
     "list"
   ],
-  "lang": "zh",
+  "lang": "en",
   "dark": false,
   "license": "CC0-1.0",
   "assets": [

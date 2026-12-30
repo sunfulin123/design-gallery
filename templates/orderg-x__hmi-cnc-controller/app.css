@@ -10,10 +10,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .muted { color: var(--muted); }
 .u { font-size: var(--fs-1); color: var(--muted); font-weight: var(--w-regular); margin-left: 4px; }
 
-/* 整屏：状态条 40 + 主体 + 软键栏 56 */
+/* Full Screen: Status bar 40 + Subject + Soft Key Bar 56 */
 .hmi { width: 800px; height: 480px; display: grid; grid-template-rows: 40px 1fr 56px; }
 
-/* 顶部状态条 */
+/* Top Status Bar */
 .bar { display: flex; align-items: center; gap: 16px; padding: 0 12px 0 0; background: var(--sunken); border-bottom: 1px solid var(--line); }
 .bar-l { display: flex; align-items: center; gap: 12px; height: 100%; }
 .brand { height: 100%; display: flex; align-items: center; padding: 0 12px; font-weight: var(--w-bold); letter-spacing: .04em; border-right: 1px solid var(--line); }
@@ -28,7 +28,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .cnt.warn { color: var(--warn); }
 .cnt.alarm { color: var(--alarm); }
 
-/* 状态灯：实心圆点 + 文字 */
+/* Status light: Solid Dots + Text */
 .lamp { width: 10px; height: 10px; border-radius: 50%; flex: none; display: inline-block; background: var(--muted); }
 .lamp.ok { background: var(--ok); }
 .lamp.warn { background: var(--warn); }
@@ -38,14 +38,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .st-warn { color: var(--warn); }
 .st-alarm { color: var(--alarm); }
 
-/* 主体分区 */
+/* Main Division */
 .main { padding: 8px; display: grid; gap: 8px; min-height: 0; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 .ph { height: 32px; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px; border-bottom: 1px solid var(--line); color: var(--muted); }
 .ph b { color: var(--text); font-weight: var(--w-bold); }
 .ph .r { display: flex; align-items: center; gap: 6px; }
 
-/* 底部软键栏：6 个等宽键，对应实体 F1–F6 */
+/* Bottom Soft Keybar: 6 One-class width key, Counterpart entities F1–F6 */
 .keys { display: grid; grid-template-columns: repeat(6, 1fr); background: var(--sunken); border-top: 1px solid var(--line); }
 .key { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--muted); border-left: 1px solid var(--line); }
 .key:first-child { border-left: 0; }
@@ -56,7 +56,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .badge.warn { background: var(--warn); color: var(--on-warn); }
 .badge.alarm { background: var(--alarm); color: var(--sunken); }
 
-/* 按键 */
+/* Key */
 .btn { height: 48px; padding: 0 16px; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--r); font-size: var(--fs-2); font-weight: var(--w-bold); border: 1px solid var(--line-2); background: var(--raised); color: var(--text); }
 .btn:active { background: var(--line); }
 .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
@@ -64,7 +64,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btn.hold { border: 2px solid var(--warn); color: var(--warn); background: transparent; }
 .btn.sm { height: 44px; font-size: var(--fs-1); }
 
-/* ── 主轴监控 ── */
+/* ── Spindle ── */
 .spindle { grid-template-columns: 296px 1fr 168px; grid-template-rows: 1fr 64px; }
 .axes .row { flex: 1; display: grid; grid-template-columns: 36px 1fr 84px; align-items: center; padding: 0 12px; border-top: 1px solid var(--line); }
 .axes .row:first-of-type { border-top: 0; }
@@ -105,7 +105,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .progbar .bar2 i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--primary); border-radius: 2px; }
 .progbar .btn { width: 150px; }
 
-/* ── 报警诊断 ── */
+/* ── Alarms ── */
 .alarms { grid-template-columns: 1fr 272px; grid-template-rows: 52px 1fr; }
 .banner { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 0 4px 0 14px; background: var(--alarm-fill); color: var(--on-alarm); border-radius: var(--r); }
 .banner .code { font-size: var(--fs-2); font-weight: var(--w-bold); letter-spacing: .02em; }
@@ -136,7 +136,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .steps li b { width: 18px; height: 18px; flex: none; border: 1px solid var(--line-2); border-radius: 2px; display: flex; align-items: center; justify-content: center; font-weight: var(--w-bold); color: var(--muted); line-height: 1; }
 .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px; }
 
-/* ── 加工参数 ── */
+/* ── Parameters ── */
 .params { grid-template-columns: 176px 1fr 236px; }
 .groups .item { height: 52px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 12px; font-size: var(--fs-2); color: var(--muted); border-bottom: 1px solid var(--line); }
 .groups .item:active { background: var(--raised); }

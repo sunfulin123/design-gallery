@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "铸锋精密智能产线 MES 大屏",
     "en": "Zhufeng Precision MES Bigscreen"
   },
   "description": {
-    "zh": "中灰钢板底上的三屏车间大屏：一颗 24 齿齿轮八道实拍横贯产线，瓶颈磨齿前两摞共 150 颗淬火小齿轮；25 颗托盘联动前 18 组基准控制图；主轴温升与剥落轴承对照可当场比较两种换法各补到几点",
     "en": "Mid-gray steel 1920x1080 MES board: one 24-tooth gear across 8 real stages with stacked WIP queues, 25-gear tray linked to baseline-18 X-bar/R SPC, and spindle swap decision board"
   },
   "kind": "bigscreen",
@@ -15,21 +13,18 @@
     {
       "file": "01-line.html",
       "title": {
-        "zh": "产线总览",
         "en": "Line Overview"
       }
     },
     {
       "file": "02-quality.html",
       "title": {
-        "zh": "SPC 质检",
         "en": "SPC Quality"
       }
     },
     {
       "file": "03-maintenance.html",
       "title": {
-        "zh": "设备运维",
         "en": "Maintenance"
       }
     }
@@ -46,7 +41,7 @@
     "data-dense",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "野草音乐节",
     "en": "Wildgrass Music Fest"
   },
   "description": {
-    "zh": "冬天河滩上割来的一把干草，绑在话筒架上当主唱。它自己就是“草”字：草穗是草字头，两天的阵容拼成“日”，黑纸条和架子搭成“十”。点哪天，哪张纸翻上来，压轴、开唱时间和票价跟着换，周日草还会被风吹歪",
     "en": "A bunch of dry riverbank grass taped to a mic stand is the lead singer, and doubles as the character for grass. Tap a day and its sheet flips up; headliner, start time and ticket price follow"
   },
   "kind": "poster",
@@ -15,7 +13,6 @@
     {
       "file": "poster.html",
       "title": {
-        "zh": "海报",
         "en": "Poster"
       }
     }
@@ -29,7 +26,7 @@
     "tactile",
     "trendy"
   ],
-  "lang": "zh",
+  "lang": "en",
   "assets": [
     {
       "path": "assets/bank.webp",

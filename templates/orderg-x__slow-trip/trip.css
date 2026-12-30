@@ -1,5 +1,5 @@
-/* 慢行：打开的行李箱就是清单。装了，东西在里面；没装，衬布上留一个坑。
-   --u 是 390 宽手机上的 1px，照片和照片上的字都按它走。 */
+/* Slow Trip: The suitcase opened is the list. Appeared, It’s in there; Not pretending, Leave a pit on the liner.
+   --u Yes 390 It’s on the wide phone 1px, The pictures and the words on them go with it.  */
 @property --g { syntax: "<integer>"; inherits: true; initial-value: 0; }
 @property --kg { syntax: "<integer>"; inherits: true; initial-value: 0; }
 @property --dg { syntax: "<integer>"; inherits: true; initial-value: 0; }
@@ -33,7 +33,7 @@ time { font-variant-numeric: tabular-nums; }
 .bar .on svg { fill: rgb(255 196 26 / .28); }
 .bar a:focus-visible { outline: 3px solid var(--yel); outline-offset: -4px; }
 
-/* ---------- 箱子 ---------- */
+/* ---------- Box ---------- */
 .pack { --v-all: 1; --v-he: 1; --v-man: 1; --v-an: 1; --cards: 0; --jacket: 0; --toiletry: 0; --camera: 0; --charger: 0; --boots: 0; --umbrella: 0; --bottle: 0; --sock1: 0; --sock2: 0; --sock3: 0; height: 100vh; height: 100svh; min-height: 690px; overflow: hidden;
   --ch: min(calc(100svh - 156px - 50px - var(--bar)), calc(572 * var(--u))); --k: calc(max(var(--ch), 420px) / 1216); }
 .pack:has(#v-he:checked) { --v-all: 0; --v-man: 0; --v-an: 0; }
@@ -127,7 +127,7 @@ time { font-variant-numeric: tabular-nums; }
 .done b { display: none; }
 .pack:has(#v-all:checked) .d-all, .pack:has(#v-he:checked) .d-he, .pack:has(#v-man:checked) .d-man, .pack:has(#v-an:checked) .d-an { display: inline; }
 
-/* ---------- 行程 ---------- */
+/* ---------- Trip ---------- */
 .trip { padding-bottom: var(--bar); }
 .hd { position: relative; height: 126px; padding: 0 20px; }
 .logo { height: 24px; margin-top: 4px; }
@@ -191,7 +191,7 @@ time { font-variant-numeric: tabular-nums; }
 #t1:checked ~ .move [for="t1"] > span, #t2:checked ~ .move [for="t2"] > span { text-decoration: line-through; }
 #t1:focus-visible ~ .move [for="t1"], #t2:focus-visible ~ .move [for="t2"] { outline: 3px solid var(--blue); outline-offset: -2px; }
 
-/* ---------- 路线 ---------- */
+/* ---------- Route ---------- */
 .route { padding-bottom: 4px; }
 .rh { position: relative; z-index: 2; height: 60px; padding: 7px 0 0 20px; }
 .rh h1 { font-size: 24px; line-height: 30px; font-weight: 800; }

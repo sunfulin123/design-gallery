@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "青禾鲜市",
     "en": "Qinghe Fresh"
   },
   "description": {
-    "zh": "小区门口的水果摊，果子挂在枝头上卖。一根老藤从头垂到底，挂着九种手工上色的铜版画水果，点一颗就掉进底下的竹篮。梨能一天一天拨，从硬看到过熟；篮子和果子同一比例，加减数量跟着堆；取货页整屏价签黄，出门前一眼看完",
     "en": "A corner fruit stall sold straight off the branch: tap a hand-coloured engraving and the fruit drops into the basket. Slide a pear day by day, stack fruit at true scale, then read pickup at a glance"
   },
   "kind": "miniprogram",
@@ -14,28 +12,24 @@
     {
       "file": "01-stall.html",
       "title": {
-        "zh": "今晚的摊子",
         "en": "Tonight's stall"
       }
     },
     {
       "file": "02-pear.html",
       "title": {
-        "zh": "西洋梨",
         "en": "Pear"
       }
     },
     {
       "file": "03-basket.html",
       "title": {
-        "zh": "你的篮子",
         "en": "Basket"
       }
     },
     {
       "file": "04-pickup.html",
       "title": {
-        "zh": "明早取货",
         "en": "Pickup"
       }
     }
@@ -56,7 +50,7 @@
     "dark-mode",
     "empty-state"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

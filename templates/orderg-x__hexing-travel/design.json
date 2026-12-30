@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "和行",
     "en": "Hexing"
   },
   "description": {
-    "zh": "沿驿站走东海道。切换昨天、今天和明天，满屏版画随风、雨、雪变色。沿长卷查里程和爬升，放大关宿的鸟居，在出发前逐件勾好雨具。",
     "en": "Walk the Tokaido through woodblock prints that change with the weather. Follow the route scroll, zoom in on Seki and check off rain gear before departure."
   },
   "kind": "app",
@@ -14,28 +12,24 @@
     {
       "file": "today.html",
       "title": {
-        "zh": "今天",
         "en": "Today"
       }
     },
     {
       "file": "road.html",
       "title": {
-        "zh": "全程",
         "en": "Tokaido"
       }
     },
     {
       "file": "seki.html",
       "title": {
-        "zh": "关宿",
         "en": "Seki"
       }
     },
     {
       "file": "pack.html",
       "title": {
-        "zh": "行囊",
         "en": "Packing list"
       }
     }
@@ -52,7 +46,7 @@
     "detail",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

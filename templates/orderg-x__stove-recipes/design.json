@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "灶边菜谱",
     "en": "Stove-side Recipes"
   },
   "description": {
-    "zh": "灶台上的四口锅按食材和时间开合。选好人数，带着换算后的用料走进厨房。炖牛腩的六步图对准同一口砂锅，抬眼就能比对火候。",
     "en": "Four pots open or close as you pick ingredients and time. Scale portions for your table and compare your beef stew with six overhead views of the same pot."
   },
   "kind": "tablet",
@@ -14,14 +12,12 @@
     {
       "file": "recipes.html",
       "title": {
-        "zh": "菜谱",
         "en": "Recipes"
       }
     },
     {
       "file": "cook.html",
       "title": {
-        "zh": "做菜",
         "en": "Cooking"
       }
     }
@@ -36,7 +32,7 @@
     "detail",
     "tactile"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

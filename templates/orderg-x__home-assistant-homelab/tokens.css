@@ -1,11 +1,11 @@
-/* 云栖机房 · NAS 与软路由监控（Home Assistant 仪表盘风格）设计变量
-   变量名照 Home Assistant 前端的主题变量起；--series-* 是曲线配色，--dev-* / --led-* 是拓扑图里设备的画法，
-   --dns-* / --share-* / --temp-* 是分类色。深浅色：<html data-theme="dark">（默认）改成 light 即可。 */
+/* Homelab · NAS And soft circuit monitoring (Home Assistant Dashboard style)Design Variables
+   Variable Images Home Assistant Theme variable for frontend; --series-* It’s a curve color, --dev-* / --led-* It’s a picture of the equipment in the toptogram,
+   --dns-* / --share-* / --temp-* It’s classified. Dark Light: <html lang="en" data-theme="dark"> (Default)Changed light All right.  */
 
 :root {
   color-scheme: dark;
 
-  /* 底色与卡片 */
+  /* Bottom and Card */
   --primary-background-color: #0d1014;
   --secondary-background-color: #141820;
   --card-background-color: #171b21;
@@ -22,13 +22,13 @@
   --sidebar-selected-icon-color: var(--primary-color);
   --sidebar-selected-background-color: #142c40;
 
-  /* 文字 */
+  /* Text */
   --primary-text-color: #e8eaed;
   --secondary-text-color: #9ba4af;
   --text-primary-color: #ffffff;
   --text-on-primary-color: #05141f;
 
-  /* 主色与状态 */
+  /* Main and State */
   --primary-color: #3fb0ef;
   --accent-color: #ff9800;
   --state-icon-color: #79a3cc;
@@ -45,14 +45,14 @@
   --chart-axis-color: #39404a;
   --mono-font-family: "SF Mono", Menlo, Consolas, "Roboto Mono", monospace;
 
-  /* 曲线 */
+  /* Curve */
   --series-cpu: #3fb0ef;
   --series-mem: #a685ec;
   --series-down: #3fb0ef;
   --series-up: #2cc4a6;
   --series-latency: #7fd0ff;
 
-  /* 拓扑图：设备、链路、指示灯、供电 */
+  /* Toptop: Devices, Links, Indicator, Power */
   --dev-body: #1d222a;
   --dev-face: #262c35;
   --dev-stroke: #56606c;
@@ -65,7 +65,7 @@
   --led-warn: #ffa600;
   --led-off: #3a414a;
 
-  /* 分类色 */
+  /* Classified Colors */
   --share-media: #5b8def;
   --share-photo: #2bb3a6;
   --share-backup: #a685ec;
@@ -79,7 +79,7 @@
   --temp-warm: #e8b33a;
   --temp-hot: #f06a4f;
 
-  /* 字体：只用系统字体；数字一律等宽 */
+  /* Fonts: System font only; The numbers are always wide */
   --ha-font-family-body: Roboto, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --ha-font-size-s: 12px;
   --ha-font-size-m: 14px;
@@ -90,7 +90,7 @@
   --ha-font-weight-medium: 500;
   --ha-font-weight-bold: 600;
 
-  /* 尺寸 */
+  /* Size */
   --toolbar-height: 56px;
   --sidebar-width: 56px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

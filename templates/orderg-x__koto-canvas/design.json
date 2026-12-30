@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "构图 · KotoCanvas",
     "en": "KotoCanvas Research Desk"
   },
   "description": {
-    "zh": "Mac 双链笔记，做成一张挂满露水的蛛网：一颗露珠是一条笔记，连着越多珠子越大。点一颗，通向相关笔记的真丝一根根亮起来；搜一个词，写过它的露珠变琥珀色。十二条固态电池笔记，图谱、正文、推演白板对得上同一套数。",
     "en": "Mac linked notes as a dewy spider web. Each drop is a note; more links, bigger drop. Pick one and the real strands to its neighbours light up. Search, and matching drops turn amber."
   },
   "kind": "desktop",
@@ -16,21 +14,18 @@
     {
       "file": "01-note.html",
       "title": {
-        "zh": "文献笔记",
         "en": "Linked Note"
       }
     },
     {
       "file": "02-canvas.html",
       "title": {
-        "zh": "推演白板",
         "en": "Reasoning Canvas"
       }
     },
     {
       "file": "03-graph.html",
       "title": {
-        "zh": "知识图谱",
         "en": "Knowledge Graph"
       }
     }
@@ -50,7 +45,7 @@
     "tactile",
     "dark-mode"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

@@ -1,5 +1,5 @@
 .nb { white-space: nowrap }
-/* 器木单据。--u 是纸上的 1 毫米：打印时就等于 1mm，屏幕上按纸宽缩放 */
+/* Arsenal documentation. --u It’s on the paper 1 mm: When printing equals 1mm, Zoom on Screen by Paper */
 :root {
   color-scheme: light;
   --u: calc(100cqw / 210);
@@ -22,7 +22,7 @@ a:hover { text-decoration-thickness: 2px }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
 input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); appearance: none }
 
-/* 屏幕上方的三张切换，打印时没有 */
+/* Three toggles above screen, Not when printing */
 .bar { display: flex; align-items: center; gap: 28px; max-width: 1240px; min-height: 48px; margin: 0 auto; padding: 0 clamp(16px, 3.8cqw, 47px); background: var(--ink); color: #fff; font-size: 15px }
 .bar a { display: flex; align-items: center; min-height: 48px; text-decoration: none; border-block: 3px solid transparent }
 .bar a:hover { border-bottom-color: #7f8b87 }
@@ -40,7 +40,7 @@ dt { color: var(--grey) }
 .ticks { stroke: #fff; stroke-width: .22; fill: none }
 .rule text { fill: #fff; font-size: 3.2px; font-weight: 600; text-anchor: middle }
 
-/* 送货单：五个 1:1 的影子 */
+/* Delivery orders: Five 1:1 Shadows */
 .delivery .head { position: absolute; left: calc(8*var(--u)); top: calc(8*var(--u)); width: calc(98*var(--u)) }
 .delivery h1 { margin-top: calc(4.5*var(--u)) }
 .lead { margin-top: calc(4*var(--u)); font-size: calc(5*var(--u)); font-weight: 600; line-height: 1.3 }
@@ -97,7 +97,7 @@ dt { color: var(--grey) }
 .sign div:first-child { flex: 1.7 }
 .line { flex: 1; border-bottom: calc(.3*var(--u)) solid }
 
-/* 勾上：实物落下来，字被盖住，勾留在上面 */
+/* Get it: It’s falling, Word is covered, Keep the hook on top */
 .delivery:has(#t-dish:checked) .dish,
 .delivery:has(#t-bowl:checked) .bowl,
 .delivery:has(#t-spoon:checked) .spoon,
@@ -112,7 +112,7 @@ dt { color: var(--grey) }
 .delivery:has(#t-snuffer:checked) .snuffer img,
 .delivery:has(#t-coaster:checked) .coaster img { visibility: visible; transform: none }
 
-/* 还差几样：五个勾是兄弟，数出勾了几个 */
+/* It’s a little too close: Five hooks are brothers, Count a few */
 .delivery:not(:has(.t:checked)) .k5,
 .delivery:has(.t:checked):not(:has(.t:checked ~ .t:checked)) .k4,
 .delivery:has(.t:checked ~ .t:checked):not(:has(.t:checked ~ .t:checked ~ .t:checked)) .k3,
@@ -140,7 +140,7 @@ dt { color: var(--grey) }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important } }
 
-/* 订单确认单：五样实物按 2/3 摆成一组。--k 是缩放，留边 8 毫米也一起缩 */
+/* Order Confirmation: Five objects 2/3 Set it up. --k It’s scaling, Stay 8 The millimeters are shrunk together */
 .order .head { position: absolute; left: calc(8*var(--u)); top: calc(8*var(--u)); width: calc(100*var(--u)) }
 .order h1 { margin-top: calc(4.5*var(--u)) }
 .order .meta { margin-top: calc(4*var(--u)); display: block }
@@ -175,7 +175,7 @@ dt { color: var(--grey) }
 .scale { position: absolute; left: calc(8*var(--u)); top: calc(280*var(--u)); display: flex; align-items: center; gap: calc(2.4*var(--u)) }
 .scale svg { width: calc(100*var(--u)/3); height: calc(5*var(--u)) }
 
-/* 退换货登记单：左边填，右边只有选中那件的 1:1 轮廓线 */
+/* Return of registration: Fill Left, Only the one on the right 1:1 Outline Lines */
 .return .head { position: absolute; left: calc(8*var(--u)); top: calc(8*var(--u)); width: calc(78*var(--u)) }
 .return h1 { margin-top: calc(5*var(--u)) }
 .return h1 svg { height: calc(21*var(--u)) }
@@ -226,7 +226,7 @@ legend { font-size: calc(4.3*var(--u)); font-weight: 600 }
 .return:not(:has(#w-refund:checked)) .if-refund,
 .return:not(:has(#w-swap:checked)) .if-swap { display: none }
 
-/* 手机：影子按比例缩小，字回到正常大小 */
+/* Phone: The shadow shrinks proportionally, Word Back to Normal Size */
 @media screen and (max-width: 760px) {
   .bar { justify-content: space-between; gap: 8px; padding: 0 16px; font-size: 14px }
   .bar p { display: none }

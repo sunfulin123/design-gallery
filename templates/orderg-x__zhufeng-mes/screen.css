@@ -951,7 +951,7 @@ label:has(input:focus-visible) {
   border-right: 2px solid var(--ink);
 }
 
-/* 选中的竖条只落在上下两张图里，不盖中间的组号和说明 */
+/* The selected bars are only in the top and bottom two graphs, No middle group number and description */
 .spc-hit:hover,
 .spc-hit:has(input:checked) {
   -webkit-mask: linear-gradient(#000 264px, transparent 0 340px, #000 0 500px, transparent 0);

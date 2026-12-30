@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "森屿声学新品发布",
     "en": "Senyu Acoustics Launch"
   },
   "description": {
-    "zh": "一段白蜡木变成栖木 01。沿年轮读议程，逐件拆开音箱，在同一张工作台上看完四道工序。切换沙纹看振动，换个房间试试音箱离墙多远。",
     "en": "A white ash log becomes a speaker in nine slides. Follow four cuts on one bench, pull the parts apart, switch sand patterns and try three listening spaces."
   },
   "kind": "slides",
@@ -14,63 +12,54 @@
     {
       "file": "01-cover.html",
       "title": {
-        "zh": "封面",
         "en": "Cover"
       }
     },
     {
       "file": "02-agenda.html",
       "title": {
-        "zh": "发布议程",
         "en": "Agenda"
       }
     },
     {
       "file": "03-statement.html",
       "title": {
-        "zh": "设计宣言",
         "en": "Manifesto"
       }
     },
     {
       "file": "04-product.html",
       "title": {
-        "zh": "栖木结构",
         "en": "Product overview"
       }
     },
     {
       "file": "05-acoustics.html",
       "title": {
-        "zh": "声学实测",
         "en": "Acoustic benchmarks"
       }
     },
     {
       "file": "06-craft.html",
       "title": {
-        "zh": "四道慢工",
         "en": "Craft process"
       }
     },
     {
       "file": "07-scenarios.html",
       "title": {
-        "zh": "空间声场",
         "en": "Room acoustics"
       }
     },
     {
       "file": "08-metrics.html",
       "title": {
-        "zh": "核心参数",
         "en": "Key metrics"
       }
     },
     {
       "file": "09-launch.html",
       "title": {
-        "zh": "发售计划",
         "en": "Launch & summary"
       }
     }
@@ -87,7 +76,7 @@
     "tactile",
     "pricing"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

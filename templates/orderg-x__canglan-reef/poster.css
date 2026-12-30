@@ -1,7 +1,7 @@
 :root{
   color-scheme:light;
   --ink:#1f1813; --soft:#5b4e42; --line:#cbbfae; --paper:#fff;
-  --c0:#9f8b6d; --c1:#655647; --c2:#4d3828; --c3:#27201c; /* 四根泥芯照片的中位色 */
+  --c0:#9f8b6d; --c1:#655647; --c2:#4d3828; --c3:#27201c; /* Medium color of four mud core photos */
   --sand:#efe6d4; --grass:#3b6711; --hit:#f7c948;
 }
 *{box-sizing:border-box}
@@ -23,7 +23,7 @@ i{font-style:italic}
 .nb{white-space:nowrap}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* 泥芯：照片里管壳外框 215 × 1517 像素 = 7 × 50 厘米，--k 是缩放比 */
+/* Mud core: The shell frame in the picture 215 × 1517 Pixels = 7 × 50 cm, --k It’s a scale ratio */
 .tube{position:relative;width:calc(215*var(--k));height:calc(1517*var(--k))}
 .tube>img{position:absolute;left:calc(-14*var(--k));top:calc(-11*var(--k));width:calc(270*var(--k));height:auto;max-width:none}
 

@@ -1,11 +1,11 @@
-/* 青禾年度回顾。1rem = 画面 1920 宽里的 100 像素，整页跟着窗口等比缩放 */
+/* Qinghe Year in Review. 1rem = Image 1920 Hiromi 100 Pixels, Scale the whole page to the window */
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .24s; }
 :root { --green: #6cbe45; --ink: #111; --white: #fff; color-scheme: light; }
 html { font-size: min(5.2083333vw, 9.2592592vh); height: 100%; overflow: auto; -webkit-text-size-adjust: 100%; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body { height: 100vh; overflow: hidden; background: linear-gradient(var(--a) calc(50vh - 5.4rem + var(--y)), var(--b) 0); display: grid; place-items: center; color: var(--ink); font: 500 0.3rem/1.45 "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
-/* 墙和台面画在 body 背景上，窗口不是 16:9 时也铺到边。--y 是分界线在画面里的高度 */
+/* The wall and the table body Background, Window isn’t 16:9 It’s too late. --y It’s the height of the line in the picture */
 .p1, .p3, .p4 { --a: var(--green); --b: var(--white); }
 .p1 { --y: 9.05rem; }
 .p3 { --y: 8.88rem; }
@@ -33,13 +33,13 @@ img { display: block; }
 .nav span { padding: 0.08rem 0.1rem; }
 a:focus-visible { outline: 0.04rem solid var(--ink); outline-offset: -0.04rem; }
 
-/* 1 封面 */
+/* 1 Cover */
 
 .p1 .nav { left: 0.68rem; }
 .head { display: flex; gap: 0.48rem; font-size: 0.32rem; white-space: nowrap; }
 .lead { font-size: 0.44rem; line-height: 0.6rem; font-weight: 700; }
 
-/* 2 三个数字 */
+/* 2 Highlights */
 .stack { position: absolute; }
 .stack img { width: 100%; }
 .on7 { color: var(--white); }
@@ -47,7 +47,7 @@ a:focus-visible { outline: 0.04rem solid var(--ink); outline-offset: -0.04rem; }
 .tags { position: absolute; left: 12.62rem; top: 0.62rem; width: 6rem; display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; }
 .tags img { width: 0.64rem; height: 1.18rem; }
 
-/* 3 月度营收 */
+/* 3 Monthly revenue */
 .h { font-size: 0.44rem; line-height: 0.6rem; font-weight: 800; }
 .say { display: none; }
 .say .t { font-size: 0.38rem; line-height: 0.56rem; font-weight: 600; }
@@ -64,7 +64,7 @@ a:focus-visible { outline: 0.04rem solid var(--ink); outline-offset: -0.04rem; }
 .row label:has(:focus-visible) { outline: 0.04rem solid var(--ink); outline-offset: -0.02rem; }
 .sum { font-size: 0.3rem; }
 
-/* 4 四个节点 */
+/* 4 Milestones */
 .ph { position: absolute; top: 0; height: 5.6rem; overflow: hidden; }
 .ph img { width: 100%; }
 .flag { position: absolute; width: 1.32rem; height: 1.36rem; overflow: hidden; }
@@ -79,11 +79,11 @@ a:focus-visible { outline: 0.04rem solid var(--ink); outline-offset: -0.04rem; }
 .nodes h2 { margin: 0.06rem 0 0.06rem; font-size: 0.38rem; line-height: 0.5rem; font-weight: 700; white-space: nowrap; }
 .nodes p { white-space: nowrap; }
 
-/* 5 明年三件事 */
+/* 5 Next year */
 .p5 h2 { color: var(--white); }
 .onp { position: absolute; width: 4.2rem; color: var(--white); text-align: center; font-size: 0.3rem; line-height: 0.46rem; white-space: nowrap; }
 
-/* 6 谢谢 */
+/* 6 Thanks */
 .c { clip-path: polygon(0.00% 0.00%,48.04% 0.00%,48.04% 15.48%,47.63% 19.98%,47.63% 24.72%,48.61% 24.57%,50.08% 23.97%,51.31% 23.67%,52.70% 22.99%,53.84% 19.98%,54.25% 16.75%,55.15% 16.23%,57.43% 15.48%,60.70% 14.35%,63.15% 12.62%,66.42% 11.27%,72.14% 10.07%,100.00% 9.62%,100.00% 100.00%,0.00% 100.00%); }
 .price { position: absolute; width: 2.36rem; height: 0.6rem; background: var(--white); text-align: center; font-size: 0.32rem; line-height: 0.6rem; }
 .plan { position: absolute; left: 11.3rem; top: 6.86rem; width: 7.12rem; font-size: 0.32rem; line-height: 0.48rem; }

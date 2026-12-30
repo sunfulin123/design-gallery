@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="dsh-design" content="app 393x852">
-<title>实时天气 · 晴空</title>
+<title>Now · SkyGlass</title>
 <link rel="stylesheet" href="sky.css">
 </head>
 <body class="day">
@@ -56,35 +56,35 @@
 </header>
 
 <main class="screen">
-  <section class="hero" aria-label="当前天气">
-    <p class="here"><svg class="ic" aria-hidden="true"><use href="#i-loc"/></svg>我的位置</p>
-    <h1 class="place">上海 · 静安</h1>
+  <section class="hero" aria-label="Current Weather">
+    <p class="here"><svg class="ic" aria-hidden="true"><use href="#i-loc"/></svg>My location</p>
+    <h1 class="place">Shanghai · Jing’an</h1>
     <p class="temp">21<span class="deg">°</span></p>
-    <p class="cond">晴间多云</p>
-    <p class="hilo">最高 24° · 最低 15°</p>
+    <p class="cond">Partly cloudy</p>
+    <p class="hilo">High 24° · Low 15°</p>
   </section>
 
-  <section class="glass card hourly" aria-label="逐小时预报">
-    <p class="note"><svg class="ic" aria-hidden="true"><use href="#i-wind"/></svg>午后云量减少，微风舒适</p>
+  <section class="glass card hourly" aria-label="Prognosis per hour">
+    <p class="note"><svg class="ic" aria-hidden="true"><use href="#i-wind"/></svg>Clearing this afternoon, Light breeze</p>
     <div class="hours">
-      <div class="hour now"><span class="t">现在</span><svg class="wx" aria-hidden="true"><use href="#w-partly"/></svg><span class="v">21°</span></div>
-      <div class="hour"><span class="t">14时</span><svg class="wx" aria-hidden="true"><use href="#w-partly"/></svg><span class="v">23°</span></div>
-      <div class="hour"><span class="t">15时</span><svg class="wx" aria-hidden="true"><use href="#w-sun"/></svg><span class="v">24°</span></div>
-      <div class="hour"><span class="t">16时</span><svg class="wx" aria-hidden="true"><use href="#w-sun"/></svg><span class="v">22°</span></div>
-      <div class="hour"><span class="t">17时</span><svg class="wx" aria-hidden="true"><use href="#w-sunset"/></svg><span class="v">20°</span></div>
-      <div class="hour"><span class="t">18时</span><svg class="wx" aria-hidden="true"><use href="#w-moon"/></svg><span class="v">18°</span></div>
+      <div class="hour now"><span class="t">Now</span><svg class="wx" aria-hidden="true"><use href="#w-partly"/></svg><span class="v">21°</span></div>
+      <div class="hour"><span class="t">14 hr</span><svg class="wx" aria-hidden="true"><use href="#w-partly"/></svg><span class="v">23°</span></div>
+      <div class="hour"><span class="t">15 hr</span><svg class="wx" aria-hidden="true"><use href="#w-sun"/></svg><span class="v">24°</span></div>
+      <div class="hour"><span class="t">16 hr</span><svg class="wx" aria-hidden="true"><use href="#w-sun"/></svg><span class="v">22°</span></div>
+      <div class="hour"><span class="t">17 hr</span><svg class="wx" aria-hidden="true"><use href="#w-sunset"/></svg><span class="v">20°</span></div>
+      <div class="hour"><span class="t">18 hr</span><svg class="wx" aria-hidden="true"><use href="#w-moon"/></svg><span class="v">18°</span></div>
     </div>
   </section>
 
   <div class="duo">
-    <section class="glass tile aqi" aria-label="空气质量">
-      <h2 class="card-h"><svg class="ic" aria-hidden="true"><use href="#i-air"/></svg>空气质量</h2>
-      <p class="val"><b>28</b><span>优</span></p>
+    <section class="glass tile aqi" aria-label="Air quality">
+      <h2 class="card-h"><svg class="ic" aria-hidden="true"><use href="#i-air"/></svg>Air quality</h2>
+      <p class="val"><b>28</b><span>Good</span></p>
       <div class="scale" aria-hidden="true"><i style="left: 12%"></i></div>
-      <p class="foot">与昨日相近<br>适宜户外活动</p>
+      <p class="foot">Similar to yesterday<br>Good for outdoor activities</p>
     </section>
-    <section class="glass tile uv" aria-label="紫外线">
-      <h2 class="card-h"><svg class="ic" aria-hidden="true"><use href="#i-sunmax"/></svg>紫外线</h2>
+    <section class="glass tile uv" aria-label="UV index">
+      <h2 class="card-h"><svg class="ic" aria-hidden="true"><use href="#i-sunmax"/></svg>UV index</h2>
       <div class="gauge">
         <svg viewBox="0 0 128 70" aria-hidden="true">
           <path d="M10 64a54 54 0 0 1 108 0" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="7" stroke-linecap="round"/>
@@ -94,19 +94,19 @@
         </svg>
         <span class="num">4</span>
       </div>
-      <p class="lvl">中等</p>
-      <p class="foot">16 时后逐渐减弱</p>
+      <p class="lvl">Moderate</p>
+      <p class="foot">16 Fading later</p>
     </section>
   </div>
 </main>
 
-<nav class="dock" aria-label="主导航">
+<nav class="dock" aria-label="Main menu">
   <div class="glass tabs">
-    <a class="tab" href="01-now.html" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-sunmax"/></svg>实时</a>
-    <a class="tab" href="02-forecast.html"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg>趋势</a>
-    <a class="tab" href="03-cities.html"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>城市</a>
+    <a class="tab" href="01-now.html" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-sunmax"/></svg>Live</a>
+    <a class="tab" href="02-forecast.html"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg>Trends</a>
+    <a class="tab" href="03-cities.html"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Cities</a>
   </div>
-  <a class="glass fab" href="01-now.html" aria-label="定位到当前位置"><svg class="ic" aria-hidden="true"><use href="#i-locate"/></svg></a>
+  <a class="glass fab" href="01-now.html" aria-label="Position to Current Position"><svg class="ic" aria-hidden="true"><use href="#i-locate"/></svg></a>
 </nav>
 </body>
 </html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="dsh-design" content="embedded 800x480">
-<title>摇柄 Crankbit P1 · 实机 HUD</title>
+<title>Game HUD · Crankbit P1 1-bit Handheld OS</title>
 <style>
 :root {
   --bg: #DCDCD0;
@@ -173,13 +173,13 @@ html, body {
 <div class="hmi">
   <header class="hud-bar">
     <div class="hud-left">
-      <span class="hud-pill">灯塔守夜</span>
-      <span>关 <span data-var="stage_num">04</span></span>
-      <span>生命 <span data-var="hp_val">3/3</span></span>
-      <span>油料 <span data-var="oil_pct">74%</span></span>
+      <span class="hud-pill">Lighthouse vigil</span>
+      <span>Off <span data-var="stage_num">04</span></span>
+      <span>Life <span data-var="hp_val">3/3</span></span>
+      <span>Oil <span data-var="oil_pct">74%</span></span>
     </div>
     <div class="hud-right">
-      <span>护航 <span data-var="escort_cnt">07/10</span></span>
+      <span>Escort <span data-var="escort_cnt">07/10</span></span>
       <span data-var="sys_time">21:40</span>
       <span data-var="battery_pct">84%</span>
     </div>
@@ -264,7 +264,7 @@ html, body {
     </section>
 
     <aside class="crank-panel">
-      <div class="panel-tag">曲柄光束</div>
+      <div class="panel-tag">Curve Light</div>
 
       <div class="dial-box">
         <svg width="108" height="108" viewBox="0 0 108 108" shape-rendering="crispEdges">
@@ -283,23 +283,23 @@ html, body {
       </div>
 
       <div class="panel-metric">
-        <span class="metric-k">转速状态</span>
+        <span class="metric-k">Speed</span>
         <span class="metric-v" data-var="crank_rpm">24 RPM</span>
       </div>
 
       <div class="panel-metric">
-        <span class="metric-k">灯油余量</span>
+        <span class="metric-k">Oil supply</span>
         <div class="oil-track"><div class="oil-fill"></div></div>
-        <span class="metric-v" data-var="oil_pct_side">74% · 稳态</span>
+        <span class="metric-v" data-var="oil_pct_side">74% · Steady</span>
       </div>
     </aside>
   </main>
 
   <nav class="nav">
-    <a href="01-library.html"><span class="nav-key">[A]</span><span>卡带库</span></a>
-    <a class="current" href="02-game-hud.html"><span class="nav-key">[B]</span><span>实机 HUD</span></a>
-    <a href="03-crank-stats.html"><span class="nav-key">[X]</span><span>曲柄记录</span></a>
-    <a href="04-settings.html"><span class="nav-key">[Y]</span><span>掌机设置</span></a>
+    <a href="01-library.html"><span class="nav-key">[A]</span><span>Cartridge library</span></a>
+    <a class="current" href="02-game-hud.html"><span class="nav-key">[B]</span><span>Actual HUD</span></a>
+    <a href="03-crank-stats.html"><span class="nav-key">[X]</span><span>Track Record</span></a>
+    <a href="04-settings.html"><span class="nav-key">[Y]</span><span>Settings</span></a>
   </nav>
 </div>
 </body>

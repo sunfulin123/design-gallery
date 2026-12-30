@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "清源新能源电站监控大屏",
     "en": "Qingyuan Clean Energy SCADA"
   },
   "description": {
-    "zh": "山脊风光储电站的三块大屏：满屏航拍，数字用细线连到那台风机、那片板子、那只储能柜。点五个时刻，天光、出力和累计一起变；储能柜门亮到哪就剩多少电，能开门看温度；故障圈在光伏阵列上，标成修好了，少送的度数跟着减。",
     "en": "Three wall screens for a ridge-top wind, solar and storage plant. Numbers sit on the real turbines, arrays and battery doors; pick a moment and the light, output and totals change."
   },
   "kind": "bigscreen",
@@ -15,21 +13,18 @@
     {
       "file": "01-overview.html",
       "title": {
-        "zh": "发电总览",
         "en": "Power Overview"
       }
     },
     {
       "file": "02-storage.html",
       "title": {
-        "zh": "储能并网",
         "en": "Storage & Grid"
       }
     },
     {
       "file": "03-faults.html",
       "title": {
-        "zh": "故障告警",
         "en": "Fault Alerts"
       }
     }
@@ -46,7 +41,7 @@
     "data-dense",
     "detail"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

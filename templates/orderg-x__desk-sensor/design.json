@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "Datum 桌面空气监测仪",
     "en": "Datum desk air monitor"
   },
   "description": {
-    "zh": "同一张书桌，从早上九点到下午三点十分。点五个时刻，照片、屏上读数、橙灯和旁边那句话一起变，直到有人开窗。另有传感器、一天的曲线、能算合计的预订；规格页有实拍尺寸图、拆件和两款对比。英文，不用脚本，内容均为虚构。",
     "en": "One desk from 09:00 to 15:10. Pick a time and the photo, the CO₂ reading, the orange light and the caption all change. Then sensors, the day's curve, preorder and full specs. No JS. All fictional."
   },
   "kind": "web",
@@ -14,14 +12,12 @@
     {
       "file": "home.html",
       "title": {
-        "zh": "首页",
         "en": "Home"
       }
     },
     {
       "file": "specs.html",
       "title": {
-        "zh": "规格",
         "en": "Specs"
       }
     }

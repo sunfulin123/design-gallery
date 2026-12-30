@@ -100,7 +100,7 @@ fieldset:not(:has(:is(#q1a,#q2b,#q3c):checked)) input[type=checkbox] { visibilit
 .spot:hover::before,input:checked+.spot::before { background:#ffdf5114; outline:.3rem dashed var(--gold); border-radius:50% }
 .s6 aside { text-wrap:pretty }
 .s6 .spot.c::before { transform:rotate(-16deg) }
-.s3 .line::after { content:"原水位"; position:absolute; bottom:1.8rem; color:var(--gold); font-size:3.3rem; font-weight:600; left:2rem }
+.s3 .line::after { content:"Water level"; position:absolute; bottom:1.8rem; color:var(--gold); font-size:3.3rem; font-weight:600; left:2rem }
 .s4 p { font-size:3.5rem }
 .s4 figure .line { left:34%; width:10% }
 @media (prefers-reduced-motion: reduce) {

@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "小熊绘本",
     "en": "Bear Picture Books"
   },
   "description": {
-    "zh": "一本真会立起来的立体书。翻页时纸片先躺平，再一层层站好；六个跨页讲小熊波波够月亮的双语故事。书架上的绳子、书签和松开的书口，说明哪本没读、读到一半、读过。学单词时点对的纸片会站起来，点错的抬一下又躺回去。",
     "en": "A pop-up book that really stands up: pieces fold flat, the page turns, the next scene rises. Six bilingual spreads. Twine, a bookmark or a loose fore-edge shows which books are read."
   },
   "kind": "tablet",
@@ -14,21 +12,18 @@
     {
       "file": "shelf.html",
       "title": {
-        "zh": "书架",
         "en": "Bookshelf"
       }
     },
     {
       "file": "read.html",
       "title": {
-        "zh": "读绘本",
         "en": "Reading"
       }
     },
     {
       "file": "words.html",
       "title": {
-        "zh": "学单词",
         "en": "Words"
       }
     }
@@ -45,7 +40,7 @@
     "list",
     "detail"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

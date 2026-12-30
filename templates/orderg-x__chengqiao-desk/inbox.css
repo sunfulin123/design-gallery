@@ -11,7 +11,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 0;height:calc(100vh - var(
 .sign{grid-area:1/1/3/2;color:#fff;font-size:23px;font-weight:400;padding:0 6px 0 20px;display:flex;flex-direction:column;justify-content:center;gap:5px}
 .sign .word{height:23px;align-self:flex-start}
 .cnt{font-size:14px;color:#dccbd5}
-.cnt:before{content:counter(lay) " 台"}
+.cnt:before{content:counter(lay) " units"}
 .cell{position:relative}
 .m{counter-increment:shelf lay hit}
 .cell label{position:absolute;inset:0;opacity:var(--dim,1);transition:opacity .25s}

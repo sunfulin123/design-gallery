@@ -40,7 +40,7 @@ b, i, em { font-style: normal; font-weight: inherit; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* 顶栏：队标和当前页都拖着光尾 */
+/* Top Bar: The team signs and the current page are dragged with the light */
 .top { position: absolute; z-index: 5; left: 0; top: 0; height: 84px; width: 1360px; }
 .top > * { position: absolute; }
 .logo { left: 0; top: 13px; }
@@ -58,7 +58,7 @@ b, i, em { font-style: normal; font-weight: inherit; }
 .wx { left: 1500px; width: 380px; top: 0; text-align: right; font-size: 20px; line-height: 84px; color: var(--dim); white-space: nowrap; }
 a:focus-visible { outline: 4px solid var(--lamp); outline-offset: 0; }
 
-/* 一、排名与赛道 */
+/* 1, Ranking and Race */
 .night { position: absolute; inset: 0; width: 1920px; height: 1080px; }
 .shade { position: absolute; inset: 0; pointer-events: none; background:
   radial-gradient(ellipse 330px 260px at 520px 560px, rgba(9,10,10,.72) 55%, transparent),
@@ -123,7 +123,7 @@ a:focus-visible { outline: 4px solid var(--lamp); outline-offset: 0; }
 .news time { font: 600 24px/31px var(--num); }
 .news p { margin-top: 3px; padding-top: 3px; border-top: 1px solid var(--rule); color: var(--dim); font-size: 18px; line-height: 26px; }
 
-/* 二、单圈遥测 */
+/* 2, Lap Telemetry */
 .sum { position: absolute; left: 40px; right: 40px; top: 92px; height: 92px; }
 .sum > * { position: absolute; top: 0; white-space: nowrap; }
 .sum .big { left: 0; font: italic 800 112px/92px var(--num); color: var(--fog); letter-spacing: -2px; }
@@ -174,7 +174,7 @@ a:focus-visible { outline: 4px solid var(--lamp); outline-offset: 0; }
 .zoom tbody td { font: 600 25px/32px var(--num); }
 .zoom td.own { color: var(--fog); }
 
-/* 三、进站策略 */
+/* 3, Input strategy */
 .pit { position: absolute; left: -180px; top: 84px; width: 1019px; height: 973px; }
 .pit-shade { position: absolute; left: 0; top: 0; width: 860px; height: 1080px; background:
   linear-gradient(90deg, transparent 680px, var(--road) 752px),

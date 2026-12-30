@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "山音",
     "en": "Shanyin Fest"
   },
   "description": {
-    "zh": "山谷音乐节海报四张：真乐器长进古画山水里。月琴是月亮，手摇琴是船，竹笛是桥，青铜钟是山峰。一张一色，墨线山水压在纯色纸上，日程、路线、票价都排好了",
     "en": "Four posters for a valley music festival. Real instruments grow into old ink landscapes: a moon lute is the moon, a hurdy-gurdy a boat, a flute a bridge, a bell a peak. One flat color each"
   },
   "kind": "poster",
@@ -14,28 +12,24 @@
     {
       "file": "01-night.html",
       "title": {
-        "zh": "主海报",
         "en": "Main"
       }
     },
     {
       "file": "02-water.html",
       "title": {
-        "zh": "坐船听",
         "en": "By boat"
       }
     },
     {
       "file": "03-bridge.html",
       "title": {
-        "zh": "过桥听",
         "en": "Over the bridge"
       }
     },
     {
       "file": "04-dawn.html",
       "title": {
-        "zh": "登顶听",
         "en": "At the summit"
       }
     }
@@ -52,7 +46,7 @@
     "trendy",
     "eastern"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

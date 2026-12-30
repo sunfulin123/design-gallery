@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "栖木智控 Qimu S4 温控面板",
     "en": "Qimu S4 smart thermostat"
   },
   "description": {
-    "zh": "栖木 480×480 墙面方屏以枝头树麻雀示冷暖风力：温控主盘 16～28 ℃ 逐度调温，麻雀随冷暖蓬松或舒展并算地暖用时；场景页六组实拍直列灯光窗帘地暖新风动作；新风页五档风速配 24 小时柱图与净化加湿联动预估",
     "en": "A 480×480 wall panel using a perched tree sparrow to show climate: 16–28 °C heating control, six real-photo scenes, and 5-speed fresh air with a 24h PM2.5 chart and dual switches"
   },
   "kind": "embedded",
@@ -15,21 +13,18 @@
     {
       "file": "home.html",
       "title": {
-        "zh": "温控主盘",
         "en": "Thermostat"
       }
     },
     {
       "file": "scenes.html",
       "title": {
-        "zh": "场景模式",
         "en": "Scenes"
       }
     },
     {
       "file": "air.html",
       "title": {
-        "zh": "空气新风",
         "en": "Fresh air"
       }
     }
@@ -45,25 +40,70 @@
     "tactile",
     "chart"
   ],
-  "lang": "zh",
+  "lang": "en",
   "dark": false,
   "license": "CC0-1.0",
   "assets": [
-    { "path": "assets/b1.webp", "source": "self" },
-    { "path": "assets/b2.webp", "source": "self" },
-    { "path": "assets/b3.webp", "source": "self" },
-    { "path": "assets/b4.webp", "source": "self" },
-    { "path": "assets/b5.webp", "source": "self" },
-    { "path": "assets/s-home.webp", "source": "self" },
-    { "path": "assets/s-away.webp", "source": "self" },
-    { "path": "assets/s-movie.webp", "source": "self" },
-    { "path": "assets/s-sleep.webp", "source": "self" },
-    { "path": "assets/s-guest.webp", "source": "self" },
-    { "path": "assets/s-wake.webp", "source": "self" },
-    { "path": "assets/w1.webp", "source": "self" },
-    { "path": "assets/w2.webp", "source": "self" },
-    { "path": "assets/w3.webp", "source": "self" },
-    { "path": "assets/w4.webp", "source": "self" }
+    {
+      "path": "assets/b1.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/b2.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/b3.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/b4.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/b5.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/s-home.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/s-away.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/s-movie.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/s-sleep.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/s-guest.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/s-wake.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/w1.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/w2.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/w3.webp",
+      "source": "self"
+    },
+    {
+      "path": "assets/w4.webp",
+      "source": "self"
+    }
   ],
   "author": {
     "login": "orderg-x",

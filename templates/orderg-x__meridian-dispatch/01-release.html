@@ -1,76 +1,76 @@
 <!doctype html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="dsh-design" content="email">
-<title>发版通报 · 经纬云 Meridian Cloud</title>
+<title>Release Note · Meridian Cloud Email Suite</title>
 <link rel="stylesheet" href="mail.css">
 </head>
 <body>
-<div class="preheader">经纬云 v4.8 今日 06:00 全量生效：边缘增量构建 P95 从 28.0 秒降至 16.2 秒，少等 42.1%。</div>
+<div class="preheader">By the cloud v4.8 Today 06:00 Full effect: The boundary increase P95 From 28.0 Seconds to 16.2 sec, Less to wait 42.1%. </div>
 
 <div class="env">
-  <nav class="switcher" aria-label="经纬云同系列邮件">
-    <span class="sw-label">经纬云来信</span>
+  <nav class="switcher" aria-label="A series of emails">
+    <span class="sw-label">By the clouds</span>
     <div class="sw-links">
-      <a href="01-release.html" aria-current="page">发版通报</a>
-      <a href="02-usage.html">月度账单</a>
-      <a href="03-digest.html">工程周报</a>
+      <a href="01-release.html" aria-current="page">Release Note</a>
+      <a href="02-usage.html">Monthly Statement</a>
+      <a href="03-digest.html">Engineering Digest</a>
     </div>
   </nav>
 
   <main class="sheet">
     <header class="brand-bar">
       <div class="brand-id">
-        <img class="brand-mark" src="assets/wordmark.svg" width="68" height="22" alt="经纬云">
+        <img class="brand-mark" src="assets/wordmark.svg" width="68" height="22" alt="By the cloud">
         <span class="brand-en">MERIDIAN CLOUD</span>
       </div>
       <div class="brand-meta">
-        2026-12-04 周五<br>发版通报 v4.8
+        2026-12-04 Fri<br>Release Note v4.8
       </div>
     </header>
 
     <figure class="rack-hero" style="margin:0;">
-      <img src="assets/rack-compare.webp" width="640" height="350" alt="同一段浅灰铝框机柜正拍对比：左侧升级前蓝黄绿红四色网线交叉缠绕，右侧升级后按色理直并用黑色扎带齐整束紧">
+      <img src="assets/rack-compare.webp" width="640" height="350" alt="The same shallow ash box cabinet is being contrasted: Blue, green, red, four-colour net entangled to the left, Right up and straight with a black band">
       <figcaption class="rack-cap">
         <div class="rack-cap-cell">
-          <strong>v4.7 理线前（左侧）</strong>
-          跨区依赖构建时临时拉取，链路交叉等待
+          <strong>v4.7 Frontline (Left)</strong>
+          Inter-regional dependence on construction, Links are waiting
         </div>
         <div class="rack-cap-cell">
-          <strong>v4.8 理线后（右侧）</strong>
-          三区节点提前预热缓存，依赖直接命中
+          <strong>v4.8 In the back (Right)</strong>
+          Sector 3 node preheat cache, Reliance on direct hits
         </div>
       </figcaption>
     </figure>
 
     <section class="rel-summary">
       <div class="rel-summary-copy">
-        <h1 class="h1">线理顺了，构建少等 11.8 秒</h1>
-        <p class="lead">v4.8 今日 06:00 已在东湾、北岭、南屿三个机房全量生效。相同工作负载下，边缘增量构建 P95 耗时由 28.0 秒压至 16.2 秒。</p>
+        <h1 class="h1">Line is OK, Build Majority 11.8 sec</h1>
+        <p class="lead">v4.8 Today 06:00 It’s in East Bay, North Ridge, The three Southern Cities are in force. Same job load down, The boundary increase P95 Time is 28.0 Seconds to 16.2 sec. </p>
       </div>
       <div class="rel-readout">
-        <img src="assets/num-release.svg" width="123" height="46" alt="耗时少 42.1%">
-        <p class="rel-readout-sub">耗时少了，28.0 → 16.2 秒</p>
+        <img src="assets/num-release.svg" width="123" height="46" alt="Less time 42.1%">
+        <p class="rel-readout-sub">It’s timed out, 28.0 → 16.2 sec</p>
       </div>
     </section>
 
     <section class="sec pad" aria-labelledby="bench-release">
       <div class="sec-hd">
-        <h2 class="sec-title" id="bench-release">把构建耗时拉成两根蓝线</h2>
-        <p class="sec-note">两根线按 28.0 : 16.2 的比例裁，短了 42.1%</p>
+        <h2 class="sec-title" id="bench-release">It takes time to build two Blue Lines</h2>
+        <p class="sec-note">Two wires 28.0 : 16.2 Proportional adjustment, Shortly 42.1%</p>
       </div>
 
       <div class="bench">
         <div class="bench-grid">
           <div class="cable-item">
             <div class="cable-meta">
-              <span class="cable-name"><span class="sw-dot sw-blue" aria-hidden="true"></span>v4.7 升级前构建 P95</span>
+              <span class="cable-name"><span class="sw-dot sw-blue" aria-hidden="true"></span>v4.7 Build before upgrade P95</span>
               <span class="cable-val">28.0 s</span>
             </div>
             <div class="cable-track">
-              <div class="cable" style="width:100%;" role="img" aria-label="v4.7 构建耗时蓝色网线，占标尺全长 100%，对应 28.0 秒">
+              <div class="cable" style="width:100%;" role="img" aria-label="v4.7 The Blue Network Building, Full length of the measurement 100%, Counter 28.0 sec">
                 <img class="c-end" src="assets/cable-blue-l.webp" width="74" height="36" alt="">
                 <span class="c-mid c-mid-blue"></span>
                 <img class="c-end" src="assets/cable-blue-r.webp" width="74" height="36" alt="">
@@ -80,18 +80,18 @@
 
           <div class="cable-item">
             <div class="cable-meta">
-              <span class="cable-name c-blue"><span class="sw-dot sw-blue" aria-hidden="true"></span>v4.8 升级后构建 P95</span>
+              <span class="cable-name c-blue"><span class="sw-dot sw-blue" aria-hidden="true"></span>v4.8 Build after upgrade P95</span>
               <span class="cable-val c-blue">16.2 s</span>
             </div>
             <div class="cable-track">
-              <div class="cable" style="width:57.86%;" role="img" aria-label="v4.8 构建耗时蓝色网线，占标尺 57.86%，对应 16.2 秒">
+              <div class="cable" style="width:57.86%;" role="img" aria-label="v4.8 The Blue Network Building, Ruler 57.86%, Counter 16.2 sec">
                 <img class="c-end" src="assets/cable-blue-l.webp" width="74" height="36" alt="">
                 <span class="c-mid c-mid-blue"></span>
                 <img class="c-end" src="assets/cable-blue-r.webp" width="74" height="36" alt="">
               </div>
               <div class="cable-save">
                 <span class="cable-save-line" aria-hidden="true"></span>
-                <span class="cable-save-txt">省 11.8 s</span>
+                <span class="cable-save-txt">Province 11.8 s</span>
               </div>
             </div>
           </div>
@@ -109,55 +109,55 @@
 
     <section class="sec pad" id="updates" aria-labelledby="upd-title">
       <div class="sec-hd">
-        <h2 class="sec-title" id="upd-title">本次三项更新</h2>
-        <p class="sec-note">逐项说明改了什么、要不要动手</p>
+        <h2 class="sec-title" id="upd-title">Three updates</h2>
+        <p class="sec-note">What’s changed, If you need to act</p>
       </div>
 
       <div class="chg-list">
         <article class="chg-row">
-          <h3 class="chg-title"><span class="sw-dot sw-blue" aria-hidden="true"></span>分布式构建缓存预热</h3>
+          <h3 class="chg-title"><span class="sw-dot sw-blue" aria-hidden="true"></span>Distributed Build Cache Preheat</h3>
           <div class="chg-grid">
-            <div class="chg-k">改了什么</div>
-            <div class="chg-v">代码合入主干后，三区边缘节点提前同步依赖镜像层，首次冷构建直接命中本地缓存，P95 耗时从 28.0 秒降到 16.2 秒。</div>
-            <div class="chg-k">要不要操作</div>
-            <div class="chg-v"><strong>无需操作。</strong>今日 06:00 已随 v4.8 全量开启，下一次触发构建自动生效。</div>
+            <div class="chg-k">Changed what</div>
+            <div class="chg-v">Code after the main work, Pre-synchronously dependent on mirrors at the edge of sector three, First cold build hit local cache, P95 Time-consuming from 28.0 Seconds down 16.2 sec. </div>
+            <div class="chg-k">To need to operate</div>
+            <div class="chg-v"><strong>No action required. </strong>Today 06:00 Followed v4.8 Full turn on, The next time the construction automatic starts. </div>
           </div>
         </article>
 
         <article class="chg-row">
-          <h3 class="chg-title"><span class="sw-dot sw-green" aria-hidden="true"></span>日志检索切换列式索引</h3>
+          <h3 class="chg-title"><span class="sw-dot sw-green" aria-hidden="true"></span>Log Retrieval Toggle Column Index</h3>
           <div class="chg-grid">
-            <div class="chg-k">改了什么</div>
-            <div class="chg-v">近 30 天高频查询链路改用列式索引，高并发条件筛选下的尾延迟稳定收敛在 120 ms 以内。</div>
-            <div class="chg-k">要不要操作</div>
-            <div class="chg-v"><strong>无需操作。</strong>存量索引已在 12 月 3 日夜间完成重建，现有检索语句与告警规则原样兼容。</div>
+            <div class="chg-k">Changed what</div>
+            <div class="chg-v">Last 30 HF Query Link to Column Index, The end delay under the high-synchronous condition is stabilized 120 ms Within. </div>
+            <div class="chg-k">To need to operate</div>
+            <div class="chg-v"><strong>No action required. </strong>The index is already 12 mo 3 Reconstruction completed day and night, Existing search statements compatible with alarm rules. </div>
           </div>
         </article>
 
         <article class="chg-row">
-          <h3 class="chg-title"><span class="sw-dot sw-yellow" aria-hidden="true"></span>长连接心跳超时判定修正</h3>
+          <h3 class="chg-title"><span class="sw-dot sw-yellow" aria-hidden="true"></span>Long-link heart rate overtimed to fix</h3>
           <div class="chg-grid">
-            <div class="chg-k">改了什么</div>
-            <div class="chg-v">边缘网关空闲心跳宽限窗口从 15 秒放宽到 30 秒，并合并重连退避计时，跨运营商抖动不再反复断连。</div>
-            <div class="chg-k">要不要操作</div>
-            <div class="chg-v"><strong>自建旧版 SDK（4.5 及以下）客户端请在 12 月 18 日前升至 v4.8</strong>；托管控制台与 CLI 用户无需操作。</div>
+            <div class="chg-k">Changed what</div>
+            <div class="chg-v">Edge gateway free heart wide window from 15 Seconds to relax 30 sec, When the combination is relieved, Inter-operator tremors are no longer broken. </div>
+            <div class="chg-k">To need to operate</div>
+            <div class="chg-v"><strong>From the old version SDK (4.5 And below)Client please 12 mo 18 Up to v4.8</strong>; Host Console with CLI User does not need to operate. </div>
           </div>
         </article>
       </div>
     </section>
 
     <div class="cta-bar">
-      <a class="btn-primary" href="02-usage.html">核对 11 月构建账单</a>
-      <a class="btn-link" href="03-digest.html">第 49 周周报，12 月 7 日发出</a>
+      <a class="btn-primary" href="02-usage.html">Check 11 Monthly build bill</a>
+      <a class="btn-link" href="03-digest.html">No. 49 Weekly reports, 12 mo 7 Day is</a>
     </div>
 
     <footer class="sheet-ft">
-      <nav class="ft-nav" aria-label="切换本套邮件">
-        <strong>发版通报</strong>
-        <a href="02-usage.html">月度账单</a>
-        <a href="03-digest.html">工程周报</a>
+      <nav class="ft-nav" aria-label="Toggle mail set">
+        <strong>Release Note</strong>
+        <a href="02-usage.html">Monthly Statement</a>
+        <a href="03-digest.html">Engineering Digest</a>
       </nav>
-      <p class="ft-org">发给星图研发部 陈致远（东湾机房工作空间）。经纬云 Meridian Cloud 平台团队，有疑问请直接回复本信。</p>
+      <p class="ft-org">Send to the Star Wars Research Department Z. Chen (East Bay Working Space). By the cloud Meridian Cloud Platform Team, If you have any questions please reply directly to this letter. </p>
     </footer>
   </main>
 </div>

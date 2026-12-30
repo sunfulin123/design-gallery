@@ -114,20 +114,27 @@ export async function renderAll({ out, previous = [] }) {
   fs.mkdirSync(out, { recursive: true })
   const unchanged = new Map(previous.map(item => [item.id, item.digest]))
   let n = 0
-  for (const e of listEntries()) {
-    if (e.type === 'style') continue
+  async function renderEntry(e) {
+    if (e.type === 'style') return
     const { files, problems } = loadDir(e.abs)
     const r = checkPack(files, { mode: 'ci', vocab })
-    if (problems.length || !r.ok || !r.manifest) continue
-    if (unchanged.get(e.id) === fileList(files).digest) continue
+    if (problems.length || !r.ok || !r.manifest) return
+    if (unchanged.get(e.id) === fileList(files).digest) return
     const got = await shoot(e, r.manifest, e.type === 'template' ? r.screens : ['components.html'])
     const d = path.join(out, e.id)
     fs.mkdirSync(d, { recursive: true })
     if (got.thumb) fs.writeFileSync(path.join(d, 'thumb.webp'), got.thumb)
     for (const s of got.shots) fs.writeFileSync(path.join(d, shotName(s.file)), s.jpg)
     fs.writeFileSync(path.join(d, 'check.json'), JSON.stringify(got.check))
+    if (!got.thumb || (e.type === 'template' && got.shots.length !== r.screens.length)) throw Error('Incomplete previews for ' + e.id)
     n++
+    console.log('Rendered', n, e.id)
   }
+  // Each render owns a browser. Bound concurrency on hosted runners.
+  const entries = listEntries()[Symbol.iterator]()
+  await Promise.all([1, 2, 3].map(async () => {
+    for (const entry of entries) await renderEntry(entry)
+  }))
   fs.writeFileSync(path.join(out, 'done.json'), JSON.stringify({ n })) // 一套都没有也有个文件可传
   return n
 }
@@ -194,7 +201,7 @@ export function nextSerial(prev, d = new Date()) {
   return Math.max(base, (Number(prev) || 0) + 1)
 }
 
-export async function build({ out, prev = null, prevDir = '', packsVersion = '', render = true, shotsFrom = '', now = new Date(), budget = PACK_BUDGET }) {
+export async function build({ out, prev = null, prevDir = '', packsVersion = '', render = true, shotsFrom = '', now = new Date(), budget = PACK_BUDGET, history = new Map() }) {
   const vocab = loadVocab()
   // 下架名单、精选读不出来（手改坏了）就别发：当成空的发出去，下架的会重新露出来
   const denyAll = readPolicyJson(path.join(ROOT, 'policy', 'denylist.json'), [])
@@ -278,7 +285,8 @@ export async function build({ out, prev = null, prevDir = '', packsVersion = '',
     // main 上的东西都过了 PR 检查；这里再查一遍是兜底（规则变严了的老条目先不上目录，周报里会列出来）
     if (problems.length || !r.ok || !r.manifest) { skipped.push({ id: e.id, why: [...problems, ...r.errors].slice(0, 3).map((p) => p.code).join(',') }); continue }
     const m = r.manifest
-    const g = gitInfo(path.relative(ROOT, e.abs))
+    if (!history.has(e.abs)) history.set(e.abs, gitInfo(path.relative(ROOT, e.abs)))
+    const g = history.get(e.abs)
     const fl = fileList(files)
     const before = prevById.get(e.id)
     const rev = before?.digest === fl.digest ? before.rev : g.rev || fl.digest.slice(0, 12)

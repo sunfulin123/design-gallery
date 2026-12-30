@@ -1,4 +1,4 @@
-/* 步单 PACESLIP · 设计令牌、系统外壳与热敏出纸机 */
+/* PaceSlip PACESLIP · Design Decorator, System shells and heat-sensitive paper machines */
 :root {
   --bg-home: #EEEEEE;
   --bg-stage: #E8E8E6;
@@ -18,13 +18,13 @@
   --f-ui: system-ui, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
   --ease: cubic-bezier(.2, .8, .2, 1);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
-  /* 纸片落位弹簧：ζ .62 · ω 12，过冲约 8% */
+  /* Paper Falling Springs: ζ .62 · ω 12, Overjoyed 8% */
   --spring: linear(0, .0262, .0949, .1914, .3036, .4207, .5352, .6417, .7366, .818, .8851, .9381, .9778, 1.0055, 1.0229, 1.0318, 1.0343, 1.0323, 1.0275, 1.0213, 1.0148, 1.0087, 1.0037, .9999, .9975, .9963, .9961, .9966, .9975, .9985, .9994, 1);
-  /* 撕票：先往上扯 5px 绷紧 → 骤然断开坠下 → 轻过冲落在桌面 */
+  /* I’ll kill you: Pull it up first 5px Tight → ♪ I’m falling apart ♪ → Slight rush on the desktop */
   --tear: linear(0, -.06 6%, -.13 14%, -.14 22%, -.14 27%, .32 31%, .78 37%, 1.04 45%, 1.09 52%, 1.05 62%, .99 74%, 1.005 86%, 1);
 }
 
-/* 四屏同源：整页交叉淡化，状态栏与出纸槽原地不动 */
+/* Four-screen homogenous: Cross-down page, The status bar and the flow slot remain in place */
 @view-transition { navigation: auto; }
 ::view-transition-old(root),
 ::view-transition-new(root) { animation-duration: .32s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
@@ -67,7 +67,7 @@ ol, ul { list-style: none; }
 a { color: inherit; text-decoration: none; }
 label { cursor: pointer; }
 
-/* 藏起来的 radio / checkbox 钉在视口左上角：点 label 聚焦时页面不会被拽回顶部 */
+/* Hided radio / checkbox It’s nailed to the top left corner of the eye: pt label Pages are not pulled back to the top when focused */
 .vh {
   position: fixed;
   top: 0;
@@ -84,7 +84,7 @@ svg.defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-ev
 
 .ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-/* 顶部外壳：状态栏（灵动岛 y 11–45 居中留空）+ 44px 工具条 */
+/* Top shell: Status (Illuminati y 11–45 Centred empty)+ 44px Toolbar */
 .top { position: absolute; z-index: 30; top: 0; left: 0; right: 0; height: 100px; }
 .status { position: relative; height: 54px; display: flex; align-items: center; padding-top: 2px; color: var(--ink); view-transition-name: status; }
 .status .ear { flex: 1; display: flex; justify-content: center; align-items: center; gap: 6px; }
@@ -116,7 +116,7 @@ svg.defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-ev
 .icon-btn:active { transform: scale(.9); }
 .icon-btn:active::before { background: rgba(20, 20, 18, .11); }
 
-/* 长票 / 短票 分段：视觉胶囊 36px，热区 44px */
+/* Long votes / Short votes Subparagraph: Visual capsule 36px, Hot zone 44px */
 .seg { position: relative; height: 44px; display: flex; padding: 0 4px; }
 .seg::before { content: ""; position: absolute; inset: 4px 0; border-radius: 18px; background: #DDDDDA; }
 .seg a {
@@ -141,7 +141,7 @@ svg.defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-ev
 .seg a:active span { transform: scale(.95); }
 .seg a[aria-current="page"] span { color: #FFFFFF; background: var(--ink); box-shadow: 0 1px 2px rgba(20, 20, 18, .18); }
 
-/* —— 内凹黑色热敏出纸槽：槽腔 → 出纸窗 → 槽口压影 三明治 —— */
+/* —— The inner den is black and hemorrhaging: Slot → Show Paper Window → It’s like a hole in your mouth Sandwich —— */
 .slot {
   position: absolute;
   z-index: 2;
@@ -154,7 +154,7 @@ svg.defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-ev
   box-shadow: 0 -1px 0 rgba(255, 255, 255, .9), 0 1px 0 rgba(255, 255, 255, .6), 0 2px 5px rgba(20, 20, 18, .1), inset 0 4px 8px rgba(0, 0, 0, .85), inset 0 -1px 0 rgba(255, 255, 255, .07);
   view-transition-name: slot;
 }
-/* 下唇内侧的深暗切口：两翼黑槽沉实内凹，紧抱纸边 */
+/* Deep incision on the inner side of the lower lip: Two-wing black slots deep inside, Hold the paper tight */
 .slot::after {
   content: "";
   position: absolute;
@@ -179,7 +179,7 @@ svg.defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-ev
 }
 .shade::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(0, 0, 0, .3); }
 
-/* 出纸窗：全宽滚动区，只在槽中线处裁切，纸从黑槽里钻出来 */
+/* Show Paper Window: Full Wide Scroll Area, Only at the line of the slot, The paper came out of the black slot */
 .paper-vp {
   position: absolute;
   z-index: 3;
@@ -216,7 +216,7 @@ svg.defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-ev
 .teeth-top { bottom: calc(100% - 1px); opacity: 0; }
 .teeth path, .teeth-top path { fill: var(--paper); transition: fill .4s var(--ease); }
 
-/* 热敏排版小件 */
+/* It’s a little heat-sensitive layout */
 .dash { height: 1px; margin: 16px 0; background: repeating-linear-gradient(90deg, var(--dash) 0 4px, transparent 4px 7px); }
 .r-c { text-align: center; }
 .r-row { display: flex; justify-content: space-between; align-items: baseline; }
@@ -227,7 +227,7 @@ svg.defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-ev
 .barcode { display: block; width: 277px; height: 38px; margin: 0 auto; }
 .code-no { margin-top: 6px; text-align: center; font-size: 11px; letter-spacing: .32em; color: var(--ink-2); }
 
-/* 底部操作胶囊（避开底部 34px 横条区） */
+/* Bottom operations capsules (Stay out of the bottom 34px High-level area) */
 .dock {
   position: fixed;
   z-index: 40;

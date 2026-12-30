@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "禾集百货连锁经营大屏",
     "en": "Heji Retail Operations"
   },
   "description": {
-    "zh": "虚构连锁百货禾集的三块大屏，整块屏就是一面真货架。24 格各摆一种货，卖得快的格子先空，价签上写还能卖几小时，最急三格框红并写明哪个仓几点补到；六类货按 10 万元一层摞高，104 家店各是一只小货架",
     "en": "Three wall screens for fictional Heji stores, built as one real wooden shelf: cells empty as goods sell, tags show hours left, red frames give restock times, and 104 stores appear as mini shelves"
   },
   "kind": "bigscreen",
@@ -15,21 +13,18 @@
     {
       "file": "01-overview.html",
       "title": {
-        "zh": "经营总览",
         "en": "Business Overview"
       }
     },
     {
       "file": "02-merchandise.html",
       "title": {
-        "zh": "品类会员",
         "en": "Category & Loyalty"
       }
     },
     {
       "file": "03-stores.html",
       "title": {
-        "zh": "门店督导",
         "en": "Store Supervision"
       }
     }
@@ -46,7 +41,7 @@
     "tactile",
     "report"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

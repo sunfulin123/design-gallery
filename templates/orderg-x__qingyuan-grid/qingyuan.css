@@ -1,6 +1,6 @@
 @view-transition { navigation: auto; }
 
-/* 1rem = 1920×1080 下的 1rem，整屏跟着窗口等比缩放 */
+/* 1rem = 1920×1080 Down 1rem, The screen is scalded to the window */
 html { font-size: min(calc(100vw / 19.2), calc(100vh / 10.8)); color-scheme: dark; background: #0a1118; overflow: auto; }
 
 :root {
@@ -28,13 +28,13 @@ label { cursor: pointer; }
 .lead, .band { pointer-events: none; }
 :is(a, label):focus-visible, label:has(input:focus-visible) { outline: 0.04rem solid #fff; outline-offset: 0.04rem; }
 
-/* 五个时刻：每个数各写一份，选到哪刻亮哪份 */
+/* Five moments: One for each count, Which one to choose */
 [class^="t0"], [class^="t1"], [class^="t2"], [class^="t3"], [class^="t4"], .flag, .hot { display: none; }
 .flag, .hot { --d: block; }
 .stage:has(#m0:checked) .t0{display:var(--d,inline)}.stage:has(#m0:checked) .p0{opacity:1}.stage:has(#m1:checked) .t1{display:var(--d,inline)}.stage:has(#m1:checked) .p1{opacity:1}.stage:has(#m2:checked) .t2{display:var(--d,inline)}.stage:has(#m2:checked) .p2{opacity:1}.stage:has(#m3:checked) .t3{display:var(--d,inline)}.stage:has(#m3:checked) .p3{opacity:1}.stage:has(#m4:checked) .t4{display:var(--d,inline)}.stage:has(#m4:checked) .p4{opacity:1}
 .stage:has(#m0:checked){--x:6.18rem;--y:9.744rem}.stage:has(#m1:checked){--x:8.08rem;--y:9.291rem}.stage:has(#m2:checked){--x:11.12rem;--y:9.318rem}.stage:has(#m3:checked){--x:14.16rem;--y:9.711rem}.stage:has(#m4:checked){--x:17.2rem;--y:9.764rem}
 
-/* 顶上：招牌、三块屏、钟 */
+/* Top: Sign, Three screens, Clock */
 .brand { left: 2.55rem; top: 0.3rem; }
 .word { height: 0.52rem; width: auto; }
 .nav { right: 3.72rem; top: 0.26rem; display: flex; gap: 0.14rem; }
@@ -45,7 +45,7 @@ label { cursor: pointer; }
 .clock { right: 0.48rem; top: 0.26rem; height: 0.56rem; display: flex; align-items: center; gap: 0.12rem; font-size: 0.26rem; }
 .clock b { font-size: 0.34rem; }
 
-/* 时间轴：两屏同一根 */
+/* Time axis: Two screens, one */
 .times { left: 0; top: 0; width: 19.2rem; height: 10.8rem; pointer-events: none; }
 .times > * { position: absolute; }
 .mo { top: 8.8rem; width: 1.5rem; height: 1.94rem; margin-left: -0.75rem; display: flex; align-items: flex-end; justify-content: center; pointer-events: auto; }
@@ -57,7 +57,7 @@ label { cursor: pointer; }
 .pin { top: var(--y); bottom: 0.44rem; left: var(--x); width: 0.03rem; margin-left: -0.015rem; background: #fff; transition: left .5s cubic-bezier(.3, .7, .2, 1); }
 .axis { stroke: rgb(255 255 255 / .6); stroke-width: 2; }
 
-/* ---- 01 发电总览 ---- */
+/* ---- 01 Power Overview ---- */
 .shots img { opacity: 0; transition: opacity .7s ease; }
 .s1 .veil { background: linear-gradient(rgb(var(--shade) / .66), rgb(var(--shade) / .3) 1rem, rgb(var(--shade) / 0) 2rem), linear-gradient(0deg, rgb(7 13 20 / .93) 1.5rem, rgb(7 13 20 / .55) 2rem, rgb(7 13 20 / 0) 2.9rem), radial-gradient(closest-side, rgb(var(--shade) / .7) 30%, rgb(var(--shade) / 0)) 0.8rem 1.3rem / 7.8rem 5.4rem no-repeat; }
 .send { left: 2.55rem; top: 2.06rem; }
@@ -88,7 +88,7 @@ label { cursor: pointer; }
 .k.wind b { box-shadow: 0 0.04rem var(--wind); } .k.sun b { box-shadow: 0 0.04rem var(--sun); } .k.cell b { box-shadow: 0 0.04rem var(--cell); }
 .note { right: 0.48rem; top: 9.3rem; font-size: 0.22rem; }
 
-/* ---- 02 储能并网 ---- */
+/* ---- 02 Repository Network ---- */
 .s2 .pin { top: 9rem; }
 .s2 .brand { left: 0.75rem; }
 .dusk { background: linear-gradient(rgb(8 14 21 / 0) 8.5rem, rgb(8 14 21 / .7) 8.5rem), linear-gradient(rgb(10 22 36 / .55), rgb(10 22 36 / .22) 3.4rem, rgb(10 22 36 / 0) 4.2rem), rgb(10 22 36 / .54); transition: background-color .7s; }
@@ -142,7 +142,7 @@ label { cursor: pointer; }
 .tier b { font-size: 0.24rem; }
 .act { font-size: 0.22rem; }
 
-/* ---- 03 故障告警 ---- */
+/* ---- 03 Fault Alerts ---- */
 .s3 .veil { background: linear-gradient(rgb(var(--shade) / .92) 1.7rem, rgb(var(--shade) / .7) 2.05rem, rgb(var(--shade) / 0) 2.32rem); }
 .s3 .brand { left: 0.62rem; top: 0.16rem; }
 .tally { width: 0; height: 0; overflow: hidden; }

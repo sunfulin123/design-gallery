@@ -2,11 +2,9 @@
   "format": 1,
   "type": "template",
   "title": {
-    "zh": "拾光静谧空间",
     "en": "Shiguang Studio"
   },
   "description": {
-    "zh": "自习室小程序：夜里从天花板往下看一间房，有人的桌子亮着灯、摊着东西，空的黑着，点哪张哪盏灯就亮；约时段时同一张桌面按钟点切成几段光；座位卡是夹在铜夹上的厚纸，坐满一小时打穿一个孔",
     "en": "A study room seen from the ceiling at night: taken desks are lit, empty ones dark, and tapping one turns on its lamp. Booking slices the desk photo by hour; the paper pass is punched once per hour."
   },
   "kind": "miniprogram",
@@ -14,21 +12,18 @@
     {
       "file": "01-seats.html",
       "title": {
-        "zh": "选座",
         "en": "Seats"
       }
     },
     {
       "file": "02-booking.html",
       "title": {
-        "zh": "时段",
         "en": "Time Slots"
       }
     },
     {
       "file": "03-pass.html",
       "title": {
-        "zh": "凭证",
         "en": "Pass"
       }
     }
@@ -47,7 +42,7 @@
     "tactile",
     "dark-mode"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "assets": [
     {

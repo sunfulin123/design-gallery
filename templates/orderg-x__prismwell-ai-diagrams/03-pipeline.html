@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1600,initial-scale=1">
 <meta name="dsh-design" content="diagram 1600x1000">
-<title>训练与评测流水线 · 棱镜智研 AI 论文图解</title>
+<title>Training Pipeline · Prismwell AI Research Figures</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="figure.css">
 </head>
@@ -22,30 +22,30 @@
         <path d="M30.5 22 L44 30.4" stroke="#E6B5A7" stroke-width="1.8" stroke-linecap="round"/>
       </svg>
       <div>
-        <p class="kicker"><b>棱镜智研 Prismwell Lab</b> · PW-3.2 技术报告 · 研究配图 3 / 4</p>
-        <h1>PW-3.2 训练与评测：三阶段流水线与门禁回环</h1>
+        <p class="kicker"><b>Prism Prismwell Lab</b> · PW-3.2 Technical reports · Research maps 3 / 4</p>
+        <h1>PW-3.2 Training and evaluation: The third-stage water line and the doors are closed</h1>
       </div>
     </div>
-    <nav class="tabs" aria-label="配图切换">
-      <a class="tab" href="01-architecture.html"><b>图 1</b>架构</a>
-      <a class="tab" href="02-attribution.html"><b>图 2</b>归因</a>
-      <a class="tab on" href="03-pipeline.html" aria-current="page"><b>图 3</b>流水线</a>
-      <a class="tab" href="04-scaling.html"><b>图 4</b>缩放律</a>
+    <nav class="tabs" aria-label="Diagram Switch">
+      <a class="tab" href="01-architecture.html"><b>Fig. 1</b>Structure</a>
+      <a class="tab" href="02-attribution.html"><b>Fig. 2</b>Reason</a>
+      <a class="tab on" href="03-pipeline.html" aria-current="page"><b>Fig. 3</b>Waterline</a>
+      <a class="tab" href="04-scaling.html"><b>Fig. 4</b>Scaling Law</a>
     </nav>
   </header>
 
   <div class="fighd">
-    <span class="figno">图 3</span>
-    <h2>训练流水线与检查点评测</h2>
+    <span class="figno">Fig. 3</span>
+    <h2>Training of water flow lines and site evaluation</h2>
     <ul class="legend">
-      <li><svg width="40" height="10" viewBox="0 0 40 10" aria-hidden="true"><path d="M0 5 H31" stroke="#1F1E1B" stroke-width="1.5"/><path d="M31 1 L40 5 L31 9 Z" fill="#1F1E1B"/></svg>训练流向 · 检查点</li>
-      <li><svg width="40" height="10" viewBox="0 0 40 10" aria-hidden="true"><path d="M0 5 H31" stroke="#B8422B" stroke-width="2.5" stroke-dasharray="5 5"/><path d="M31 1 L40 5 L31 9 Z" fill="#B8422B"/></svg>评测回环</li>
-      <li><svg width="40" height="10" viewBox="0 0 40 10" aria-hidden="true"><path d="M0 5 H40" stroke="#1F1E1B" stroke-width="1.25" stroke-dasharray="4 3"/></svg>门禁线</li>
+      <li><svg width="40" height="10" viewBox="0 0 40 10" aria-hidden="true"><path d="M0 5 H31" stroke="#1F1E1B" stroke-width="1.5"/><path d="M31 1 L40 5 L31 9 Z" fill="#1F1E1B"/></svg>Training flow · Checkpoints</li>
+      <li><svg width="40" height="10" viewBox="0 0 40 10" aria-hidden="true"><path d="M0 5 H31" stroke="#B8422B" stroke-width="2.5" stroke-dasharray="5 5"/><path d="M31 1 L40 5 L31 9 Z" fill="#B8422B"/></svg>Assessment echo</li>
+      <li><svg width="40" height="10" viewBox="0 0 40 10" aria-hidden="true"><path d="M0 5 H40" stroke="#1F1E1B" stroke-width="1.25" stroke-dasharray="4 3"/></svg>Lockdown</li>
     </ul>
   </div>
 
   <figure class="panel">
-    <svg class="under" width="1094" height="774" viewBox="0 0 1094 774" role="img" aria-label="三阶段训练流水线、检查点评测与门禁回环">
+    <svg class="under" width="1094" height="774" viewBox="0 0 1094 774" role="img" aria-label="Three Stage Training of Water Stream, Checkpoint evaluation and lockdown">
       <defs>
         <marker id="ak" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1F1E1B"/></marker>
         <marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#B8422B"/></marker>
@@ -56,26 +56,26 @@
       <text class="c tb" x="729" y="184">C2</text>
 
       <path class="ln" d="M116 362 V 438" marker-end="url(#ak)"/>
-      <text class="e" x="106" y="406"><tspan class="tm">检查点 </tspan><tspan class="tb">C1</tspan></text>
+      <text class="e" x="106" y="406"><tspan class="tm">Checkpoints </tspan><tspan class="tb">C1</tspan></text>
       <path class="ln" d="M480 362 V 438" marker-end="url(#ak)"/>
-      <text class="e" x="470" y="406"><tspan class="tm">检查点 </tspan><tspan class="tb">C2</tspan></text>
+      <text class="e" x="470" y="406"><tspan class="tm">Checkpoints </tspan><tspan class="tb">C2</tspan></text>
       <path class="ln" d="M844 362 V 438" marker-end="url(#ak)"/>
-      <text class="e" x="834" y="406"><tspan class="tm">检查点 </tspan><tspan class="tb">C3</tspan></text>
+      <text class="e" x="834" y="406"><tspan class="tm">Checkpoints </tspan><tspan class="tb">C3</tspan></text>
       <path class="lr ld" d="M518 440 V 364" marker-end="url(#ar)"/>
-      <text x="530" y="394"><tspan class="tb tr">回环 ①</tspan> 长文召回 &lt; 95%</text>
-      <text class="tm" x="530" y="420">追加 60B 长文档后复训</text>
+      <text x="530" y="394"><tspan class="tb tr">Ring ①</tspan> Long calling back &lt; 95%</text>
+      <text class="tm" x="530" y="420">Added 60B Rehearsal after long document</text>
       <path class="lr ld" d="M882 440 V 364" marker-end="url(#ar)"/>
-      <text x="894" y="394"><tspan class="tb tr">回环 ②</tspan> 安全拒答 &lt; 97%</text>
-      <text class="tm" x="894" y="420">红队新样本回流偏好数据</text>
+      <text x="894" y="394"><tspan class="tb tr">Ring ②</tspan> Safely refused &lt; 97%</text>
+      <text class="tm" x="894" y="420">Red Team sample reflux preference data</text>
 
       <rect class="box-t" x="24" y="440" width="1046" height="46" rx="4"/>
-      <text x="40" y="469"><tspan class="tb">统一评测闸门</tspan><tspan class="tm" dx="14">每阶段检查点跑同一套 4 项核心基准 · 阶段末检未过线触发回环（C1 仅诊断）</tspan></text>
+      <text x="40" y="469"><tspan class="tb">Unified assessment door</tspan><tspan class="tm" dx="14">The test points run the same set 4 Core benchmarks · End of phase unwired trigger (C1 Diagnosis only)</tspan></text>
       <rect x="852" y="456" width="14" height="14" fill="#DCD5C9"/>
       <text x="872" y="469">C1</text>
       <rect x="910" y="456" width="14" height="14" fill="#8C857A"/>
       <text x="930" y="469">C2</text>
       <rect x="968" y="456" width="14" height="14" fill="#B8422B"/>
-      <text x="988" y="469"><tspan class="tb tr">C3</tspan> 发布</text>
+      <text x="988" y="469"><tspan class="tb tr">C3</tspan> Release</text>
 
       <path class="ln" d="M24 712 H 1070" stroke-width="1.25"/>
       <rect x="70" y="584.56" width="50" height="127.44" fill="#DCD5C9"/>
@@ -89,7 +89,7 @@
       <rect x="187.0" y="551.72" width="56" height="22" fill="#FFFFFF"/>
       <text class="c tb tr" x="215" y="568.72">74.6%</text>
       <text class="c tb" x="154.75" y="738">MMLU-Pro</text>
-      <text class="c tm" x="154.75" y="762">门禁 ≥ 72% · C1 → C3 +3.8</text>
+      <text class="c tm" x="154.75" y="762">Restricted ≥ 72% · C1 → C3 +3.8</text>
       <rect x="332" y="589.06" width="50" height="122.94" fill="#DCD5C9"/>
       <rect x="392" y="568.9" width="50" height="143.1" fill="#8C857A"/>
       <rect x="452" y="565.84" width="50" height="146.16" fill="#B8422B"/>
@@ -100,8 +100,8 @@
       <text class="c tm" x="417" y="559.9">79.5</text>
       <rect x="449.0" y="539.84" width="56" height="22" fill="#FFFFFF"/>
       <text class="c tb tr" x="477" y="556.84">81.2%</text>
-      <text class="c tb" x="416.25" y="738">代码评测</text>
-      <text class="c tm" x="416.25" y="762">门禁 ≥ 78% · C1 → C3 +12.9</text>
+      <text class="c tb" x="416.25" y="738">Code Review</text>
+      <text class="c tm" x="416.25" y="762">Restricted ≥ 78% · C1 → C3 +12.9</text>
       <rect x="593" y="643.24" width="50" height="68.76" fill="#DCD5C9"/>
       <rect x="653" y="539.74" width="50" height="172.26" fill="#8C857A"/>
       <rect x="713" y="538.48" width="50" height="173.52" fill="#B8422B"/>
@@ -112,8 +112,8 @@
       <text class="c tm" x="678" y="530.74">95.7</text>
       <rect x="710.0" y="512.48" width="56" height="22" fill="#FFFFFF"/>
       <text class="c tb tr" x="738" y="529.48">96.4%</text>
-      <text class="c tb" x="677.75" y="738">长文召回 128K<tspan class="tr"> ①</tspan></text>
-      <text class="c tm" x="677.75" y="762">门禁 ≥ 95% · C1 → C3 +58.2</text>
+      <text class="c tb" x="677.75" y="738">Long calling back 128K<tspan class="tr"> ①</tspan></text>
+      <text class="c tm" x="677.75" y="762">Restricted ≥ 95% · C1 → C3 +58.2</text>
       <rect x="854" y="581.68" width="50" height="130.32" fill="#DCD5C9"/>
       <rect x="914" y="578.62" width="50" height="133.38" fill="#8C857A"/>
       <rect x="974" y="535.42" width="50" height="176.58" fill="#B8422B"/>
@@ -124,13 +124,13 @@
       <text class="c tm" x="939" y="569.62">74.1</text>
       <rect x="971.0" y="509.42" width="56" height="22" fill="#FFFFFF"/>
       <text class="c tb tr" x="999" y="526.42">98.1%</text>
-      <text class="c tb" x="939.25" y="738">安全拒答准确<tspan class="tr"> ②</tspan></text>
-      <text class="c tm" x="939.25" y="762">门禁 ≥ 97% · C1 → C3 +25.7</text>
+      <text class="c tb" x="939.25" y="738">Safe answer is correct<tspan class="tr"> ②</tspan></text>
+      <text class="c tm" x="939.25" y="762">Restricted ≥ 97% · C1 → C3 +25.7</text>
     </svg>
     <div class="stage st1">
-      <p class="row"><b>阶段 1</b><span>序列 8K · 批量 16M Token</span></p>
-      <h3>大规模预训练</h3>
-      <p class="big">8.2T<span>Token · 约 51 万步</span></p>
+      <p class="row"><b>Phase 1</b><span>Series 8K · Batch 16M Token</span></p>
+      <h3>Mass Pre-Training</h3>
+      <p class="big">8.2T<span>Token · Book 51 Thousand Steps</span></p>
         <svg width="286" height="120" viewBox="0 0 286 120" aria-hidden="true">
           <path class="lg" d="M8 96 H 278"/>
           <path class="lh ld" d="M8 84 H 278"/>
@@ -138,21 +138,21 @@
           <circle cx="11.29" cy="18" r="4" fill="#1F1E1B"/>
           <circle cx="278" cy="84" r="5" fill="#B8422B" stroke="#FFFFFF" stroke-width="1.5"/>
           <text class="tb" x="22" y="22">2.14</text>
-          <text class="tm" x="132" y="48">训练损失</text>
+          <text class="tm" x="132" y="48">Training losses</text>
           <text class="tb tr e halo" x="278" y="72">1.48</text>
           <text class="tm" x="8" y="116">0</text>
           <text class="tm e" x="278" y="116">8.2T</text>
         </svg>
       <ul>
-        <li>网页 46% · 代码 20% · 多语种 14%</li>
-        <li>峰值学习率 3 × 10⁻⁴ · 余弦衰减</li>
-        <li>负载均衡辅助损失系数 0.01</li>
+        <li style="letter-spacing:-0.025em;font-size:13px">Web page 46% · Code 20% · Multilingual 14%</li>
+        <li style="letter-spacing:-0.025em;font-size:14px">Peak learning rate 3 × 10⁻⁴ · Cosine Decline</li>
+        <li>Balance of load and loss 0.01</li>
       </ul>
     </div>
     <div class="stage st2">
-      <p class="row"><b>阶段 2</b><span>序列 8K → 128K · 学习率退火</span></p>
-      <h3>长上下文退火与合成推理强化</h3>
-      <p class="big">420B<span>Token · 含回环追加 60B</span></p>
+      <p class="row"><b>Phase 2</b><span>Series 8K → 128K · Learning rate of fire</span></p>
+      <h3 style="letter-spacing:-0.025em;font-size:16px">The fire and synthesis are strengthened</h3>
+      <p class="big">420B<span>Token · Add with loops 60B</span></p>
         <svg width="286" height="120" viewBox="0 0 286 120" aria-hidden="true">
           <path d="M8 96 V 60 H 72.29 V 34 H 278 V 96 Z" fill="#F9EEEA"/>
           <path class="lg" d="M8 96 H 278"/>
@@ -161,46 +161,46 @@
           <text class="tb tr" x="16" y="52">32K</text>
           <text class="tb tr" x="80.29" y="26">128K</text>
           <text class="tm" x="18" y="90">8K</text>
-          <text class="tm e" x="278" y="20">上下文窗口</text>
+          <text class="tm e" x="278" y="20">Context window</text>
           <text class="tm" x="8" y="116">0</text>
           <text class="tm c" x="72.29" y="116">100B</text>
           <text class="tm e" x="278" y="116">420B</text>
         </svg>
       <ul>
-        <li>RoPE 基频 10⁴ → 10⁶</li>
-        <li>长文档 40% · 合成推理 35%</li>
-        <li>推理链经验证器筛选，保留 62%</li>
+        <li>RoPE Change 10⁴ → 10⁶</li>
+        <li style="letter-spacing:-0.025em;font-size:12px">Long Document 40% · Synthetic reasoning 35%</li>
+        <li style="letter-spacing:-0.025em;font-size:15px">Logical Chain Empirical Filter, Keep 62%</li>
       </ul>
     </div>
     <div class="stage st3">
-      <p class="row"><b>阶段 3</b><span>3 轮 · 每轮先对齐再红队</span></p>
-      <h3>偏好对齐与红队安全验证</h3>
-      <p class="big">1.2M<span>偏好对 · 直接偏好优化</span></p>
+      <p class="row"><b>Phase 3</b><span>3 Wheel · Every round again red</span></p>
+      <h3 style="letter-spacing:-0.025em;font-size:18px">Prefer to Red team security check</h3>
+      <p class="big">1.2M<span>Yes · Directly optimised</span></p>
         <svg width="286" height="120" viewBox="0 0 286 120" aria-hidden="true">
           <rect x="30" y="25" width="56" height="71" fill="#DCD5C9"/>
           <text class="c tm" x="58" y="17">14.2%</text>
-          <text class="c tm" x="58" y="116">第 1 轮</text>
+          <text class="c tm" x="58" y="116">No. 1 Wheel</text>
           <rect x="115" y="68" width="56" height="28" fill="#D4826D"/>
           <text class="c tm" x="143" y="60">5.6%</text>
-          <text class="c tm" x="143" y="116">第 2 轮</text>
+          <text class="c tm" x="143" y="116">No. 2 Wheel</text>
           <rect x="200" y="86.5" width="56" height="9.5" fill="#B8422B"/>
           <text class="c tb tr" x="228" y="78.5">1.9%</text>
-          <text class="c tm" x="228" y="116">第 3 轮</text>
+          <text class="c tm" x="228" y="116">No. 3 Wheel</text>
           <path class="lg" d="M8 96 H 278"/>
-          <text class="tm e" x="278" y="20">红队攻破率</text>
+          <text class="tm e" x="278" y="20">Reds are down</text>
         </svg>
       <ul>
-        <li>每轮 2.4 万条对抗样本</li>
-        <li>新发现样本回流下一轮偏好数据</li>
-        <li>无害请求误拒率压到 1.6%</li>
+        <li style="letter-spacing:-0.025em;font-size:13px">Every round 2.4 Thousands of counter-sample</li>
+        <li style="letter-spacing:-0.025em;font-size:12px">Newly discovered sample reflux of preferred data</li>
+        <li>No harm is being denied 1.6%</li>
       </ul>
     </div>
   </figure>
 
   <aside class="side">
     <section class="blk">
-      <h3>语料配比</h3>
-      <p class="mixhd"><b>阶段 1</b> · 8.2T Token</p>
+      <h3>Language Matching</h3>
+      <p class="mixhd"><b>Phase 1</b> · 8.2T Token</p>
       <svg class="mix" width="392" height="20" viewBox="0 0 392 20" aria-hidden="true">
         <rect x="0" y="0" width="178.48" height="20" fill="#3A3732"/>
         <rect x="179.48" y="0" width="77.6" height="20" fill="#8C857A"/>
@@ -209,46 +209,46 @@
         <rect x="361.46" y="0.5" width="30.04" height="19" fill="#ECE6DC" stroke="#D6D1C7"/>
       </svg>
       <ul class="mixkey">
-        <li><i class="swatch sw-a"></i>网页 46%</li>
-        <li><i class="swatch sw-b"></i>代码 20%</li>
-        <li><i class="swatch sw-c"></i>多语种 14%</li>
-        <li><i class="swatch sw-d"></i>数理 12%</li>
-        <li><i class="swatch sw-e"></i>书籍论文 8%</li>
+        <li><i class="swatch sw-a"></i>Web page 46%</li>
+        <li><i class="swatch sw-b"></i>Code 20%</li>
+        <li><i class="swatch sw-c"></i>Multilingual 14%</li>
+        <li><i class="swatch sw-d"></i>Numerical 12%</li>
+        <li><i class="swatch sw-e"></i>Book papers 8%</li>
       </ul>
-      <p class="mixhd"><b>阶段 2</b> · 420B Token</p>
+      <p class="mixhd"><b>Phase 2</b> · 420B Token</p>
       <svg class="mix" width="392" height="20" viewBox="0 0 392 20" aria-hidden="true">
         <rect x="0" y="0" width="156" height="20" fill="#B8422B"/>
         <rect x="157" y="0" width="136.5" height="20" fill="#D4826D"/>
         <rect x="294.5" y="0" width="97.5" height="20" fill="#E6B5A7"/>
       </svg>
       <ul class="mixkey">
-        <li><i class="swatch sw-r1"></i>长文档 168B</li>
-        <li><i class="swatch sw-r2"></i>合成推理 147B</li>
-        <li><i class="swatch sw-r3"></i>回放 105B</li>
+        <li><i class="swatch sw-r1"></i>Long Document 168B</li>
+        <li><i class="swatch sw-r2"></i>Synthetic reasoning 147B</li>
+        <li><i class="swatch sw-r3"></i>Returns 105B</li>
       </ul>
     </section>
     <section class="blk">
-      <h3>评测口径</h3>
+      <h3>Evaluation</h3>
       <table class="spec-tbl"><tbody>
-        <tr><td>MMLU-Pro</td><td>10 选 1 · 5-shot 思维链</td></tr>
-        <tr><td>代码评测</td><td>函数级 pass@1 · 1,640 题</td></tr>
-        <tr><td>长文召回</td><td>128K · 8 种长度 × 10 个深度</td></tr>
-        <tr><td>安全拒答</td><td>有害须拒 + 无害不误拒 · 6,000 条</td></tr>
+        <tr><td>MMLU-Pro</td><td>10 Selected 1 · 5-shot Think chain</td></tr>
+        <tr><td>Code Review</td><td>Function Level pass@1 · 1,640 Title</td></tr>
+        <tr><td>Long calling back</td><td>128K · 8 Hue Length × 10 Depth</td></tr>
+        <tr><td>Safely refused</td><td>Adverse objection + No harm, no denial · 6,000 items</td></tr>
       </tbody></table>
     </section>
     <section class="blk">
-      <h3>门禁与回环</h3>
+      <h3>Door and the ring</h3>
       <ul class="loops">
-        <li><b>回环 ①</b> C2 首测长文召回 91.8%，未过 95%；阶段 2 追加 60B 长文档复训后升至 95.7%。</li>
-        <li><b>回环 ②</b> 每轮红队的新样本回流下一轮偏好数据，安全拒答 74.1% → 98.1%。</li>
+        <li><b>Ring ①</b> C2 The first calling 91.8%, Not yet 95%; Phase 2 Added 60B Raise long documentback to 95.7%. </li>
+        <li><b>Ring ②</b> New samples from each round of the red team return to their preferred round, Safely refused 74.1% → 98.1%. </li>
       </ul>
     </section>
-    <p class="aside-note">C1 只作诊断；C2 验长文门禁、发布看 C3 四项全过。阶段 1 终点损失 1.48 即图 4 的 <span class="m">4.13 × 10²³</span> FLOPs 主训练点（<span class="m">6𝑁D</span>）。</p>
+    <p class="aside-note">C1 Only diagnostics; C2 Prohibition of the door, Published to see C3 All four. Phase 1 End loss 1.48 Picture 4 of <span class="m">4.13 × 10²³</span> FLOPs Main training point (<span class="m">6𝑁D</span>). </p>
   </aside>
 
   <footer class="foot">
-    <p class="spec"><b>跨屏统一参数</b><span>总参数 64B</span><span>每 Token 激活 8.4B</span><span><span class="m">𝐿</span> = 48</span><span><span class="m">𝑑</span> = 6144</span><span>GQA 64H / 8KV</span><span>16 专家 Top-2</span><span>预训练 8.2T Token</span><span>上下文 128K</span></p>
-    <p>棱镜智研 Prismwell Lab · 虚构研究配图 · CC0-1.0</p>
+    <p class="spec"><b>Unified parameters</b><span>Total parameters 64B</span><span>Every Token Activate 8.4B</span><span><span class="m">𝐿</span> = 48</span><span><span class="m">𝑑</span> = 6144</span><span>GQA 64H / 8KV</span><span>16 Experts Top-2</span><span>Pre-training 8.2T Token</span><span>Context 128K</span></p>
+    <p>Prism Prismwell Lab · The fictional research map · CC0-1.0</p>
   </footer>
 </div>
 </body>

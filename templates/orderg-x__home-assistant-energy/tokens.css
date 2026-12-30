@@ -1,11 +1,11 @@
-/* 澄屿之家 · 能源面板（Home Assistant 能源仪表盘风格）设计变量
-   变量名照 Home Assistant 前端的主题变量和能源配色起：--energy-* 那几个就是 HA 能源图里各股电的颜色。
-   深浅色：<html data-theme="dark">（默认）改成 light 即可，组件样式里不写死颜色。 */
+/* Home · Energy Panel (Home Assistant Energy dashboard style)Design Variables
+   Variable Images Home Assistant Theme variables and energy mix for front end: --energy-* Those are the ones HA The color of the electricity in the energy graph.
+   Dark Light: <html lang="en" data-theme="dark"> (Default)Changed light All right, No dead color in component style.  */
 
 :root {
   color-scheme: dark;
 
-  /* 底色与卡片 */
+  /* Bottom and Card */
   --primary-background-color: #0f1216;
   --secondary-background-color: #161a1f;
   --card-background-color: #181c21;
@@ -24,12 +24,12 @@
   --sidebar-selected-icon-color: var(--primary-color);
   --sidebar-selected-background-color: #142c40;
 
-  /* 文字 */
+  /* Text */
   --primary-text-color: #e8eaed;
   --secondary-text-color: #9ba3ae;
   --text-primary-color: #ffffff;
 
-  /* 主色与控件 */
+  /* Main Color and Control */
   --primary-color: #3fb0ef;
   --accent-color: #ff9800;
   --state-icon-color: #79a3cc;
@@ -45,7 +45,7 @@
   --chart-grid-color: #262c33;
   --chart-axis-color: #3a414a;
 
-  /* 能源配色（和 HA 能源仪表盘一致的分工） */
+  /* Energy Colour (and HA A consistent division of labour on energy dashboards) */
   --energy-grid-consumption-color: #5aa0d8;
   --energy-grid-return-color: #9a6fe0;
   --energy-solar-color: #ff9800;
@@ -54,12 +54,12 @@
   --energy-battery-in-color: #f06292;
   --energy-forecast-color: #ffd08a;
 
-  /* 分时电价 */
+  /* Time-out price */
   --tariff-valley-color: #3c9f7c;
   --tariff-flat-color: #6f7c8c;
   --tariff-peak-color: #e2604f;
 
-  /* 分项设备 */
+  /* Sub-equipment */
   --device-1: #5b8def;
   --device-2: #2bb3a6;
   --device-3: #e8a33a;
@@ -70,7 +70,7 @@
   --device-8: #8fa86a;
   --device-other: #6f7c8c;
 
-  /* 字体：只用系统字体；数字一律等宽 */
+  /* Fonts: System font only; The numbers are always wide */
   --ha-font-family-body: Roboto, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --ha-font-size-s: 12px;
   --ha-font-size-m: 14px;
@@ -81,7 +81,7 @@
   --ha-font-weight-medium: 500;
   --ha-font-weight-bold: 600;
 
-  /* 尺寸 */
+  /* Size */
   --toolbar-height: 56px;
   --sidebar-width: 248px;
   --feature-border-radius: 10px;

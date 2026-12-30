@@ -171,7 +171,7 @@ p, h1, h2, ul, li, dl, dt, dd {
   outline-offset: -4px;
 }
 
-/* ==================== HOME (温控主盘) ==================== */
+/* ==================== HOME (Thermostat) ==================== */
 .home-page:has(#t-16:checked) .stage .img-b1,
 .home-page:has(#t-17:checked) .stage .img-b1,
 .home-page:has(#t-18:checked) .stage .img-b2,
@@ -419,7 +419,7 @@ p, h1, h2, ul, li, dl, dt, dd {
   background: var(--ink);
 }
 
-/* ==================== SCENES (场景模式) ==================== */
+/* ==================== SCENES (Scenes) ==================== */
 .scenes-page:has(#sc-home:checked) .stage .img-home,
 .scenes-page:has(#sc-away:checked) .stage .img-away,
 .scenes-page:has(#sc-movie:checked) .stage .img-movie,
@@ -562,7 +562,7 @@ p, h1, h2, ul, li, dl, dt, dd {
   background: var(--ink);
 }
 
-/* ==================== AIR (空气新风) ==================== */
+/* ==================== AIR (Fresh air) ==================== */
 .air-page:has(#f-1:checked) .stage .img-w1,
 .air-page:has(#f-2:checked) .stage .img-w2,
 .air-page:has(#f-3:checked) .stage .img-w3,
@@ -859,7 +859,7 @@ p, h1, h2, ul, li, dl, dt, dd {
   }
 }
 
-/* 灯关小的三个场景，画面跟着暗下来 */
+/* Three scenes with light off, It’s darkened */
 .scenes-page:has(:is(#sc-away,#sc-movie,#sc-sleep):checked) {
   --ink: #F4F2ED;
   --ink-soft: #D2CFC9;

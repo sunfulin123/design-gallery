@@ -1,4 +1,4 @@
-/* 院区和时段：整面瓷砖墙，一块砖一个选择，选中的是黑釉砖，约满的没上釉 */
+/* Courtyards and periods: Whole tile wall, One brick, one choice, The black tiles are chosen, The one full of them didn’t go up */
 .nb { white-space: nowrap; }
 body { background: #d5d2cd; }
 .behind { position: relative; height: 20.4rem; overflow: hidden; background: var(--cab); }
@@ -38,7 +38,7 @@ fieldset { margin-bottom: .9rem; }
 .sum small { display: block; font-size: 1.3rem; line-height: 1.8rem; white-space: nowrap; }
 .do .off { flex: none; width: 13.6rem; background: #b3b5b5; box-shadow: none; color: #30343a; }
 .ok { position: fixed; z-index: 31; right: max(16px, calc(50vw - 199px)); bottom: max(34px, 34px); width: 13.6rem; }
-/* 网址 # 后面记着选了什么：套餐 p、加项 a、院区 b、日期 d、时段 s */
+/* Website # Remember what’s in the back: Package p, Add a, Courtyards b, Date d, Period s */
 .bs { --f: 0; --t: 1; --c: 0; --hh: 8; --mi: 0; --sum: calc(468 + 812 * var(--f) + 95 * var(--t) + 110 * var(--c)); }
 .bs:not(:has(:target:is([id^="f-"]))) [data-p]:not([data-p~="q"]) { display: none; }
 .bs:has(:target[id^="f-"]) [data-p]:not([data-p~="f"]) { display: none; }

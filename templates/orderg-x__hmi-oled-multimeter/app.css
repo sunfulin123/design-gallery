@@ -1,4 +1,4 @@
-/* 探微表 PicoMeter D2 · 嵌入式 OLED 仪表 HMI · 版式与控件 */
+/* Microscope PicoMeter D2 · Embedded OLED Instrument HMI · Layout and Controls */
 
 * { box-sizing: border-box; }
 
@@ -37,7 +37,7 @@ body {
 .i-sm { width: 12px; height: 12px; }
 .i-lg { width: 22px; height: 22px; }
 
-/* ── 顶栏 ─────────────────────────────────────────────── */
+/* ── Top Bar ─────────────────────────────────────────────── */
 .topbar {
   grid-column: 1;
   grid-row: 1;
@@ -88,7 +88,7 @@ body {
   border-color: var(--primary);
 }
 
-/* ── 右侧竖排导航 ─────────────────────────────────────── */
+/* ── Right vertical navigation ─────────────────────────────────────── */
 .navbar {
   grid-column: 2;
   grid-row: 1 / -1;
@@ -125,7 +125,7 @@ body {
   border-left-color: var(--primary);
 }
 
-/* ── 主区 ─────────────────────────────────────────────── */
+/* ── Main area ─────────────────────────────────────────────── */
 .stage {
   grid-column: 1;
   grid-row: 2;
@@ -203,7 +203,7 @@ body {
   white-space: nowrap;
 }
 
-/* ── 波形屏 ───────────────────────────────────────────── */
+/* ── Wavescreen ───────────────────────────────────────────── */
 .scope {
   flex: 1;
   min-height: 0;
@@ -280,7 +280,7 @@ body {
 
 .info-cell .v.is-on { color: var(--primary); }
 
-/* ── 设置屏 ───────────────────────────────────────────── */
+/* ── Set screen ───────────────────────────────────────────── */
 .opts {
   list-style: none;
   margin: 0;

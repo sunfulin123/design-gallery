@@ -1,4 +1,4 @@
-/* 套餐：不按科室分，按“拿什么查”分。每样东西横在屏上，它查的几项列在下面 */
+/* Package: Do not divide by section, By“Take what”min. Everything on the screen, A few of them are listed below */
 .at { position: fixed; top: 0; }
 .pk { --f: 0; --t: 0; --c: 0; --sum: calc(468 + 812 * var(--f) + 95 * var(--t) + 110 * var(--c)); }
 .pk:has(#f:target) { --f: 1; }

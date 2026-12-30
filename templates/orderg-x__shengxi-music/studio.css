@@ -159,7 +159,7 @@ form{display:flex;flex-direction:column;min-height:calc(100svh - var(--head))}
 .empty{display:none;margin:auto;text-align:center}
 .empty h3{font-size:32px;margin-bottom:18px}
 form:has(#wood:checked):has(#hit:checked) .empty,form:is(:has(#metal:checked),:has(#skin:checked)):is(:has(#pluck:checked),:has(#blow:checked)) .empty{display:block}
-.results h2:after{content:counter(count) " 首";float:right;font:500 18px/1.5 Menlo,monospace}
+.results h2:after{content:counter(count) " First";float:right;font:500 18px/1.5 Menlo,monospace}
 .results h2{order:-1}
 @media(max-width:1080px){
 .stage{padding-inline:3vw}

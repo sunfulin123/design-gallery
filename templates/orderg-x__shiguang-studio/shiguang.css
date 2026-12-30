@@ -1,4 +1,4 @@
-/* 拾光静谧空间：夜里从天花板往下看。暗木地板、白蜡木桌、一张桌子一盏灯。 */
+/* Shiguang Studio: Look down from the ceiling at night. Darkwood floor, White wax wood table, One table, one lamp.  */
 @property --x2 { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --x3 { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --x4 { syntax: "<number>"; inherits: true; initial-value: 0; }
@@ -9,9 +9,9 @@
   --night: #130d09;
   --cream: #f1e4d0;
   --dim: #bba78d;
-  --ash: #e3b57c;      /* 灯下的白蜡木 */
+  --ash: #e3b57c;      /* White wax wood under the light */
   --ink: #21160e;
-  --cold: #a9c0e0;     /* 窗外 */
+  --cold: #a9c0e0;     /* Outside of window */
   --miss: #ff9b66;
   --line: rgb(241 228 208/.17);
   --u: calc(min(100vw, 430px)/390);
@@ -46,7 +46,7 @@ a:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
 .cta.alt { background: none; box-shadow: inset 0 0 0 1.500px var(--ash); color: var(--ash); }
 .card { min-height: 48px; padding: 0 14px; display: grid; place-items: center; border-radius: 4px; box-shadow: inset 0 0 0 1.500px var(--line); font-size: 15px; }
 
-/* —— 选座：整间房 —— */
+/* —— Seats: Whole room —— */
 .word { height: calc(25*var(--u)); width: auto; flex: none; }
 .p-seats .top h1 { padding-bottom: 6px; }
 .p-seats h1 span { margin-left: 10px; font-size: 12px; font-weight: 400; color: var(--dim); white-space: nowrap; }
@@ -67,9 +67,9 @@ a:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
 .seat:has(:checked) b { opacity: 1; background: var(--cream); color: var(--ink); }
 .busy:has(:checked) b { top: 84%; }
 .busy.up:has(:checked) b { top: 16%; }
-.room .seat:has(#C3:checked) b { left: 74%; top: 85%; }   /* 别盖住椅背上的围巾 */
+.room .seat:has(#C3:checked) b { left: 74%; top: 85%; }   /* Don’t cover the scarf on the back of the chair */
 .seat:has(:focus-visible) { outline: 3px solid var(--cream); outline-offset: 1px; border-radius: 3px; }
-/* 筛：不符合的暗下去，符合的空位灯先亮一半 */
+/* Sieve: Unsatisfied darkness, Half of the space lights match */
 body:has(.want :checked) .veil { opacity: .74; }
 body:has(.want :checked) .free .lamp { opacity: .6; }
 body:has(#f-win:checked) .free:not(.win, :has(:checked)) .lamp, body:has(#f-plug:checked) .free:not(.plug, :has(:checked)) .lamp, body:has(#f-far:checked) .free:not(.far, :has(:checked)) .lamp { opacity: 0; }
@@ -87,8 +87,8 @@ body .room .free:has(:checked) .lamp { opacity: 1; }
 .free { counter-increment: n m; }
 body:has(#f-win:checked) .free:not(.win), body:has(#f-plug:checked) .free:not(.plug), body:has(#f-far:checked) .free:not(.far) { counter-increment: n; }
 .count { margin-left: auto; font-size: 15px; font-weight: 600; white-space: nowrap; }
-.count::before { content: "空 " counter(n) " 张"; }
-body:has(.want :checked) .count::before { content: counter(m) "/" counter(n) " 张符合"; }
+.count::before { content: "Free " counter(n) " tickets"; }
+body:has(.want :checked) .count::before { content: counter(m) "/" counter(n) " Match"; }
 .info { display: none; gap: 16px; align-items: flex-start; padding: 13px 0 12px; min-height: 104px; }
 .info .no { flex: none; width: auto; height: 50px; margin-top: 3px; }
 .info h2 { display: flex; flex-wrap: wrap; column-gap: 14px; font-size: 17px; line-height: 24px; font-weight: 600; }
@@ -98,7 +98,7 @@ body:has(#f-win:checked) .miss.k-win, body:has(#f-plug:checked) .miss.k-plug, bo
 .p-seats .cta { display: none; }
 body:has(#A1:checked) :is(.i-A1,.a-A1),body:has(#B1:checked) :is(.i-B1,.a-B1),body:has(#C1:checked) :is(.i-C1,.a-C1),body:has(#D1:checked) :is(.i-D1,.a-D1),body:has(#A2:checked) :is(.i-A2,.a-A2),body:has(#B2:checked) :is(.i-B2,.a-B2),body:has(#C2:checked) :is(.i-C2,.a-C2),body:has(#D2:checked) :is(.i-D2,.a-D2),body:has(#A3:checked) :is(.i-A3,.a-A3),body:has(#B3:checked) :is(.i-B3,.a-B3),body:has(#C3:checked) :is(.i-C3,.a-C3),body:has(#D3:checked) :is(.i-D3,.a-D3),body:has(#A4:checked) :is(.i-A4,.a-A4),body:has(#B4:checked) :is(.i-B4,.a-B4),body:has(#C4:checked) :is(.i-C4,.a-C4),body:has(#D4:checked) :is(.i-D4,.a-D4){display:flex}
 
-/* —— 时段：同一张桌子，光从左走到右 —— */
+/* —— Time Slots: Same table, Light from left to right —— */
 body { --S: 14; --E: 19; --o: 0; --K: 0; --sn: "A2"; }
 .p-time .no { height: 27px; width: auto; }
 .who { display: flex; align-items: center; gap: 12px; }
@@ -119,7 +119,7 @@ body:has(:is([id^="B4"], [id^="C4"], [id^="D1"], [id^="D2"]):target) :is(.d1, .s
 .t0 { left: 16px; }
 .t0::before { counter-reset: a var(--S); content: counter(a) ":00"; }
 .tk::before { content: ""; position: absolute; left: -1.500px; bottom: 100%; width: 1px; height: calc(300*var(--u)); background: linear-gradient(0deg, var(--cream), rgb(241 228 208/.28) 30%, transparent); }
-.tk { left: calc((.043 + var(--x)*.914)*100%); opacity: clamp(0, calc(min(var(--x), 1 - var(--x))*40), clamp(0, calc(1 - 25*max(var(--sa) - var(--S) - var(--o), var(--S) + var(--o) - var(--sa), var(--ea) - var(--E), var(--E) - var(--ea))), 1)); }   /* 换时段时光在走，旧刻度先藏掉，走到位再出来 */
+.tk { left: calc((.043 + var(--x)*.914)*100%); opacity: clamp(0, calc(min(var(--x), 1 - var(--x))*40), clamp(0, calc(1 - 25*max(var(--sa) - var(--S) - var(--o), var(--S) + var(--o) - var(--sa), var(--ea) - var(--E), var(--E) - var(--ea))), 1)); }   /* It’s been a while, Hide the old moment first, I’ll be right out */
 
 .time { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); margin: 4px 16px 0; }
 .d1, .d2 { font-size: 13px; color: var(--dim); white-space: nowrap; }
@@ -137,9 +137,9 @@ body:has(:is([id^="B4"], [id^="C4"], [id^="D1"], [id^="D2"]):target) :is(.d1, .s
 .bill { padding: 13px 16px 0; }
 .sum { display: flex; align-items: baseline; gap: 8px; font-size: 20px; line-height: 26px; font-weight: 600; }
 .sum b { font-weight: 600; }
-.day::before { content: "明天"; }
-.rng::before { counter-reset: a var(--S) b var(--E); content: counter(a) ":00 到 " counter(b) ":00"; }
-.hrs::before { counter-reset: h calc(var(--E) - var(--S)); content: counter(h) " 小时"; }
+.day::before { content: "Tomorrow"; }
+.rng::before { counter-reset: a var(--S) b var(--E); content: counter(a) ":00 to " counter(b) ":00"; }
+.hrs::before { counter-reset: h calc(var(--E) - var(--S)); content: counter(h) " hr"; }
 .sum .hrs { margin-left: auto; }
 .pay { display: flex; align-items: center; gap: 14px; margin: 8px 0 12px; }
 .pay p { font-size: 14px; line-height: 20px; color: var(--dim); }
@@ -147,11 +147,11 @@ body:has(:is([id^="B4"], [id^="C4"], [id^="D1"], [id^="D2"]):target) :is(.d1, .s
 .strip i { --p: clamp(0, var(--E) - var(--S) - var(--k) + 1, 1); position: relative; width: 28px; height: 32px; }
 .strip i::before { content: ""; position: absolute; left: 4px; top: 6px; width: 20px; height: 20px; border-radius: 50%; border: 1.500px dashed rgb(33 22 14/.55); }
 .strip i::after, .stub i::after, .holes i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 32px; height: 32px; margin: -16px; background: url(assets/punch.webp) calc(var(--v, var(--k))*-32px) 0/192px 32px; opacity: var(--p, 1); transition: opacity .18s; }
-.use::before { counter-reset: u min(4, calc(var(--E) - var(--S))); content: "抵 " counter(u) " 小时"; color: var(--cream); font-weight: 600; }
+.use::before { counter-reset: u min(4, calc(var(--E) - var(--S))); content: "To " counter(u) " hr"; color: var(--cream); font-weight: 600; }
 .more, .rest, .just { display: none; }
 .more { color: var(--cream); font-weight: 600; }
-.more::before { counter-reset: q calc(var(--E) - var(--S) - 4) y calc((var(--E) - var(--S) - 4)*12); content: "另付 " counter(q) " 小时，¥" counter(y); }
-.rest::before { counter-reset: l calc(4 - var(--E) + var(--S)); content: "不用另付钱，抵完剩 " counter(l) " 小时"; }
+.more::before { counter-reset: q calc(var(--E) - var(--S) - 4) y calc((var(--E) - var(--S) - 4)*12); content: "Other payments " counter(q) " hr, ¥" counter(y); }
+.rest::before { counter-reset: l calc(4 - var(--E) + var(--S)); content: "No charge, Rest " counter(l) " hr"; }
 .p-time .go { margin-top: auto; padding: 0 16px 40px; }
 .cta-g { flex: 1; display: flex; }
 .cta-g a { display: none; flex: 1; min-height: 48px; align-items: center; justify-content: center; border-radius: 4px; background: var(--ash); color: var(--ink); font-size: 17px; font-weight: 600; }
@@ -242,10 +242,10 @@ body:not(:has(.time :checked:not(#z))):has([id$="-n20-21"]:target) .n20-21,body:
 body:has(.time :is(.h5,.h6):checked) .more,body:not(:has(.time :checked:not(#z))):has(.ids :is(.h5,.h6):target) .more,body:not(:has(.time :checked:not(#z))):not(:has(.ids [id*="-"]:target)) .more{display:inline}
 body:has(.time :is(.h1,.h2,.h3):checked) .rest,body:not(:has(.time :checked:not(#z))):has(.ids :is(.h1,.h2,.h3):target) .rest{display:inline}
 body:has(.time :is(.h4):checked) .just,body:not(:has(.time :checked:not(#z))):has(.ids :is(.h4):target) .just{display:inline}
-body:has(.ids [id*="-n"]:target) .day::before,body:has(.time [id^="n2"]:checked) .day::before{content:"今晚"}
-body:has(.time [id^="d"]:checked) .day::before{content:"明天"}
+body:has(.ids [id*="-n"]:target) .day::before,body:has(.time [id^="n2"]:checked) .day::before{content:"Tonight"}
+body:has(.time [id^="d"]:checked) .day::before{content:"Tomorrow"}
 
-/* —— 凭证：厚纸卡夹在铜夹上 —— */
+/* —— Pass: The card’s thick. It’s on the brass —— */
 .p-pass main { background: url(assets/card.webp) 0 0/100% auto no-repeat; }
 .p-pass main::before { content: ""; position: absolute; inset: calc(604*var(--u)) 0 0; background: linear-gradient(transparent, var(--night) calc(186*var(--u))); }
 .p-pass .top { text-shadow: 0 1px 4px #000; }
@@ -255,8 +255,8 @@ body:has(.time [id^="d"]:checked) .day::before{content:"明天"}
 .paper::after { content: ""; position: absolute; left: calc(24*var(--u)); right: calc(24*var(--u)); top: calc(128*var(--u)); height: calc(216*var(--u)); background: url(assets/ink.webp) 0 0/180px; pointer-events: none; }
 .when { top: calc(104*var(--u)); font-size: 15px; }
 .when b { margin-right: 10px; }
-.when b::before { content: "明天 12 月 23 日 周三"; }
-body:has([id*="-n"]:target) .when b::before { content: "今晚 12 月 22 日 周二"; }
+.when b::before { content: "Tomorrow 12 mo 23 day Wed"; }
+body:has([id*="-n"]:target) .when b::before { content: "Tonight 12 mo 22 day Tue"; }
 .big { top: calc(140*var(--u)); height: calc(104*var(--u)); width: auto; }
 .paper dl { left: calc(240*var(--u)); top: calc(136*var(--u)); }
 dt { font-size: 13px; line-height: calc(16*var(--u)); }
@@ -264,11 +264,11 @@ dd { height: calc(32*var(--u)); margin: calc(4*var(--u)) 0 calc(10*var(--u)); }
 .clk { height: 100%; width: auto; }
 .rng3 { top: calc(266*var(--u)); right: calc(38*var(--u)); display: grid; grid-template-columns: auto auto 1fr; column-gap: calc(9*var(--u)); font-size: clamp(18px, calc(21*var(--u)), 21px); line-height: 28px; font-weight: 600; white-space: nowrap; }
 .rng3 .paid { justify-self: end; font-size: clamp(14px, calc(15*var(--u)), 15px); }
-.paid::before { counter-reset: y calc((var(--E) - var(--S) - 4)*12); content: "已付 ¥" counter(y); }
-body:has(:is(.h1, .h2, .h3, .h4):target) .paid::before { content: "次卡全抵"; }
+.paid::before { counter-reset: y calc((var(--E) - var(--S) - 4)*12); content: "Paid ¥" counter(y); }
+body:has(:is(.h1, .h2, .h3, .h4):target) .paid::before { content: "All cards"; }
 .rng3 small { grid-column: 1/-1; font-size: 14px; line-height: 20px; font-weight: 400; }
 .cardno { top: calc(346*var(--u)); right: calc(38*var(--u)); display: flex; justify-content: space-between; padding-top: calc(10*var(--u)); border-top: 1.500px solid var(--ink); font-size: 15px; }
-.left3::before { counter-reset: l calc(4 - min(var(--K), 4)); content: "剩 " counter(l) " 孔"; font-weight: 600; }
+.left3::before { counter-reset: l calc(4 - min(var(--K), 4)); content: "Left " counter(l) " Pong"; font-weight: 600; }
 .holes { left: calc(35*var(--u)); top: calc(388*var(--u)); display: grid; grid-template-columns: repeat(10, calc(32*var(--u))); }
 .holes i { --p: 1; position: relative; height: calc(42*var(--u)); display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--ink); }
 .holes .new { --p: clamp(0, var(--K) + 16 + 1 - var(--k), 1); --q: clamp(0, var(--E) - var(--S) + 16 + 1 - var(--k), 1); }
@@ -286,9 +286,9 @@ body:has(:is(.h1, .h2, .h3, .h4):target) .paid::before { content: "次卡全抵"
 .y0 .st::before { counter-reset: t var(--S); content: counter(t) ":00"; }
 .y1, .y2, body:has(.hours :checked):not(:has(#k0:checked)) .y0 { display: none; }
 body:has(:is(#k1, #k2, #k3, #k4):checked) .y1, body:has(:is(#k5, #k6):checked) .y2 { display: inline; }
-.y1::before { counter-reset: a var(--K) b calc(16 + var(--K)) c calc(4 - var(--K)); content: "坐满 " counter(a) " 小时，打到第 " counter(b) " 孔，次卡剩 " counter(c) " 小时。"; }
-body:has(#k4:checked) .y1::before { counter-reset: a var(--K) b calc(16 + var(--K)); content: "坐满 " counter(a) " 小时，打到第 " counter(b) " 孔，次卡刚好打完。"; }
-.y2::before { counter-reset: a calc(var(--K) - 4) b calc((var(--K) - 4)*12); content: "次卡打完了。多坐的 " counter(a) " 小时付过 ¥" counter(b) "，不打孔。"; }
+.y1::before { counter-reset: a var(--K) b calc(16 + var(--K)) c calc(4 - var(--K)); content: "Sit full " counter(a) " hr, To hit " counter(b) " Pong, Pass balance " counter(c) " hr. "; }
+body:has(#k4:checked) .y1::before { counter-reset: a var(--K) b calc(16 + var(--K)); content: "Sit full " counter(a) " hr, To hit " counter(b) " Pong, The next card is finished. "; }
+.y2::before { counter-reset: a calc(var(--K) - 4) b calc((var(--K) - 4)*12); content: "Card is over. Have a seat " counter(a) " Hour paid ¥" counter(b) ", No holes. "; }
 .past { margin-top: 30px; padding-bottom: 40px; }
 .past li { display: grid; grid-template-columns: 186px 1fr; align-items: center; height: 58px; }
 .past ul { margin: 8px 0 18px -16px; }

@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="dsh-design" content="diagram">
-<title>多活架构 · 星枢云原生多活架构图谱</title>
+<title>Multi-Active Architecture · StarMesh Multi-Active Diagrams</title>
 <link rel="stylesheet" href="xingshu.css">
 <style>
 :root{--x:1.376rem;--y:.72rem;--k:.69}
-/* 四种状态：o 都亮着，l 关华东，a 关仲裁，r 关华北。带 v 的那句话只在写了自己字母的状态里出现 */
+/* Four states: o All is lighting, l Guan Huadong, a General arbitration, r Guan Huabei. With v That’s what happens when you write your own letters */
 body:has(#s-o:checked) .v:not(.o),body:has(#s-l:checked) .v:not(.l),body:has(#s-a:checked) .v:not(.a),body:has(#s-r:checked) .v:not(.r){display:none}
 .off{opacity:0}
 body:has(#s-l:checked) .off.l,body:has(#s-a:checked) .off.a,body:has(#s-r:checked) .off.r{opacity:1}
@@ -29,14 +29,14 @@ body:has(#s-l:checked) .lead .a,body:has(#s-r:checked) .lead .b,body:has(#s-a:ch
 .who.a{left:2.52rem}.who.b{left:9.72rem}
 .who b{font-size:.34rem;line-height:.5rem}
 .who .num{margin-left:auto;font-size:.54rem;line-height:.56rem}.who small{font-size:.18rem;margin-left:-.06rem}
-/* 横条跟底板前边一样宽（306px）：整条是 12 万每秒，涂黑的长度 = 现在的流量 ÷ 12 万 */
+/* The crossbar is as wide as the front of the bottom (306px): Whole is 12 Every second, Length of blacking = Current flow ÷ 12 ×10k */
 .load{top:7.9rem;width:3.06rem}.load.a{left:2.715rem;--n:6}.load.b{left:10.222rem;--n:6}
 .load i{display:block;height:.18rem;border:1.5px solid var(--ink);background:linear-gradient(var(--ink),var(--ink)) 0 0/calc(var(--n)/12*100%) 100% no-repeat;transition:background-size .45s}
 .load p{margin-top:.05rem;white-space:nowrap}
 body:has(#s-l:checked) .load.a,body:has(#s-r:checked) .load.b{--n:0}
 body:has(#s-l:checked) .load.b,body:has(#s-r:checked) .load.a{--n:12}
 .hit{position:absolute;top:2.7rem;width:3.8rem;height:4.9rem}.hit.a{left:2.5rem}.hit.b{left:9.7rem}.hit.c{left:6.95rem;top:5.28rem;width:2.1rem;height:1.05rem}
-/* 每层写在引线上下：线上是层名，线下是里面有什么 */
+/* Each floor is written on and below the fuse: It’s an online name, What’s in the line */
 .layers,.ly{position:static!important}
 .bk{position:absolute;line-height:.236rem;white-space:nowrap}
 .bk .t{display:flex;align-items:baseline;justify-content:space-between;gap:.1rem;font-size:.19rem;line-height:.25rem;font-weight:600;margin-bottom:.045rem}
@@ -45,7 +45,7 @@ body:has(#s-l:checked) .load.b,body:has(#s-r:checked) .load.a{--n:12}
 .l1 .bk{top:2.955rem}.l2 .bk{top:4.225rem}.l3 .bk{top:5.475rem}.l4 .bk{top:6.735rem}.l3 .bk.a,.l3 .bk.b{line-height:.228rem}.bk dl{display:grid;grid-template-columns:auto 1fr;column-gap:.1rem}
 .l1 .bk.m{top:3.02rem}.l2 .bk.m{top:4.19rem}.l3 .bk.m{top:4.71rem;text-align:center}.l3 .bk.m .t{color:var(--l1);justify-content:center;margin:0}.l4 .bk.m{top:7.09rem}
 body:has(#s-l:checked) .bk.a,body:has(#s-r:checked) .bk.b{color:var(--mute)}
-/* 开关就摆在它管的那座楼下面 */
+/* The switch is under the building under its control */
 .strip{left:.28rem;right:.28rem;top:8.64rem;height:.5rem;display:grid;grid-template-columns:2.24rem 3.76rem 3.44rem 3.76rem 1fr;border:1.5px solid var(--ink)}
 .strip label{display:flex;align-items:center;justify-content:center;gap:.12rem;font-size:.19rem;font-weight:600;border-right:1.5px solid var(--ink);white-space:nowrap}
 .strip svg{width:.4rem;height:.24rem;stroke:currentColor;stroke-width:1.5}
@@ -91,19 +91,19 @@ body:has(#s-l:checked) .bk.a,body:has(#s-r:checked) .bk.b{color:var(--mute)}
 <body>
 <div class="page">
   <header class="top">
-    <p class="logo"><svg viewBox="0 0 153 100" fill="currentColor" role="img" aria-label="星枢 StarMesh"><path d="M45.3 50.3V53.9Q45.3 55.4 46.2 56.5Q47.2 57.5 48.6 57.5H67.5Q68.9 57.5 70 58.5Q71 59.4 71 60.8V63.1Q71 64.5 70 65.6Q68.9 66.7 67.5 66.7H48.6Q47.2 66.7 46.2 67.6Q45.3 68.4 45.3 69.8Q45.3 71.1 46.2 72Q47.2 73 48.6 73H67.5Q68.9 73 70 74Q71 75.1 71 76.5V78.6Q71 80.1 70 81.2Q68.9 82.2 67.5 82.2H48.6Q47.1 82.1 46.2 83.2Q45.4 84.2 45.4 85.7Q45.4 87.2 46.2 88.2Q47.1 89.3 48.6 89.2H67.5Q68.9 89.2 70 90.2Q71 91.2 71 92.7V94.9Q71 96.3 70 97.3Q68.9 98.4 67.5 98.4H8.3Q6.9 98.4 5.9 97.3Q4.9 96.3 4.9 94.9V92.7Q4.9 91.2 5.9 90.2Q6.9 89.2 8.3 89.2H32.6Q34 89.2 35 88.2Q36.1 87.2 36.1 85.7Q36.1 84.2 35 83.2Q34 82.2 32.6 82.2H8.3Q6.9 82.2 5.9 81.2Q4.9 80.1 4.9 78.6V76.5Q4.9 75.1 5.9 74Q6.9 73 8.3 73H32.6Q34 73 35 72Q36.1 71.1 36.1 69.8Q36.1 68.4 35.1 67.6Q34.1 66.7 32.6 66.7H15.6Q14.1 66.7 12.3 66Q10.5 65.3 9.6 64.2L7.5 62.3Q6.4 61.5 5.7 59.8Q4.9 58.1 4.9 56.6V54.4Q4.9 53 5.9 52Q6.9 50.9 8.3 50.9H10.6Q12.1 50.9 13.1 51.8Q14.1 52.8 14.1 54.1Q14.1 55.5 15.1 56.5Q16.1 57.5 17.5 57.5H32.6Q34 57.5 35 56.4Q36.1 55.3 36.1 53.9V50.3Q36.1 48.9 35 47.8Q34 46.8 32.6 46.8H8.3Q6.9 46.8 5.9 45.8Q4.9 44.7 4.9 43.3V10Q4.9 8.6 5.9 7.6Q6.9 6.6 8.3 6.6H67.5Q68.9 6.6 70 7.6Q71 8.6 71 10V36.1Q71 37.5 70.3 39.2Q69.6 41 68.5 41.9L66.1 44.3Q65.2 45.4 63.5 46.1Q61.7 46.8 60.2 46.8H48.6Q47.2 46.8 46.2 47.8Q45.3 48.9 45.3 50.3ZM14.2 19.1Q14.2 20.5 15.1 21.5Q16 22.6 17.5 22.5H58.3Q59.9 22.5 60.8 21.5Q61.7 20.5 61.7 19.1Q61.7 17.7 60.8 16.7Q59.9 15.7 58.3 15.7H17.5Q15.9 15.6 15.1 16.6Q14.2 17.6 14.2 19.1ZM61.7 34.6Q61.7 33.4 60.8 32.5Q59.9 31.6 58.3 31.6H17.5Q16 31.5 15.1 32.5Q14.2 33.4 14.2 34.6Q14.2 35.8 15.1 36.7Q15.9 37.6 17.5 37.6H58.3Q59.9 37.6 60.8 36.7Q61.7 35.8 61.7 34.6ZM144 15.7H123.3Q121.9 15.7 120.9 16.8Q119.8 17.8 119.8 19.2V85.7Q119.8 87.2 120.9 88.2Q121.9 89.2 123.3 89.2H144Q145.4 89.2 146.4 90.2Q147.5 91.2 147.5 92.7V94.9Q147.5 96.3 146.4 97.3Q145.4 98.4 144 98.4H121.4Q119.9 98.4 118.3 97.6Q116.7 96.8 115.8 95.6L114.6 93.8Q113.7 92.7 113.1 90.9Q112.5 89.1 112.5 87.6V10Q112.5 8.6 113.5 7.6Q114.5 6.6 115.9 6.6H144Q145.4 6.6 146.4 7.6Q147.5 8.6 147.5 10V12.3Q147.5 13.7 146.4 14.7Q145.4 15.7 144 15.7ZM84.8 12.9H88.4Q89.9 12.9 90.9 12.1Q91.9 11.3 91.9 10.2Q91.9 9.1 93 8.3Q94 7.5 95.5 7.5H96.7Q98.1 7.5 99.1 8.3Q100.1 9.1 100.1 10.2Q100.1 11.3 101.2 12.1Q102.3 12.9 103.7 12.9H106.8Q108.2 12.9 109.2 13.9Q110.2 14.9 110.2 16.3V18.6Q110.2 20 109.2 21Q108.2 22 106.8 22H103.7Q102.3 22 101.2 23Q100.1 24.1 100.1 25.5V94.9Q100.1 96.3 99.1 97.3Q98.1 98.4 96.7 98.4H95.5Q94 98.4 93 97.3Q91.9 96.3 91.9 94.9V25.5Q91.9 24.1 90.9 23Q89.9 22 88.4 22H84.8Q83.4 22 82.4 21Q81.4 20 81.4 18.6V16.3Q81.4 14.9 82.4 13.9Q83.4 12.9 84.8 12.9ZM124.9 73.3 128.6 61.7Q129.1 60.4 129.1 58.4Q129.1 56.2 128.6 55.1L124.8 43.6Q124.3 42.2 124 40.2Q123.6 38.2 123.6 36.7V28.2Q123.6 26.7 124.6 25.6Q125.6 24.6 127.1 24.6H128.5Q129.9 24.6 130.9 25.7Q131.9 26.8 131.9 28.2V33.8Q131.9 37.9 132.9 40.6L133.1 41.2Q133.6 42.7 134.1 42.7Q134.8 42.7 135.1 41.3L135.3 40.6Q135.8 39.2 136.2 37.2Q136.5 35.3 136.5 33.8V28.2Q136.5 26.8 137.5 25.7Q138.5 24.6 139.9 24.6H141.3Q142.7 24.6 143.8 25.7Q144.8 26.8 144.8 28.2V36.7Q144.8 38.2 144.4 40.1Q144 42.1 143.5 43.6L139.4 55.4Q138.8 56.7 138.8 58.9Q138.8 60.2 139.2 62L142.6 73.3Q143.1 74.8 143.8 75.7Q144.5 76.6 145.2 76.6Q145.8 76.6 146.2 77.7Q146.7 78.7 146.7 80.1V81.4Q146.7 82.8 145.7 83.8Q144.7 84.9 143.2 84.9H141.9Q140.5 84.9 139.2 83.8Q137.8 82.8 137.4 81.5L135.1 74.3Q134.5 72.9 133.9 72.9Q133.3 72.9 132.7 74.3L130.1 81.5Q129.5 82.9 128.2 83.9Q126.9 84.9 125.5 84.9H125.1Q123.7 84.9 122.8 83.8Q121.8 82.8 121.8 81.4V80.1Q121.8 76.6 122.8 76.6Q123.2 76.6 123.8 75.6Q124.5 74.6 124.9 73.3ZM85.7 98.4H85.3Q83.9 98.4 82.8 97.3Q81.8 96.3 81.8 94.9V33.3Q81.8 31.9 82.8 30.9Q83.9 29.9 85.3 29.9H85.7Q87.1 29.9 88.2 30.9Q89.2 31.9 89.2 33.3V94.9Q89.2 96.3 88.2 97.3Q87.1 98.4 85.7 98.4ZM102.9 94.8V33.2Q102.9 31.8 104 30.8Q105 29.9 106.5 29.9H106.8Q108.2 29.9 109.2 30.8Q110.2 31.8 110.2 33.2V94.8Q110.2 96.2 109.2 97.2Q108.2 98.3 106.8 98.3H106.5Q105 98.3 104 97.2Q102.9 96.2 102.9 94.8Z"/></svg></p>
-    <p class="issue">两地三中心多活架构，评审版 v2.6，2026 年 12 月 23 日</p>
-    <nav class="nav" aria-label="三张图"><a href="01-architecture.html" aria-current="page">多活架构</a><a href="02-research-flow.html">技术路线</a><a href="03-roadmap.html">年度演进</a></nav>
+    <p class="logo"><svg viewBox="0 0 320 100" fill="currentColor" role="img" aria-label="StarMesh"><text fill="currentColor" stroke="none" font-family="Arial,sans-serif" font-size="82" font-weight="bold" x="0" y="81" textLength="316" lengthAdjust="spacingAndGlyphs">StarMesh</text></svg></p>
+    <p class="issue">Multi-region failover · Review v2.6, Dec 23, 2026 </p>
+    <nav class="nav" aria-label="Three pictures"><a href="01-architecture.html" aria-current="page">Multi-Active Architecture</a><a href="02-research-flow.html">Architecture</a><a href="03-roadmap.html">2026 Roadmap</a></nav>
   </header>
 
   <section class="say ka" aria-live="polite">
-    <h1><span class="v o">两座楼都亮着，各扛一半</span><span class="v l">华东灭了，全交给华北一座</span><span class="v a">仲裁灭了，业务感觉不到</span><span class="v r">华北灭了，全交给华东一座</span></h1>
-    <p><span class="v o">按高峰每秒 12 万次请求算，一边 6 万。可每座楼都建到 12 万，平时只用一半，空着的一半留给对面停的时候。</span><span class="v l">号段 00⁠～⁠49 改由华北接，演练时最慢 28 秒切完。高峰 12 万每秒全压过来，按容量算刚好扛满，12 月 29 日实压。</span><span class="v a">它只投票，不接流量，所以号段没动，两边还是各扛 6 万。但票少了一张，要赶在别处出事之前把它修好。</span><span class="v r">号段 50⁠～⁠99 改由华东接，演练时最慢 28 秒切完。高峰 12 万每秒全压过来，按容量算刚好扛满，12 月 29 日实压。</span></p>
+    <h1><span class="v o">Active-active sites · 50/50</span><span class="v l">East offline · North 100%</span><span class="v a">Quorum lost · Traffic stable</span><span class="v r">North offline · East 100%shington</span></h1>
+    <p><span class="v o">At peaks per second 12 Ten million requests, On one side 6 ×10k. Every building is built 12 ×10k, Usually only half, Half the empty is left to the other side. </span><span class="v l">Paragraph 00⁠–⁠49 Changed from North, Slowest time to exercise 28 Second cut. Summit 12 Press every second, Completed by capacity, 12 mo 29 Day pressure. </span><span class="v a">It only votes, No traffic, The number is not moving, On both sides 6 ×10k. But a ticket is less, Repeat it before something else happens. </span><span class="v r">Paragraph 50⁠–⁠99 Changed by Watton, Slowest time to exercise 28 Second cut. Summit 12 Press every second, Completed by capacity, 12 mo 29 Day pressure. </span></p>
   </section>
-  <p class="can ka"><b><span class="v o">账务能写，还能再坏 1 个中心</span><span class="v l a r">账务能写，但不能再坏了</span></b><span><span class="v o">3 张票都在，2 张过半。坏哪一个中心都行。</span><span class="v l">剩华北和仲裁 2 张票，刚好过半。再坏一个就写不了。</span><span class="v a">剩华东和华北 2 张票，刚好过半。再坏一个就写不了。</span><span class="v r">剩华东和仲裁 2 张票，刚好过半。再坏一个就写不了。</span></span></p>
+  <p class="can ka"><b><span class="v o">Accounting can be written, It can be bad 1 Centres</span><span class="v l a r">Accounting can be written, But it can’t get any worse</span></b><span><span class="v o">3 Tickets are all, 2 Halfway. Anyway, anyway, the centre is bad. </span><span class="v l">North and Arbitration 2 tickets, Just half. One more bad won’t work. </span><span class="v a">The rest of Washington and North 2 tickets, Just half. One more bad won’t work. </span><span class="v r">Washington and arbitration 2 tickets, Just half. One more bad won’t work. </span></span></p>
 
   <div class="stage">
-    <img class="ph" src="assets/both.webp" width="1920" height="1050" alt="两座四层透明小楼亮着灯，从上到下是白、蓝、绿、琥珀；中间靠后一座单层小塔，用细线连着两座楼，两楼底层之间接着一根透明管">
+    <img class="ph" src="assets/both.webp" width="1920" height="1050" alt="Two four-storey transparent buildings with lights on, From above to down is white, Blue, Green, Amber; A single-layer small tower behind the middle, Connect two buildings with a line, A transparent tube between the two floor">
     <img class="ph off l" src="assets/left-off.webp" width="1920" height="1050" alt="">
     <img class="ph off r" src="assets/right-off.webp" width="1920" height="1050" alt="">
     <img class="ph arb off a" src="assets/arbiter-off.webp" width="410" height="260" alt="">
@@ -114,55 +114,55 @@ body:has(#s-l:checked) .bk.a,body:has(#s-r:checked) .bk.b{color:var(--mute)}
       <g class="l4"><path d="M28 699.9H271.5M1328.5 699.9H1572"/><circle class="a" cx="271.5" cy="699.9" r="4"/><circle class="b" cx="1328.5" cy="699.9" r="4"/></g>
       <g class="l1"><path d="M800.0 521.2V530.2"/><circle class="c" cx="800.0" cy="530.2" r="4"/></g><g class="l4"><path d="M800.0 691.6V706.6"/><circle cx="800.0" cy="691.6" r="4"/></g>
     </svg>
-    <p class="who a abs"><b>华东</b><span class="cell">Cell-A 主单元</span><span class="num"><span class="v o a">6</span><span class="v l">0</span><span class="v r">12</span></span><small>万每秒</small></p>
-    <p class="who b abs"><b>华北</b><span class="cell">Cell-B 多活单元</span><span class="num"><span class="v o a">6</span><span class="v r">0</span><span class="v l">12</span></span><small>万每秒</small></p>
-    <div class="load a abs"><i></i><p><span class="v o a">建到 12 万，用了 50%，空着 6 万</span><span class="v l">停了，一次请求也不接</span><span class="v r">建到 12 万，用了 100%，没有富余</span></p></div>
-    <div class="load b abs"><i></i><p><span class="v o a">建到 12 万，用了 50%，空着 6 万</span><span class="v r">停了，一次请求也不接</span><span class="v l">建到 12 万，用了 100%，没有富余</span></p></div>
-    <label class="hit a v o a r" for="s-l" title="点一下，关掉华东"></label><label class="hit a v l" for="s-o" title="点一下，开回来"></label>
-    <label class="hit b v o a l" for="s-r" title="点一下，关掉华北"></label><label class="hit b v r" for="s-o" title="点一下，开回来"></label>
-    <label class="hit c v o l r" for="s-a" title="点一下，关掉仲裁"></label><label class="hit c v a" for="s-o" title="点一下，开回来"></label>
+    <p class="who a abs"><b>East</b><span class="cell">Cell-A Main Unit</span><span class="num"><span class="v o a">6</span><span class="v l">0</span><span class="v r">12</span></span><small>Every second</small></p>
+    <p class="who b abs"><b>Huabei</b><span class="cell">Cell-B Multiple units</span><span class="num"><span class="v o a">6</span><span class="v r">0</span><span class="v l">12</span></span><small>Every second</small></p>
+    <div class="load a abs"><i></i><p><span class="v o a">Built 12 ×10k, Used 50%, Free 6 ×10k</span><span class="v l">Paused, Not one request</span><span class="v r">Built 12 ×10k, Used 100%, No</span></p></div>
+    <div class="load b abs"><i></i><p><span class="v o a">Built 12 ×10k, Used 50%, Free 6 ×10k</span><span class="v r">Paused, Not one request</span><span class="v l">Built 12 ×10k, Used 100%, No</span></p></div>
+    <label class="hit a v o a r" for="s-l" title="Just a bit, Closing the Washington"></label><label class="hit a v l" for="s-o" title="Just a bit, Open back"></label>
+    <label class="hit b v o a l" for="s-r" title="Just a bit, Closing the North"></label><label class="hit b v r" for="s-o" title="Just a bit, Open back"></label>
+    <label class="hit c v o l r" for="s-a" title="Just a bit, Closing the arbitration"></label><label class="hit c v a" for="s-o" title="Just a bit, Open back"></label>
   </div>
 
-  <fieldset class="strip"><legend class="vh">关掉一座看看</legend>
-    <label><input class="vh" type="radio" name="s" id="s-o" checked><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 3h11v18h-11z" fill="#fff"/><path d="M16.5 14h7v7h-7z" fill="#fff"/><path d="M27 3h11v18h-11z" fill="#fff"/></svg>都亮着</label>
-    <label><input class="vh" type="radio" name="s" id="s-l"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 3h11v18h-11z" fill="none" stroke-dasharray="2 2"/><path d="M16.5 14h7v7h-7z" fill="#fff"/><path d="M27 3h11v18h-11z" fill="#fff"/></svg>关掉华东单元</label>
-    <label><input class="vh" type="radio" name="s" id="s-a"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 3h11v18h-11z" fill="#fff"/><path d="M16.5 14h7v7h-7z" fill="none" stroke-dasharray="2 2"/><path d="M27 3h11v18h-11z" fill="#fff"/></svg>关掉仲裁</label>
-    <label><input class="vh" type="radio" name="s" id="s-r"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 3h11v18h-11z" fill="#fff"/><path d="M16.5 14h7v7h-7z" fill="#fff"/><path d="M27 3h11v18h-11z" fill="none" stroke-dasharray="2 2"/></svg>关掉华北单元</label>
-    <p>直接点楼也行</p>
+  <fieldset class="strip"><legend class="vh">Turn one off</legend>
+    <label><input class="vh" type="radio" name="s" id="s-o" checked><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 3h11v18h-11z" fill="#fff"/><path d="M16.5 14h7v7h-7z" fill="#fff"/><path d="M27 3h11v18h-11z" fill="#fff"/></svg>All is lighting</label>
+    <label><input class="vh" type="radio" name="s" id="s-l"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 3h11v18h-11z" fill="none" stroke-dasharray="2 2"/><path d="M16.5 14h7v7h-7z" fill="#fff"/><path d="M27 3h11v18h-11z" fill="#fff"/></svg>Turn off the Warden Unit</label>
+    <label><input class="vh" type="radio" name="s" id="s-a"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 3h11v18h-11z" fill="#fff"/><path d="M16.5 14h7v7h-7z" fill="none" stroke-dasharray="2 2"/><path d="M27 3h11v18h-11z" fill="#fff"/></svg>Closing the arbitration</label>
+    <label><input class="vh" type="radio" name="s" id="s-r"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 3h11v18h-11z" fill="#fff"/><path d="M16.5 14h7v7h-7z" fill="#fff"/><path d="M27 3h11v18h-11z" fill="none" stroke-dasharray="2 2"/></svg>Turn off the north wing</label>
+    <p>Directly to the floor</p>
   </fieldset>
 
   <div class="layers">
-    <section class="ly l1" aria-label="全局调度层">
-      <div class="bk a"><p class="t">全局调度</p>
-        <p><span class="v o a">号段 00⁠～⁠49 走这边</span><span class="v l">00⁠～⁠49 已交给华北</span><span class="v r">号段 00⁠～⁠99 全走这边</span></p><p><span class="v o a">读写流量 50%</span><span class="v l">读写流量 0%</span><span class="v r">读写流量 100%</span></p></div>
-      <div class="bk m"><p>DNS 加 Anycast 就近接入，5 秒探活</p><p>单元路由规则引擎，按号段找单元</p><p>按号段分流量，<span class="v o a">华东 50%，华北 50%</span><span class="v l">华东 0%，华北 100%</span><span class="v r">华东 100%，华北 0%</span></p></div>
-      <div class="bk b"><p class="t">全局调度</p>
-        <p><span class="v o a">号段 50⁠～⁠99 走这边</span><span class="v r">50⁠～⁠99 已交给华东</span><span class="v l">号段 00⁠～⁠99 全走这边</span></p><p><span class="v o a">读写流量 50%</span><span class="v r">读写流量 0%</span><span class="v l">读写流量 100%</span></p></div>
+    <section class="ly l1" aria-label="Global Scheduler Level">
+      <div class="bk a"><p class="t">Global schedule</p>
+        <p><span class="v o a">Paragraph 00⁠–⁠49 This way</span><span class="v l">00⁠–⁠49 It was delivered to North</span><span class="v r">Paragraph 00⁠–⁠99 All this way</span></p><p><span class="v o a">Read the traffic 50%</span><span class="v l">Read the traffic 0%</span><span class="v r">Read the traffic 100%</span></p></div>
+      <div class="bk m"><p style="letter-spacing:-0.025em">DNS Add Anycast Near access, 5 Waiting</p><p style="letter-spacing:-0.025em;font-size:16px">Unit route rule engine, Find units by section</p><p>Divided traffic by number, <span class="v o a">East 50%, Huabei 50%</span><span class="v l">East 0%, Huabei 100%</span><span class="v r">East 100%, Huabei 0%</span></p></div>
+      <div class="bk b"><p class="t">Global schedule</p>
+        <p><span class="v o a">Paragraph 50⁠–⁠99 This way</span><span class="v r">50⁠–⁠99 It was delivered to Watton</span><span class="v l">Paragraph 00⁠–⁠99 All this way</span></p><p><span class="v o a">Read the traffic 50%</span><span class="v r">Read the traffic 0%</span><span class="v l">Read the traffic 100%</span></p></div>
     </section>
-    <section class="ly l2" aria-label="边缘接入层">
-      <div class="bk a"><p class="t">边缘接入</p><p>华东 A 区边缘安全网关</p><p>TLS 1.3、WAF、限流熔断</p><p><span class="v o a r">入口开着</span><span class="v l">入口已摘掉</span></p></div>
-      <div class="bk m"><p><span class="v o a">两边入口互为备份，一边停就切号段</span><span class="v l">华东入口摘掉，修好后按号段切回</span><span class="v r">华北入口摘掉，修好后按号段切回</span></p></div>
-      <div class="bk b"><p class="t">边缘接入</p><p>华北 B 区边缘安全网关</p><p>TLS 1.3、WAF、限流熔断</p><p><span class="v o a l">入口开着</span><span class="v r">入口已摘掉</span></p></div>
+    <section class="ly l2" aria-label="Edge access layer">
+      <div class="bk a"><p class="t">Edge access</p><p style="letter-spacing:-0.025em;font-size:12px;white-space:normal;overflow-wrap:anywhere;line-height:1.07">East A Zone margin security gateway</p><p style="letter-spacing:-0.025em;font-size:15px">TLS 1.3, WAF, Flow Limit Melting</p><p><span class="v o a r">Entrance opened</span><span class="v l">Entrance was removed</span></p></div>
+      <div class="bk m"><p><span class="v o a">Both entrances back up, Stop on the side</span><span class="v l">The entrance to Washington, Repair after the number</span><span class="v r">The Northern entrance is removed, Repair after the number</span></p></div>
+      <div class="bk b"><p class="t">Edge access</p><p style="letter-spacing:-0.025em;font-size:12px">Huabei B Zone margin security gateway</p><p style="letter-spacing:-0.025em;font-size:15px">TLS 1.3, WAF, Flow Limit Melting</p><p><span class="v o a l">Entrance opened</span><span class="v r">Entrance was removed</span></p></div>
     </section>
-    <section class="ly l3" aria-label="单元业务层和仲裁中心">
-      <div class="bk a"><p class="t">单元业务<span>gRPC ≤ 4 毫秒</span></p><dl><dt>订单交易</dt><dd>幂等，12 实例</dd><dt>账户账务</dt><dd><span class="v o a l">强一致，RPO = 0</span><span class="v r">新账先存一城</span></dd><dt>风控引擎</dt><dd>实时，P99 9 毫秒</dd><dt>服务网格</dt><dd>不跨城同步调用</dd></dl></div>
-      <div class="bk m"><p class="t">仲裁中心 Arbiter-C，第三中心</p><p><span class="v o l r">投票选主，防脑裂；不存账，不接流量</span><span class="v a">停了，这一票投不出来</span></p></div>
-      <div class="bk b"><p class="t">单元业务<span>gRPC ≤ 4 毫秒</span></p><dl><dt>订单交易</dt><dd>幂等，12 实例</dd><dt>账户账务</dt><dd><span class="v o a r">强一致，RPO = 0</span><span class="v l">新账先存一城</span></dd><dt>风控引擎</dt><dd>实时，P99 9 毫秒</dd><dt>服务网格</dt><dd>不跨城同步调用</dd></dl></div>
+    <section class="ly l3" aria-label="Unit Business Level and Arbitration Center">
+      <div class="bk a"><p class="t">Unit business<span>gRPC ≤ 4 ms</span></p><dl><dt>Order trading</dt><dd>Waiting, 12 Example</dd><dt>Accounts</dt><dd><span class="v o a l">Unanimous, RPO = 0</span><span class="v r">The new account is a city</span></dd><dt>Wind control engine</dt><dd>Live, P99 9 ms</dd><dt>Service Grid</dt><dd>Do not sync across the city</dd></dl></div>
+      <div class="bk m"><p class="t" style="letter-spacing:-0.025em">Arbitration Centre Arbiter-C, Centre III</p><p><span class="v o l r">Votes, Breathproof; Not to account, No traffic</span><span class="v a">Paused, This vote cannot be voted</span></p></div>
+      <div class="bk b"><p class="t">Unit business<span>gRPC ≤ 4 ms</span></p><dl><dt>Order trading</dt><dd>Waiting, 12 Example</dd><dt>Accounts</dt><dd><span class="v o a r">Unanimous, RPO = 0</span><span class="v l">The new account is a city</span></dd><dt>Wind control engine</dt><dd>Live, P99 9 ms</dd><dt>Service Grid</dt><dd>Do not sync across the city</dd></dl></div>
     </section>
-    <section class="ly l4" aria-label="数据与消息层">
-      <div class="bk a"><p class="t">数据与消息</p><p>分布式数据库主集群</p><p>3 副本，多数派写够 2 份</p><p>64 分片，<span class="v o a">主写其中 32 片</span><span class="v l">现在一片不写</span><span class="v r">现在全由它写</span></p></div>
-      <div class="bk m"><p class="t">跨城同步管道</p><p><span class="v o a">账务同步，单程 ≤ 18 毫秒，两城都落盘才算</span><span class="v l">同步停了，账务先只写华北，城内 2 份算数</span><span class="v r">同步停了，账务先只写华东，城内 2 份算数</span></p><p><span class="v o a">其余走 Binlog 异步管道，≤ 180 毫秒</span><span class="v l r">没传完的非核心数据，最多差 180 毫秒</span></p><p><span class="v o a">双向回放，带冲突检测</span><span class="v l">等华东回来，双向回放补齐，带冲突检测</span><span class="v r">等华北回来，双向回放补齐，带冲突检测</span></p><p><span class="v o a">消息总线：领域事件，跨城有序，至少一次</span><span class="v l">消息总线先在华北城内转，跨城的攒着</span><span class="v r">消息总线先在华东城内转，跨城的攒着</span></p></div>
-      <div class="bk b"><p class="t">数据与消息</p><p>分布式数据库多活集群</p><p>3 副本，多数派写够 2 份</p><p>64 分片，<span class="v o a">主写其中 32 片</span><span class="v r">现在一片不写</span><span class="v l">现在全由它写</span></p></div>
+    <section class="ly l4" aria-label="Data and Source">
+      <div class="bk a"><p class="t">Data and News</p><p style="letter-spacing:-0.025em;font-size:15px">Distributed database main cluster</p><p style="letter-spacing:-0.025em;font-size:12px;white-space:normal;overflow-wrap:anywhere;line-height:1.07">3 Copy, Majority is writing enough 2 orders</p><p>64 Parts, <span class="v o a">_Other Organiser 32 Film</span><span class="v l">No one is written</span><span class="v r">It’s all written now</span></p></div>
+      <div class="bk m"><p class="t">Crossing the City Pipe</p><p><span class="v o a">Synchronise Accounts, One way ≤ 18 ms, Both cities are shattered</span><span class="v l">Sync stopped, The account is written only in North, Inside 2 Count</span><span class="v r">Sync stopped, The account is written only by Washington, Inside 2 Count</span></p><p><span class="v o a">Rest go Binlog Step pipe, ≤ 180 ms</span><span class="v l r">Uncirculated non-core data, At most 180 ms</span></p><p><span class="v o a">Double Replay, Conflit testing</span><span class="v l">When Watton is back, Double back to repair, Conflit testing</span><span class="v r">When Huabei returns, Double back to repair, Conflit testing</span></p><p><span class="v o a">Bus: Area events, City is orderly, At least once</span><span class="v l">The main line is in North City, Save the city</span><span class="v r">The main line is inside East Wall, Save the city</span></p></div>
+      <div class="bk b"><p class="t">Data and News</p><p style="letter-spacing:-0.025em;font-size:13px">Distributed database multi-task clusters</p><p style="letter-spacing:-0.025em;font-size:12px;white-space:normal;overflow-wrap:anywhere;line-height:1.07">3 Copy, Majority is writing enough 2 orders</p><p>64 Parts, <span class="v o a">_Other Organiser 32 Film</span><span class="v r">No one is written</span><span class="v l">It’s all written now</span></p></div>
     </section>
   </div>
 
   <ul class="slo ka">
-    <li><b>可用性目标 99.99%</b>，一年最多停 52.6 分钟</li>
-    <li><span class="v o a"><b>核心账务 RPO = 0</b>，写成的账一笔不丢</span><span class="v l r"><b>核心账务切换没丢账</b>，新账先只存一城</span></li>
-    <li><b>单元切换 RTO ≤ 30 秒</b>，10 月 30 日两边各关一次，最慢 28 秒</li>
-    <li><b>高峰 12 万每秒</b>，单边扛满等 12 月 29 日压测</li>
+    <li><b>Availability Target 99.99%</b>, Maximum of a year 52.6 min</li>
+    <li><span class="v o a"><b>Core accounts RPO = 0</b>, A account not lost</span><span class="v l r"><b>The core switch is open</b>, The new account remains only one city</span></li>
+    <li><b>Cell Switch RTO ≤ 30 sec</b>, 10 mo 30 Both sides are connected once, Slowest 28 sec</li>
+    <li><b>Summit 12 Every second</b>, One way or another 12 mo 29 Day pressure</li>
   </ul>
-  <p class="foot">两地三中心：单元 A 和仲裁在华东同城两处机房，单元 B 在华北。整座华东城断电会一次少两票，不在自动切换范围里，要人工接管。虚构示例系统。</p>
+  <p class="foot">Two-point-three: Module A The two offices in Washington and the city, Module B In Huabei. The whole East Wall will lose two votes at a time, Not in the automatic switching range, To be artificial. Illustrative Example System. </p>
 </div>
 </body>
 </html>

@@ -1,6 +1,6 @@
-/* 澄屿之家 · 组件样式
-   照 Home Assistant 的 Lovelace 组件拆：侧栏（收起）、顶栏视图标签、徽章、Sections 网格、标题卡、
-   tile 卡和它下面的控制条（feature）、温控卡、媒体卡、实体列表、传感器小折线。颜色全部取 tokens.css 的变量。 */
+/* Home · Component Styles
+   Shoot Home Assistant of Lovelace Component Dismantling: Sidebar (Less), Top Bar View Tab, Insignia, Sections Grid, Title card,
+   tile And the strip below it (feature), WimCard, Media card, Entity List, Sensor Lines. Colours All tokens.css Variables.  */
 
 *,
 *::before,
@@ -40,7 +40,7 @@ button {
 .num { font-variant-numeric: tabular-nums; }
 .unit { color: var(--secondary-text-color); font-weight: var(--ha-font-weight-normal); }
 
-/* ── 外框：收起的侧栏 + 主区 ───────────────────────────── */
+/* ── Outline: Collapse Sidebar + Main area ───────────────────────────── */
 .app {
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
@@ -109,7 +109,7 @@ button {
 
 .main { display: flex; flex-direction: column; min-width: 0; }
 
-/* ── 顶栏：仪表盘名、视图标签、右侧动作 ───────────────── */
+/* ── Top Bar: Dashboard name, View Tabs, Right Actions ───────────────── */
 .toolbar {
   display: flex;
   align-items: center;
@@ -168,7 +168,7 @@ button {
 }
 .icon-btn:hover { background: var(--control-background-color); }
 
-/* ── 视图内容 ─────────────────────────────────────────── */
+/* ── View Contents ─────────────────────────────────────────── */
 .view {
   display: flex;
   flex-direction: column;
@@ -176,7 +176,7 @@ button {
   padding: 18px 20px 20px;
 }
 
-/* 徽章：视图顶上一排实体状态 */
+/* Insignia: Top of view top row entity status */
 .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .badge {
   --badge-color: var(--state-icon-color);
@@ -194,7 +194,7 @@ button {
 .badge .name { color: var(--secondary-text-color); font-size: var(--ha-font-size-s); }
 .badge .state { font-weight: var(--ha-font-weight-medium); }
 
-/* Sections 网格：每一栏是一个 section，里面再分两列放半宽卡 */
+/* Sections Grid: Each column is one section, There’s a half-wide card in two rows */
 .sections {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -212,7 +212,7 @@ button {
 .span-2 { grid-column: span 2; }
 .span-4 { grid-column: 1 / -1; }
 
-/* 标题卡（heading card）：没有底，左标题、右附带的实体 */
+/* Title card (heading card): No bottom, Left Header, Right side entity */
 .heading {
   display: flex;
   align-items: center;
@@ -258,7 +258,7 @@ button {
 }
 .card-title .muted { font-size: var(--ha-font-size-s); font-weight: var(--ha-font-weight-normal); }
 
-/* ── tile 卡 ──────────────────────────────────────────── */
+/* ── tile Cut ──────────────────────────────────────────── */
 .tile {
   --tile-color: var(--state-inactive-color);
   display: flex;
@@ -307,7 +307,7 @@ button {
 .tile-state b { color: var(--primary-text-color); font-weight: var(--ha-font-weight-medium); }
 .tile-main .end { margin-left: auto; }
 
-/* 控制条：滑块（亮度、位置）、色温、按钮组 */
+/* Control clause: Slider (Brightness, Location), Color of heat, Button Group */
 .slider {
   position: relative;
   height: var(--feature-height);
@@ -384,7 +384,7 @@ button {
 }
 .swatch[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ha-card-background), 0 0 0 2px var(--tile-color); }
 
-/* 目标温度控制条：− 数值 + */
+/* Target temperature control bar: − Value + */
 .stepper {
   display: grid;
   grid-template-columns: 44px 1fr 44px;
@@ -397,7 +397,7 @@ button {
 }
 .stepper button { display: grid; place-items: center; height: 44px; border-radius: var(--feature-border-radius); color: var(--secondary-text-color); }
 
-/* 下拉选择条（风速、模式） */
+/* Drop-down selection bar (Wind, Mode) */
 .select {
   display: flex;
   align-items: center;
@@ -411,7 +411,7 @@ button {
 .select .ic { width: 20px; height: 20px; color: var(--secondary-text-color); }
 .select .v { margin-left: auto; font-weight: var(--ha-font-weight-medium); }
 
-/* ── 温控卡（圆弧） ──────────────────────────────────── */
+/* ── WimCard (Arc) ──────────────────────────────────── */
 .thermostat {
   --tile-color: var(--state-climate-cool-color);
   display: flex;
@@ -467,7 +467,7 @@ button {
 }
 .round-btn:hover { background: var(--control-background-color); }
 
-/* ── 媒体卡 ──────────────────────────────────────────── */
+/* ── Media card ──────────────────────────────────────────── */
 .media {
   --tile-color: var(--state-media-active-color);
   display: grid;
@@ -497,7 +497,7 @@ button {
   color: var(--text-primary-color);
 }
 
-/* ── 场景按钮 ─────────────────────────────────────────── */
+/* ── Scene Button ─────────────────────────────────────────── */
 .scenes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .scene {
   --tile-color: var(--state-icon-color);
@@ -520,7 +520,7 @@ button {
 .scene[aria-pressed="true"] { border-color: color-mix(in srgb, var(--tile-color) 55%, var(--ha-card-border-color)); }
 .scene[aria-pressed="true"] .last { color: var(--primary-text-color); font-weight: var(--ha-font-weight-medium); }
 
-/* ── 实体列表（entities card）和开关 ─────────────────── */
+/* ── Entity List (entities card)And switch ─────────────────── */
 .entities { padding: 4px 0; }
 .entities .card-title { padding: 12px 14px 4px; }
 .row {
@@ -569,7 +569,7 @@ button {
 .switch[aria-checked="true"]::before { background: color-mix(in srgb, var(--switch-checked-color) 50%, transparent); }
 .switch[aria-checked="true"]::after { background: var(--switch-checked-color); transform: translateX(9px); }
 
-/* ── 传感器卡（数值 + 24 小时折线） ─────────────────── */
+/* ── Sensor Card (Value + 24 Hourline) ─────────────────── */
 .sensor { --tile-color: var(--state-icon-color); display: flex; flex-direction: column; padding: 12px 0 0; overflow: hidden; }
 .sensor .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px; }
 .sensor .name { display: flex; align-items: center; gap: 8px; color: var(--secondary-text-color); }
@@ -581,7 +581,7 @@ button {
 .spark .line { fill: none; stroke: var(--tile-color); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .spark .area { fill: var(--tile-color); opacity: 0.14; }
 
-/* ── 监控画面（picture-glance 卡） ──────────────────── */
+/* ── Monitor image (picture-glance Cut) ──────────────────── */
 .cam-main {
   position: relative;
   height: 280px;
@@ -635,7 +635,7 @@ button {
   font-size: var(--ha-font-size-s);
 }
 
-/* 状态时间线（history graph 的开关量画法） */
+/* State Time Line (history graph Switch size painting method) */
 .timeline { padding-bottom: 12px; }
 .lanes { display: flex; flex-direction: column; gap: 6px; padding: 10px 14px 0; }
 .lane { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 10px; }
@@ -654,7 +654,7 @@ button {
 }
 .lane.axis b.now { transform: translateX(-50%); color: var(--primary-text-color); font-weight: var(--ha-font-weight-medium); }
 
-/* 门窗与存在矩阵 */
+/* Door and window and presence matrix */
 .matrix { padding: 4px 6px 6px; }
 .matrix table { width: 100%; border-collapse: collapse; }
 .matrix th,

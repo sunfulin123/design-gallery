@@ -1,12 +1,12 @@
-/* 青岚小筑 · 手机随身控（Home Assistant Mushroom / Tile 卡片风格）设计变量
-   变量名照 Home Assistant 前端的主题变量起，转成真主题时冒号前的名字可以原样写进 themes.yaml；
-   Mushroom 卡片自己的几项（--mush-*）照它的写法。
-   深浅色：<html data-theme="light"> 改成 dark 即可，组件样式里不写死颜色。 */
+/* Home · Cell phones are under control (Home Assistant Mushroom / Tile Card style)Design Variables
+   Variable Images Home Assistant Theme variable for frontend, The name before the colon can be written in its original form when turning to the real theme themes.yaml;
+   Mushroom Cards of their own (--mush-*)It’s written like this.
+   Dark Light: <html lang="en" data-theme="light"> Changed dark All right, No dead color in component style.  */
 
 :root {
   color-scheme: light;
 
-  /* 底色与卡片 */
+  /* Bottom and Card */
   --primary-background-color: #f3f4f7;
   --secondary-background-color: #e9ebef;
   --card-background-color: #ffffff;
@@ -19,12 +19,12 @@
   --app-header-background-color: var(--primary-background-color);
   --navbar-background-color: #fbfbfc;
 
-  /* 文字 */
+  /* Text */
   --primary-text-color: #15181c;
   --secondary-text-color: #5b626c;
   --text-primary-color: #ffffff;
 
-  /* 主色与控件 */
+  /* Main Color and Control */
   --primary-color: #0570b0;
   --accent-color: #ff9800;
   --state-icon-color: #44739e;
@@ -38,7 +38,7 @@
   --avatar-text-color: #ffffff;
   --badge-dot-color: #db4437;
 
-  /* 状态色：实体开着、在动作时图标和控件用这些颜色（字不用它们，对比度不够） */
+  /* Status Color: Entity’s open, Use these colours for icons and controls during actions (Words don’t use them, There’s not enough contrast) */
   --state-light-active-color: #f5a000;
   --state-light-ambient-color: #4f86ee;
   --state-climate-cool-color: #2b8de8;
@@ -63,7 +63,7 @@
   --color-temp-warm: #ffb15e;
   --color-temp-cool: #cfe2ff;
 
-  /* Mushroom 卡片 */
+  /* Mushroom Card */
   --mush-icon-size: 40px;
   --mush-icon-border-radius: 20px;
   --mush-icon-opacity: 18%;
@@ -73,7 +73,7 @@
   --mush-chip-border-radius: 18px;
   --mush-spacing: 12px;
 
-  /* 字体：只用系统字体；数字一律等宽 */
+  /* Fonts: System font only; The numbers are always wide */
   --ha-font-family-body: Roboto, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --ha-font-size-s: 12px;
   --ha-font-size-m: 14px;
@@ -85,7 +85,7 @@
   --ha-font-weight-medium: 500;
   --ha-font-weight-bold: 600;
 
-  /* 尺寸：手机外框的状态栏 54、底部横条 34 都让出来 */
+  /* Size: Statusbar for cellular frame 54, Bottom crossbar 34 All hands out */
   --safe-top: 54px;
   --safe-bottom: 34px;
   --appbar-height: 52px;
