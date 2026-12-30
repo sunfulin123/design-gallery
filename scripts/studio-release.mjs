@@ -30,6 +30,24 @@ export function collectComponents(dir, dest) {
   return files
 }
 
+/** Bind each preview to the exact component bytes. New or edited examples still use the live frame. */
+export function collectPreviews(dir, dest, entries) {
+  const { columns, rows, hashes } = json(path.join(dir, 'grid.json'))
+  const grid = { columns, rows }
+  for (const scheme of ['light', 'dark']) {
+    const file = scheme + '.webp'
+    const bytes = read(path.join(dir, file))
+    if (bytes.toString('ascii', 8, 12) !== 'WEBP') throw Error('Invalid preview: ' + file)
+    grid[scheme] = { size: bytes.length, sha256: digest(bytes) }
+    fs.writeFileSync(path.join(dest, file), bytes)
+  }
+  for (const entry of entries) {
+    const cell = hashes.indexOf(entry.sha256)
+    if (cell >= 0) entry.cell = cell
+  }
+  return grid
+}
+
 function previous() {
   const { version } = json('published/latest.json')
   if (!/^\d{4}\.\d{3,4}\.\d{1,4}$/.test(version)) throw Error('Invalid previous release')
@@ -81,6 +99,7 @@ async function stage() {
   fs.mkdirSync(dest)
   fs.renameSync(prevDir + '/thumbs', dest + '/thumbs')
   prev.components = collectComponents('components', dest + '/components')
+  prev.componentPreviews = collectPreviews('components/previews', dest + '/components', prev.components)
   if (contentSha(prev) === contentSha(original)) return console.log('No content changes')
   fs.writeFileSync(dest + '/index.json', JSON.stringify(prev))
   fs.writeFileSync('release/latest.json', JSON.stringify({ version }) + '\n')

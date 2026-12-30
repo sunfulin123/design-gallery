@@ -11,7 +11,8 @@
   },
   "devDependencies": {
     "dsh-design-studio": "2.2.0",
-    "jsqr": "1.4.0"
+    "jsqr": "1.4.0",
+    "playwright-core": "1.62.1"
   },
   "engines": {
     "node": ">=22"

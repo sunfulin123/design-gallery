@@ -111,3 +111,21 @@ test('synapse follows Cobalt, with defaults for previews and live bindings for p
   assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b/i)
   assert.match(read(base + 'DESIGN.md'), /selectedId/)
 })
+
+test('component previews are signed and only assigned to matching source bytes', async t => {
+  const { collectPreviews } = await import('../scripts/studio-release.mjs')
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gallery-preview-'))
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  const grid = JSON.parse(fs.readFileSync('components/previews/grid.json'))
+  const entries = [{ sha256: grid.hashes[0] }]
+  const sheets = collectPreviews('components/previews', dir, entries)
+  assert.ok(sheets.columns * sheets.rows >= 1)
+  for (const scheme of ['light', 'dark']) {
+    assert.equal(fs.statSync(path.join(dir, scheme + '.webp')).size, sheets[scheme].size)
+    assert.match(sheets[scheme].sha256, /^[0-9a-f]{64}$/)
+  }
+  assert.equal(entries[0].cell, 0)
+  const unseen = [{ sha256: 'changed' }]
+  collectPreviews('components/previews', dir, unseen)
+  assert.equal(unseen[0].cell, undefined)
+})
