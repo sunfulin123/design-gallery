@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dsh-design" content="web">
-<title>组件 · 软糖 Gumdrop</title>
+<title>Gumdrop · Design system</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
 <style>
@@ -197,34 +197,34 @@
   <symbol id="gumdrop" viewBox="0 0 32 32"><path d="M5.5 25.5C5.5 15 10 6.5 16 6.5S26.5 15 26.5 25.5c0 1.9-1.3 3-3.2 3H8.7c-1.9 0-3.2-1.1-3.2-3z" fill="var(--color-primary)" stroke="var(--candy-ink)" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.5 13.5c.8-2.2 2.1-3.6 3.4-4.1" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="21" r="1.3" fill="var(--color-accent)"/><circle cx="19.5" cy="17" r="1.3" fill="var(--candy-pink)"/><circle cx="20.5" cy="23.5" r="1.3" fill="var(--candy-mint)"/></symbol>
 </svg>
 
-<nav class="topnav" aria-label="组件目录">
-  <a class="mark" href="#top"><svg><use href="#gumdrop"/></svg>软糖</a>
-  <a class="toc" href="#color">颜色</a>
-  <a class="toc" href="#type">文字</a>
-  <a class="toc" href="#buttons">按钮</a>
-  <a class="toc" href="#forms">表单</a>
-  <a class="toc" href="#cards">卡片</a>
-  <a class="toc" href="#feedback">提示</a>
-  <a class="toc" href="#navs">导航</a>
-  <a class="toc" href="#modal">弹窗</a>
-  <a class="btn btn-sm" href="#dark">深色</a>
+<nav class="topnav" aria-label="Component Directory">
+  <a class="mark" href="#top"><svg><use href="#gumdrop"/></svg>Gumdrop</a>
+  <a class="toc" href="#color">Colors</a>
+  <a class="toc" href="#type">Text</a>
+  <a class="toc" href="#buttons">Buttons</a>
+  <a class="toc" href="#forms">Forms</a>
+  <a class="toc" href="#cards">Cards</a>
+  <a class="toc" href="#feedback">Tip</a>
+  <a class="toc" href="#navs">Nav</a>
+  <a class="toc" href="#modal">Dialogs</a>
+  <a class="btn btn-sm" href="#dark">Dark</a>
 </nav>
 
 <main class="wrap" id="top">
 
   <section class="hero">
     <div>
-      <span class="sticker sticker-mint">设计系统 · v1</span>
-      <h1 class="display">软糖<br><span>Gumdrop</span></h1>
-      <p class="lead">给年轻消费类 App 的设计系统。葡萄紫配柠檬黄，再撒一把糖果色；圆角大、字圆、按钮底下垫一条厚台阶，按下去会「咚」地沉一下。</p>
+      <span class="sticker sticker-mint">Design system · v1</span>
+      <h1 class="display">Gumdrop</h1>
+      <p class="lead">A playful design system for young consumer apps: grape and lemon with a set of candy colors, big radii, rounded type, chunky buttons with a solid bottom ledge, a tab bar, stickers and a dark theme.</p>
       <div class="hero-cta">
-        <a class="btn btn-lg" href="#buttons">按一下试试</a>
-        <a class="btn btn-secondary btn-lg" href="#color">看全部组件</a>
+        <a class="btn btn-lg" href="#buttons">Try a try</a>
+        <a class="btn btn-secondary btn-lg" href="#color">See all components</a>
       </div>
       <div class="specs">
-        <div class="spec"><small>圆角</small><b>16 · 24 · 32</b></div>
-        <div class="spec"><small>控件高</small><b>40 · 48 · 56</b></div>
-        <div class="spec"><small>台阶</small><b>4px 实心</b></div>
+        <div class="spec"><small>Radius</small><b>16 · 24 · 32</b></div>
+        <div class="spec"><small>Control High</small><b>40 · 48 · 56</b></div>
+        <div class="spec"><small>Steps</small><b>4px Solid</b></div>
       </div>
       <div class="candies" aria-hidden="true">
         <i style="background:var(--color-primary)"></i><i style="background:var(--color-accent)"></i><i style="background:var(--candy-pink)"></i><i style="background:var(--candy-mint)"></i><i style="background:var(--candy-sky)"></i><i style="background:var(--candy-orange)"></i>
@@ -232,128 +232,128 @@
     </div>
 
     <div class="hero-art">
-      <span class="sticker sticker-pink float f1"><svg class="i"><use href="#i-plus"/></svg>新习惯</span>
-      <span class="sticker sticker-sky sticker-tilt-right float f2"><svg class="i"><use href="#i-moon"/></svg>早睡 ×7</span>
-      <div class="toast float f3"><svg class="i"><use href="#i-check"/></svg><span>喝水 8 杯，完成！</span></div>
+      <span class="sticker sticker-pink float f1"><svg class="i"><use href="#i-plus"/></svg>New Habits</span>
+      <span class="sticker sticker-sky sticker-tilt-right float f2"><svg class="i"><use href="#i-moon"/></svg>Sleep early ×7</span>
+      <div class="toast float f3"><svg class="i"><use href="#i-check"/></svg><span>Drink water 8 cups, Done! </span></div>
 
       <div class="phone">
         <div class="screen">
           <div class="greet">
-            <span class="avatar avatar-pink">满</span>
-            <div><p class="h3">早上好，小满</p><p class="caption">今天还有 2 个小习惯</p></div>
-            <button class="btn btn-secondary btn-icon btn-sm" type="button" aria-label="通知"><svg class="i"><use href="#i-bell"/></svg><span class="badge">3</span></button>
+            <span class="avatar avatar-pink">Full</span>
+            <div><p class="h3">Good morning, Ashikawa</p><p class="caption">Today there is 2 Small habit</p></div>
+            <button class="btn btn-secondary btn-icon btn-sm" type="button" aria-label="Alerts"><svg class="i"><use href="#i-bell"/></svg><span class="badge">3</span></button>
           </div>
 
           <div class="card card-lemon streak">
             <div class="streak-top">
               <span class="flame"><svg class="i"><use href="#i-flame"/></svg></span>
-              <div><b style="font:var(--weight-black) var(--text-md)/1.2 var(--font-display)">连续打卡</b><p class="caption">再 2 天解锁新贴纸</p></div>
-              <div class="stat"><b>12</b><span>天</span></div>
+              <div><b style="font:var(--weight-black) var(--text-md)/1.2 var(--font-display)">Staples</b><p class="caption">Again 2 Opening new paper</p></div>
+              <div class="stat"><b>12</b><span>days</span></div>
             </div>
             <div class="week">
-              <span><i class="on"><svg class="i"><use href="#i-check"/></svg></i>一</span>
-              <span><i class="on"><svg class="i"><use href="#i-check"/></svg></i>二</span>
-              <span><i class="on"><svg class="i"><use href="#i-check"/></svg></i>三</span>
-              <span><i class="on"><svg class="i"><use href="#i-check"/></svg></i>四</span>
-              <span><i class="today"></i>五</span>
-              <span><i></i>六</span>
-              <span><i></i>日</span>
+              <span><i class="on"><svg class="i"><use href="#i-check"/></svg></i>1</span>
+              <span><i class="on"><svg class="i"><use href="#i-check"/></svg></i>2</span>
+              <span><i class="on"><svg class="i"><use href="#i-check"/></svg></i>3</span>
+              <span><i class="on"><svg class="i"><use href="#i-check"/></svg></i>4</span>
+              <span><i class="today"></i>5</span>
+              <span><i></i>6</span>
+              <span><i></i>day</span>
             </div>
           </div>
 
-          <div class="list-head"><p class="h3">今天</p><span class="tag tag-primary">3 / 5</span></div>
+          <div class="list-head"><p class="h3">Today</p><span class="tag tag-primary">3 / 5</span></div>
 
           <div class="habit">
             <span class="ico" style="background:var(--candy-sky)"><svg class="i"><use href="#i-drop"/></svg></span>
-            <div><b>喝水 8 杯</b><small>已喝 5 杯</small><div class="progress progress-sm"><i style="width:62%"></i></div></div>
-            <button class="btn btn-secondary btn-icon btn-sm" type="button" aria-label="记一杯"><svg class="i"><use href="#i-plus"/></svg></button>
+            <div><b>Drink water 8 cups</b><small>Drinkd 5 cups</small><div class="progress progress-sm"><i style="width:62%"></i></div></div>
+            <button class="btn btn-secondary btn-icon btn-sm" type="button" aria-label="Note a cup"><svg class="i"><use href="#i-plus"/></svg></button>
           </div>
           <div class="habit">
             <span class="ico" style="background:var(--candy-mint)"><svg class="i"><use href="#i-book"/></svg></span>
-            <div><b>读 10 页书</b><small>睡前 · 还差 4 页</small><div class="progress progress-sm progress-mint"><i style="width:60%"></i></div></div>
-            <button class="btn btn-secondary btn-icon btn-sm" type="button" aria-label="打卡"><svg class="i"><use href="#i-check"/></svg></button>
+            <div><b>Read 10 Pages</b><small>Before bedtime · It is bad 4 pg</small><div class="progress progress-sm progress-mint"><i style="width:60%"></i></div></div>
+            <button class="btn btn-secondary btn-icon btn-sm" type="button" aria-label="Carding"><svg class="i"><use href="#i-check"/></svg></button>
           </div>
           <div class="habit done">
             <span class="ico" style="background:var(--candy-orange)"><svg class="i"><use href="#i-sun"/></svg></span>
-            <div><b>晒 15 分钟太阳</b><small>08:20 完成</small><div class="progress progress-sm progress-accent"><i style="width:100%"></i></div></div>
-            <button class="btn btn-icon btn-sm" type="button" aria-label="已完成"><svg class="i"><use href="#i-check"/></svg></button>
+            <div><b>Sun 15 Minute Sun</b><small>08:20 Done</small><div class="progress progress-sm progress-accent"><i style="width:100%"></i></div></div>
+            <button class="btn btn-icon btn-sm" type="button" aria-label="Done"><svg class="i"><use href="#i-check"/></svg></button>
           </div>
         </div>
 
-        <nav class="tabbar" aria-label="主导航示例">
-          <a class="tabbar-item" href="#navs" aria-current="page"><svg class="i"><use href="#i-home"/></svg>今天</a>
-          <a class="tabbar-item" href="#navs"><svg class="i"><use href="#i-users"/></svg>小队</a>
-          <a class="tabbar-item" href="#navs"><svg class="i"><use href="#i-chart"/></svg>记录</a>
-          <a class="tabbar-item" href="#navs"><svg class="i"><use href="#i-user"/></svg>我的</a>
+        <nav class="tabbar" aria-label="Main Navigator Example">
+          <a class="tabbar-item" href="#navs" aria-current="page"><svg class="i"><use href="#i-home"/></svg>Today</a>
+          <a class="tabbar-item" href="#navs"><svg class="i"><use href="#i-users"/></svg>Team</a>
+          <a class="tabbar-item" href="#navs"><svg class="i"><use href="#i-chart"/></svg>Log</a>
+          <a class="tabbar-item" href="#navs"><svg class="i"><use href="#i-user"/></svg>Me</a>
         </nav>
       </div>
     </div>
   </section>
 
   <section class="sec" id="color">
-    <div class="sec-head"><span class="sec-no c-lemon">01</span><h2 class="h1">颜色</h2><p>葡萄紫是主角，柠檬黄是奖励，四颗糖果色负责热闹。糖果色上一律放深墨字，白字只放在葡萄紫和红色上。</p></div>
+    <div class="sec-head"><span class="sec-no c-lemon">01</span><h2 class="h1">Colors</h2><p>The wheat is the main character, Lemon yellow is a reward, Four candy creams for the party. Sweets all deep on the paint, White only on the grapes and the red. </p></div>
     <div class="panel">
       <div class="swatches">
-        <div class="sw big light" style="background:var(--color-primary);box-shadow:0 5px 0 var(--color-primary-deep)"><b>葡萄紫</b><div>主按钮、选中、进度<code>--color-primary #7A3FF0</code></div></div>
-        <div class="sw big" style="background:var(--color-accent);box-shadow:0 5px 0 var(--color-accent-deep)"><b>柠檬黄</b><div>连胜、星星、高亮<code>--color-accent #FFC21A</code></div></div>
-        <div class="sw" style="background:var(--candy-pink);box-shadow:0 5px 0 var(--candy-pink-deep)"><b>草莓</b><div><code>--candy-pink</code><code>#FF6FA8</code></div></div>
-        <div class="sw" style="background:var(--candy-mint);box-shadow:0 5px 0 var(--candy-mint-deep)"><b>薄荷</b><div><code>--candy-mint</code><code>#2CCB97</code></div></div>
-        <div class="sw" style="background:var(--candy-sky);box-shadow:0 5px 0 var(--candy-sky-deep)"><b>汽水</b><div><code>--candy-sky</code><code>#4CB0FF</code></div></div>
-        <div class="sw" style="background:var(--candy-orange);box-shadow:0 5px 0 var(--candy-orange-deep)"><b>橘子</b><div><code>--candy-orange</code><code>#FF8A3D</code></div></div>
+        <div class="sw big light" style="background:var(--color-primary);box-shadow:0 5px 0 var(--color-primary-deep)"><b>Wheat</b><div>Primary, Selected, Progress<code>--color-primary #7A3FF0</code></div></div>
+        <div class="sw big" style="background:var(--color-accent);box-shadow:0 5px 0 var(--color-accent-deep)"><b>Lemon Yellow</b><div>Winning, Stars, Highlight<code>--color-accent #FFC21A</code></div></div>
+        <div class="sw" style="background:var(--candy-pink);box-shadow:0 5px 0 var(--candy-pink-deep)"><b>Beans</b><div><code>--candy-pink</code><code>#FF6FA8</code></div></div>
+        <div class="sw" style="background:var(--candy-mint);box-shadow:0 5px 0 var(--candy-mint-deep)"><b>Mint</b><div><code>--candy-mint</code><code>#2CCB97</code></div></div>
+        <div class="sw" style="background:var(--candy-sky);box-shadow:0 5px 0 var(--candy-sky-deep)"><b>Soda</b><div><code>--candy-sky</code><code>#4CB0FF</code></div></div>
+        <div class="sw" style="background:var(--candy-orange);box-shadow:0 5px 0 var(--candy-orange-deep)"><b>Orange</b><div><code>--candy-orange</code><code>#FF8A3D</code></div></div>
       </div>
-      <p class="sub" style="margin-top:var(--space-6)">中性色</p>
+      <p class="sub" style="margin-top:var(--space-6)">Neutrals</p>
       <div class="swatches-2">
-        <div class="chipcolor"><i style="background:var(--color-bg)"></i>背景<code>bg #F6F2FF</code></div>
-        <div class="chipcolor"><i style="background:var(--color-surface)"></i>表面<code>surface #FFFFFF</code></div>
-        <div class="chipcolor"><i style="background:var(--color-surface-2)"></i>次表面<code>surface-2 #EFE9FF</code></div>
-        <div class="chipcolor"><i style="background:var(--color-line)"></i>线 / 台阶<code>line #E3DBF7</code></div>
-        <div class="chipcolor"><i style="background:var(--color-line-strong)"></i>控件边<code>line-strong #CBBFEF</code></div>
-        <div class="chipcolor"><i style="background:var(--color-muted);border-color:transparent"></i>次要字<code>muted #605679</code></div>
-        <div class="chipcolor"><i style="background:var(--color-text);border-color:transparent"></i>正文 · 深墨<code>text #23173D</code></div>
+        <div class="chipcolor"><i style="background:var(--color-bg)"></i>Background<code>bg #F6F2FF</code></div>
+        <div class="chipcolor"><i style="background:var(--color-surface)"></i>Surface<code>surface #FFFFFF</code></div>
+        <div class="chipcolor"><i style="background:var(--color-surface-2)"></i>Subsurface<code>surface-2 #EFE9FF</code></div>
+        <div class="chipcolor"><i style="background:var(--color-line)"></i>Rule / Steps<code>line #E3DBF7</code></div>
+        <div class="chipcolor"><i style="background:var(--color-line-strong)"></i>Control Edge<code>line-strong #CBBFEF</code></div>
+        <div class="chipcolor"><i style="background:var(--color-muted);border-color:transparent"></i>Secondary<code>muted #605679</code></div>
+        <div class="chipcolor"><i style="background:var(--color-text);border-color:transparent"></i>Body · Deep Ink<code>text #23173D</code></div>
       </div>
-      <p class="sub" style="margin-top:var(--space-6)">状态：浅底 + 同色深字</p>
+      <p class="sub" style="margin-top:var(--space-6)">Status: Light + Coloured Dark</p>
       <div class="pairs">
-        <div class="pair" style="background:var(--color-primary-soft);color:var(--color-primary-text)">主色浅底<code>7.3:1</code></div>
-        <div class="pair" style="background:var(--color-success-soft);color:var(--color-success)">成功<code>4.8:1</code></div>
-        <div class="pair" style="background:var(--color-warning-soft);color:var(--color-warning)">提醒<code>5.2:1</code></div>
-        <div class="pair" style="background:var(--color-danger-soft);color:var(--color-danger)">出错<code>5.0:1</code></div>
+        <div class="pair" style="background:var(--color-primary-soft);color:var(--color-primary-text)">Main Light<code>7.3:1</code></div>
+        <div class="pair" style="background:var(--color-success-soft);color:var(--color-success)">Success<code>4.8:1</code></div>
+        <div class="pair" style="background:var(--color-warning-soft);color:var(--color-warning)">Remembered<code>5.2:1</code></div>
+        <div class="pair" style="background:var(--color-danger-soft);color:var(--color-danger)">Error<code>5.0:1</code></div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="type">
-    <div class="sec-head"><span class="sec-no c-pink">02</span><h2 class="h1">文字</h2><p>圆体：拉丁字母和数字用 SF Pro Rounded，中文落到圆体或苹方。标题用 800 黑体字重，正文 16px、行高 1.6。</p></div>
+    <div class="sec-head"><span class="sec-no c-pink">02</span><h2 class="h1">Text</h2><p>Circle: Latin letters and numbers SF Pro Rounded, Chinese to circle or entropy. Title 800 Bold weight, Body 16px, Line height 1.6. </p></div>
     <div class="grid-2">
       <div class="panel">
-        <p class="type-big">今天也要<br>好好喝水</p>
-        <div class="scale-row"><code>48 · 4xl</code><span style="font-size:var(--text-4xl);font-weight:800">连续 12 天</span></div>
-        <div class="scale-row"><code>36 · 3xl</code><span style="font-size:var(--text-3xl);font-weight:800">本周小队排行</span></div>
-        <div class="scale-row"><code>28 · 2xl</code><span style="font-size:var(--text-2xl);font-weight:800">早睡小队 · 第 3 周</span></div>
-        <div class="scale-row"><code>22 · xl</code><span style="font-size:var(--text-xl)">新建一个小习惯</span></div>
-        <div class="scale-row"><code>18 · lg</code><span style="font-size:var(--text-lg)">再坚持 2 天就能解锁新贴纸</span></div>
-        <div class="scale-row"><code>16 · md</code><span style="font-size:var(--text-md);font-family:var(--font-sans);font-weight:500">正文：每天睡前读 10 页，和朋友一起更容易坚持。</span></div>
-        <div class="scale-row"><code>14 · sm</code><span style="font-size:var(--text-sm);font-family:var(--font-sans);font-weight:500;color:var(--color-muted)">说明：08:20 完成 · 小队里 4 人也完成了</span></div>
-        <div class="scale-row"><code>12 · xs</code><span style="font-size:var(--text-xs);font-family:var(--font-sans);font-weight:700">标签、底栏文字、表头</span></div>
+        <p class="type-big">Today, too<br>Have some water</p>
+        <div class="scale-row"><code>48 · 4xl</code><span style="font-size:var(--text-4xl);font-weight:800">Continuous 12 days</span></div>
+        <div class="scale-row"><code>36 · 3xl</code><span style="font-size:var(--text-3xl);font-weight:800">Line up this week</span></div>
+        <div class="scale-row"><code>28 · 2xl</code><span style="font-size:var(--text-2xl);font-weight:800">Morning team · No. 3 wk</span></div>
+        <div class="scale-row"><code>22 · xl</code><span style="font-size:var(--text-xl)">Building a small habit</span></div>
+        <div class="scale-row"><code>18 · lg</code><span style="font-size:var(--text-lg)">Hold on 2 days to a new sticker</span></div>
+        <div class="scale-row"><code>16 · md</code><span style="font-size:var(--text-md);font-family:var(--font-sans);font-weight:500">Body: Read every day before sleep 10 pg, It’s easier to stick with a friend. </span></div>
+        <div class="scale-row"><code>14 · sm</code><span style="font-size:var(--text-sm);font-family:var(--font-sans);font-weight:500;color:var(--color-muted)">Notes: 08:20 Done · In the squad 4 People have finished too</span></div>
+        <div class="scale-row"><code>12 · xs</code><span style="font-size:var(--text-xs);font-family:var(--font-sans);font-weight:700">Tags, Bottom Bar Text, Header</span></div>
       </div>
       <div class="stack">
         <div class="panel">
-          <p class="sub">字重</p>
+          <p class="sub">Weight</p>
           <div class="weights">
-            <div><b style="font-weight:400">糖</b><small>400 正文</small></div>
-            <div><b style="font-weight:500">糖</b><small>500 说明</small></div>
-            <div><b style="font-weight:700">糖</b><small>700 按钮</small></div>
-            <div><b style="font-weight:800">糖</b><small>800 标题</small></div>
+            <div><b style="font-weight:400">Sugar</b><small>400 Body</small></div>
+            <div><b style="font-weight:500">Sugar</b><small>500 Notes</small></div>
+            <div><b style="font-weight:700">Sugar</b><small>700 Buttons</small></div>
+            <div><b style="font-weight:800">Sugar</b><small>800 Title</small></div>
           </div>
         </div>
         <div class="panel">
-          <p class="sub">样式类</p>
+          <p class="sub">Style class</p>
           <div class="stack" style="gap:var(--space-3)">
-            <p class="overline">overline · 小标题</p>
-            <p class="h2">.h2 小队动态</p>
-            <p class="h3">.h3 今天的小习惯</p>
-            <p class="lead">.lead 一句话说清这一屏是干什么的。</p>
-            <p class="body">.body 正文用 400，说明用 500，按钮和标签用 700。<a class="link" href="#type">.link 文字链接</a> 加粗、粗下划线。</p>
-            <p class="caption">.caption 次要信息、时间、计数</p>
+            <p class="overline">overline · Subheading</p>
+            <p class="h2">.h2 Team dynamic</p>
+            <p class="h3">.h3 The little habit today</p>
+            <p class="lead">.lead Let’s just say what this screen is for. </p>
+            <p class="body">.body Text 400, Description 500, Button and label 700. <a class="link" href="#type">.link Text link</a> Bold, Grid line. </p>
+            <p class="caption">.caption Secondary information, Time, Count</p>
           </div>
         </div>
       </div>
@@ -361,10 +361,10 @@
   </section>
 
   <section class="sec" id="space">
-    <div class="sec-head"><span class="sec-no c-mint">03</span><h2 class="h1">间距、圆角、台阶</h2><p>4 / 8 的倍数；圆角从 10 起步，卡片 24、弹窗 32。阴影不是一团雾，而是一条实心的「台阶」。</p></div>
+    <div class="sec-head"><span class="sec-no c-mint">03</span><h2 class="h1">Spacing, Radius, Steps</h2><p>4 / 8 Multiplier; Round Corner From 10 Started, Cards 24, Dialogs 32. Shadow is not a cloud, And a truthful one“Steps”. </p></div>
     <div class="grid-2">
       <div class="panel">
-        <p class="sub">间距</p>
+        <p class="sub">Spacing</p>
         <div class="space-split">
         <div class="spaces">
           <div class="space"><code>--space-1</code><span>4</span><i style="width:4px"></i></div>
@@ -378,13 +378,13 @@
         </div>
         <div class="pad-demo" aria-hidden="true">
           <div class="pad-card"><i></i><i></i><i class="short"></i></div>
-          <p class="caption">卡片内边距 24 · 行间 12 · 手机页面左右 16</p>
+          <p class="caption">Card inside 24 · Lines 12 · Cellular Page Around 16</p>
         </div>
         </div>
       </div>
       <div class="stack">
         <div class="panel">
-          <p class="sub">圆角</p>
+          <p class="sub">Radius</p>
           <div class="radii">
             <div class="note"><i style="border-radius:var(--radius-sm)"></i>sm 10</div>
             <div class="note"><i style="border-radius:var(--radius-md)"></i>md 16</div>
@@ -394,11 +394,11 @@
           </div>
         </div>
         <div class="panel">
-          <p class="sub">台阶与阴影</p>
+          <p class="sub">Steps and Shadows</p>
           <div class="ledges">
-            <div style="box-shadow:var(--shadow-sm)">shadow-sm<br>卡片、标签</div>
-            <div style="box-shadow:var(--shadow-md)">shadow-md<br>面板</div>
-            <div style="box-shadow:var(--shadow-lg);border-color:transparent">shadow-lg<br>弹窗、浮层</div>
+            <div style="box-shadow:var(--shadow-sm)">shadow-sm<br>Cards, Tags</div>
+            <div style="box-shadow:var(--shadow-md)">shadow-md<br>Panel</div>
+            <div style="box-shadow:var(--shadow-lg);border-color:transparent">shadow-lg<br>Dialogs, Overlay</div>
           </div>
         </div>
       </div>
@@ -406,163 +406,163 @@
   </section>
 
   <section class="sec" id="buttons">
-    <div class="sec-head"><span class="sec-no c-sky">04</span><h2 class="h1">按钮</h2><p>默认 48 高、16 圆角、700 字重，底下一条 4px 台阶；按下去台阶收起、按钮下沉。一屏只有一个葡萄紫按钮。</p></div>
+    <div class="sec-head"><span class="sec-no c-sky">04</span><h2 class="h1">Buttons</h2><p>Default 48 High, 16 Radius, 700 Weight, Next line 4px Steps; Take down the stairs, Button Sink. Only one grape butter. </p></div>
     <div class="panel">
       <div class="btn-grid">
-        <small>类型</small>
+        <small>Type</small>
         <div class="row">
-          <button class="btn" type="button">开始打卡</button>
-          <button class="btn btn-secondary" type="button">稍后再说</button>
-          <button class="btn btn-accent" type="button"><svg class="i fill"><use href="#i-star"/></svg>收下星星</button>
-          <button class="btn btn-danger" type="button">退出小队</button>
-          <button class="btn btn-ghost" type="button">跳过</button>
+          <button class="btn" type="button">Start punching</button>
+          <button class="btn btn-secondary" type="button">Later</button>
+          <button class="btn btn-accent" type="button"><svg class="i fill"><use href="#i-star"/></svg>Take the stars</button>
+          <button class="btn btn-danger" type="button">Quit the squad</button>
+          <button class="btn btn-ghost" type="button">Skip</button>
         </div>
-        <small>尺寸</small>
+        <small>Size</small>
         <div class="row">
-          <button class="btn btn-sm" type="button">小 · 40</button>
-          <button class="btn" type="button">中 · 48</button>
-          <button class="btn btn-lg" type="button">大 · 56</button>
+          <button class="btn btn-sm" type="button">S · 40</button>
+          <button class="btn" type="button">Mid · 48</button>
+          <button class="btn btn-lg" type="button">L · 56</button>
         </div>
-        <small>主按钮</small>
+        <small>Primary</small>
         <div class="row">
-          <button class="btn" type="button">平时</button>
-          <button class="btn is-hover" type="button">悬停</button>
-          <button class="btn is-pressed" type="button">按下</button>
-          <button class="btn" type="button" disabled>不可用</button>
+          <button class="btn" type="button">Usually</button>
+          <button class="btn is-hover" type="button">Hover</button>
+          <button class="btn is-pressed" type="button">Pressed</button>
+          <button class="btn" type="button" disabled>Not used</button>
         </div>
-        <small>次按钮</small>
+        <small>Secondary</small>
         <div class="row">
-          <button class="btn btn-secondary" type="button">平时</button>
-          <button class="btn btn-secondary is-hover" type="button">悬停</button>
-          <button class="btn btn-secondary is-pressed" type="button">按下</button>
-          <button class="btn btn-secondary" type="button" disabled>不可用</button>
+          <button class="btn btn-secondary" type="button">Usually</button>
+          <button class="btn btn-secondary is-hover" type="button">Hover</button>
+          <button class="btn btn-secondary is-pressed" type="button">Pressed</button>
+          <button class="btn btn-secondary" type="button" disabled>Not used</button>
         </div>
-        <small>图标</small>
+        <small>Icons</small>
         <div class="row">
-          <button class="btn btn-icon" type="button" aria-label="新建"><svg class="i"><use href="#i-plus"/></svg></button>
-          <button class="btn btn-secondary btn-icon" type="button" aria-label="喜欢"><svg class="i"><use href="#i-heart"/></svg></button>
-          <button class="btn btn-accent btn-icon" type="button" aria-label="星星"><svg class="i fill"><use href="#i-star"/></svg></button>
-          <button class="btn btn-ghost btn-icon" type="button" aria-label="分享"><svg class="i"><use href="#i-share"/></svg></button>
-          <button class="btn btn-secondary" type="button"><svg class="i"><use href="#i-share"/></svg>分享给小队</button>
-          <button class="btn btn-sm btn-secondary" type="button">全部<svg class="i"><use href="#i-chev"/></svg></button>
+          <button class="btn btn-icon" type="button" aria-label="New"><svg class="i"><use href="#i-plus"/></svg></button>
+          <button class="btn btn-secondary btn-icon" type="button" aria-label="Like"><svg class="i"><use href="#i-heart"/></svg></button>
+          <button class="btn btn-accent btn-icon" type="button" aria-label="Stars"><svg class="i fill"><use href="#i-star"/></svg></button>
+          <button class="btn btn-ghost btn-icon" type="button" aria-label="Share"><svg class="i"><use href="#i-share"/></svg></button>
+          <button class="btn btn-secondary" type="button"><svg class="i"><use href="#i-share"/></svg>Share to the small team</button>
+          <button class="btn btn-sm btn-secondary" type="button">All<svg class="i"><use href="#i-chev"/></svg></button>
         </div>
       </div>
-      <p class="sub" style="margin-top:var(--space-6)">整行按钮（手机底部）</p>
-      <div style="max-width:360px"><button class="btn btn-lg btn-block" type="button">加入早起小队</button></div>
+      <p class="sub" style="margin-top:var(--space-6)">Line Button (Phone bottom)</p>
+      <div style="max-width:360px"><button class="btn btn-lg btn-block" type="button">Join the early rise team</button></div>
     </div>
   </section>
 
   <section class="sec" id="forms">
-    <div class="sec-head"><span class="sec-no c-orange">05</span><h2 class="h1">表单</h2><p>48 高、2px 粗边、16 圆角；聚焦时边变葡萄紫，外面一圈浅光。勾选后带一条小台阶。出错时下面一句话说怎么改。</p></div>
+    <div class="sec-head"><span class="sec-no c-orange">05</span><h2 class="h1">Forms</h2><p>48 High, 2px Bold Edge, 16 Radius; Focus on the wheat, A light outside. Check with a small step. I am wrong with the following word to change. </p></div>
     <div class="grid-2">
       <div class="panel form-card">
-        <p class="h3">新建一个小习惯</p>
+        <p class="h3">Building a small habit</p>
         <div class="field">
-          <label class="label" for="f-name">叫什么</label>
-          <input class="input is-focus" id="f-name" value="喝水 8 杯">
+          <label class="label" for="f-name">What is called</label>
+          <input class="input is-focus" id="f-name" value="Drink water 8 cups">
         </div>
         <div class="form-row">
           <div class="field">
-            <label class="label" for="f-freq">多久一次</label>
-            <select class="select" id="f-freq"><option>每天</option><option>工作日</option><option>每周三次</option></select>
+            <label class="label" for="f-freq">How long once</label>
+            <select class="select" id="f-freq"><option>Daily</option><option>Weekdays</option><option>Three times a week</option></select>
           </div>
           <div class="field">
-            <label class="label" for="f-goal">每次几下</label>
+            <label class="label" for="f-goal">Every time</label>
             <input class="input" id="f-goal" value="0" aria-invalid="true" aria-describedby="f-goal-hint">
-            <p class="hint is-error" id="f-goal-hint">至少 1 次</p>
+            <p class="hint is-error" id="f-goal-hint">At least 1 times</p>
           </div>
         </div>
         <div class="field">
-          <label class="label" for="f-note">给自己一句话 <span class="opt">选填</span></label>
-          <textarea class="textarea" id="f-note" placeholder="比如：喝完这杯就去散步"></textarea>
+          <label class="label" for="f-note">Give yourself a word <span class="opt">Optional</span></label>
+          <textarea class="textarea" id="f-note" placeholder="For example: After this drink, you go for a walk"></textarea>
         </div>
         <div class="field">
-          <span class="label">提醒我</span>
+          <span class="label">Remind me</span>
           <div class="chips">
-            <button class="chip" type="button" aria-pressed="true"><svg class="i"><use href="#i-sun"/></svg>早上</button>
-            <button class="chip" type="button" aria-pressed="false">中午</button>
-            <button class="chip" type="button" aria-pressed="true"><svg class="i"><use href="#i-moon"/></svg>睡前</button>
+            <button class="chip" type="button" aria-pressed="true"><svg class="i"><use href="#i-sun"/></svg>Morning</button>
+            <button class="chip" type="button" aria-pressed="false">Noon</button>
+            <button class="chip" type="button" aria-pressed="true"><svg class="i"><use href="#i-moon"/></svg>Before bedtime</button>
           </div>
         </div>
-        <div class="row" style="justify-content:flex-end;gap:var(--space-3)"><button class="btn btn-ghost" type="button">取消</button><button class="btn" type="button">建好了</button></div>
+        <div class="row" style="justify-content:flex-end;gap:var(--space-3)"><button class="btn btn-ghost" type="button">Cancel</button><button class="btn" type="button">Built</button></div>
       </div>
 
       <div class="stack">
         <div class="panel">
-          <p class="sub">搜索</p>
-          <div class="input-wrap"><svg class="i"><use href="#i-search"/></svg><input class="input" placeholder="找小队、找习惯" aria-label="搜索"></div>
-          <p class="sub">勾选框与单选</p>
+          <p class="sub">Search</p>
+          <div class="input-wrap"><svg class="i"><use href="#i-search"/></svg><input class="input" placeholder="Get the team, Find the habit" aria-label="Search"></div>
+          <p class="sub">Checkbox and Single</p>
           <div class="grid-2" style="gap:var(--space-4)">
             <div class="opts">
-              <label class="check"><input type="checkbox" checked>喝完一杯就提醒</label>
-              <label class="check"><input type="checkbox">周末也提醒</label>
-              <label class="check"><input type="checkbox" disabled>夜间免打扰中</label>
+              <label class="check"><input type="checkbox" checked>After drinking a drink, I remember</label>
+              <label class="check"><input type="checkbox">Weekend Reminders</label>
+              <label class="check"><input type="checkbox" disabled>Night without trouble</label>
             </div>
             <div class="opts">
-              <label class="radio"><input type="radio" name="r1" checked>只给自己看</label>
-              <label class="radio"><input type="radio" name="r1">小队可见</label>
-              <label class="radio"><input type="radio" name="r1">所有人</label>
+              <label class="radio"><input type="radio" name="r1" checked>Just for yourself</label>
+              <label class="radio"><input type="radio" name="r1">Small team</label>
+              <label class="radio"><input type="radio" name="r1">All of Us</label>
             </div>
           </div>
-          <p class="sub">开关</p>
+          <p class="sub">Switch</p>
           <div class="opts">
-            <label class="switch"><input type="checkbox" role="switch" checked>每日提醒</label>
-            <label class="switch"><input type="checkbox" role="switch">连胜快断时叫我</label>
-            <label class="switch"><input type="checkbox" role="switch" disabled>小队周报（下周开放）</label>
+            <label class="switch"><input type="checkbox" role="switch" checked>Daily reminder</label>
+            <label class="switch"><input type="checkbox" role="switch">Call me when I win</label>
+            <label class="switch"><input type="checkbox" role="switch" disabled>Team Weekly (Open next week)</label>
           </div>
         </div>
         <div class="panel">
-          <p class="sub">选择胶囊：你想养成哪些</p>
+          <p class="sub">Select a capsule: Which one do you want</p>
           <div class="chips">
-            <button class="chip" type="button" aria-pressed="true">运动</button>
-            <button class="chip" type="button" aria-pressed="true">早睡</button>
-            <button class="chip" type="button" aria-pressed="false">阅读</button>
-            <button class="chip" type="button" aria-pressed="false">喝水</button>
-            <button class="chip" type="button" aria-pressed="true">画画</button>
-            <button class="chip" type="button" aria-pressed="false">发呆</button>
-            <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-plus"/></svg>自己加</button>
+            <button class="chip" type="button" aria-pressed="true">Sports</button>
+            <button class="chip" type="button" aria-pressed="true">Sleep early</button>
+            <button class="chip" type="button" aria-pressed="false">Reading</button>
+            <button class="chip" type="button" aria-pressed="false">Drink water</button>
+            <button class="chip" type="button" aria-pressed="true">Painted</button>
+            <button class="chip" type="button" aria-pressed="false">Silent</button>
+            <button class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-plus"/></svg>Add to yourself</button>
           </div>
-          <p class="sub">不可用</p>
-          <input class="input" value="早起小队（已满员）" disabled aria-label="小队名">
+          <p class="sub">Not used</p>
+          <input class="input" value="Early rise team (Full of staff)" disabled aria-label="Team name">
         </div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="tags">
-    <div class="sec-head"><span class="sec-no c-lemon">06</span><h2 class="h1">标签与状态</h2><p>标签是浅底小胶囊；贴纸是实心糖果色、带墨边、歪一点，一屏最多两张，用来喊最想让人看到的那句。</p></div>
+    <div class="sec-head"><span class="sec-no c-lemon">06</span><h2 class="h1">Label and Status</h2><p>Labels are shallow capsules; The stickers are solid candy, Bring the ink, To a bit, Two tops for one screen, It’s the one I want to see most. </p></div>
     <div class="panel">
       <div class="grid-2">
         <div>
-          <p class="sub">标签</p>
+          <p class="sub">Tags</p>
           <div class="row" style="gap:var(--space-2)">
-            <span class="tag">默认</span>
-            <span class="tag tag-primary">进行中</span>
-            <span class="tag tag-accent"><svg class="i fill"><use href="#i-star"/></svg>+20 星星</span>
-            <span class="tag tag-success"><svg class="i"><use href="#i-check"/></svg>已完成</span>
-            <span class="tag tag-warning">快断了</span>
-            <span class="tag tag-danger">没同步</span>
-            <span class="tag tag-outline">草稿</span>
+            <span class="tag">Default</span>
+            <span class="tag tag-primary">Active</span>
+            <span class="tag tag-accent"><svg class="i fill"><use href="#i-star"/></svg>+20 Stars</span>
+            <span class="tag tag-success"><svg class="i"><use href="#i-check"/></svg>Done</span>
+            <span class="tag tag-warning">Quickly broken</span>
+            <span class="tag tag-danger">No Sync</span>
+            <span class="tag tag-outline">Draft</span>
           </div>
-          <p class="sub">角标与状态点</p>
+          <p class="sub">Angle and and Status Point</p>
           <div class="row">
             <span class="row" style="gap:var(--space-2)"><span class="badge">3</span><span class="badge badge-primary">12</span><span class="badge badge-muted">99+</span></span>
-            <span class="row" style="gap:var(--space-2);font-weight:700;font-size:var(--text-sm)"><span class="dot dot-success"></span>在线</span>
-            <span class="row" style="gap:var(--space-2);font-weight:700;font-size:var(--text-sm)"><span class="dot dot-warning"></span>快断了</span>
-            <span class="row" style="gap:var(--space-2);font-weight:700;font-size:var(--text-sm)"><span class="dot dot-danger"></span>已断</span>
-            <span class="row" style="gap:var(--space-2);font-weight:700;font-size:var(--text-sm)"><span class="dot"></span>离线</span>
+            <span class="row" style="gap:var(--space-2);font-weight:700;font-size:var(--text-sm)"><span class="dot dot-success"></span>Online</span>
+            <span class="row" style="gap:var(--space-2);font-weight:700;font-size:var(--text-sm)"><span class="dot dot-warning"></span>Quickly broken</span>
+            <span class="row" style="gap:var(--space-2);font-weight:700;font-size:var(--text-sm)"><span class="dot dot-danger"></span>Cuted</span>
+            <span class="row" style="gap:var(--space-2);font-weight:700;font-size:var(--text-sm)"><span class="dot"></span>Offline</span>
           </div>
         </div>
         <div>
-          <p class="sub">贴纸</p>
+          <p class="sub">Paste</p>
           <div class="row" style="gap:var(--space-4);padding:4px 0 8px">
-            <span class="sticker">连续 7 天</span>
-            <span class="sticker sticker-pink sticker-tilt-right">新</span>
-            <span class="sticker sticker-mint"><svg class="i"><use href="#i-check"/></svg>满勤</span>
+            <span class="sticker">Continuous 7 days</span>
+            <span class="sticker sticker-pink sticker-tilt-right">New</span>
+            <span class="sticker sticker-mint"><svg class="i"><use href="#i-check"/></svg>Full-time</span>
             <span class="sticker sticker-sky">×3</span>
-            <span class="sticker sticker-orange sticker-tilt-right"><svg class="i"><use href="#i-flame"/></svg>热门</span>
+            <span class="sticker sticker-orange sticker-tilt-right"><svg class="i"><use href="#i-flame"/></svg>Popular</span>
           </div>
-          <p class="sub">进度</p>
+          <p class="sub">Progress</p>
           <div class="stack" style="gap:var(--space-3)">
             <div class="progress"><i style="width:72%"></i></div>
             <div class="progress progress-accent"><i style="width:48%"></i></div>
@@ -575,144 +575,144 @@
   </section>
 
   <section class="sec" id="cards">
-    <div class="sec-head"><span class="sec-no c-pink">07</span><h2 class="h1">卡片</h2><p>白卡：2px 浅边 + 底下一条台阶。糖果卡整张上色，里面的字统一深墨；一屏最多一张糖果卡，留给最想庆祝的那个数字。</p></div>
+    <div class="sec-head"><span class="sec-no c-pink">07</span><h2 class="h1">Cards</h2><p>White card: 2px Asak + Next step. The sweet card is full, The word inside is ink; One card, max, The number that I’d like to celebrate. </p></div>
     <div class="grid-3">
       <div class="card">
         <div class="card-header">
           <span class="icon-tile" style="background:var(--candy-sky)"><svg class="i"><use href="#i-drop"/></svg></span>
-          <div><p class="card-title">喝水 8 杯</p><p class="card-meta">每天 · 已坚持 23 天</p></div>
+          <div><p class="card-title">Drink water 8 cups</p><p class="card-meta">Daily · Have held 23 days</p></div>
         </div>
-        <div class="mini"><span>今天 5 / 8</span><span class="caption">还差 3 杯</span></div>
+        <div class="mini"><span>Today 5 / 8</span><span class="caption">It is bad 3 cups</span></div>
         <div class="progress"><i style="width:62%"></i></div>
         <div class="card-footer">
-          <span class="avatar-group"><span class="avatar avatar-sm avatar-pink">满</span><span class="avatar avatar-sm avatar-mint">禾</span><span class="avatar avatar-sm avatar-lemon">悠</span></span>
-          <button class="btn btn-sm" type="button"><svg class="i"><use href="#i-plus"/></svg>记一杯</button>
+          <span class="avatar-group"><span class="avatar avatar-sm avatar-pink">Full</span><span class="avatar avatar-sm avatar-mint">Rue</span><span class="avatar avatar-sm avatar-lemon">Yo</span></span>
+          <button class="btn btn-sm" type="button"><svg class="i"><use href="#i-plus"/></svg>Note a cup</button>
         </div>
       </div>
 
       <div class="card card-lemon">
-        <div class="row" style="justify-content:space-between"><span class="overline" style="color:var(--candy-ink)">本周最佳</span><span class="sticker sticker-pink sticker-tilt-right">新纪录</span></div>
-        <div class="stat" style="margin:var(--space-5) 0 var(--space-2)"><b>12</b><span>天连续早睡</span></div>
-        <p class="card-meta">比上周多 4 天。再 2 天，就能点亮「夜猫退休」贴纸。</p>
-        <div class="card-footer"><span style="font-weight:800">早睡小队 · 第 3 周</span><button class="btn btn-sm btn-secondary" type="button">去看看</button></div>
+        <div class="row" style="justify-content:space-between"><span class="overline" style="color:var(--candy-ink)">Best this week</span><span class="sticker sticker-pink sticker-tilt-right">New Record</span></div>
+        <div class="stat" style="margin:var(--space-5) 0 var(--space-2)"><b>12</b><span>Sleep early on a day</span></div>
+        <p class="card-meta">More than last week 4 days. Again 2 days, Can light“Nightcat retired”Paste. </p>
+        <div class="card-footer"><span style="font-weight:800">Morning team · No. 3 wk</span><button class="btn btn-sm btn-secondary" type="button">Go to see</button></div>
       </div>
 
       <div class="card card-raised">
         <div class="card-header">
           <span class="icon-tile" style="background:var(--color-primary-soft);color:var(--color-primary-text)"><svg class="i"><use href="#i-trophy"/></svg></span>
-          <div style="flex:1"><p class="card-title">21 天早起挑战</p><p class="card-meta">6 人 · 还剩 9 天</p></div>
-          <span class="tag tag-primary">进行中</span>
+          <div style="flex:1"><p class="card-title">21 Morning Challenge</p><p class="card-meta">6 guests · Left 9 days</p></div>
+          <span class="tag tag-primary">Active</span>
         </div>
         <div class="row" style="gap:var(--space-2)">
-          <span class="avatar-group"><span class="avatar avatar-sm">泽</span><span class="avatar avatar-sm avatar-orange">桃</span><span class="avatar avatar-sm avatar-grape">柚</span><span class="avatar avatar-sm avatar-mint">禾</span></span>
-          <span class="caption">+2 人今天已打卡</span>
+          <span class="avatar-group"><span class="avatar avatar-sm">ZE</span><span class="avatar avatar-sm avatar-orange">P</span><span class="avatar avatar-sm avatar-grape">By</span><span class="avatar avatar-sm avatar-mint">Rue</span></span>
+          <span class="caption">+2 People have been card today</span>
         </div>
-        <div class="mini" style="margin-top:var(--space-4)"><span>小队完成度</span><span>57%</span></div>
+        <div class="mini" style="margin-top:var(--space-4)"><span>Team complete</span><span>57%</span></div>
         <div class="progress progress-accent"><i style="width:57%"></i></div>
-        <div class="card-footer" style="border-top:0;padding-top:0"><button class="btn btn-block" type="button">打卡今天</button></div>
+        <div class="card-footer" style="border-top:0;padding-top:0"><button class="btn btn-block" type="button">Card today</button></div>
       </div>
     </div>
     <div class="grid-3" style="margin-top:var(--space-5)">
-      <div class="card card-mint"><div class="row" style="justify-content:space-between"><p class="card-title">读书小队</p><svg class="i" style="width:24px;height:24px"><use href="#i-book"/></svg></div><p class="card-meta" style="margin-top:var(--space-2)">本月一起读完 14 本</p></div>
-      <div class="card card-sky"><div class="row" style="justify-content:space-between"><p class="card-title">喝水小队</p><svg class="i" style="width:24px;height:24px"><use href="#i-drop"/></svg></div><p class="card-meta" style="margin-top:var(--space-2)">今天喝了 46 杯</p></div>
-      <div class="card card-flat" style="border-style:dashed;border-color:var(--color-line-strong);display:flex;align-items:center;justify-content:center;gap:var(--space-2);color:var(--color-primary-text);font-weight:800;min-height:100px"><svg class="i" style="width:22px;height:22px"><use href="#i-plus"/></svg>新建小队</div>
+      <div class="card card-mint"><div class="row" style="justify-content:space-between"><p class="card-title">Reading team</p><svg class="i" style="width:24px;height:24px"><use href="#i-book"/></svg></div><p class="card-meta" style="margin-top:var(--space-2)">Read this month together 14 Ben</p></div>
+      <div class="card card-sky"><div class="row" style="justify-content:space-between"><p class="card-title">Water team</p><svg class="i" style="width:24px;height:24px"><use href="#i-drop"/></svg></div><p class="card-meta" style="margin-top:var(--space-2)">I drank today 46 cups</p></div>
+      <div class="card card-flat" style="border-style:dashed;border-color:var(--color-line-strong);display:flex;align-items:center;justify-content:center;gap:var(--space-2);color:var(--color-primary-text);font-weight:800;min-height:100px"><svg class="i" style="width:22px;height:22px"><use href="#i-plus"/></svg>New Team</div>
     </div>
   </section>
 
   <section class="sec" id="table">
-    <div class="sec-head"><span class="sec-no c-mint">08</span><h2 class="h1">表格</h2><p>排行榜、记录这类列表用。表头是浅紫的槽，行高 60；数字等宽、右对齐。自己那一行用主色浅底。</p></div>
+    <div class="sec-head"><span class="sec-no c-mint">08</span><h2 class="h1">Tables</h2><p>Ranking, Record such lists. The surface is a light-purple shell, Line height 60; Digital Equivalence, Right. Their own color is low. </p></div>
     <div class="table-wrap">
       <table class="table">
-        <thead><tr><th style="width:72px">名次</th><th>成员</th><th class="num">连续天数</th><th style="width:240px">本周完成</th><th class="num">星星</th></tr></thead>
+        <thead><tr><th style="width:72px">Name</th><th>Members</th><th class="num">Number of days</th><th style="width:240px">This week finished</th><th class="num">Stars</th></tr></thead>
         <tbody>
-          <tr><td><span class="rank rank-1">1</span></td><td><span class="who"><span class="avatar avatar-sm avatar-orange">桃</span>小桃</span></td><td class="num">21</td><td><div class="progress progress-sm"><i style="width:100%"></i></div></td><td class="num">340</td></tr>
-          <tr><td><span class="rank rank-2">2</span></td><td><span class="who"><span class="avatar avatar-sm avatar-mint">禾</span>阿禾</span></td><td class="num">18</td><td><div class="progress progress-sm"><i style="width:86%"></i></div></td><td class="num">296</td></tr>
-          <tr class="is-selected"><td><span class="rank rank-3">3</span></td><td><span class="who"><span class="avatar avatar-sm avatar-pink">满</span>小满（我）</span></td><td class="num">12</td><td><div class="progress progress-sm"><i style="width:71%"></i></div></td><td class="num">248</td></tr>
-          <tr><td><span class="rank">4</span></td><td><span class="who"><span class="avatar avatar-sm">泽</span>周泽</span></td><td class="num">9</td><td><div class="progress progress-sm"><i style="width:57%"></i></div></td><td class="num">175</td></tr>
-          <tr><td><span class="rank">5</span></td><td><span class="who"><span class="avatar avatar-sm avatar-lemon">悠</span>悠悠</span></td><td class="num">4</td><td><div class="progress progress-sm"><i style="width:29%"></i></div></td><td class="num">82</td></tr>
+          <tr><td><span class="rank rank-1">1</span></td><td><span class="who"><span class="avatar avatar-sm avatar-orange">P</span>Peaches</span></td><td class="num">21</td><td><div class="progress progress-sm"><i style="width:100%"></i></div></td><td class="num">340</td></tr>
+          <tr><td><span class="rank rank-2">2</span></td><td><span class="who"><span class="avatar avatar-sm avatar-mint">Rue</span>Wo</span></td><td class="num">18</td><td><div class="progress progress-sm"><i style="width:86%"></i></div></td><td class="num">296</td></tr>
+          <tr class="is-selected"><td><span class="rank rank-3">3</span></td><td><span class="who"><span class="avatar avatar-sm avatar-pink">Full</span>Ashikawa (Me)</span></td><td class="num">12</td><td><div class="progress progress-sm"><i style="width:71%"></i></div></td><td class="num">248</td></tr>
+          <tr><td><span class="rank">4</span></td><td><span class="who"><span class="avatar avatar-sm">ZE</span>By Zhuze</span></td><td class="num">9</td><td><div class="progress progress-sm"><i style="width:57%"></i></div></td><td class="num">175</td></tr>
+          <tr><td><span class="rank">5</span></td><td><span class="who"><span class="avatar avatar-sm avatar-lemon">Yo</span>YYYY</span></td><td class="num">4</td><td><div class="progress progress-sm"><i style="width:29%"></i></div></td><td class="num">82</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section class="sec" id="feedback">
-    <div class="sec-head"><span class="sec-no c-sky">09</span><h2 class="h1">提示条与轻提示</h2><p>提示条：浅底 + 圆形糖果图标，标题说发生了什么，正文说接下来怎样。轻提示：底部的深墨胶囊，2–3 秒后消失。</p></div>
+    <div class="sec-head"><span class="sec-no c-sky">09</span><h2 class="h1">Notices</h2><p>Caption: Light + Circle Candy Icon, Title says what happened, What’s next. Toast: The deep-touch capsule below, 2–3 Disappear in a second. </p></div>
     <div class="grid-2">
       <div class="stack">
-        <div class="alert"><svg class="i"><use href="#i-info"/></svg><p class="alert-title">下周一开新挑战</p><p class="alert-text">早起小队会从 21 天变成 30 天，报名到周日晚上。</p></div>
-        <div class="alert alert-success"><svg class="i"><use href="#i-check"/></svg><p class="alert-title">已加入「读书小队」</p><p class="alert-text">今晚 21:00 第一次打卡，记得带上书。</p></div>
-        <div class="alert alert-warning"><svg class="i"><use href="#i-alert"/></svg><p class="alert-title">连胜快断了</p><p class="alert-text">今天的喝水还差 3 杯，零点前完成就能保住 23 天。</p><button class="btn btn-sm btn-secondary alert-action" type="button">去喝</button></div>
-        <div class="alert alert-danger"><svg class="i"><use href="#i-close"/></svg><p class="alert-title">刚才的打卡没同步上</p><p class="alert-text">网络有点慢，已经先存在手机里。</p><button class="btn btn-sm btn-secondary alert-action" type="button">再试一次</button></div>
+        <div class="alert"><svg class="i"><use href="#i-info"/></svg><p class="alert-title">New challenges on Monday</p><p class="alert-text">The small team will be from 21 Sky becomes 30 days, Sign up until Sunday night. </p></div>
+        <div class="alert alert-success"><svg class="i"><use href="#i-check"/></svg><p class="alert-title">Added“Reading team”</p><p class="alert-text">Tonight 21:00 First time card, Remember to bring the book. </p></div>
+        <div class="alert alert-warning"><svg class="i"><use href="#i-alert"/></svg><p class="alert-title">Victory was broken</p><p class="alert-text">Drinking water is bad today 3 cups, It can be kept before zero 23 days. </p><button class="btn btn-sm btn-secondary alert-action" type="button">Drink</button></div>
+        <div class="alert alert-danger"><svg class="i"><use href="#i-close"/></svg><p class="alert-title">The card is not synchronized</p><p class="alert-text">Network is a bit slow, It’s already in the phone. </p><button class="btn btn-sm btn-secondary alert-action" type="button">Retry</button></div>
       </div>
       <div class="panel" style="display:grid;gap:var(--space-5);justify-items:start;align-content:start;background:var(--color-surface-2);border-color:transparent;box-shadow:none">
-        <p class="sub" style="margin:0">轻提示</p>
-        <div class="toast"><svg class="i"><use href="#i-check"/></svg><span>喝水 8 杯，完成！</span></div>
-        <div class="toast"><svg class="i fill"><use href="#i-star"/></svg><span>收下 20 颗星星</span><button class="btn btn-ghost btn-sm" type="button">看看</button></div>
-        <div class="toast toast-danger"><svg class="i"><use href="#i-close"/></svg><span>已删除「发呆 10 分钟」</span><button class="btn btn-ghost btn-sm" type="button">撤销</button></div>
+        <p class="sub" style="margin:0">Toast</p>
+        <div class="toast"><svg class="i"><use href="#i-check"/></svg><span>Drink water 8 cups, Done! </span></div>
+        <div class="toast"><svg class="i fill"><use href="#i-star"/></svg><span>Take it 20 Star</span><button class="btn btn-ghost btn-sm" type="button">Look at</button></div>
+        <div class="toast toast-danger"><svg class="i"><use href="#i-close"/></svg><span>Deleted“Silent 10 min”</span><button class="btn btn-ghost btn-sm" type="button">Undo</button></div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="navs">
-    <div class="sec-head"><span class="sec-no c-orange">10</span><h2 class="h1">标签页与导航</h2><p>手机上主导航是底部标签栏，当前项的图标垫一颗浅紫胶囊；标签页下面是一条 5px 圆头粗线；分段控件是浅紫的槽。</p></div>
+    <div class="sec-head"><span class="sec-no c-orange">10</span><h2 class="h1">Tab and Navigator</h2><p>The main navigation on the phone is the bottom tab bar, The current item is a light-purple capsule; Under the tab is one 5px Round Head Bold; Part Control is a light purple slot. </p></div>
     <div class="grid-2">
       <div class="stack">
         <div class="panel">
-          <p class="sub">标签页</p>
+          <p class="sub">Tabs</p>
           <div class="tabs" role="tablist">
-            <button class="tab" role="tab" aria-selected="true" type="button">今天</button>
-            <button class="tab" role="tab" aria-selected="false" type="button">本周</button>
-            <button class="tab" role="tab" aria-selected="false" type="button">小队动态<span class="badge">5</span></button>
-            <button class="tab" role="tab" aria-selected="false" type="button">全部</button>
+            <button class="tab" role="tab" aria-selected="true" type="button">Today</button>
+            <button class="tab" role="tab" aria-selected="false" type="button">This week</button>
+            <button class="tab" role="tab" aria-selected="false" type="button">Team dynamic<span class="badge">5</span></button>
+            <button class="tab" role="tab" aria-selected="false" type="button">All</button>
           </div>
-          <p class="sub">分段控件</p>
+          <p class="sub">Block Controls</p>
           <div class="segmented" role="tablist">
-            <button class="tab" role="tab" aria-selected="false" type="button">日</button>
-            <button class="tab" role="tab" aria-selected="true" type="button">周</button>
-            <button class="tab" role="tab" aria-selected="false" type="button">月</button>
-            <button class="tab" role="tab" aria-selected="false" type="button">年</button>
+            <button class="tab" role="tab" aria-selected="false" type="button">day</button>
+            <button class="tab" role="tab" aria-selected="true" type="button">wk</button>
+            <button class="tab" role="tab" aria-selected="false" type="button">mo</button>
+            <button class="tab" role="tab" aria-selected="false" type="button">yr</button>
           </div>
-          <p class="sub">分页与圆点</p>
+          <p class="sub">Page Break and Dots</p>
           <div class="row" style="justify-content:space-between">
-            <nav class="pagination" aria-label="分页示例"><a href="#navs" aria-label="上一页"><svg class="i" style="width:18px;height:18px"><use href="#i-back"/></svg></a><a href="#navs">1</a><span aria-current="page">2</span><a href="#navs">3</a><a href="#navs">4</a><a href="#navs" aria-label="下一页"><svg class="i" style="width:18px;height:18px"><use href="#i-chev"/></svg></a></nav>
+            <nav class="pagination" aria-label="Page Examples"><a href="#navs" aria-label="Previous"><svg class="i" style="width:18px;height:18px"><use href="#i-back"/></svg></a><a href="#navs">1</a><span aria-current="page">2</span><a href="#navs">3</a><a href="#navs">4</a><a href="#navs" aria-label="Next"><svg class="i" style="width:18px;height:18px"><use href="#i-chev"/></svg></a></nav>
             <span class="dots" aria-hidden="true"><i></i><i class="is-active"></i><i></i><i></i></span>
           </div>
         </div>
         <div class="phone-frame" style="background:var(--color-surface)">
           <div class="navbar">
-            <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="返回"><svg class="i"><use href="#i-back"/></svg></button>
-            <p class="nav-title">早起小队</p>
-            <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="更多"><svg class="i"><use href="#i-more"/></svg></button>
+            <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button>
+            <p class="nav-title">Early rise team</p>
+            <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="More"><svg class="i"><use href="#i-more"/></svg></button>
           </div>
-          <div style="height:72px;display:flex;align-items:center;padding:0 var(--space-4);gap:var(--space-3);background:var(--color-bg)"><span class="avatar-group"><span class="avatar avatar-sm avatar-orange">桃</span><span class="avatar avatar-sm avatar-mint">禾</span><span class="avatar avatar-sm avatar-pink">满</span></span><span class="caption">6 人 · 今天 4 人已打卡</span></div>
-          <nav class="tabbar" aria-label="底部标签栏示例">
-            <a class="tabbar-item" href="#navs"><svg class="i"><use href="#i-home"/></svg>今天</a>
-            <a class="tabbar-item" href="#navs" aria-current="page"><svg class="i"><use href="#i-users"/></svg>小队</a>
-            <a class="tabbar-item" href="#navs"><svg class="i"><use href="#i-chart"/></svg>记录</a>
-            <a class="tabbar-item" href="#navs"><svg class="i"><use href="#i-user"/></svg>我的</a>
+          <div style="height:72px;display:flex;align-items:center;padding:0 var(--space-4);gap:var(--space-3);background:var(--color-bg)"><span class="avatar-group"><span class="avatar avatar-sm avatar-orange">P</span><span class="avatar avatar-sm avatar-mint">Rue</span><span class="avatar avatar-sm avatar-pink">Full</span></span><span class="caption">6 guests · Today 4 People have card</span></div>
+          <nav class="tabbar" aria-label="The lower label bar">
+            <a class="tabbar-item" href="#navs"><svg class="i"><use href="#i-home"/></svg>Today</a>
+            <a class="tabbar-item" href="#navs" aria-current="page"><svg class="i"><use href="#i-users"/></svg>Team</a>
+            <a class="tabbar-item" href="#navs"><svg class="i"><use href="#i-chart"/></svg>Log</a>
+            <a class="tabbar-item" href="#navs"><svg class="i"><use href="#i-user"/></svg>Me</a>
           </nav>
         </div>
       </div>
       <div class="panel">
-        <nav class="breadcrumb" aria-label="路径示例"><a href="#navs">我的</a><svg class="i" style="width:14px;height:14px"><use href="#i-chev"/></svg><span aria-current="page">设置</span></nav>
+        <nav class="breadcrumb" aria-label="Example of path"><a href="#navs">Me</a><svg class="i" style="width:14px;height:14px"><use href="#i-chev"/></svg><span aria-current="page">Settings</span></nav>
         <div class="nav" style="margin-top:var(--space-3)">
-          <p class="nav-title">提醒</p>
-          <a class="nav-item" href="#navs" aria-current="page"><svg class="i"><use href="#i-bell"/></svg>通知<span class="badge">2</span></a>
-          <a class="nav-item" href="#navs"><svg class="i"><use href="#i-clock"/></svg>提醒时间</a>
-          <a class="nav-item" href="#navs"><svg class="i"><use href="#i-sliders"/></svg>每日目标</a>
-          <p class="nav-title">外观</p>
-          <a class="nav-item" href="#navs"><svg class="i"><use href="#i-palette"/></svg>主题颜色</a>
-          <a class="nav-item" href="#navs"><svg class="i"><use href="#i-moon"/></svg>深色模式</a>
-          <p class="nav-title">其他</p>
-          <a class="nav-item" href="#navs"><svg class="i"><use href="#i-shield"/></svg>隐私与可见范围</a>
-          <a class="nav-item" href="#navs"><svg class="i"><use href="#i-users"/></svg>我的小队<span class="badge badge-muted">3</span></a>
+          <p class="nav-title">Remembered</p>
+          <a class="nav-item" href="#navs" aria-current="page"><svg class="i"><use href="#i-bell"/></svg>Alerts<span class="badge">2</span></a>
+          <a class="nav-item" href="#navs"><svg class="i"><use href="#i-clock"/></svg>Reminder Time</a>
+          <a class="nav-item" href="#navs"><svg class="i"><use href="#i-sliders"/></svg>Daily goals</a>
+          <p class="nav-title">Look</p>
+          <a class="nav-item" href="#navs"><svg class="i"><use href="#i-palette"/></svg>Theme Colour</a>
+          <a class="nav-item" href="#navs"><svg class="i"><use href="#i-moon"/></svg>Dark</a>
+          <p class="nav-title">Other</p>
+          <a class="nav-item" href="#navs"><svg class="i"><use href="#i-shield"/></svg>Privacy and Visibility</a>
+          <a class="nav-item" href="#navs"><svg class="i"><use href="#i-users"/></svg>My small team<span class="badge badge-muted">3</span></a>
         </div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="modal">
-    <div class="sec-head"><span class="sec-no c-lemon">11</span><h2 class="h1">弹窗与底部面板</h2><p>弹窗 32 圆角、居中、顶上可以探出一张小插画，按钮竖着排满宽。手机上要选东西时，用从底部升起的面板。</p></div>
+    <div class="sec-head"><span class="sec-no c-lemon">11</span><h2 class="h1">Window and Bottom Panel</h2><p>Dialogs 32 Radius, Centred, On top you can find a small picture, The button is full. When you pick something on your phone, Use the panel up from the bottom. </p></div>
     <div class="grid-2">
       <div class="phone-frame overlay" style="height:560px">
         <div class="ghost-page" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -727,9 +727,9 @@
                 <circle cx="100" cy="74" r="5" fill="var(--candy-mint)" stroke="var(--candy-ink)" stroke-width="2"/>
               </svg>
             </div>
-            <div class="modal-header"><span class="sticker">连续 7 天</span><h3 class="modal-title" id="m-title">早睡一整周！</h3></div>
-            <p class="modal-body">你已经连续 7 天在 23:30 前睡着。再坚持 14 天，就能点亮小队墙上属于你的那一格。</p>
-            <div class="modal-footer"><button class="btn btn-lg" type="button">分享给小队</button><button class="btn btn-ghost" type="button">先不用</button></div>
+            <div class="modal-header"><span class="sticker">Continuous 7 days</span><h3 class="modal-title" id="m-title">Sleep early a week! </h3></div>
+            <p class="modal-body">You are continuous 7 Heaven is 23:30 Before Sleeping. Hold on 14 days, You can light the small wall that belongs to you. </p>
+            <div class="modal-footer"><button class="btn btn-lg" type="button">Share to the small team</button><button class="btn btn-ghost" type="button">Not yet</button></div>
           </div>
         </div>
       </div>
@@ -737,14 +737,14 @@
         <div class="ghost-page" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="sheet-wrap">
           <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="s-title">
-            <p class="h3" id="s-title">什么时候提醒你？</p>
+            <p class="h3" id="s-title">When to Remind You? </p>
             <div class="opts">
-              <label class="radio"><input type="radio" name="r2">起床后 · 07:30</label>
-              <label class="radio"><input type="radio" name="r2" checked>午饭后 · 12:30</label>
-              <label class="radio"><input type="radio" name="r2">下班路上 · 18:00</label>
-              <label class="radio"><input type="radio" name="r2">睡前 · 22:30</label>
+              <label class="radio"><input type="radio" name="r2">After awakening · 07:30</label>
+              <label class="radio"><input type="radio" name="r2" checked>After lunch · 12:30</label>
+              <label class="radio"><input type="radio" name="r2">Way to work · 18:00</label>
+              <label class="radio"><input type="radio" name="r2">Before bedtime · 22:30</label>
             </div>
-            <button class="btn btn-lg btn-block" type="button">就这个时间</button>
+            <button class="btn btn-lg btn-block" type="button">Confirm</button>
           </div>
         </div>
       </div>
@@ -752,25 +752,25 @@
   </section>
 
   <section class="sec" id="avatar">
-    <div class="sec-head"><span class="sec-no c-pink">12</span><h2 class="h1">头像</h2><p>圆形、粗白边、糖果色底、深墨首字，像贴纸贴上去的。有新动态外面加一圈葡萄紫；在线带一颗薄荷点。</p></div>
+    <div class="sec-head"><span class="sec-no c-pink">12</span><h2 class="h1">Avatar</h2><p>Circle, Coarse Edge, Candy bottom, Deep Ink First, Like a paper on. There is a new dynamic outside, plus a round of grape; Bring a mint point online. </p></div>
     <div class="panel">
       <div class="row" style="gap:var(--space-6)">
-        <div class="note"><span class="avatar avatar-sm avatar-pink">满</span>sm 32</div>
-        <div class="note"><span class="avatar avatar-mint">禾</span>默认 44</div>
-        <div class="note"><span class="avatar avatar-lg avatar-lemon">悠</span>lg 64</div>
-        <div class="note"><span class="avatar avatar-xl avatar-orange">桃</span>xl 96</div>
-        <div class="note"><span class="avatar avatar-lg avatar-grape avatar-ring">柚</span>有新动态</div>
-        <div class="note"><span class="avatar avatar-lg avatar-status">泽</span>在线</div>
+        <div class="note"><span class="avatar avatar-sm avatar-pink">Full</span>sm 32</div>
+        <div class="note"><span class="avatar avatar-mint">Rue</span>Default 44</div>
+        <div class="note"><span class="avatar avatar-lg avatar-lemon">Yo</span>lg 64</div>
+        <div class="note"><span class="avatar avatar-xl avatar-orange">P</span>xl 96</div>
+        <div class="note"><span class="avatar avatar-lg avatar-grape avatar-ring">By</span>There is a new dynamics</div>
+        <div class="note"><span class="avatar avatar-lg avatar-status">ZE</span>Online</div>
         <div class="note">
-          <span class="avatar-group"><span class="avatar avatar-pink">满</span><span class="avatar avatar-mint">禾</span><span class="avatar avatar-lemon">悠</span><span class="avatar avatar-orange">桃</span><span class="avatar" style="background:var(--color-surface-2);color:var(--color-text)">+5</span></span>
-          小队叠放
+          <span class="avatar-group"><span class="avatar avatar-pink">Full</span><span class="avatar avatar-mint">Rue</span><span class="avatar avatar-lemon">Yo</span><span class="avatar avatar-orange">P</span><span class="avatar" style="background:var(--color-surface-2);color:var(--color-text)">+5</span></span>
+          Team stacking
         </div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="empty">
-    <div class="sec-head"><span class="sec-no c-mint">13</span><h2 class="h1">空状态</h2><p>一幅糖果小插画、一句轻松的话、一个按钮。不说「暂无数据」。</p></div>
+    <div class="sec-head"><span class="sec-no c-mint">13</span><h2 class="h1">Empty</h2><p>A small sweet picture, A simple word, Button. Not to say“No data”. </p></div>
     <div class="grid-2">
       <div class="card">
         <div class="empty">
@@ -786,9 +786,9 @@
               <path d="M74 18l2.4 5.6 5.6 2.4-5.6 2.4L74 34l-2.4-5.6L66 26l5.6-2.4z" fill="var(--color-accent)" stroke="var(--candy-ink)" stroke-width="2" stroke-linejoin="round"/>
             </svg>
           </div>
-          <p class="empty-title">还没有加入小队</p>
-          <p class="empty-text">和两三个朋友一起打卡，坚持会容易很多。</p>
-          <button class="btn" type="button"><svg class="i"><use href="#i-search"/></svg>找个小队</button>
+          <p class="empty-title">Not joined the small team</p>
+          <p class="empty-text">Playing with two or three friends, It will be easy to persist. </p>
+          <button class="btn" type="button"><svg class="i"><use href="#i-search"/></svg>Get a team</button>
         </div>
       </div>
       <div class="card">
@@ -805,43 +805,43 @@
               <circle cx="56" cy="86" r="6" fill="none" stroke="var(--color-line-strong)" stroke-width="2.4" stroke-dasharray="3 4"/>
             </svg>
           </div>
-          <p class="empty-title">这周还空着</p>
-          <p class="empty-text">从一个最小的习惯开始，比如每天喝一杯水。</p>
-          <button class="btn btn-secondary" type="button"><svg class="i"><use href="#i-plus"/></svg>新建小习惯</button>
+          <p class="empty-title">This week is empty</p>
+          <p class="empty-text">Starting with a small habit, Like drinking water every day. </p>
+          <button class="btn btn-secondary" type="button"><svg class="i"><use href="#i-plus"/></svg>New small habits</button>
         </div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="dark">
-    <div class="sec-head"><span class="sec-no c-sky">14</span><h2 class="h1">深色</h2><p>&lt;html data-theme="dark"&gt;：夜里的糖果铺。深葡萄底、亮一点的紫；糖果色不变，上面仍是深墨字。组件不用改。</p></div>
+    <div class="sec-head"><span class="sec-no c-sky">14</span><h2 class="h1">Dark</h2><p>&lt;html data-theme="dark"&gt;: The night of sweets. Deep grapes, Brighter purple; Candy color is the same, There is deep cover above. Components need to be changed. </p></div>
     <div class="dark" data-theme="dark">
       <div class="grid-3">
         <div class="stack">
           <div class="card">
-            <div class="card-header"><span class="icon-tile" style="background:var(--candy-sky)"><svg class="i"><use href="#i-drop"/></svg></span><div><p class="card-title">喝水 8 杯</p><p class="card-meta">今天 5 / 8</p></div></div>
+            <div class="card-header"><span class="icon-tile" style="background:var(--candy-sky)"><svg class="i"><use href="#i-drop"/></svg></span><div><p class="card-title">Drink water 8 cups</p><p class="card-meta">Today 5 / 8</p></div></div>
             <div class="progress"><i style="width:62%"></i></div>
-            <div class="card-footer"><span class="tag tag-warning">快断了</span><button class="btn btn-sm" type="button">记一杯</button></div>
+            <div class="card-footer"><span class="tag tag-warning">Quickly broken</span><button class="btn btn-sm" type="button">Note a cup</button></div>
           </div>
-          <div class="alert alert-success"><svg class="i"><use href="#i-check"/></svg><p class="alert-title">已加入「读书小队」</p><p class="alert-text">今晚 21:00 第一次打卡。</p></div>
+          <div class="alert alert-success"><svg class="i"><use href="#i-check"/></svg><p class="alert-title">Added“Reading team”</p><p class="alert-text">Tonight 21:00 First time card. </p></div>
         </div>
         <div class="stack">
-          <div class="card card-lemon"><div class="row" style="justify-content:space-between"><span class="overline" style="color:var(--candy-ink)">连续打卡</span><span class="sticker sticker-pink sticker-tilt-right">新</span></div><div class="stat" style="margin-top:var(--space-4)"><b>12</b><span>天</span></div></div>
+          <div class="card card-lemon"><div class="row" style="justify-content:space-between"><span class="overline" style="color:var(--candy-ink)">Staples</span><span class="sticker sticker-pink sticker-tilt-right">New</span></div><div class="stat" style="margin-top:var(--space-4)"><b>12</b><span>days</span></div></div>
           <div class="card">
-            <div class="field"><label class="label" for="d-name">叫什么</label><input class="input" id="d-name" value="睡前读 10 页"></div>
+            <div class="field"><label class="label" for="d-name">What is called</label><input class="input" id="d-name" value="Read before sleep 10 pg"></div>
             <div class="opts" style="margin-top:var(--space-4)">
-              <label class="switch"><input type="checkbox" role="switch" checked>每日提醒</label>
-              <label class="check"><input type="checkbox" checked>周末也提醒</label>
+              <label class="switch"><input type="checkbox" role="switch" checked>Daily reminder</label>
+              <label class="check"><input type="checkbox" checked>Weekend Reminders</label>
             </div>
           </div>
         </div>
         <div class="stack">
-          <div class="segmented" role="tablist"><button class="tab" role="tab" aria-selected="true" type="button">周</button><button class="tab" role="tab" aria-selected="false" type="button">月</button><button class="tab" role="tab" aria-selected="false" type="button">年</button></div>
-          <div class="row" style="gap:var(--space-3)"><button class="btn" type="button">开始打卡</button><button class="btn btn-secondary" type="button">稍后</button></div>
-          <div class="row" style="gap:var(--space-2)"><span class="tag tag-primary">进行中</span><span class="tag tag-success">已完成</span><span class="tag tag-accent">+20 星星</span><span class="tag tag-danger">没同步</span></div>
-          <div class="chips"><button class="chip" type="button" aria-pressed="true">早睡</button><button class="chip" type="button" aria-pressed="false">阅读</button><button class="chip" type="button" aria-pressed="true">画画</button></div>
-          <div class="toast"><svg class="i"><use href="#i-check"/></svg><span>喝水 8 杯，完成！</span></div>
-          <div class="row" style="gap:var(--space-3)"><span class="avatar avatar-pink avatar-status">满</span><span class="avatar avatar-grape avatar-ring">柚</span><span class="avatar avatar-mint">禾</span></div>
+          <div class="segmented" role="tablist"><button class="tab" role="tab" aria-selected="true" type="button">wk</button><button class="tab" role="tab" aria-selected="false" type="button">mo</button><button class="tab" role="tab" aria-selected="false" type="button">yr</button></div>
+          <div class="row" style="gap:var(--space-3)"><button class="btn" type="button">Start punching</button><button class="btn btn-secondary" type="button">Later</button></div>
+          <div class="row" style="gap:var(--space-2)"><span class="tag tag-primary">Active</span><span class="tag tag-success">Done</span><span class="tag tag-accent">+20 Stars</span><span class="tag tag-danger">No Sync</span></div>
+          <div class="chips"><button class="chip" type="button" aria-pressed="true">Sleep early</button><button class="chip" type="button" aria-pressed="false">Reading</button><button class="chip" type="button" aria-pressed="true">Painted</button></div>
+          <div class="toast"><svg class="i"><use href="#i-check"/></svg><span>Drink water 8 cups, Done! </span></div>
+          <div class="row" style="gap:var(--space-3)"><span class="avatar avatar-pink avatar-status">Full</span><span class="avatar avatar-grape avatar-ring">By</span><span class="avatar avatar-mint">Rue</span></div>
         </div>
       </div>
     </div>
@@ -851,8 +851,8 @@
 
 <footer class="foot">
   <div class="wrap">
-    <b><svg><use href="#gumdrop"/></svg>软糖 Gumdrop</b>
-    <p>给年轻消费类 App 的设计系统 · CC0 · 样张里的人名、小队和数字都是虚构的</p>
+    <b><svg><use href="#gumdrop"/></svg>Gumdrop</b>
+    <p>To young consumers App Design system · CC0 · Name of the person, Teams and numbers are fictional</p>
   </div>
 </footer>
 

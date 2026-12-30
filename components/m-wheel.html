@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>滚轮选择器</title>
-<script type="application/json" id="meta">{"id":"m-wheel","zh":"滚轮选择器","en":"Wheel Picker","cat":"mobile","desc":"三列日期滚轮，上下拖带惯性，松手吸附整格并高亮中间条","desc_en":"Three-column date wheel with momentum drag, snap-to-row physics, and a center highlight bar","needs":"js","play":"drag","hint":"上下拖滚轮","hint_en":"Drag wheels","source":{"name":"WeUI","url":"https://github.com/Tencent/weui/blob/master/src/style/widget/weui-picker/weui-picker.less","license":"MIT","author":"2017 THL A29 Limited (Tencent)"},"prompt":"三列日期滚轮选择器：288×170 圆角 18px 的 --color-surface 面板。顶栏高 36px 显示标题、实时选中日期与主色「确定」；下方 134px 滚轮区放年、月、日三列，每格高 34px，中间一条圆角浅底高亮带，上下两端用遮罩渐隐。日期列随年月给 28–31 天。按住任一列上下拖跟手，越界带 0.3 倍橡皮筋阻尼，松手按末速度向前投射 0.2 秒并以小步积分弹簧吸附到整格，点选项或方向键也可切换。减少动效时直接到位。","prompt_en":"Three-column date wheel picker (288×170, 18px radius, --color-surface): 36px header with live date readout and primary Confirm, plus a 134px wheel area with 34px rows, a rounded center highlight bar and faded top and bottom edges. Days follow year and month; tapping a row selects it. Dragging any column follows pointer with 0.3 rubber-band past ends; release projects velocity 0.2s and lands on a substepped spring. Keyboard arrows work; reduced motion snaps immediately."}</script>
+<title>Wheel Picker</title>
+<script type="application/json" id="meta">{"id":"m-wheel","en":"Wheel Picker","cat":"mobile","desc":"Three-column date wheel with momentum drag, snap-to-row physics, and a center highlight bar","desc_en":"Three-column date wheel with momentum drag, snap-to-row physics, and a center highlight bar","needs":"js","play":"drag","hint":"Drag wheels","hint_en":"Drag wheels","source":{"name":"WeUI","url":"https://github.com/Tencent/weui/blob/master/src/style/widget/weui-picker/weui-picker.less","license":"MIT","author":"2017 THL A29 Limited (Tencent)"},"prompt":"Three-column date wheel picker (288×170, 18px radius, --color-surface): 36px header with live date readout and primary Confirm, plus a 134px wheel area with 34px rows, a rounded center highlight bar and faded top and bottom edges. Days follow year and month; tapping a row selects it. Dragging any column follows pointer with 0.3 rubber-band past ends; release projects velocity 0.2s and lands on a substepped spring. Keyboard arrows work; reduced motion snaps immediately.","prompt_en":"Three-column date wheel picker (288×170, 18px radius, --color-surface): 36px header with live date readout and primary Confirm, plus a 134px wheel area with 34px rows, a rounded center highlight bar and faded top and bottom edges. Days follow year and month; tapping a row selects it. Dragging any column follows pointer with 0.3 rubber-band past ends; release projects velocity 0.2s and lands on a substepped spring. Keyboard arrows work; reduced motion snaps immediately.","zh":"Wheel Picker"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 滚轮选择器 改写自 WeUI（MIT，© 2017 THL A29 Limited，https://github.com/Tencent/weui）的 weui-picker.less：多列布局、上下渐隐遮罩与居中圆角高亮条；遮罩改读 --color-surface 适配浅深色，增加手势惯性吸附。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary */
+/* Wheel Selector Adapted from  WeUI (MIT, © 2017 THL A29 Limited, https://github.com/Tencent/weui)of weui-picker.less: Polygon, ♪ Up and down the mask and the bright bars in the center ♪; Mask Reread --color-surface Fits to light and dark, Increase Momentum Inhalation.
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-primary */
 .c-m-wheel{width:288px;height:170px;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-m-wheel .wh-hd{flex:none;height:36px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;border-bottom:.5px solid var(--color-line,rgba(0,0,0,.1))}
 .c-m-wheel .wh-cap{font-size:12px;color:var(--color-muted,#76756f)}
@@ -37,24 +37,24 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 </head>
 <body>
 <div class="stage-fit">
-<div class="c-m-wheel" data-comp="m-wheel" data-val="2027年 03月 12日">
-  <div class="wh-hd"><span class="wh-cap">预约日期</span><strong class="wh-out" aria-live="polite">2027年 03月 12日</strong><button class="wh-ok" type="button">确定</button></div>
+<div class="c-m-wheel" data-comp="m-wheel" data-val="Mar 12, 2027 ">
+  <div class="wh-hd"><span class="wh-cap">Date of appointment</span><strong class="wh-out" aria-live="polite">Mar 12, 2027 </strong><button class="wh-ok" type="button">OK</button></div>
   <div class="wh-bd">
     <i class="wh-ind" aria-hidden="true"></i>
-    <div class="wh-col" tabindex="0" role="spinbutton" aria-label="年份" data-idx="5"><div class="wh-list" style="transform: translateY(-170px);"><div class="wh-item">2022年</div><div class="wh-item">2023年</div><div class="wh-item">2024年</div><div class="wh-item">2025年</div><div class="wh-item">2026年</div><div class="wh-item on">2027年</div><div class="wh-item">2028年</div><div class="wh-item">2029年</div></div></div>
-    <div class="wh-col" tabindex="0" role="spinbutton" aria-label="月份" data-idx="2"><div class="wh-list" style="transform: translateY(-68px);"><div class="wh-item">01月</div><div class="wh-item">02月</div><div class="wh-item on">03月</div><div class="wh-item">04月</div><div class="wh-item">05月</div></div></div>
-    <div class="wh-col" tabindex="0" role="spinbutton" aria-label="日期" data-idx="11"><div class="wh-list" style="transform: translateY(-374px);"><div class="wh-item">01日</div><div class="wh-item">02日</div><div class="wh-item">03日</div><div class="wh-item">04日</div><div class="wh-item">05日</div><div class="wh-item">06日</div><div class="wh-item">07日</div><div class="wh-item">08日</div><div class="wh-item">09日</div><div class="wh-item">10日</div><div class="wh-item">11日</div><div class="wh-item on">12日</div><div class="wh-item">13日</div><div class="wh-item">14日</div></div></div>
+    <div class="wh-col" tabindex="0" role="spinbutton" aria-label="Year" data-idx="5"><div class="wh-list" style="transform: translateY(-170px);"><div class="wh-item">2022 </div><div class="wh-item">2023 </div><div class="wh-item">2024 </div><div class="wh-item">2025 </div><div class="wh-item">2026 </div><div class="wh-item on">2027 </div><div class="wh-item">2028 </div><div class="wh-item">2029 </div></div></div>
+    <div class="wh-col" tabindex="0" role="spinbutton" aria-label="Month" data-idx="2"><div class="wh-list" style="transform: translateY(-68px);"><div class="wh-item">Jan</div><div class="wh-item">Feb</div><div class="wh-item on">Mar</div><div class="wh-item">Apr</div><div class="wh-item">May</div></div></div>
+    <div class="wh-col" tabindex="0" role="spinbutton" aria-label="Date" data-idx="11"><div class="wh-list" style="transform: translateY(-374px);"><div class="wh-item">01 day</div><div class="wh-item">02 day</div><div class="wh-item">03 day</div><div class="wh-item">04 day</div><div class="wh-item">05 day</div><div class="wh-item">06 day</div><div class="wh-item">07 day</div><div class="wh-item">08 day</div><div class="wh-item">09 day</div><div class="wh-item">10 day</div><div class="wh-item">11 day</div><div class="wh-item on">12 day</div><div class="wh-item">13 day</div><div class="wh-item">14 day</div></div></div>
   </div>
 </div>
 </div>
 <script data-comp>
-/* 滚轮选择器：三列独立拖拽与越界橡皮筋阻尼，松手按速度投射并以小步积分弹簧吸附整格。支持一页多实例。 */
+/* Wheel Selector: Three rows of independent drag and cross-border rubber bands, Drop your hand at speed and snort it with a small step of spring. Supports more than one page.  */
 (() => {
   const H = 34, K = 165, C = 22
   const COLS = [
-    Array.from({ length: 9 }, (_, i) => (2022 + i) + '年'),
-    Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0') + '月'),
-    Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0') + '日'),
+    Array.from({ length: 9 }, (_, i) => (2022 + i) + 'yr'),
+    Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0') + 'mo'),
+    Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0') + 'day'),
   ]
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   document.querySelectorAll('.c-m-wheel').forEach((el) => {
@@ -80,7 +80,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       w.nodes.forEach((n, j) => { const d = Math.abs(j * H - w.pos) / H; n.classList.toggle('on', j === w.idx); n.style.opacity = d >= 1.55 ? 0 : (1 - Math.max(0, d - 0.45) * 0.55).toFixed(2) })
     }
     const clamp = (w, x) => Math.max(0, Math.min(w.hi, x))
-    // 日期列只到当月最后一天；换年月后超出的日子收回到月底
+    // Dates only until the last day of the month; The days that passed after the month are returned to the end of the month
     function fitDays () {
       const [y, m, d] = wheels; const n = new Date(2022 + y.idx, m.idx + 1, 0).getDate()
       d.hi = (n - 1) * H; d.nodes.forEach((node, j) => { node.style.visibility = j < n ? '' : 'hidden' })
@@ -133,21 +133,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   let raf = 0, activeCol = -1
   const flick = (ci, toIdx, ms) => {
     const cur = Number(el.querySelectorAll('.wh-col')[ci].dataset.idx)
@@ -174,7 +174,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

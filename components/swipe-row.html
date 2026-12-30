@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>滑动操作行</title>
-<script type="application/json" id="meta">{"id":"swipe-row","zh":"滑动操作行","en":"Swipe Action Row","cat":"gesture","desc":"左右拖拽卡片露出彩色操作块，越界带橡皮筋阻尼与松手回弹","desc_en":"Swipe to reveal colored actions, with rubber-band resistance and a spring back","needs":"js","play":"drag","hint":"左右拖一拖","hint_en":"Swipe","source":null,"prompt":"双向滑动操作行：276×68 凹槽托盘内嵌极简圆角行卡，支持横向拖拽与越界橡皮筋阻尼，松手弹簧吸附：左滑 -102px 露出蓝色置顶与红色删除两枚缩放弹出的操作块，卡内文字自动右补不裁切；右滑 +62px 露出琥珀星标块，均可点击触发反馈。颜色读 --color-surface / --color-text / --color-primary / --color-danger / --color-warning / --color-line，减少动效定格左滑态。","prompt_en":"Swipe row: 276×68 recessed tray with a rounded row card. Sideways drag, rubber-band past limits, spring snap on release. Left to -102px: blue pin and red delete scale in, row text shifts right so nothing clips; right to +62px: amber star. Actions are tappable. Reads --color-surface / --color-text / --color-muted / --color-primary / --color-danger / --color-warning / --color-line; reduced motion: swiped left."}</script>
+<title>Swipe Action Row</title>
+<script type="application/json" id="meta">{"id":"swipe-row","en":"Swipe Action Row","cat":"gesture","desc":"Swipe to reveal colored actions, with rubber-band resistance and a spring back","desc_en":"Swipe to reveal colored actions, with rubber-band resistance and a spring back","needs":"js","play":"drag","hint":"Swipe","hint_en":"Swipe","source":null,"prompt":"Swipe row: 276×68 recessed tray with a rounded row card. Sideways drag, rubber-band past limits, spring snap on release. Left to -102px: blue pin and red delete scale in, row text shifts right so nothing clips; right to +62px: amber star. Actions are tappable. Reads --color-surface / --color-text / --color-muted / --color-primary / --color-danger / --color-warning / --color-line; reduced motion: swiped left.","prompt_en":"Swipe row: 276×68 recessed tray with a rounded row card. Sideways drag, rubber-band past limits, spring snap on release. Left to -102px: blue pin and red delete scale in, row text shifts right so nothing clips; right to +62px: amber star. Actions are tappable. Reads --color-surface / --color-text / --color-muted / --color-primary / --color-danger / --color-warning / --color-line; reduced motion: swiped left.","zh":"Swipe Action Row"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ff9f0a;--color-success:#2eb85c;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.12);--color-primary:#3898ff}
@@ -14,7 +14,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 滑动操作行 · 双向橡皮筋拖拽。颜色读：--color-surface / --color-text / --color-muted / --color-primary / --color-danger / --color-warning / --color-line */
+/* Sliding operations · Two-way rubber bands dragging. Colour reading: --color-surface / --color-text / --color-muted / --color-primary / --color-danger / --color-warning / --color-line */
 .c-swipe-row{--sr-sp:linear(0,.07,.24,.48,.74,.96,1.08,1.12,1.08,1.02,.98,.97,.99,1.01,1);position:relative;width:276px;height:68px;padding:4px;box-sizing:border-box;border-radius:22px;overflow:hidden;background:color-mix(in srgb,var(--color-text,#141413) 6%,var(--color-surface,#fff));box-shadow:inset 0 1.5px 4px rgba(0,0,0,.12),0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 14px 32px -14px rgba(0,0,0,.26);font-family:var(--font-sans,system-ui);touch-action:none}
 .c-swipe-row .sr-left,.c-swipe-row .sr-right{position:absolute;top:5px;bottom:5px;display:flex;gap:5px}
 .c-swipe-row .sr-left{left:5px}
@@ -45,22 +45,22 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <div class="c-swipe-row" data-comp="swipe-row" data-pos="0">
-  <div class="sr-left"><button class="sr-act star" type="button" aria-label="星标"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2.4 12.3 7l5 .7-3.6 3.5.9 5L10 13.8 5.4 16.2l.9-5L2.7 7.7l5-.7z"/></svg></button></div>
+  <div class="sr-left"><button class="sr-act star" type="button" aria-label="Stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2.4 12.3 7l5 .7-3.6 3.5.9 5L10 13.8 5.4 16.2l.9-5L2.7 7.7l5-.7z"/></svg></button></div>
   <div class="sr-right">
-    <button class="sr-act pin" type="button" aria-label="置顶"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 3.5h6.4l-.9 4.8 2.6 2.4v1.3H5.1v-1.3l2.6-2.4zM10 12v4.6"/></svg></button>
-    <button class="sr-act del" type="button" aria-label="删除"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 5.8h11.6M7.8 5.8V4.3c0-.5.4-.9.9-.9h2.6c.5 0 .9.4.9.9v1.5M5.8 5.8l.8 9.8c.1.6.5 1 1.1 1h4.6c.6 0 1-.4 1.1-1l.8-9.8"/></svg></button>
+    <button class="sr-act pin" type="button" aria-label="Top"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 3.5h6.4l-.9 4.8 2.6 2.4v1.3H5.1v-1.3l2.6-2.4zM10 12v4.6"/></svg></button>
+    <button class="sr-act del" type="button" aria-label="Delete"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 5.8h11.6M7.8 5.8V4.3c0-.5.4-.9.9-.9h2.6c.5 0 .9.4.9.9v1.5M5.8 5.8l.8 9.8c.1.6.5 1 1.1 1h4.6c.6 0 1-.4 1.1-1l.8-9.8"/></svg></button>
   </div>
-  <div class="sr-card" role="group" aria-label="滑动卡片">
+  <div class="sr-card" role="group" aria-label="Slide Card">
     <div class="sr-inner">
       <span class="sr-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3.2" width="12" height="13.6" rx="2.6"/><path d="M7.2 7.5h5.6M7.2 11h3.6"/></svg></span>
-      <span class="sr-title">设计手记<i class="sr-badge" aria-hidden="true"></i></span>
+      <span class="sr-title">Design Handwriting<i class="sr-badge" aria-hidden="true"></i></span>
       <span class="sr-grip" aria-hidden="true"><i></i><i></i><i></i></span>
     </div>
   </div>
 </div>
 </div>
 <script data-comp>
-/* 滑动操作行逻辑：双向橡皮筋拖拽与弹性吸附，左滑文字右补。 */
+/* Slide Operation Line Logic: Two-way rubber bands drag and elastic adsorption, Left Slide Text Right Fill.  */
 (() => {
   const L = -102, R = 62
   document.querySelectorAll('.c-swipe-row').forEach((el) => {
@@ -92,21 +92,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const DEMO = {
     settle () { el.srMove(-102, true) },
     loop (later) { el.srMove(-102); later(() => { el.srMove(0); later(() => { el.srMove(62); later(() => { el.srMove(0); later(() => DEMO.loop(later), 900) }, 1450) }, 700) }, 1500) },
@@ -120,7 +120,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

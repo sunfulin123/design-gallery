@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>筛选下拉</title>
-<script type="application/json" id="meta">{"id":"m-filter","zh":"筛选下拉","en":"Filter Dropdown","cat":"shop","desc":"点顶部标签展开下拉面板，选完收起并更新列表排序","desc_en":"Tap a header tab to slide down options over a dim mask and reorder the list","needs":"js","play":"press","hint":"点标签","hint_en":"Tap filter","source":{"name":"Vant","url":"https://github.com/youzan/vant/blob/main/packages/vant/src/dropdown-menu/index.less","license":"MIT","author":"Youzan, Chen Jiahan and other contributors"},"prompt":"列表顶部的筛选下拉栏：宽 288px 高 172px，圆角 18px。顶栏 36px 均分「综合 / 距离 / 筛选」三项，照 Vant dropdown-menu 做法用 CSS 旋转三角指示展开状态，打开时标题和箭头转成 --color-primary 且箭头翻转 180 度。下方半透明黑蒙层淡入，选项面板从顶部滑出，选中项带主色与对勾；选定或点蒙层收起，标签和底层门店列表随之更新。","prompt_en":"Top filter bar with dropdown menu: 288x172 card, 18px radius. A 36px bar holds three tabs (Sort, Distance, Filter) adapted from Vant dropdown-menu with CSS chevrons that tint --color-primary and flip 180deg when open. A dim mask fades in and the option panel slides down; picking an option or tapping the mask closes it and updates the tab label and shop rows below."}</script>
+<title>Filter Dropdown</title>
+<script type="application/json" id="meta">{"id":"m-filter","en":"Filter Dropdown","cat":"shop","desc":"Tap a header tab to slide down options over a dim mask and reorder the list","desc_en":"Tap a header tab to slide down options over a dim mask and reorder the list","needs":"js","play":"press","hint":"Tap filter","hint_en":"Tap filter","source":{"name":"Vant","url":"https://github.com/youzan/vant/blob/main/packages/vant/src/dropdown-menu/index.less","license":"MIT","author":"Youzan, Chen Jiahan and other contributors"},"prompt":"Top filter bar with dropdown menu: 288x172 card, 18px radius. A 36px bar holds three tabs (Sort, Distance, Filter) adapted from Vant dropdown-menu with CSS chevrons that tint --color-primary and flip 180deg when open. A dim mask fades in and the option panel slides down; picking an option or tapping the mask closes it and updates the tab label and shop rows below.","prompt_en":"Top filter bar with dropdown menu: 288x172 card, 18px radius. A 36px bar holds three tabs (Sort, Distance, Filter) adapted from Vant dropdown-menu with CSS chevrons that tint --color-primary and flip 180deg when open. A dim mask fades in and the option panel slides down; picking an option or tapping the mask closes it and updates the tab label and shop rows below.","zh":"Filter Dropdown"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 筛选下拉 改写自 Vant（MIT，© Youzan, Chen Jiahan and other contributors，https://github.com/youzan/vant）的 dropdown-menu/index.less 与 dropdown-item/index.less：三栏顶条、旋转三角指示与蒙层下拉面板。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-warning */
+/* Filter Pull Adapted from  Vant (MIT, © Youzan, Chen Jiahan and other contributors, https://github.com/youzan/vant)of dropdown-menu/index.less and dropdown-item/index.less: Top of the three columns, Rotate trigonometry and submersible pull panels.
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-warning */
 .c-m-filter{position:relative;width:288px;height:172px;border-radius:18px;overflow:hidden;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-m-filter .fl-bar{position:relative;z-index:3;display:flex;height:36px;background:var(--color-surface,#fff);box-shadow:0 .5px 0 var(--color-line,rgba(0,0,0,.1))}
 .c-m-filter .fl-tab{flex:1;min-width:0;border:0;background:none;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;font:500 12.5px/1 var(--font-sans,system-ui);color:var(--color-text,#141413);cursor:pointer;transition:color .2s}
@@ -52,11 +52,11 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <div class="stage-fit">
 <div class="c-m-filter" data-comp="m-filter">
   <div class="fl-bar" role="menubar">
-    <button class="fl-tab" type="button" data-i="0"><span>综合</span></button>
-    <button class="fl-tab" type="button" data-i="1"><span>距离</span></button>
-    <button class="fl-tab" type="button" data-i="2"><span>筛选</span></button>
+    <button class="fl-tab" type="button" data-i="0"><span>Consolidated</span></button>
+    <button class="fl-tab" type="button" data-i="1"><span>Distance</span></button>
+    <button class="fl-tab" type="button" data-i="2"><span>Filter</span></button>
   </div>
-  <div class="fl-list" aria-live="polite"><div class="fl-shop"><i class="fl-av" style="--k:linear-gradient(135deg,#93c5fd,#3b82f6)"></i><div class="fl-meta"><b>青禾茶社</b><span>420m  月售 860  4.9分</span></div><span class="fl-tag">满减</span></div><div class="fl-shop"><i class="fl-av" style="--k:linear-gradient(135deg,#fcd34d,#f97316)"></i><div class="fl-meta"><b>橘子面包房</b><span>680m  月售 520  4.8分</span></div><span class="fl-tag">营业中</span></div><div class="fl-shop"><i class="fl-av" style="--k:linear-gradient(135deg,#c4b5fd,#6366f1)"></i><div class="fl-meta"><b>晚风咖啡屋</b><span>920m  月售 980  4.9分</span></div><span class="fl-tag">休息中</span></div></div>
+  <div class="fl-list" aria-live="polite"><div class="fl-shop"><i class="fl-av" style="--k:linear-gradient(135deg,#93c5fd,#3b82f6)"></i><div class="fl-meta"><b>Greengrass Tea Club</b><span>420m  Sold 860  4.9 min</span></div><span class="fl-tag">Full decrease</span></div><div class="fl-shop"><i class="fl-av" style="--k:linear-gradient(135deg,#fcd34d,#f97316)"></i><div class="fl-meta"><b>Orange bakery</b><span>680m  Sold 520  4.8 min</span></div><span class="fl-tag">Open</span></div><div class="fl-shop"><i class="fl-av" style="--k:linear-gradient(135deg,#c4b5fd,#6366f1)"></i><div class="fl-meta"><b>Evening coffee shop</b><span>920m  Sold 980  4.9 min</span></div><span class="fl-tag">Away</span></div></div>
   <div class="fl-drop">
     <div class="fl-mask"></div>
     <div class="fl-panel" role="menu"></div>
@@ -64,17 +64,17 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 </div>
 </div>
 <script data-comp>
-/* 筛选下拉：点顶部三标签切换展开面板，选中后更新标签文字、收起蒙层并重排门店 */
+/* Filter Pull: Point three tabs to switch to expanded panel, Update Tab Text After Selection, Close the mask and rehash the store */
 (() => {
   const MENUS = [
-    { def: '综合', opts: ['综合排序', '销量最高', '好评优先'] },
-    { def: '距离', opts: ['不限距离', '500米内', '1公里内'] },
-    { def: '筛选', opts: ['全部门店', '营业中', '满减优惠'] },
+    { def: 'Consolidated', opts: ['Merge Sorting', 'Top sales', 'Good review priority'] },
+    { def: 'Distance', opts: ['Unlimited distance', '500 Mine', '1 Within kilometers'] },
+    { def: 'Filter', opts: ['Whole department store', 'Open', 'Full of advantages'] },
   ]
   const SHOPS = [
-    { name: '青禾茶社', dist: 420, sales: 860, score: 4.9, open: true, deal: true, tag: '满减', color: 'linear-gradient(135deg,#93c5fd,#3b82f6)' },
-    { name: '橘子面包房', dist: 680, sales: 520, score: 4.8, open: true, deal: false, tag: '营业中', color: 'linear-gradient(135deg,#fcd34d,#f97316)' },
-    { name: '晚风咖啡屋', dist: 920, sales: 980, score: 4.9, open: false, deal: true, tag: '休息中', color: 'linear-gradient(135deg,#c4b5fd,#6366f1)' },
+    { name: 'Greengrass Tea Club', dist: 420, sales: 860, score: 4.9, open: true, deal: true, tag: 'Full decrease', color: 'linear-gradient(135deg,#93c5fd,#3b82f6)' },
+    { name: 'Orange bakery', dist: 680, sales: 520, score: 4.8, open: true, deal: false, tag: 'Open', color: 'linear-gradient(135deg,#fcd34d,#f97316)' },
+    { name: 'Evening coffee shop', dist: 920, sales: 980, score: 4.9, open: false, deal: true, tag: 'Away', color: 'linear-gradient(135deg,#c4b5fd,#6366f1)' },
   ]
   document.querySelectorAll('.c-m-filter').forEach((el) => {
     const tabs = [...el.querySelectorAll('.fl-tab')]
@@ -91,7 +91,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       if (picked[2] === 1) arr = arr.filter((s) => s.open)
       else if (picked[2] === 2) arr = arr.filter((s) => s.deal)
       list.innerHTML = arr.map((s) =>
-        `<div class="fl-shop"><i class="fl-av" style="--k:${s.color}"></i><div class="fl-meta"><b>${s.name}</b><span>${s.dist}m  月售 ${s.sales}  ${s.score}分</span></div><span class="fl-tag">${s.tag}</span></div>`
+        `<div class="fl-shop"><i class="fl-av" style="--k:${s.color}"></i><div class="fl-meta"><b>${s.name}</b><span>${s.dist}m  Sold ${s.sales}  ${s.score}min</span></div><span class="fl-tag">${s.tag}</span></div>`
       ).join('')
     }
     const paintBar = () => {
@@ -128,21 +128,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const DEMO = {
     settle () { el.flReset(); el.flOpen(0) },
     loop (later) {
@@ -163,7 +163,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>翻面票券</title>
-<script type="application/json" id="meta">{"id": "flip-card", "zh": "翻面票券", "en": "Flip Ticket", "cat": "card", "desc": "鼠标放上去整张票 3D 翻到背面的取餐码，移开翻回来；手机上点一下翻","desc_en":"Hover to flip the ticket in 3D to the pickup code; on touch screens, tap", "needs": "css", "play": "press", "hint": "悬停或点击","hint_en":"Hover or tap", "source": null, "prompt": "翻面票券：236×124，正反两面 backface-visibility:hidden 叠在 preserve-3d 翻转层里，外层 perspective 800px。翻转角用 @property 注册的 --fc-r（0–1）做弹簧 linear() 过渡（.95s 略过冲），每面盖一层随 sin(角度) 变深的暗影，地上影子随侧身变窄。正面 --color-surface：店名、品名、撕口票根（mask 挖缺口）；背面 --color-primary 底：大号取餐码 + 条纹码。鼠标放上去（hover:hover）翻面并抬起 4px，移开翻回；手机和键盘用隐藏 checkbox。按住缩到 .97。减少动效时只换面。", "prompt_en": "Flip ticket 236×124: backface-visibility:hidden faces in a preserve-3d flipper, perspective 800px. Angle is @property --fc-r (0–1) on a linear() spring (.95s, slight overshoot); faces shade by sin(angle). Front (--color-surface): mask-notched stub; back (--color-primary): pickup code, barcode. Hover (hover:hover) flips, lifts 4px; touch/keyboard: hidden checkbox. Press .97. Reduced motion: instant."}</script>
+<title>Flip Ticket</title>
+<script type="application/json" id="meta">{"id":"flip-card","en":"Flip Ticket","cat":"card","desc":"Hover to flip the ticket in 3D to the pickup code; on touch screens, tap","desc_en":"Hover to flip the ticket in 3D to the pickup code; on touch screens, tap","needs":"css","play":"press","hint":"Hover or tap","hint_en":"Hover or tap","source":null,"prompt":"Flip ticket 236×124: backface-visibility:hidden faces in a preserve-3d flipper, perspective 800px. Angle is @property --fc-r (0–1) on a linear() spring (.95s, slight overshoot); faces shade by sin(angle). Front (--color-surface): mask-notched stub; back (--color-primary): pickup code, barcode. Hover (hover:hover) flips, lifts 4px; touch/keyboard: hidden checkbox. Press .97. Reduced motion: instant.","prompt_en":"Flip ticket 236×124: backface-visibility:hidden faces in a preserve-3d flipper, perspective 800px. Angle is @property --fc-r (0–1) on a linear() spring (.95s, slight overshoot); faces shade by sin(angle). Front (--color-surface): mask-notched stub; back (--color-primary): pickup code, barcode. Hover (hover:hover) flips, lifts 4px; touch/keyboard: hidden checkbox. Press .97. Reduced motion: instant.","zh":"Flip Ticket"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,7 +14,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 翻面票券 · 纯 CSS（checkbox + @property 角度过渡）。颜色读 --color-surface / --color-text / --color-muted / --color-line / --color-primary */
+/* Turn the ticket · Pure CSS (checkbox + @property Angle transition). Colour reading --color-surface / --color-text / --color-muted / --color-line / --color-primary */
 @property --fc-r{syntax:"<number>";inherits:true;initial-value:0}
 .c-flip-card{--fc-r:0;--fc-s:max(0,sin(calc(var(--fc-r)*180deg)));--fc-spring:linear(0,.05,.18,.36,.55,.72,.86,.96,1.03,1.07,1.085,1.08,1.065,1.045,1.025,1.01,.998,.991,.988,.989,.992,.996,1,1.002,1.002,1);--fc-c:var(--color-primary,#0a84ff);position:relative;display:block;width:236px;height:124px;perspective:800px;cursor:pointer;font-family:var(--font-sans,system-ui);transition:--fc-r .95s var(--fc-spring);-webkit-tap-highlight-color:transparent}
 .c-flip-card:has(input:checked){--fc-r:1}
@@ -49,39 +49,39 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <label class="c-flip-card" data-comp="flip-card">
-  <input type="checkbox" aria-label="翻到背面看取餐码">
+  <input type="checkbox" aria-label="Turn back to see the food code">
   <span class="fc-shadow"></span>
   <span class="fc-lift"><span class="fc-flip">
     <span class="fc-face fc-front">
-      <span class="fc-main"><span class="fc-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14c0-4 3.6-8 8-8s8 4 8 8"/><path d="M8.5 13.5 10 8m5.5 5.5L14 8M3 14h18l-1.2 3.2a2 2 0 0 1-1.9 1.3H6.1a2 2 0 0 1-1.9-1.3z"/></svg>晨屿烘焙</span><span class="fc-item">燕麦拿铁</span><span class="fc-sub">大杯，少冰，1 份</span></span>
+      <span class="fc-main"><span class="fc-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14c0-4 3.6-8 8-8s8 4 8 8"/><path d="M8.5 13.5 10 8m5.5 5.5L14 8M3 14h18l-1.2 3.2a2 2 0 0 1-1.9 1.3H6.1a2 2 0 0 1-1.9-1.3z"/></svg>Morning baking</span><span class="fc-item">Oat latte</span><span class="fc-sub">Large, Light ice, 1 item</span></span>
       <span class="fc-stub"><span><small>No.</small>027</span></span>
     </span>
-    <span class="fc-face fc-back"><span class="fc-bar"></span><span class="fc-code"><small>取餐码</small><b>A27</b></span></span>
+    <span class="fc-face fc-back"><span class="fc-bar"></span><span class="fc-code"><small>Pickup</small><b>A27</b></span></span>
   </span></span>
 </label>
 </div>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const box = el.querySelector('input')
   const DEMO = {
-    settle () { el.classList.add('is-peek') }, // 落定：正面微微侧过来，看得出是一张有厚度的票
+    settle () { el.classList.add('is-peek') }, // Set: The positive side is small, I see a big ticket
     loop (later) {
-      later(() => { el.classList.add('is-up'); box.checked = true }, 700) // 像鼠标放上去：抬起 + 翻到背面
-      later(() => { el.classList.remove('is-up'); box.checked = false }, 2700) // 移开：翻回正面
+      later(() => { el.classList.add('is-up'); box.checked = true }, 700) // Like a mouse: Lift + Turn to the back
+      later(() => { el.classList.remove('is-up'); box.checked = false }, 2700) // Move: Back to the positive
       later(() => DEMO.loop(later), 3900)
     },
     stop () { el.classList.remove('is-press', 'is-peek', 'is-up'); box.checked = false },
@@ -94,7 +94,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

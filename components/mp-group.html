@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>拼团进度</title>
-<script type="application/json" id="meta">{"id":"mp-group","zh":"拼团进度","en":"Group Buy","cat":"shop","desc":"三人拼团卡带叠放头像和倒计时，点一键参团补齐空位成团","desc_en":"Three-person group buy card with stacked avatars and timer; tap Join to complete","needs":"js","play":"press","hint":"点参团","hint_en":"Join group","source":{"name":"TDesign 小程序","url":"https://github.com/Tencent/tdesign-miniprogram/blob/develop/packages/components/avatar-group/avatar-group.less","license":"MIT","author":"2021-present TDesign"},"prompt":"拼团进度卡片：宽 296px、圆角 16px。顶部显示「3人团」红底徽标、动态提示「还差 1 人成团」和右侧倒计时（悬停或暂停时静止）；中间是参考 TDesign avatar-group 的叠放头像列（左起团长、参团人，以及一个虚线问号空位）与右侧「2 / 3 人」进度条；底部左侧商品与拼团价 ¥15.9，右侧 --color-danger「一键参团」按钮。点击参团后空位弹簧变成新头像，进度条拉满，顶部切为 --color-success「拼团成功」。","prompt_en":"Group buy card (296px, 16px radius): header with a 3-person badge, remaining-slot prompt, and a ticking countdown (paused on hover or pause). Middle adapts TDesign avatar-group overlapping circles (host, member, plus a dashed open slot) alongside a 2/3 progress bar. Footer shows the item at ¥15.9 and a --color-danger Join button that fills the last slot with a spring pop and turns the status --color-success."}</script>
+<title>Group Buy</title>
+<script type="application/json" id="meta">{"id":"mp-group","en":"Group Buy","cat":"shop","desc":"Three-person group buy card with stacked avatars and timer; tap Join to complete","desc_en":"Three-person group buy card with stacked avatars and timer; tap Join to complete","needs":"js","play":"press","hint":"Join group","hint_en":"Join group","source":{"name":"TDesign Applets","url":"https://github.com/Tencent/tdesign-miniprogram/blob/develop/packages/components/avatar-group/avatar-group.less","license":"MIT","author":"2021-present TDesign"},"prompt":"Group buy card (296px, 16px radius): header with a 3-person badge, remaining-slot prompt, and a ticking countdown (paused on hover or pause). Middle adapts TDesign avatar-group overlapping circles (host, member, plus a dashed open slot) alongside a 2/3 progress bar. Footer shows the item at ¥15.9 and a --color-danger Join button that fills the last slot with a spring pop and turns the status --color-success.","prompt_en":"Group buy card (296px, 16px radius): header with a 3-person badge, remaining-slot prompt, and a ticking countdown (paused on hover or pause). Middle adapts TDesign avatar-group overlapping circles (host, member, plus a dashed open slot) alongside a 2/3 progress bar. Footer shows the item at ¥15.9 and a --color-danger Join button that fills the last slot with a spring pop and turns the status --color-success.","zh":"Group Buy"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 拼团进度：头像组负边距叠放与层级递减改写自 TDesign 小程序（MIT，© 2021-present TDesign，https://github.com/Tencent/tdesign-miniprogram）的 avatar-group.less；虚线空位、倒计时与成团切换为新做。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-danger / --color-success / --color-warning / --color-primary */
+/* Group status: Overlapping avatars in reverse order Adapted from  TDesign Applets (MIT, © 2021-present TDesign, https://github.com/Tencent/tdesign-miniprogram)of avatar-group.less; Empty slots, Countdowns and formations to new ones.
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-danger / --color-success / --color-warning / --color-primary */
 .c-mp-group{box-sizing:border-box;width:296px;padding:11px 13px 12px;border-radius:16px;display:grid;gap:9px;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-mp-group .gp-hd{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .c-mp-group .gp-st{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600}
@@ -56,28 +56,28 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <div class="stage-fit">
 <div class="c-mp-group" data-comp="mp-group">
   <div class="gp-hd">
-    <span class="gp-st"><span class="gp-pill">3人团</span><span class="gp-msg">还差 <b>1</b> 人成团</span></span>
-    <span class="gp-time" aria-live="polite">剩 08:15:42</span>
+    <span class="gp-st"><span class="gp-pill">3 Group</span><span class="gp-msg">Need <b>1</b> more</span></span>
+    <span class="gp-time" aria-live="polite">Left 08:15:42</span>
   </div>
   <div class="gp-mid">
-    <div class="gp-avs" aria-label="拼团成员">
-      <span class="gp-av">林<i class="gp-lead">团长</i></span>
-      <span class="gp-av">周</span>
+    <div class="gp-avs" aria-label="Members of the group">
+      <span class="gp-av">L<i class="gp-lead">Host</i></span>
+      <span class="gp-av">wk</span>
       <span class="gp-av is-slot">?</span>
     </div>
     <div class="gp-prog">
-      <div class="gp-phead"><span>拼团进度</span><b class="gp-cnt">2 / 3 人</b></div>
+      <div class="gp-phead"><span>Group status</span><b class="gp-cnt">2 / 3 guests</b></div>
       <div class="gp-bar"><i></i></div>
     </div>
   </div>
   <div class="gp-ft">
-    <div class="gp-item"><strong>海盐芝士可颂 两枚装</strong><span><b>¥15.9</b>单买 ¥24</span></div>
-    <button class="gp-btn" type="button">一键参团</button>
+    <div class="gp-item"><strong>Sea salt cheese Two packs</strong><span><b>¥15.9</b>Single ¥24</span></div>
+    <button class="gp-btn" type="button">Join group</button>
   </div>
 </div>
 </div>
 <script data-comp>
-/* 拼团进度：每秒走倒计时（gpHold 为 true 时暂停）；点一键参团补齐最后一位头像并成团 */
+/* Group status: Countdowns per second (gpHold Yes true Time out); One key for the team to fill up the last head and form a group */
 (() => {
   document.querySelectorAll('.c-mp-group').forEach((el) => {
     const msg = el.querySelector('.gp-msg'), time = el.querySelector('.gp-time')
@@ -85,16 +85,16 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     let secs = 29742, full = false
     const pad = (n) => String(n).padStart(2, '0')
     const drawTime = () => {
-      if (full) { time.textContent = '已发货准备中'; return }
-      time.textContent = '剩 ' + pad(Math.floor(secs / 3600)) + ':' + pad(Math.floor((secs % 3600) / 60)) + ':' + pad(secs % 60)
+      if (full) { time.textContent = 'Delivery is ready'; return }
+      time.textContent = 'Left ' + pad(Math.floor(secs / 3600)) + ':' + pad(Math.floor((secs % 3600) / 60)) + ':' + pad(secs % 60)
     }
     el.gpSet = (joined) => {
       full = joined
       el.classList.toggle('is-full', full)
-      msg.innerHTML = full ? '拼团成功' : '还差 <b>1</b> 人成团'
-      slot.textContent = full ? '你' : '?'
-      cnt.textContent = full ? '3 / 3 人' : '2 / 3 人'
-      btn.textContent = full ? '再拼一单' : '一键参团'
+      msg.innerHTML = full ? 'Team succeeded' : 'Need <b>1</b> more'
+      slot.textContent = full ? 'You' : '?'
+      cnt.textContent = full ? '3 / 3 guests' : '2 / 3 guests'
+      btn.textContent = full ? 'Add a single' : 'Join group'
       drawTime()
     }
     el.gpReset = () => { secs = 29742; el.gpSet(false) }
@@ -105,21 +105,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const btn = el.querySelector('.gp-btn')
   const tap = (later, to) => { btn.classList.add('is-press'); later(() => { btn.classList.remove('is-press'); el.gpSet(to) }, 120) }
   const DEMO = {
@@ -140,7 +140,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

@@ -30,7 +30,7 @@
     radial-gradient(circle closest-side, #060607 0 calc(var(--k) * 124.6px), var(--wax) calc(var(--k) * 125.6px) calc(var(--k) * 139px), var(--wax-edge) calc(var(--k) * 139.8px), transparent calc(var(--k) * 140.4px));
 }
 
-/* ① 180g Classic coal black: #0B0B0D → #141418, We’ll never die in the dark */
+/* ① 180g Black: #0B0B0D → #141418, We’ll never die in the dark */
 .m-coal { --wax: #18181D; --wax-edge: #101013; --gap-d: rgba(0, 0, 0, .7); --gap-m: #1C1C21; --gap-l: rgba(255, 255, 255, .085); --lip-1: #222227; --lip-2: #27272D; --lip-3: #111114; }
 .m-coal .base { background: radial-gradient(circle closest-side, #121216 0, #141418 72%, #0F0F12 100%); }
 .m-coal .grooves {
@@ -49,7 +49,7 @@
     repeating-radial-gradient(circle closest-side, rgba(64, 70, 86, 0) 0, rgba(64, 70, 86, .09) calc(var(--gp, 1.5px) / 2), rgba(64, 70, 86, 0) var(--gp, 1.5px));
 }
 
-/* ③ Half-covered smoke green: It’s the bottom light */
+/* ③ Sea glass: It’s the bottom light */
 .m-moss { --wax: rgba(24, 52, 38, .96); --wax-edge: rgba(14, 34, 24, .96); --gap-d: rgba(4, 16, 10, .55); --gap-m: rgba(30, 64, 46, .6); --gap-l: rgba(170, 225, 190, .16); --lip-1: rgba(60, 110, 82, .7); --lip-2: rgba(84, 140, 108, .62); --lip-3: rgba(12, 30, 20, .9); }
 .m-moss .base { background: radial-gradient(circle closest-side, rgba(30, 66, 47, .95) 0, rgba(26, 60, 43, .86) 64%, rgba(44, 92, 66, .8) 100%); }
 .m-moss .grooves {
@@ -58,7 +58,7 @@
     repeating-radial-gradient(circle closest-side, rgba(6, 22, 14, .32) 0, rgba(150, 214, 178, .1) calc(var(--gp, 1.5px) / 2), rgba(6, 22, 14, .32) var(--gp, 1.5px));
 }
 
-/* ④ Amber caramel: ♪ Honeydew ♪——The inner ring warms the gold, Outside deep caramel, The groove is a very thin contrast of silk */
+/* ④ Amber: ♪ Honeydew ♪——The inner ring warms the gold, Outside deep caramel, The groove is a very thin contrast of silk */
 .m-amber { --wax: rgba(214, 138, 52, .9); --wax-edge: rgba(150, 74, 18, .9); --gap-d: rgba(120, 50, 8, .16); --gap-m: rgba(255, 196, 120, .26); --gap-l: rgba(255, 232, 190, .34); --lip-1: rgba(150, 66, 14, .92); --lip-2: rgba(176, 86, 24, .9); --lip-3: rgba(84, 30, 4, .92); }
 .m-amber .base {
   background:

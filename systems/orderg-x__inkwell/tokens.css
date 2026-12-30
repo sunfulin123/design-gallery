@@ -1,103 +1,103 @@
-/* 设计系统「墨刻 Inkwell」的设计变量：新闻、杂志、博客、长文阅读。
-   暖白的纸、近黑的墨、细线分隔、一点朱砂；宋体标题、无衬线界面、行高 1.9 的正文。
-   复制到设计目录，每屏 <link rel="stylesheet" href="tokens.css">，再 link components.css。
-   三套主题：默认「纸」（也可写 data-theme="light"，用来在深色里嵌一块浅色）；<html data-theme="sepia">「米黄」；<html data-theme="dark">「夜读」。 */
+/* Design system“Inkwell”Design Variables: News, Journal, Blogs, Chang Man Reading.
+   Hot white paper, Black Tint, Line Separation, Little sand; Song Title, Unlined Interface, Line height 1.9 Body.
+   Copy to Design Directory, Every Screen <link rel="stylesheet" href="tokens.css">, Again link components.css.
+   Three Topics: Default“Paper” (Can also be written data-theme="light", Use a dark color); <html data-theme="sepia">“By Miyu”; <html data-theme="dark">“Reading”.  */
 :root,
 [data-theme="light"] {
-  /* 颜色：按角色定义（换主题只改这里） */
-  --color-bg: #F5F1E8;              /* 页面背景：暖白的纸 */
-  --color-surface: #FBF8F2;         /* 表面：输入框、弹窗、浮起的卡片 */
-  --color-surface-2: #ECE6D9;       /* 次表面：按语、代码、表头、分段控件槽 */
-  --color-text: #1B1915;            /* 正文 · 墨（对 bg 15.6:1） */
-  --color-muted: #67604F;           /* 次要 · 淡墨：署名、时间、图注（对 bg 5.5:1，别再浅） */
-  --color-line: #DCD4C3;            /* 细线：行间分隔、卡片边 */
-  --color-line-strong: #8F856F;     /* 控件边：输入框、勾选框（对 surface 3.4:1） */
-  --color-rule: #1B1915;            /* 粗线：栏目头、报头、表格顶线，和墨同色 */
-  --color-primary: #1B1915;         /* 主色就是墨：主按钮、选中、当前页 */
+  /* Colors: By Role (This is the only place to change the subject) */
+  --color-bg: #F5F1E8;              /* Page: Hot white paper */
+  --color-surface: #FBF8F2;         /* Surface: Input, Dialogs, Floating Cards */
+  --color-surface-2: #ECE6D9;       /* Subsurface: Words, Code, Header, Part Control Slot */
+  --color-text: #1B1915;            /* Body · Ink (Yes bg 15.6:1) */
+  --color-muted: #67604F;           /* Minor · Tint: Signature, Time, Figure (Yes bg 5.5:1, Don’t be low) */
+  --color-line: #DCD4C3;            /* Threads: Separation, Card Side */
+  --color-line-strong: #8F856F;     /* Control Edge: Input, Check box (Yes surface 3.4:1) */
+  --color-rule: #1B1915;            /* Bold: Column, Header, Table Top Line, Same color as the ink */
+  --color-primary: #1B1915;         /* Main color is ink: Primary, Selected, Current Page */
   --color-primary-hover: #3A352D;
-  --color-primary-soft: #E9E3D5;    /* 墨的浅底：当前导航、选中的选项 */
-  --color-primary-ink: #FBF8F2;     /* 墨底上的字（16.6:1） */
-  --color-accent: #B3341C;          /* 点缀 · 朱砂：栏目名、首字、进度、订阅；一屏不超过三处（对 bg 5.4:1） */
+  --color-primary-soft: #E9E3D5;    /* Shallow bottom of ink: Current Navigation, Selected Options */
+  --color-primary-ink: #FBF8F2;     /* Word on ink bottom (16.6:1) */
+  --color-accent: #B3341C;          /* Dots · Chusha: Column Name, First, Progress, Subscribe; One screen is not more than three (Yes bg 5.4:1) */
   --color-accent-hover: #93290F;
   --color-accent-soft: #F4E2DA;
-  --color-accent-ink: #FBF8F2;      /* 朱砂底上的字（5.8:1） */
-  --color-highlight: #F2E3A6;       /* 划线高亮：读者标记的句子（墨字 13.6:1） */
-  --color-link: #1B1915;            /* 链接是墨字加朱砂下划线 */
+  --color-accent-ink: #FBF8F2;      /* The words on the bottom of the sand (5.8:1) */
+  --color-highlight: #F2E3A6;       /* Highlight: Reader-marked sentences (Ink 13.6:1) */
+  --color-link: #1B1915;            /* The link is ink and sand underlined */
   --color-link-line: rgb(179 52 28 / 0.55);
-  --color-success: #2E6B4A;         /* 松绿：已订阅、已保存 */
+  --color-success: #2E6B4A;         /* Pine: Subscriptions, Saved */
   --color-success-soft: #E3EDE3;
-  --color-warning: #8A5B10;         /* 赭石：草稿、待审 */
+  --color-warning: #8A5B10;         /* Stone: Draft, Pending */
   --color-warning-soft: #F4E9CF;
-  --color-warning-fill: #C99A3A;    /* 警告的点、进度条（不放字） */
-  --color-danger: #A0263F;          /* 胭脂：出错、删除；和朱砂不同色相，错误一定配图标 */
+  --color-warning-fill: #C99A3A;    /* Warning point, Progress (No Words) */
+  --color-danger: #A0263F;          /* Lamp: Error, Delete; It’s different from the sand, Errors must match icons */
   --color-danger-soft: #F5E1E3;
   --color-danger-ink: #FBF8F2;
-  --color-info: #2F4F7A;            /* 靛青：一般通知、编者提示 */
+  --color-info: #2F4F7A;            /* Cyan: General notice, Editor ’s Note */
   --color-info-soft: #E2E8F0;
-  --color-inverse: #1B1915;         /* 反色底：轻提示、页脚 */
+  --color-inverse: #1B1915;         /* Color bottom: Toast, Footer */
   --color-inverse-ink: #F5F1E8;
   --color-overlay: rgb(27 25 21 / 0.52);
-  --color-focus: #B3341C;           /* 焦点框：2px 朱砂描边，离开元素 2px */
+  --color-focus: #B3341C;           /* Focus Box: 2px Sand Painting, Leave Elements 2px */
 
-  /* 墨分五色：中性色阶，给插图、占位图、图表用（换主题会跟着反过来） */
-  --ink-1: #E4DDCF;                 /* 清 */
-  --ink-2: #C5BBA8;                 /* 淡 */
-  --ink-3: #8E8573;                 /* 重 */
-  --ink-4: #4A443A;                 /* 浓 */
-  --ink-5: #1B1915;                 /* 焦 */
+  /* Ink in five: Neutral color, To the illustration, Bitmap, Chart Use (The other theme will be the other way around) */
+  --ink-1: #E4DDCF;                 /* Clear */
+  --ink-2: #C5BBA8;                 /* Light */
+  --ink-3: #8E8573;                 /* Heavy */
+  --ink-4: #4A443A;                 /* Solid */
+  --ink-5: #1B1915;                 /* Focal */
 
-  /* 阴影：平时不用，只给浮在纸面上的东西（菜单、弹窗、轻提示） */
+  /* Shadow: Not normally, Just for what’s floating on paper (Menu, Dialogs, Toast) */
   --shadow-sm: 0 1px 0 rgb(27 25 21 / 0.06);
   --shadow-md: 0 1px 2px rgb(27 25 21 / 0.06), 0 10px 24px -12px rgb(27 25 21 / 0.28);
   --shadow-lg: 0 2px 6px rgb(27 25 21 / 0.08), 0 28px 60px -24px rgb(27 25 21 / 0.42);
 }
 
 :root {
-  /* 字体：标题和正文用宋体（拉丁字母先走 Charter / Georgia），界面用系统黑体，题记和按语可用楷体 */
+  /* Type: Title and text in Song body (The Latin letter goes first Charter / Georgia), Interfaces in System Bold, Titles and by language */
   --font-serif: "Charter", "Iowan Old Style", Georgia, "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", STSong, SimSun, serif;
   --font-sans: system-ui, -apple-system, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --font-kai: "Kaiti SC", STKaiti, KaiTi, "Noto Serif SC", serif;
   --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
   --font-display: var(--font-serif);
-  --font-reading: var(--font-serif);   /* 正文字体；读者选「黑体」时换成 var(--font-sans) */
+  --font-reading: var(--font-serif);   /* Text Body; Reader Selection“Bold”Change Time var(--font-sans) */
   --numeric: tabular-nums;
 
-  /* 字号阶梯：大约 1.25 倍一档。界面 15，正文 17，标题从 20 一路到 64 */
+  /* Type scale: About 1.25 Double one. Interface 15, Body 17, Title From 20 All the way 64 */
   --text-xs: 12px;
   --text-sm: 13px;
-  --text-md: 15px;    /* 界面正文、按钮 */
-  --text-lg: 17px;    /* 阅读正文 */
-  --text-xl: 20px;    /* 导语、小标题 */
+  --text-md: 15px;    /* Interface Body, Buttons */
+  --text-lg: 17px;    /* Read Body */
+  --text-xl: 20px;    /* Guide, Subheading */
   --text-2xl: 24px;
   --text-3xl: 30px;
-  --text-4xl: 38px;   /* 文章标题 */
+  --text-4xl: 38px;   /* Article Title */
   --text-5xl: 48px;
-  --text-6xl: 64px;   /* 封面大标题 */
-  --text-reading: var(--text-lg);  /* 读者调字号时只改这一个：15 / 17 / 19 / 21 */
+  --text-6xl: 64px;   /* Cover Header */
+  --text-reading: var(--text-lg);  /* This is the only one you change when you type: 15 / 17 / 19 / 21 */
 
-  /* 字重：宋体用 400 / 700 / 900 三档（900 是宋体 Black，只给封面标题和文章标题；没有 Black 的系统会落回粗体） */
+  /* Weight: Song’s body 400 / 700 / 900 Third (900 It’s Song Black, For cover titles and article titles only; None Black The system will fall back in bold) */
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;
   --weight-heavy: 900;
 
-  /* 行高：中文正文要松 */
-  --leading-tight: 1.25;    /* 大标题 */
-  --leading-snug: 1.4;      /* 小标题、界面 */
-  --leading-normal: 1.65;   /* 说明、评论 */
-  --leading-reading: 1.9;   /* 阅读正文 */
+  /* Line height: The Chinese text needs to be loose */
+  --leading-tight: 1.25;    /* Display */
+  --leading-snug: 1.4;      /* Subheading, Interface */
+  --leading-normal: 1.65;   /* Notes, Comments */
+  --leading-reading: 1.9;   /* Read Body */
 
-  /* 字距 */
-  --tracking-body: 0.02em;  /* 中文正文略放一点 */
+  /* Tracking */
+  --tracking-body: 0.02em;  /* Put a little bit in the Chinese text */
   --tracking-title: 0.01em;
   --tracking-kicker: 0.12em;
 
-  /* 版心：中文一行 30–38 字最好读 */
+  /* Cracker: Line in Chinese 30–38 Words are best read */
   --measure: 36em;
   --measure-wide: 46em;
 
-  /* 间距：4px 起步，阅读页的大段留白用 7–9 */
+  /* Spacing: 4px Started, Leave a large section of the reading page blank 7–9 */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -108,29 +108,29 @@
   --space-8: 64px;
   --space-9: 96px;
 
-  /* 线：细线分内容，粗线开栏目 */
+  /* Rule: Threaded Contents, Open bar for bold lines */
   --rule-thin: 1px;
   --rule-mid: 2px;
   --rule-thick: 3px;
 
-  /* 控件高度 */
+  /* Control height */
   --control-sm: 32px;
   --control-md: 40px;
   --control-lg: 48px;
 
-  /* 圆角：几乎是方的，像铅字和纸边 */
+  /* Radius: It’s almost square, Like lead and paper edges */
   --radius-sm: 2px;
   --radius-md: 3px;
   --radius-lg: 4px;
-  --radius-full: 999px;     /* 只给头像、开关、角标 */
+  --radius-full: 999px;     /* Only the head, Switch, Corner */
 
-  /* 动效：安静，不弹 */
+  /* Motion: Be quiet, Not playing */
   --ease: cubic-bezier(.25, .7, .25, 1);
   --dur: 180ms;
   --dur-slow: 320ms;
 }
 
-/* 米黄：长时间阅读的护眼纸色。<html data-theme="sepia">（或给某一块加） */
+/* By Miyu: Long-read eye protection paper. <html data-theme="sepia"> (Or add a piece to it) */
 [data-theme="sepia"] {
   --color-bg: #EFE4CC;
   --color-surface: #F6EDD9;
@@ -161,8 +161,8 @@
   --ink-5: #2B2117;
 }
 
-/* 夜读：暖黑底、米色字，不用纯黑纯白。<html data-theme="dark">。
-   网页要跟随系统时，把选择器换成 @media (prefers-color-scheme: dark) { :root { … } } */
+/* Reading: Warm dark, Word, No purely black and white. <html data-theme="dark">.
+   When the web page follows the system, Replace Selector with @media (prefers-color-scheme: dark) { :root { … } } */
 [data-theme="dark"] {
   --color-bg: #141310;
   --color-surface: #1C1A16;

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>底部购买栏</title>
-<script type="application/json" id="meta">{"id":"m-buybar","zh":"底部购买栏","en":"Product Buy Bar","cat":"shop","desc":"商品详情底栏：客服、带角标购物车和双拼按钮，点加购角标轻弹","desc_en":"Product footer with support, badged cart, and split pills; adding pops the badge","needs":"js","play":"press","hint":"点加购","hint_en":"Add to cart","source":{"name":"TDesign 零售模板","url":"https://github.com/Tencent/tdesign-miniprogram-starter-retail/blob/main/pages/goods/details/components/buy-bar/index.wxml","license":"MIT","author":"2021-present TDesign"},"prompt":"商品详情页底部购买栏：宽 300px、高 60px、圆角 18px 的 --color-surface 悬浮条。左侧两枚图标按钮「客服」与「购物车」，购物车右上角带 --color-danger 计数角标；右侧一对拼合胶囊按钮，左边浅红底红字「加入购物车」，右边 --color-danger 实心白字「立即购买」。点「加入购物车」时按钮按压缩放，购物车角标加一并弹簧跳动，上方轻飘一颗「+1」淡出；点「立即购买」给出按压反馈。减少动效时只更新角标数字。","prompt_en":"Product detail buy bar: 300×60 --color-surface pill bar (18px radius). Left: Support and Cart icon buttons, Cart carrying a --color-danger count badge; right: split pill buttons, tinted Add to cart and solid --color-danger Buy now. Tapping Add to cart increments and spring-pops the badge, tilts the cart icon, and floats a fading +1 tag. Reduced motion updates the count immediately."}</script>
+<title>Product Buy Bar</title>
+<script type="application/json" id="meta">{"id":"m-buybar","en":"Product Buy Bar","cat":"shop","desc":"Product footer with support, badged cart, and split pills; adding pops the badge","desc_en":"Product footer with support, badged cart, and split pills; adding pops the badge","needs":"js","play":"press","hint":"Add to cart","hint_en":"Add to cart","source":{"name":"TDesign Retail Template","url":"https://github.com/Tencent/tdesign-miniprogram-starter-retail/blob/main/pages/goods/details/components/buy-bar/index.wxml","license":"MIT","author":"2021-present TDesign"},"prompt":"Product detail buy bar: 300×60 --color-surface pill bar (18px radius). Left: Support and Cart icon buttons, Cart carrying a --color-danger count badge; right: split pill buttons, tinted Add to cart and solid --color-danger Buy now. Tapping Add to cart increments and spring-pops the badge, tilts the cart icon, and floats a fading +1 tag. Reduced motion updates the count immediately.","prompt_en":"Product detail buy bar: 300×60 --color-surface pill bar (18px radius). Left: Support and Cart icon buttons, Cart carrying a --color-danger count badge; right: split pill buttons, tinted Add to cart and solid --color-danger Buy now. Tapping Add to cart increments and spring-pops the badge, tilts the cart icon, and floats a fading +1 tag. Reduced motion updates the count immediately.","zh":"Product Buy Bar"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 底部购买栏 改写自 TDesign 小程序零售模板（MIT，© 2021-present TDesign，https://github.com/Tencent/tdesign-miniprogram-starter-retail）的 buy-bar：左双图标带角标、右拼合双胶囊按钮；图标改用内联 SVG，新增角标弹簧跳动与 +1 轻飘反馈。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger */
+/* Bottom bar Adapted from  TDesign Applet retail template (MIT, © 2021-present TDesign, https://github.com/Tencent/tdesign-miniprogram-starter-retail)of buy-bar: Left Double Icons with Corners, Right double capsule button; Icon to Inline SVG, Add angular spring beat with +1 Light fluorescent feedback.
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger */
 .c-m-buybar{position:relative;width:300px;height:60px;padding:0 10px 0 8px;box-sizing:border-box;border-radius:18px;display:flex;align-items:center;gap:4px;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-m-buybar button{font:inherit;border:0;padding:0;background:none;color:inherit;cursor:pointer}
 .c-m-buybar button:focus-visible{outline:2px solid var(--color-primary,#0a84ff);outline-offset:2px}
@@ -42,24 +42,24 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <div class="c-m-buybar" data-comp="m-buybar">
-  <button class="bb-ico bb-kf" type="button" aria-label="联系客服">
+  <button class="bb-ico bb-kf" type="button" aria-label="Contact service">
     <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M5 12v-1a6 6 0 0 1 12 0v1"/><rect x="3.5" y="11.5" width="3" height="5" rx="1.4"/><rect x="15.5" y="11.5" width="3" height="5" rx="1.4"/><path d="M16.5 16.5c0 1.4-1.3 2.2-3.2 2.2H11"/></svg>
-    <span>客服</span>
+    <span>Guests</span>
   </button>
-  <button class="bb-ico bb-cart" type="button" aria-label="查看购物车">
+  <button class="bb-ico bb-cart" type="button" aria-label="Check the shopping car">
     <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 4.5h2.4l1.8 9h9.6l1.7-6.5H6.4"/><circle cx="8.6" cy="17.2" r="1.3"/><circle cx="15.6" cy="17.2" r="1.3"/></svg>
-    <span>购物车</span>
+    <span>Cart</span>
     <i class="bb-badge" aria-live="polite">2</i>
     <b class="bb-plus" aria-hidden="true">+1</b>
   </button>
   <div class="bb-acts">
-    <button class="bb-add" type="button">加入购物车</button>
-    <button class="bb-buy" type="button">立即购买</button>
+    <button class="bb-add" type="button">Add to cart</button>
+    <button class="bb-buy" type="button">Buy now</button>
   </div>
 </div>
 </div>
 <script data-comp>
-/* 底部购买栏：点加入购物车角标数字加一并弹簧跳动，点立即购买给出轻弹反馈。支持一页多实例。 */
+/* Bottom bar: Add a number to the corner of the shopping car plus a spring jump, I’ll buy it and give a light-ball feedback. Supports more than one page.  */
 (() => {
   document.querySelectorAll('.c-m-buybar').forEach((el) => {
     const cart = el.querySelector('.bb-cart'), badge = el.querySelector('.bb-badge'), buy = el.querySelector('.bb-buy')
@@ -70,29 +70,29 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     }
     el.querySelector('.bb-add').addEventListener('click', addOne)
     buy.addEventListener('click', () => {
-      clearTimeout(buyTimer); buy.textContent = '去结算'; buyTimer = setTimeout(() => { buy.textContent = '立即购买' }, 900)
+      clearTimeout(buyTimer); buy.textContent = 'Checkout'; buyTimer = setTimeout(() => { buy.textContent = 'Buy now' }, 900)
     })
-    el.bbSet = (v) => { clearTimeout(buyTimer); buy.textContent = '立即购买'; n = v; badge.textContent = String(n); cart.classList.remove('is-pop') }
-    el.bbStop = () => { clearTimeout(buyTimer); buy.textContent = '立即购买'; cart.classList.remove('is-pop') }
+    el.bbSet = (v) => { clearTimeout(buyTimer); buy.textContent = 'Buy now'; n = v; badge.textContent = String(n); cart.classList.remove('is-pop') }
+    el.bbStop = () => { clearTimeout(buyTimer); buy.textContent = 'Buy now'; cart.classList.remove('is-pop') }
   })
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const add = el.querySelector('.bb-add')
   const tap = (later) => { add.classList.add('is-press'); later(() => { add.classList.remove('is-press'); add.click() }, 120) }
   const DEMO = {
@@ -114,7 +114,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

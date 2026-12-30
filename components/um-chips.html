@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>标签输入</title>
-<script type="application/json" id="meta">{"id":"um-chips","zh":"标签输入","en":"Chip Input","cat":"input","desc":"输入按回车或逗号弹出新标签，点叉或退格缩小移除，重复输入轻抖提示","desc_en":"Press Enter or comma to pop in a new chip; Backspace or click X shrinks it away, duplicates shake","needs":"js","play":"press","hint":"回车添标签","hint_en":"Type & enter","source":{"name":"UI Moments","url":"https://github.com/guanmo-ai/ui-moments/blob/main/gallery/originals/inputs.html","license":"MIT","author":"2026 guanmo-ai"},"prompt":"标签输入框：宽 244px、最小高 46px、圆角 13px 的 --color-surface 输入容器，最多容纳 5 枚 28px 高主色浅底标签（超出自动移除最早一枚）。键入文字按回车或逗号从 scale 0.6 弹簧弹出新标签（380ms），重复或空值提交时整框左右轻抖（±4px、240ms）；点标签右侧叉号或在空输入时按退格，标签缩至 0.5 并淡出（180ms）。颜色读 --color-surface / --color-text / --color-muted / --color-line / --color-primary，减少动效直接增删。","prompt_en":"Chip input: 244px wide, 46px min-height --color-surface field (13px radius) holding up to five 28px --color-primary chips. Enter or comma pops a chip from scale .6 (380ms spring); empty or duplicate entries shake +/-4px (240ms). Close button or Backspace shrinks a chip to .5 and fades out (180ms). Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary; reduced motion snaps."}</script>
+<title>Chip Input</title>
+<script type="application/json" id="meta">{"id":"um-chips","en":"Chip Input","cat":"input","desc":"Press Enter or comma to pop in a new chip; Backspace or click X shrinks it away, duplicates shake","desc_en":"Press Enter or comma to pop in a new chip; Backspace or click X shrinks it away, duplicates shake","needs":"js","play":"press","hint":"Type & enter","hint_en":"Type & enter","source":{"name":"UI Moments","url":"https://github.com/guanmo-ai/ui-moments/blob/main/gallery/originals/inputs.html","license":"MIT","author":"2026 guanmo-ai"},"prompt":"Chip input: 244px wide, 46px min-height --color-surface field (13px radius) holding up to five 28px --color-primary chips. Enter or comma pops a chip from scale .6 (380ms spring); empty or duplicate entries shake +/-4px (240ms). Close button or Backspace shrinks a chip to .5 and fades out (180ms). Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary; reduced motion snaps.","prompt_en":"Chip input: 244px wide, 46px min-height --color-surface field (13px radius) holding up to five 28px --color-primary chips. Enter or comma pops a chip from scale .6 (380ms spring); empty or duplicate entries shake +/-4px (240ms). Close button or Backspace shrinks a chip to .5 and fades out (180ms). Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary; reduced motion snaps.","zh":"Chip Input"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 标签输入：改写自 UI Moments（MIT，© 2026 guanmo-ai，https://github.com/guanmo-ai/ui-moments）的 gallery/originals/inputs.html（#chip-input）：保留最多 5 枚标签、380ms 弹入、180ms 缩出与重复轻抖逻辑，改为中文预置并接设计变量。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary */
+/* Label Input: Adapted from  UI Moments (MIT, © 2026 guanmo-ai, https://github.com/guanmo-ai/ui-moments)of gallery/originals/inputs.html (#chip-input): Keep the maximum 5 Number of tags, 380ms Eject, 180ms Shrinks and repeats the logic of shaky, Replace with Chinese preset and respond to design variables.
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-primary */
 .c-um-chips{--ch-acc:var(--color-primary,#0a84ff);--ch-sp:cubic-bezier(.3,1.45,.5,1);box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:244px;min-height:46px;padding:7px;border:1px solid var(--color-line,rgba(0,0,0,.1));border-radius:13px;background:var(--color-surface,#fff);box-shadow:0 1px 2px rgba(0,0,0,.04);cursor:text;transition:border-color .25s,box-shadow .25s;font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-um-chips:focus-within{border-color:var(--ch-acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--ch-acc) 15%,transparent)}
 .c-um-chips .ch-tag{display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 4px 0 10px;border-radius:8px;background:color-mix(in srgb,var(--ch-acc) 13%,transparent);color:var(--ch-acc);font-size:13px;font-weight:560;white-space:nowrap}
@@ -31,14 +31,14 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 </head>
 <body>
 <div class="stage-fit">
-<div class="c-um-chips" data-comp="um-chips" role="group" aria-label="标签输入">
-  <span class="ch-tag" data-val="设计">设计<button type="button" aria-label="移除设计">×</button></span>
-  <span class="ch-tag" data-val="动效">动效<button type="button" aria-label="移除动效">×</button></span>
-  <input type="text" placeholder="回车添加" aria-label="新标签" enterkeyhint="done" maxlength="8">
+<div class="c-um-chips" data-comp="um-chips" role="group" aria-label="Label Input">
+  <span class="ch-tag" data-val="Design">Design<button type="button" aria-label="Remove Design">×</button></span>
+  <span class="ch-tag" data-val="Motion">Motion<button type="button" aria-label="Remove the effect">×</button></span>
+  <input type="text" placeholder="Add to the car" aria-label="New Tab" enterkeyhint="done" maxlength="8">
 </div>
 </div>
 <script data-comp>
-/* 标签输入逻辑：回车或逗号添加标签，最多 5 枚，重复轻抖，点叉或退格缩小删除 */
+/* Label Input Logic: Return car or comma tag, Limit 5 Min, I repeat, shake, Fork or deflator delete */
 (() => {
   const rm = matchMedia('(prefers-reduced-motion: reduce)')
   const ok = () => !rm.matches && !document.documentElement.classList.contains('paused')
@@ -67,7 +67,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       chip.dataset.val = text
       chip.append(text)
       const x = document.createElement('button')
-      x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', '移除' + text)
+      x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove' + text)
       chip.append(x); bindTag(chip)
       el.insertBefore(chip, inp)
     }
@@ -77,11 +77,11 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     el.chReset = () => {
       el.querySelectorAll('.ch-tag').forEach((c) => c.remove())
       inp.value = ''
-      ;['设计', '动效'].forEach((t) => add(t, false))
+      ;['Design', 'Motion'].forEach((t) => add(t, false))
     }
     inp.addEventListener('keydown', (e) => {
       if (e.isComposing) return
-      if (e.key === 'Enter' || e.key === ',' || e.key === '，') { e.preventDefault(); add(inp.value, true); inp.value = '' }
+      if (e.key === 'Enter' || e.key === ',' || e.key === ', ') { e.preventDefault(); add(inp.value, true); inp.value = '' }
       else if (e.key === 'Backspace' && !inp.value) remove([...el.querySelectorAll('.ch-tag:not([data-leaving])')].at(-1), true)
     })
     el.addEventListener('pointerdown', (e) => { if (e.target === el) { e.preventDefault(); inp.focus() } })
@@ -89,28 +89,28 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const DEMO = {
     settle () { el.chReset() },
     loop (later) {
       el.chReset()
-      later(() => el.chAdd('交互'), 700)
-      later(() => el.chAdd('组件'), 1700)
-      later(() => el.chAdd('设计'), 2600)
+      later(() => el.chAdd('Interactive'), 700)
+      later(() => el.chAdd('Components'), 1700)
+      later(() => el.chAdd('Design'), 2600)
       later(() => el.chPop(), 3400)
       later(() => DEMO.loop(later), 4400)
     },
@@ -124,7 +124,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

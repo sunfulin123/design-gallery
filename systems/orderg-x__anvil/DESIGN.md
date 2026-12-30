@@ -1,178 +1,177 @@
-# 玄钢 Anvil
+# Anvil
 
-给工业 HMI 触摸屏、精密仪器仪表、能源集控中心和智能设备面板用的设计系统：深锻钢炭底、精铣铝灰边线，翠绿、冷青、琥珀、警示红四色只按安全语义出现。为防误触、远距易读和硬朗精密而生：48px 工业按键、等宽大数字读数、分段 LED 刻度、联锁告警和急停键，另带一套户外强光的浅色工业纸主题。
 A rugged design system for industrial HMI touchscreens, precision instruments, energy control rooms and smart device panels: forged-steel dark surfaces, machined aluminium edges and four safety colours that are never used as decoration. Built against mis-taps, long viewing distance and harsh light: glove-friendly 48px keys, tabular big-number readouts, segmented LED meters, interlock alarms, an e-stop key and a sunlight-ready light theme.
 
-文件：`tokens.css`（设计变量，深钢暗黑 + 户外强光两套主题）、`components.css`（组件类，全部取变量）、`components.html`（组件样张）。新设计里先 link `tokens.css`，再 link `components.css`；给 `<body>` 加 `class="hmi"`。切换主题写 `<html data-theme="light">`。
-Files: `tokens.css` (design variables, dark steel + sunlight light theme), `components.css` (components, variables only) and `components.html` (the sample sheet). Link `tokens.css` first, then `components.css`, and put `class="hmi"` on `<body>`.
+Files include design tokens in `tokens.css`, component styles in `components.css` and a working example in `components.html`.
+Files include design tokens in `tokens.css`, component styles in `components.css` and a working example in `components.html`.
 
-玄钢精工 / Anvil Control 是虚构品牌，样张里的站点、设备和数据都是演示内容。
+Predator / Anvil Control It’s a fake brand, The location in the, Equipment and data are presented.
 
-## 原则
+## Principles
 
-1. **颜色只说安全**。整页是钢阶灰，不带色相。翠绿 = 运行 / 在线，冷青 = 主控制 / 选中 / 设定点，琥珀 = 预警 / 手动接管 / 待检，警示红 = 停机 / 联锁故障 / 急停。彩色不拿来点缀标题、边框、图标。
-2. **状态永远有三重线索**。灯 + 文字 + 形状（或图标）一起出现。离线是空圈，待机是灰点，故障的灯会闪；色弱、强光、旧屏幕下都分得清。
-3. **远距易读**。界面最小 12px，正文 14px，按键 16px，读数 36–56px。数字一律等宽（`tabular-nums`），单位做角标；小数位数全页统一。
-4. **防误触**。默认按键 48px，关键执行键 56px，急停 72px；可点控件之间至少 12px。急停独立成组，外围一圈斜纹警示带。
-5. **机械感来自凹凸，不来自光效**。面板浮起、按键有厚度、仪器窗凹进去，全靠内阴影；圆角只有 2px / 4px。不用外投影堆层次，不用霓虹光晕、不用紫色。
+1. **Color is Safe**. The whole page is steel ash, Without colour. Green = Uptime / Online, Cold blue = Master control / Selected / Set Point, Amber = Alert / Manual takeover / To check, Warning Red = Stop / Link failure / E-stop. The color does not give the title, Border, Icons.
+2. **The state always has a triple clue**. Light + Text + Shape (Or Icon)Appear together. Line is a vacuum, Waiting for the spot is ash, The broken lights will flash; Weakness, Light, It is clear under the old screen.
+3. **Distance read**. Minimum interface 12px, Body 14px, Key 16px, Read 36–56px. The numbers are wide (`tabular-nums`), Unit Makes an Corner; Small numbers of full pages.
+4. **Intrusive**. Default key 48px, Key execution key 56px, E-stop 72px; At least between the controls 12px. Emergency to Independent Group, Curved Curves.
+5. **The mechanical sense comes from the bumps, Not from optics**. Panel float, Key is thick, The instrument window is shrinking, All in the shadow; Circle Only 2px / 4px. No extensive projection, No neon, No purple.
 
-## 颜色
+## Colors
 
-深钢暗黑（默认，`data-theme="dark"`）。对比度全部按 WCAG 公式实算，保留一位小数。
+Deep steel dark (Default, `data-theme="dark"`). Press All Contrast WCAG Formula is real, Keep a decimal.
 
-| 角色 | 变量 | 值 | 对比度（实算） | 用在哪 |
+| Roles | Variables | Value | Contrast (Actual) | Where to use |
 | --- | --- | --- | --- | --- |
-| 深锻钢炭底 | `--color-bg` | `#0D1116` | 白字 16.8:1 | 页面背景 |
-| 仪器面板 | `--color-surface` | `#151B22` | 白字 15.4:1 | 卡片、键盘底、弹窗 |
-| 浮起面板 | `--color-surface-2` | `#1C242D` | 白字 13.9:1，次灰字 6.1:1 | 表头、按键面、提示底 |
-| 按键悬停 | `--color-surface-3` | `#232D38` | 白字 12.4:1 | 按键悬停 |
-| 凹槽仪器窗 | `--color-window` | `#090C10` | 白字 17.4:1 | 读数、输入框、刻度槽 |
-| 清晰高亮白字 | `--color-text` | `#EDF2F7` | 对 bg 16.8:1 | 正文、读数；不用纯白 |
-| 工程次灰 | `--color-muted` | `#94A3B8` | 对 bg 7.4:1，对 surface 6.8:1，对 surface-2 6.1:1 | 标签、单位、时间戳 |
-| 精铣铝灰细线 | `--color-line` | `#2B3542` | 装饰分隔，不靠它辨认控件 | 行间、卡片边 |
-| 控件边 | `--color-line-strong` / `--color-dim` | `#64748B` | 对 bg 4.0:1，对 surface 3.6:1（≥ 3:1） | 输入框、次级按键、刻度 |
-| 运行 · 工业翠绿 | `--color-success` | `#22C55E` | 对 bg 8.3:1，对 surface 7.6:1；实底配深字 8.3:1 | 运行灯、绿柱段、正常徽章 |
-| 控制 · 精密冷青 | `--color-primary` | `#0EA5E9` | 对 bg 6.8:1；实底配深字 6.8:1 | 启动键、选中、设定点、趋势线 |
-| 控制小字 | `--color-primary-text` | `#38BDF8` | 对 bg 8.8:1，对 surface-2 7.3:1 | 深底上的冷青小字、编号 |
-| 预警 · 安全琥珀 | `--color-warning` | `#F59E0B` | 对 bg 8.8:1；实底配黑字 8.8:1 | 预警灯、琥珀柱段、手动接管 |
-| 停机 · 警示红 | `--color-danger` | `#EF4444` | 对 bg 5.0:1，对 surface 4.6:1 | 故障灯、红柱段、图标、粗线 |
-| 停机小字 | `--color-danger-text` | `#F87171` | 对 bg 6.8:1，对 surface-2 5.7:1 | 深底上的红字一律用它 |
-| 焦点框 | `--color-focus` | `#38BDF8` | 2px 描边，离开元素 2px | 键盘和遥控器操作时 |
+| Deep steel underground | `--color-bg` | `#0D1116` | White text 16.8:1 | Page |
+| Instrument Panel | `--color-surface` | `#151B22` | White text 15.4:1 | Cards, Keyboard Bottom, Dialogs |
+| Floating Panel | `--color-surface-2` | `#1C242D` | White text 13.9:1, Next Greyword 6.1:1 | Header, By keyboard, Tip |
+| Key Suspend | `--color-surface-3` | `#232D38` | White text 12.4:1 | Key Suspend |
+| Dirt instrument windows | `--color-window` | `#090C10` | White text 17.4:1 | Read, Input, Taste |
+| Clear Highlights | `--color-text` | `#EDF2F7` | Yes bg 16.8:1 | Body, Read; Not to be pure |
+| Project sub-ash | `--color-muted` | `#94A3B8` | Yes bg 7.4:1, Yes surface 6.8:1, Yes surface-2 6.1:1 | Tags, Company, Time stamp |
+| Aluminium ash line | `--color-line` | `#2B3542` | Decorative Separation, Not to identify the control | Lines, Card Side |
+| Control Edge | `--color-line-strong` / `--color-dim` | `#64748B` | Yes bg 4.0:1, Yes surface 3.6:1 (≥ 3:1) | Input, Sub-keys, Temperature |
+| Uptime · Industrial green | `--color-success` | `#22C55E` | Yes bg 8.3:1, Yes surface 7.6:1; Instant Words 8.3:1 | Run the light, Green column, Normal Signs |
+| Control · Precision cold | `--color-primary` | `#0EA5E9` | Yes bg 6.8:1; Instant Words 6.8:1 | Start Key, Selected, Set Point, Trend Line |
+| Control Small Words | `--color-primary-text` | `#38BDF8` | Yes bg 8.8:1, Yes surface-2 7.3:1 | Cold blue words deep, ID |
+| Alert · Safe amber | `--color-warning` | `#F59E0B` | Yes bg 8.8:1; Black on the bottom 8.8:1 | Alert light, Amber pillar, Manual takeover |
+| Stop · Warning Red | `--color-danger` | `#EF4444` | Yes bg 5.0:1, Yes surface 4.6:1 | Glimmer, Red Column, Icons, Bold |
+| Cutting down | `--color-danger-text` | `#F87171` | Yes bg 6.8:1, Yes surface-2 5.7:1 | It’s the red word on the bottom |
+| Focus Box | `--color-focus` | `#38BDF8` | 2px Stroke, Leave Elements 2px | Keyboard and remote control operations |
 
-- **浅底徽章**：`*-soft` 是 12%–20% 的同色浅底，上面写同色 `-text` 小字。实算：翠绿 5.8:1、冷青 6.3:1、琥珀 6.1:1、红 5.3:1，全部过 4.5:1。
-- **唯一的实底徽章是琥珀**「手动接管」，黑字 8.8:1。红色不做小字实底：`#EF4444` 上写白字只有 3.8:1，只给急停键面上 20px 的粗体大字和图标（WCAG 大字：粗体 ≥ 18.66px，只要 3:1）。
-- **`--color-danger` 不能当小字色**放在 surface-2 / surface-3 上（4.2:1、3.7:1）。小字用 `--color-danger-text`。
-- **`--color-dim` 只给非文字**：控件边、刻度、禁用图标。它对 bg 4.0:1，不够小字用。
-- **钢分九阶** `--steel-1`…`--steel-9`（`#090C10` `#0D1116` `#151B22` `#1C242D` `#2B3542` `#70819A` `#94A3B8` `#CBD5E1` `#EDF2F7`）给图表序列、占位和示意图用。换主题时它们跟着反过来，图不用重画。
-- 用量大约是：钢阶 88%，次灰 9%，四个语义色合计不到 3%。一屏里红色超过两处，操作员就分不清哪个最急。
+- **Shallow badge**: `*-soft` Yes 12%–20% Same color, Same color above `-text` Sword. Actual: Green 5.8:1, Cold blue 6.3:1, Amber 6.1:1, Red 5.3:1, All over 4.5:1.
+- **The only real sign is Amber**“Manual takeover”, Black 8.8:1. Red does not make a little word: `#EF4444` Only the white word 3.8:1, Just to stop the key 20px Bold Large Words and Icons (WCAG Display: Bold ≥ 18.66px, Just 3:1).
+- **`--color-danger` Not to be small**Place at surface-2 / surface-3 Up (4.2:1, 3.7:1). Words `--color-danger-text`.
+- **`--color-dim` For non-text only**: Control Edge, Temperature, Disable Icon. It’s bg 4.0:1, Not enough words.
+- **Nine steps of steel** `--steel-1`…`--steel-9` (`#090C10` `#0D1116` `#151B22` `#1C242D` `#2B3542` `#70819A` `#94A3B8` `#CBD5E1` `#EDF2F7`)Give chart sequences, Positioning and map use. They’re back on the other side, No need to repaint.
+- Amount is approximately: Steel 88%, Minor ash 9%, Four words are not counted 3%. Red in one screen more than two, The operator does not know which is the most urgent.
 
-户外强光（`data-theme="light"`）。深字、粗边，语义色压深到小字也过 4.5:1；LED、柱条和急停面保留亮色填充。
+Outdoor light (`data-theme="light"`). Deep, Bold Edge, The word is deep to the word 4.5:1; LED, Keep bright fills of columns and stopovers.
 
-| 角色 | 变量 | 浅色值 | 对比度（实算） |
+| Roles | Variables | Lighted value | Contrast (Actual) |
 | --- | --- | --- | --- |
-| 工业纸背景 | `--color-bg` | `#EEF1F4` | 深字 16.7:1 |
-| 仪器面板 / 凹槽 | `--color-surface` / `--color-window` | `#FAFBFC` / `#D9DFE6` | 深字 18.3:1 / 14.1:1 |
-| 正文 / 次灰 | `--color-text` / `--color-muted` | `#0D1116` / `#475569` | 次灰对 bg 6.7:1，对 window 5.6:1 |
-| 控件边 | `--color-line-strong` | `#68788A` | 对 bg 4.0:1，对 window 3.4:1 |
-| 运行 | `--color-success` / `-fill` | `#166534` / `#16A34A` | 字对 bg 6.3:1；填充上写深字 5.7:1 |
-| 控制 | `--color-primary` | `#075985` | 对 bg 6.7:1；实底写白字 7.6:1 |
-| 预警 | `--color-warning` / `-fill` | `#92400E` / `#F59E0B` | 字对 bg 6.3:1；填充上写黑字 8.8:1 |
-| 停机 | `--color-danger` / `-fill` | `#B91C1C` / `#DC2626` | 字对 bg 5.7:1；急停面写白字 4.8:1 |
+| Industrial paper background | `--color-bg` | `#EEF1F4` | Deep 16.7:1 |
+| Instrument Panel / Dirt | `--color-surface` / `--color-window` | `#FAFBFC` / `#D9DFE6` | Deep 18.3:1 / 14.1:1 |
+| Body / Minor ash | `--color-text` / `--color-muted` | `#0D1116` / `#475569` | Next Ash bg 6.7:1, Yes window 5.6:1 |
+| Control Edge | `--color-line-strong` | `#68788A` | Yes bg 4.0:1, Yes window 3.4:1 |
+| Uptime | `--color-success` / `-fill` | `#166534` / `#16A34A` | Words bg 6.3:1; Fill with deep words 5.7:1 |
+| Control | `--color-primary` | `#075985` | Yes bg 6.7:1; In fact, white 7.6:1 |
+| Alert | `--color-warning` / `-fill` | `#92400E` / `#F59E0B` | Words bg 6.3:1; Fill with Black 8.8:1 |
+| Stop | `--color-danger` / `-fill` | `#B91C1C` / `#DC2626` | Words bg 5.7:1; Stop writing white words 4.8:1 |
 
-## 字体
+## Type
 
-- 界面 `--font-sans`：系统黑体（system-ui，中文落到苹方 / 思源黑体 / 微软雅黑）。标签、按键、表格、说明都用它，字重 400 / 500 / 600 / 700。
-- 读数 `--font-num`：DIN 形窄体数字（DIN Alternate → Bahnschrift → Roboto Condensed），只用 700。全部是系统自带字体，不联网、不加字体文件。
-- 等宽 `--font-mono`：通道号、告警编号、时间戳、量程。
-- 字号阶梯（px）：xs 12 · sm 13 · md 14（界面正文）· lg 16（按键字、输入框）· xl 20 · 2xl 24 · 3xl 32 · 4xl 44 · 5xl 56。读数另有 `--read-sm` 36 · `--read-md` 44 · `--read-lg` 56。
-- 行高：读数 1，标题 1.2，按键和表格 1.4，正文 1.6。全大写的小标签字距 0.1em，按键和标题 0.04em。
-- 数字：`.num` / `.readout` 自带 `tabular-nums`。小数位数同一测点全页统一；超过 4 位整数改用 k / M 前缀，读数区不换行。
-- 单位：`.unit`，12px、600、次灰，贴着数字顶部当角标（`kW` `MPa` `℃` `RPM` `%`）。
+- Interface `--font-sans`: System bold (system-ui, Chinese in the apple / Throat / Microsoft is Yahoo). Tags, Key, Tables, It’s all there, Weight 400 / 500 / 600 / 700.
+- Read `--font-num`: DIN Narrow Body Numbers (DIN Alternate → Bahnschrift → Roboto Condensed), Use only 700. All of the system is a signature, Unconnected, No font files.
+- Mono `--font-mono`: Channel number, Alarm number, Time stamp, Process.
+- Type scale (px): xs 12 · sm 13 · md 14 (Interface Body)· lg 16 (Keywords, Input)· xl 20 · 2xl 24 · 3xl 32 · 4xl 44 · 5xl 56. Read the number `--read-sm` 36 · `--read-md` 44 · `--read-lg` 56.
+- Line height: Read 1, Title 1.2, Key and Table 1.4, Body 1.6. Small signs of full scripts 0.1em, Key and title 0.04em.
+- Numbers: `.num` / `.readout` By self `tabular-nums`. Aligning decimals across the same point; Over 4 Change integer number to k / M Prefix, No change in number.
+- Company: `.unit`, 12px, 600, Minor ash, The top of the number is a corner (`kW` `MPa` `℃` `RPM` `%`).
 
-## 间距、线、圆角、凹凸
+## Spacing, Rule, Radius, Blank
 
-- 间距 4px 起步：`--space-1` 4 · `-2` 8 · `-3` 12 · `-4` 16 · `-5` 24 · `-6` 32 · `-7` 48 · `-8` 64 · `-9` 96 · `-10` 128。面板内边距 16，面板之间 24，分区之间 48 以上。
-- 线：`--rule-thin` 1px 分行和卡片边 · `--rule-mid` 2px 开分区、告警表头 · `--rule-thick` 3px 只给联锁故障这种最高级。
-- 圆角：`--radius-sm` 2px（按键、输入框、徽章）· `--radius-md` 4px（面板、弹窗）· `--radius-full` 只给灯和急停。
-- 凹凸全靠内阴影：`--shadow-raise` 面板浮起 · `--shadow-key` 按键厚度 · `--shadow-recess` 凹槽仪器窗 · `--shadow-press` 按下 · `--shadow-pop` 只给弹窗和轻提示。
-- 刻度：`.ticks` 是一条每 5% 一格、每 25% 一道主刻度的尺；LED 柱表的段位本身就是刻度。
-- 动效：`--dur-fast` 80ms（按压行程）· `--dur` 160ms（颜色、滑块）· `--dur-blink` 1000ms（只有未确认的故障灯闪）。系统开了「减少动态效果」时全部关掉。
+- Spacing 4px Started: `--space-1` 4 · `-2` 8 · `-3` 12 · `-4` 16 · `-5` 24 · `-6` 32 · `-7` 48 · `-8` 64 · `-9` 96 · `-10` 128. Panel within 16, Between panels 24, Between Divisions 48 and up.
+- Rule: `--rule-thin` 1px The side and card · `--rule-mid` 2px Opening area, Call the watch · `--rule-thick` 3px Only to the highest level of the link failure.
+- Radius: `--radius-sm` 2px (Key, Input, Insignia)· `--radius-md` 4px (Panel, Dialogs)· `--radius-full` Lights and stoppages.
+- The shadow is all inside: `--shadow-raise` Panel float · `--shadow-key` Key thickness · `--shadow-recess` Dirt instrument windows · `--shadow-press` Pressed · `--shadow-pop` Just pop windows and light tips.
+- Temperature: `.ticks` One of each 5% G, Every 25% A master degree; LED The stage of the column table itself is the point of point.
+- Motion: `--dur-fast` 80ms (Pressing Process)· `--dur` 160ms (Colors, Slider)· `--dur-blink` 1000ms (Only unidentified flashlights). System opened“Reducing dynamic effects”Time to close everything.
 
-## 触控与安全规范
+## Touch and security norms
 
-1. **点按目标**：默认 48 × 48px 起步；启动、停止、写入这类关键执行键 56px；急停 72px 圆面加 104px 警示圈。`--control-sm` 40px 只给鼠标操作的非关键工具条，触摸屏上不要用。
-2. **间距**：可点控件之间至少 `--tap-gap` 12px，相邻的两个执行键之间建议 16px 以上。不要把「启动」「停止」做成紧贴的一对。
-3. **急停**：独立成组，不和其他键排在同一个按钮行里；外围一圈斜纹警示带（`--hazard`），周围留 24px 以上空档。急停不设禁用态，不藏在菜单里。
-4. **互锁**：双态切换器 `.interlock` 用单选结构，两个状态在结构上就只能开一个（自动 / 手动、投入 / 旁路）。切到「手动 / 旁路」时亮琥珀，提醒现在由人接管。
-5. **状态确认**：按键按下要有行程反馈（陷进去 1–3px）；带自锁的键（启动、保持）用 `aria-pressed="true"` 点亮指示灯，让操作员看到「已经生效」。
-6. **告警优先级**：最严重的一条固定在画面顶部横幅；未确认的闪，已确认的常亮，已复位的退灰。告警必须带严重等级徽章、时间戳、通道编号、确认状态四样。
-7. **可读距离**：三米内能读的信息最小 12px；主读数 36px 起，关键测点 44–56px。读数嵌在凹槽仪器窗里，靠更深的底色和内阴影压住反光。
-8. **焦点**：键盘和遥控器操作时一律 2px 冷青焦点框，离开元素 2px；隐藏的原生单选 / 勾选框把焦点框转给可见的键面。
-9. **安全色的边界**：红色只表示停机、联锁故障、急停，不做促销、强调或装饰；绿色只表示运行和在线，不表示「已选中」（选中用冷青）。
-10. **对色弱友好**：灯永远配文字；不同状态在形状上也不同（实心亮、灰点、空圈、闪烁）。
+1. **Point to target**: Default 48 × 48px Started; Start, Stop, Write such key execution keys 56px; E-stop 72px Circle plus 104px Warning Circle. `--control-sm` 40px No key toolbar to only operate the mouse, Don’t touch the screen.
+2. **Spacing**: At least between the controls `--tap-gap` 12px, Recommendations between two close execution keys 16px and up. Don’t take“Start”“Stop”Make a tight pair.
+3. **E-stop**: Independent grouping, Not with other keys in the same button line; Curved Curves (`--hazard`), Stay around 24px In the upper slot. Suspend No Disable Status, Not in the menu.
+4. **Lock each other**: Double switch `.interlock` Use single-selection structures, Two states in the structure can only open one (Auto / Manual, Input / Bypass). Cut to“Manual / Bypass”Hour amber, Remind them to take over now.
+5. **Status confirmed**: Press the key to get a travel feedback (Get in 1–3px); With the lock key (Start, Hold)Use `aria-pressed="true"` Light the lights, Let the operator see“Has entered into effect”.
+6. **Alert priority**: The most serious one is fixed on top of the screen; Uncertain flashes, Confirmed light, Resetd Ashes. Police must carry a serious grade label, Time stamp, Channel Number, Confirm the state.
+7. **Readable Distance**: The least information to read within 3 meters 12px; Main readings 36px from, Key Points 44–56px. The readings are embedded in the slot window, With deeper shadows and deeper darkness.
+8. **Focus**: Keyboards and remote controls are used alike 2px Cold-Cool Focus Box, Leave Elements 2px; Hide original options / Tick box to move the focus box to the visible key.
+9. **Safe border**: Red is a stop, Link failure, E-stop, No promotions, Decorate or Decorates; Green only means running and online, Not to say“Selected” (Select Cold Cyan).
+10. **Be nice to the weak**: The light is always with the word; Different shapes and shapes (Truth, Ashpoint, Empty circle, Blink).
 
-## 组件
+## Components
 
-**底子与面板** `<body class="hmi">` 铺底色和字体；`.panel`（`.panel-head` `.panel-title` `.panel-body` `.panel-foot`，`[data-theme]` 自己铺底色和字色）；凹槽仪器窗 `.window`；拉丝面板 `.bezel`（四角配 `.screw .screw-tl` 等螺丝）；刻度尺 `.ticks`。
-- 用：任何一块带 `data-theme` 的区域会自己换成那套主题的底色和字色，可以嵌在页面里做局部分区。
-- 别：在面板外面再加大投影做层次；凹凸只靠内阴影。
+**Base and Panel** `<body class="hmi">` Blank and Font; `.panel` (`.panel-head` `.panel-title` `.panel-body` `.panel-foot`, `[data-theme]` Make yourself color and word); Dirt instrument windows `.window`; Lace Panel `.bezel` (Quadrant `.screw .screw-tl` Wait for the screw); Scale `.ticks`.
+- Use: Any of the bands `data-theme` The area will change itself into the bottom and word of the topic, You can enter a part of the page.
+- Not: Out of the panel to increase the projection to the level; The shadow is only inside.
 
-**文字与图标** `.label`（全大写小标签）`.num` `.mono` `.unit` `.muted` `.h1` `.h2` `.h3` `.kv`（键值对）；图标 `.ico`（`.ico-sm` `.ico-lg`），全部内联 SVG。
-- 用：标签、单位、时间戳用 `.label` / `.mono`，不要自己写别的字号。
-- 别：把单位写得和数字一样大；图标不带 `aria-hidden` 或按钮不带 `aria-label`。
+**Text and Icons** `.label` (Small Label All)`.num` `.mono` `.unit` `.muted` `.h1` `.h2` `.h3` `.kv` (Key Right); Icons `.ico` (`.ico-sm` `.ico-lg`), All of them SVG.
+- Use: Tags, Company, Time stamp `.label` / `.mono`, Do not write another name.
+- Not: Write the unit as big as a number; Icon without `aria-hidden` Or buttons without `aria-label`.
 
-**状态灯** `.lamp` + `is-on` `is-run` `is-ctrl` `is-warn` `is-danger` `is-idle` `is-off` `is-blink`，尺寸 `.lamp-sm` 8 · 默认 10 · `.lamp-lg` 14 · `.lamp-xl` 22。
-- 用：灯和文字永远成对出现；`is-blink` 只给未确认的故障。
-- 别：只放一排没有文字的灯；让正常运行的灯闪。
+**Status light** `.lamp` + `is-on` `is-run` `is-ctrl` `is-warn` `is-danger` `is-idle` `is-off` `is-blink`, Size `.lamp-sm` 8 · Default 10 · `.lamp-lg` 14 · `.lamp-xl` 22.
+- Use: Light and text are always in touch; `is-blink` Only for uncertain failures.
+- Not: Just a row of unwritten lights; Keep the normal lighting running.
 
-**读数** `.readout`（默认 44px）`.readout-sm` 36 · `.readout-lg` 56；状态色 `is-ok` `is-warn` `is-danger` `is-ctrl`；嵌进 `.window.slot` 里。
-- 用：单位用 `<span class="unit">` 做角标；同一测点小数位数固定。
-- 别：读数区换行；用非等宽数字；把单位放进数字中间。
+**Read** `.readout` (Default 44px)`.readout-sm` 36 · `.readout-lg` 56; Status `is-ok` `is-warn` `is-danger` `is-ctrl`; Embedded `.window.slot` in.
+- Use: Unit `<span class="unit">` Do the horns; Same point decimal fixed.
+- Not: Read Word Wrap; Use uneven numbers; Put the unit in the middle of the number.
 
-**遥测读数卡** `.gauge`（`is-warn` `is-danger`）里依次是 `.gauge-head`（`.gauge-title` `.gauge-code` + 灯）→ `.gauge-value`（`.readout` + `.gauge-set` 设定 / 限值）→ `.range` 安全阈值区间条 → `.range-scale` → `.spark` 趋势微折线 → `.gauge-foot`（最低 / 最高 / 趋势）。
-- `.range` 用四个变量定位：`--lo` `--hi` 安全区间（绿带），`--sp` 设定点（青线），`--v` 当前值（朝下的箭头），都写百分数，例如 `style="--lo: 20%; --hi: 70.8%; --sp: 54.2%; --v: 52%"`。
-- 用：一屏 3–4 张并排；超限时整张卡加 `is-warn` / `is-danger`，读数、箭头、边框、灯一起换色。
-- 别：把量程画得和实际不符；在卡里塞第二个测点。
+**Telemetry reading card** `.gauge` (`is-warn` `is-danger`)Next is `.gauge-head` (`.gauge-title` `.gauge-code` + Light)→ `.gauge-value` (`.readout` + `.gauge-set` Set / Limits)→ `.range` Security of the area → `.range-scale` → `.spark` Trend minibus → `.gauge-foot` (Low / High / Trends).
+- `.range` Located with four variables: `--lo` `--hi` Safe zone (Green Belt), `--sp` Set Point (Cyan), `--v` Current (Arrow Down), Writing a percentage, For example `style="--lo: 20%; --hi: 70.8%; --sp: 54.2%; --v: 52%"`.
+- Use: Screen 3–4 Zhang Side; Over time CAG `is-warn` / `is-danger`, Read, Arrow, Border, Changing the color together.
+- Not: Imagine the scale and does not match the actual; Second point in Carlisle.
 
-**分段 LED 柱状刻度表** `.ledbar` 里每段是一个 `<i>`：点亮的加 `.on`，落在琥珀区的加 `.on.warn`，落在红区的加 `.on.danger`；细条 `.ledbar.thin`，竖向 `.ledbar-v`；下方 `.ledbar-scale` 标刻度。整根柱写 `role="img"` 和 `aria-label`。
-- 用：一根柱子固定分三段阈值（例如 20 段 = 12 绿 / 5 琥珀 / 3 红），全站一致；读数和柱子并排，读数随最高一段点亮颜色变色。
-- 别：每根柱子用不同的分段比例；只画柱子不给数值。
+**Parts LED Cylindrical scale** `.ledbar` Each part is one `<i>`: Lighting added `.on`, Falling in the Amber area `.on.warn`, In the red zone `.on.danger`; Thin `.ledbar.thin`, Toward `.ledbar-v`; Below `.ledbar-scale` Rating. Whole column `role="img"` and `aria-label`.
+- Use: A column fixed with a three-point threshold (For example 20 Parts = 12 Green / 5 Amber / 3 Red), All stations are consistent; Read and Columns, Read the highest number of bright colors.
+- Not: In different parts per pillar; Draw only columns, not values.
 
-**徽章** `.badge` + `.badge-ok` `.badge-warn` `.badge-danger` `.badge-ctrl`，实底只有 `.badge-solid`（琥珀 + 黑字）。
-- 用：徽章只表达状态，不做成能点的样子。
-- 别：小字放在红色实底上（3.8:1）。
+**Insignia** `.badge` + `.badge-ok` `.badge-warn` `.badge-danger` `.badge-ctrl`, In fact only `.badge-solid` (Amber + Black).
+- Use: The badge only expresses state, Not to look like a power point.
+- Not: The word is placed on the red bottom (3.8:1).
 
-**按键** `.btn` 默认是钢键 48px；`.btn-start` 冷青启动键 · `.btn-warn` 琥珀键（手动接管，一屏最多一个）· `.btn-ghost` 文字键 · `.btn-danger` 红描边（只在确认框里）· `.btn-icon` 方形图标键（必须写 `aria-label`）；尺寸 `.btn-sm` 40 · 默认 48 · `.btn-lg` 56；自锁键里放 `<span class="btn-led">` 并用 `aria-pressed="true"` 点亮；禁用写 `disabled` 或 `aria-disabled="true"`。
-- 用：文案动词开头、说清结果（「启动」「写入设定点」「确认」）；按下去要有行程。
-- 别：一排三个实色键；胶囊形按键；把启动和停止紧贴着排。
+**Key** `.btn` Default is the steel key 48px; `.btn-start` Cold Start Key · `.btn-warn` Amber (Manual takeover, One screen at most)· `.btn-ghost` Text Keys · `.btn-danger` Redside (Only in the confirmation box)· `.btn-icon` Square Icon Keys (Must be written `aria-label`); Size `.btn-sm` 40 · Default 48 · `.btn-lg` 56; Put the lock in `<span class="btn-led">` And use `aria-pressed="true"` Light; Disable writing `disabled` Or `aria-disabled="true"`.
+- Use: The word begins, Tell the result (“Start”“Write Setpoint”“Confirm”); Go on to have a journey.
+- Not: A row of three real-colour keys; Capsule Key; Start and stop on a line.
 
-**急停** `.estop-unit` > `.estop-wrap`（斜纹警示圈）> `button.estop`（72px 红色蘑菇头，白字 + 警示图标）+ `.estop-label`。
-- 用：单独放，周围留空；永远在操作员顺手的位置。
-- 别：给急停加禁用态；在它旁边放常规键。
+**E-stop** `.estop-unit` > `.estop-wrap` (Warming Circle)> `button.estop` (72px Red mushroom head, White text + Warning symbols)+ `.estop-label`.
+- Use: Put alone, Lacking around; Always in the operating position.
+- Not: Immediately stop for prohibition; Put the general key next to it.
 
-**双态互锁切换器** `.interlock`（`role="radiogroup"`）里是成对的 `<input type="radio">` + `<label for>`；第二档的标签加 `.is-manual`，选中时亮琥珀。**档位选择器** `.selector` 是三档位版，档位之间有卡点。
-- 用：自动 / 手动、联锁投入 / 旁路、就地 / 远程 / 检修这类「只能选一个」的状态。
-- 别：用两个各自独立的开关拼成互锁。
+**Double interlock switch** `.interlock` (`role="radiogroup"`)It’s a pair `<input type="radio">` + `<label for>`; Second tab `.is-manual`, The hour of the amber. **Arrange Selector** `.selector` Three-level version, There are cards between the archives.
+- Use: Auto / Manual, Locked in / Bypass, On land / Remote / Repair such“Only one to choose”Status.
+- Not: Put two separate switches together and lock each other.
 
-**步进微调器与拨动开关** `.stepper` = `−` 键 + `.stepper-val`（数值 + 单位）+ `+` 键，`is-warn` 时数值变琥珀；`.toggle` 用 `<label>` 包住 `<input type="checkbox">` + `<i>` + 文字。
-- 用：步进键 48 × 48；数值固定小数位数并带单位角标。
-- 别：把步进键做小到 32px；让数值可被误触选中。
+**Step-by-step modem and dial switch** `.stepper` = `−` Keys + `.stepper-val` (Value + Company)+ `+` Keys, `is-warn` Time value becomes amber; `.toggle` Use `<label>` Covered `<input type="checkbox">` + `<i>` + Text.
+- Use: Step Keys 48 × 48; Number fixed small number and with unit corner.
+- Not: Smallen the step-by-step key 32px; The number can be misleading.
 
-**告警横幅与列表** 顶置 `.banner`（默认红）`.banner-warn`：`.banner-icon` + 严重等级徽章 + `.banner-code` + `.banner-title` + `.banner-meta`（时间 · 通道 · 确认人）+ `.banner-actions`。列表 `.alarms > .alarm`，按严重等级加 `.alarm-crit` `.alarm-warn` `.alarm-info`，按处理状态加 `is-ack` `is-cleared`；一行里是灯、徽章、`.alarm-time`、`.alarm-code`、`.alarm-ch`、`.alarm-text`、`.alarm-state` 和操作键。
-- 用：按时间倒序；每条都有等级、时间、通道、确认状态；未确认的灯闪。
-- 别：一次弹三条横幅；把已复位的告警继续标红。
+**Warning and listing** Top `.banner` (Red)`.banner-warn`: `.banner-icon` + Serious Level Insignia + `.banner-code` + `.banner-title` + `.banner-meta` (Time · Channel · Confirmed)+ `.banner-actions`. List `.alarms > .alarm`, Added to Serious Level `.alarm-crit` `.alarm-warn` `.alarm-info`, Add by Process Status `is-ack` `is-cleared`; There is a light, Insignia, `.alarm-time`, `.alarm-code`, `.alarm-ch`, `.alarm-text`, `.alarm-state` And operation keys.
+- Use: Reverse by Time; Each one has a grade, Time, Channel, Confirmed state; Unidentified flash.
+- Not: Three shots at once; Keep the re-signed police on the red.
 
-**状态灯阵** `.lampgrid > .lampcell`（`.lampcell-head` 灯 + 编号、`.lampcell-name`、`.lampcell-reading`），整格随状态加 `is-warn` / `is-danger`。
-- 用：一格一台设备，灯旁边跟文字状态和读数；四列或两列。
-- 别：只放灯不放文字；用颜色区分「待机」和「离线」（一个是灰点，一个是空圈）。
+**State lamp** `.lampgrid > .lampcell` (`.lampcell-head` Light + ID, `.lampcell-name`, `.lampcell-reading`), The state is added `is-warn` / `is-danger`.
+- Use: A one equipment, Next to the light and text status and readings; Four or two columns.
+- Not: Just the lights, not the text; Differentiate by Color“Standby”and“Offline” (One is the gray, One is an empty circle).
 
-**通道参数表** `.table-wrap > table.table`：`caption` 写表名，数字列 `.num` 右对齐，单位用 `.unit`，量程用 `.mono`，状态列放徽章或 `.ledbar.thin`，要标出的行 `tr.is-warn`；表下 `.table-note` 写说明。
-- 用：表头 40px、行 52px；一列一种单位，单位写在表头或单独一列。
-- 别：数字左对齐或居中；一个单元格里混两种单位。
+**Channel Parameters** `.table-wrap > table.table`: `caption` Write the name, Number of `.num` Right, Unit `.unit`, Volume `.mono`, Statebar with badge or `.ledbar.thin`, To mark `tr.is-warn`; Table `.table-note` Write a note.
+- Use: Header 40px, Row 52px; One of the units, Units written on a table or a single column.
+- Not: The number left or left; Combining two units in one cell.
 
-**表单** `.field`（标签在上、说明在下）+ `.input` `.select` `.textarea`；带单位的输入框用 `.input-group` + `.input-suffix`；下拉用 `.select-wrap` 放箭头图标；出错写 `aria-invalid="true"`、输入框加 `.is-error`、`.hint.is-error` 写清可设范围，正确用 `.is-ok`；`.check` / `.radio` 是方形自锁键（选中 = 整块点亮，勾选框画勾，单选画实心点），`.toggle` 是拨动开关；多列用 `.field-grid`，跨列加 `.span-2`。
-- 用：输入框 16px（手机上不触发自动放大）、48px 高；`<form>` 不写提交地址。
-- 别：只用占位字当标签；一个表单里混用两种控件高度；出错只变红不写原因。
+**Forms** `.field` (Label on top, Explain below)+ `.input` `.select` `.textarea`; Use the entrance box `.input-group` + `.input-suffix`; Down `.select-wrap` Drop Arrow Icon; Error Writing `aria-invalid="true"`, Input Box Add `.is-error`, `.hint.is-error` Write the scope, Use correctly `.is-ok`; `.check` / `.radio` The square key (Selected = Whole light, Tick Boxes, Choose a single point), `.toggle` It is a switch; Multiple use `.field-grid`, Transrega `.span-2`.
+- Use: Input 16px (No automatic magnification on the phone), 48px High; `<form>` Not to send the address.
+- Not: Only with the word label; Mix two controls in a form; The mistake is red and not writing.
 
-**提示、轻提示、确认框、空状态、进度** `.notice`（默认冷青）+ `.notice-success` `.notice-warning` `.notice-danger`；`.toast`（`.toast-danger`）；`.dialog-scrim > .dialog`（`.dialog-head` `.dialog-body` `.dialog-foot`，宽 480）；`.empty`（`.empty-art` + `.empty-title` + `.empty-text` + 一个按键）；`.progress`（`style="--p: 72%"`，`is-warn` `is-ok`）。
-- 用：确认框标题是一个问题，按键写后果（「确认下发」而不是「确定」）；危险按键放右边但不设成默认焦点；空状态说清为什么空、下一步去哪。
-- 别：用轻提示报要处理的错误；确认框里放长表单；空状态只写「暂无数据」。
+**Tip, Toast, Confirmation Box, Empty, Progress** `.notice` (Cold blue)+ `.notice-success` `.notice-warning` `.notice-danger`; `.toast` (`.toast-danger`); `.dialog-scrim > .dialog` (`.dialog-head` `.dialog-body` `.dialog-foot`, Width 480); `.empty` (`.empty-art` + `.empty-title` + `.empty-text` + One key); `.progress` (`style="--p: 72%"`, `is-warn` `is-ok`).
+- Use: Confirming the box title is a problem, Write the consequences (“Confirm the down”Not“OK”); Dangerous key on the right, but not the default focus; The empty state says why it is empty, Next step to where.
+- Not: Reporting the errors to be dealt with; Put long forms in the confirmation box; Empty state only“No data”.
 
-**导航** `.appbar`（`.brand` + `.brand-mark`、`.appbar-nav`、`.appbar-meta`、`.clock`）；标签页 `.tabs > .tab`（`aria-selected="true"`）。
-- 用：顶栏放系统状态灯、站点名、班次和时钟；标签页用于切画面。
-- 别：顶栏里放超过九个入口；把告警数只写在图标上。
+**Nav** `.appbar` (`.brand` + `.brand-mark`, `.appbar-nav`, `.appbar-meta`, `.clock`); Tabs `.tabs > .tab` (`aria-selected="true"`).
+- Use: The top wall system state lamp, Site Name, Clock and Clock; Tabs are used to cut images.
+- Not: There are over nine entrances in the top; Just put the alarm numbers on the icon.
 
-## 主题
+## Theme
 
-- 深钢暗黑（默认，也可写 `data-theme="dark"`）：控制室、夜间值班、暗光车间。
-- 户外强光（`data-theme="light"`）：露天设备面板、白天强光。深字、粗边、颜色压深；LED 和柱条保留亮色填充。
-- 给 `<html>` 或任何一块加 `data-theme`，同一套变量换值，组件不用改。网页要跟随系统时，把 `[data-theme="dark"]` 换成 `@media (prefers-color-scheme: dark) { :root { … } }`。
-- 图表和示意图只用变量画，两套主题下都不用重画。
+- Deep steel dark (Default, Can also be written `data-theme="dark"`): Control Room, Night duty, Dark Light Workshop.
+- Outdoor light (`data-theme="light"`): Open-air device panel, Strong light in the day. Deep, Bold Edge, Colour depth; LED Keep bright fills with columns.
+- To `<html>` Or any additional `data-theme`, The same variable value, Components need to be changed. When the web page follows the system, pcs `[data-theme="dark"]` Change to `@media (prefers-color-scheme: dark) { :root { … } }`.
+- Charts and designs only paint with variables, No need to paint on two subjects.
 
-## 适合 / 不适合
+## Fit / Not suitable
 
-- 适合：工业 HMI 触摸屏、精密仪器仪表、能源集控中心和调度大屏、楼宇和设备面板、机房动力环境监控、实验室仪器软件。
-- 不太适合：消费类营销页、内容阅读产品、儿童产品——它会显得太硬、太克制。
+- Fit: Industry HMI Touch screen, Precision instrumentation, Energy central and dispatch screens, Building and equipment panel, Monitoring of the environmental power, Laboratory instrument software.
+- Not very suitable: Consumer Marketing Page, Read the product, Child products——It’ll look too hard, TAC.
 
 ## In English
 

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>分类侧栏</title>
-<script type="application/json" id="meta">{"id":"m-category","zh":"分类侧栏","en":"Category Sidebar","cat":"shop","desc":"点左边分类，指示条滑过去，右边商品列表跟着换","desc_en":"Tap a sidebar category; the bar slides over and the product list switches","needs":"js","play":"press","hint":"点分类","hint_en":"Tap category","source":{"name":"TDesign 小程序","url":"https://github.com/Tencent/tdesign-miniprogram/blob/develop/packages/components/side-bar-item/side-bar-item.less","license":"MIT","author":"2021-present TDesign"},"prompt":"点单小程序左右联动分类侧栏：宽 300px 高 168px，圆角 16px 的 --color-surface 卡片。左侧 76px 浅底分 4 项（每项 42px 高），参照 TDesign side-bar-item 的选中白底、上下相邻项外圆角衔接和左侧 3×16px --color-primary 指示条；切换时指示条弹性滑到目标项，右侧商品列表以淡入上移切换对应菜品，每行含缩略图、名称、短标签、价格和加号按钮。","prompt_en":"Mini-program category sidebar: 300x168 --color-surface card with 16px radius. Left 76px rail holds 4 rows (42px each) adapted from TDesign side-bar-item with an active surface background, rounded adjacent corners, and a 3x16 --color-primary indicator bar that slides smoothly between tabs. The right pane cross-fades and nudges in two items per category with thumbnails, names, prices, and add buttons."}</script>
+<title>Category Sidebar</title>
+<script type="application/json" id="meta">{"id":"m-category","en":"Category Sidebar","cat":"shop","desc":"Tap a sidebar category; the bar slides over and the product list switches","desc_en":"Tap a sidebar category; the bar slides over and the product list switches","needs":"js","play":"press","hint":"Tap category","hint_en":"Tap category","source":{"name":"TDesign Applets","url":"https://github.com/Tencent/tdesign-miniprogram/blob/develop/packages/components/side-bar-item/side-bar-item.less","license":"MIT","author":"2021-present TDesign"},"prompt":"Mini-program category sidebar: 300x168 --color-surface card with 16px radius. Left 76px rail holds 4 rows (42px each) adapted from TDesign side-bar-item with an active surface background, rounded adjacent corners, and a 3x16 --color-primary indicator bar that slides smoothly between tabs. The right pane cross-fades and nudges in two items per category with thumbnails, names, prices, and add buttons.","prompt_en":"Mini-program category sidebar: 300x168 --color-surface card with 16px radius. Left 76px rail holds 4 rows (42px each) adapted from TDesign side-bar-item with an active surface background, rounded adjacent corners, and a 3x16 --color-primary indicator bar that slides smoothly between tabs. The right pane cross-fades and nudges in two items per category with thumbnails, names, prices, and add buttons.","zh":"Category Sidebar"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 分类侧栏 改写自 TDesign 小程序（MIT，© 2021-present TDesign，https://github.com/Tencent/tdesign-miniprogram）的 side-bar-item.less：选中态底色、上下圆角衔接与左侧主色指示条；改为单条滑动定位并配右侧商品区。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger / --color-warning / --color-success */
+/* Category Sidebar Adapted from  TDesign Applets (MIT, © 2021-present TDesign, https://github.com/Tencent/tdesign-miniprogram)of side-bar-item.less: Select State Background, Top-down round-angled with the main left colour indicator; Change to single slide position with right-hand commodity area.
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger / --color-warning / --color-success */
 .c-m-category{--ct-i:0;--ct-rail:color-mix(in srgb,var(--color-text,#141413) 6%,var(--color-surface,#fff));width:300px;height:168px;border-radius:16px;overflow:hidden;display:flex;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-m-category .ct-nav{position:relative;flex:none;width:78px;display:grid;grid-template-rows:repeat(4,42px);background:var(--color-surface,#fff)}
 .c-m-category .ct-bar{position:absolute;left:0;top:13px;z-index:2;width:3px;height:16px;border-radius:0 3px 3px 0;background:var(--color-primary,#0a84ff);transform:translateY(calc(var(--ct-i) * 42px));transition:transform .38s cubic-bezier(.3,1.32,.48,1)}
@@ -49,38 +49,38 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <div class="c-m-category" data-comp="m-category">
-  <div class="ct-nav" role="tablist" aria-label="商品分类">
+  <div class="ct-nav" role="tablist" aria-label="Classification of goods">
     <i class="ct-bar" aria-hidden="true"></i>
-    <button class="ct-tab is-on" type="button" role="tab" data-i="0" aria-selected="true">人气热卖</button>
-    <button class="ct-tab is-next" type="button" role="tab" data-i="1" aria-selected="false">鲜果轻茶</button>
-    <button class="ct-tab" type="button" role="tab" data-i="2" aria-selected="false">现磨咖啡</button>
-    <button class="ct-tab" type="button" role="tab" data-i="3" aria-selected="false">手作烘焙</button>
+    <button class="ct-tab is-on" type="button" role="tab" data-i="0" aria-selected="true">Best sellers</button>
+    <button class="ct-tab is-next" type="button" role="tab" data-i="1" aria-selected="false">Fresh Tea</button>
+    <button class="ct-tab" type="button" role="tab" data-i="2" aria-selected="false">Coffee now</button>
+    <button class="ct-tab" type="button" role="tab" data-i="3" aria-selected="false">Hand bake</button>
   </div>
   <div class="ct-pane" role="tabpanel">
-    <div class="ct-head"><b>人气热卖</b><span>2 款可选</span></div>
-    <div class="ct-items"><div class="ct-item"><i class="ct-pic" style="--g:radial-gradient(circle at 50% 60%,#f6e3b4 0 26%,#c98f3e 27% 33%,transparent 34%),linear-gradient(155deg,#fdf5e4,#ebd9b6)"></i><div class="ct-info"><strong>桂花乌龙拿铁</strong><small>清香回甘 少糖推荐</small><div class="ct-foot"><span class="ct-price"><i>¥</i>18</span><button class="ct-add" type="button" aria-label="加入桂花乌龙拿铁">+</button></div></div></div><div class="ct-item"><i class="ct-pic" style="--g:radial-gradient(circle at 50% 58%,#fff9ec 0 25%,#d8b56d 26% 32%,transparent 33%),linear-gradient(155deg,#f6f1e6,#dfd3bc)"></i><div class="ct-info"><strong>栀子生椰乳茶</strong><small>丝滑椰香 冰饮更佳</small><div class="ct-foot"><span class="ct-price"><i>¥</i>21</span><button class="ct-add" type="button" aria-label="加入栀子生椰乳茶">+</button></div></div></div></div>
+    <div class="ct-head"><b>Best sellers</b><span>2 Option</span></div>
+    <div class="ct-items"><div class="ct-item"><i class="ct-pic" style="--g:radial-gradient(circle at 50% 60%,#f6e3b4 0 26%,#c98f3e 27% 33%,transparent 34%),linear-gradient(155deg,#fdf5e4,#ebd9b6)"></i><div class="ct-info"><strong>Tea Latte</strong><small>Smell returns Sugar advice</small><div class="ct-foot"><span class="ct-price"><i>¥</i>18</span><button class="ct-add" type="button" aria-label="Join the Uranus Nate">+</button></div></div></div><div class="ct-item"><i class="ct-pic" style="--g:radial-gradient(circle at 50% 58%,#fff9ec 0 25%,#d8b56d 26% 32%,transparent 33%),linear-gradient(155deg,#f6f1e6,#dfd3bc)"></i><div class="ct-info"><strong>The Coconut Tea</strong><small>Sweat Coconut Ice drink better</small><div class="ct-foot"><span class="ct-price"><i>¥</i>21</span><button class="ct-add" type="button" aria-label="Add to Coconut Tea">+</button></div></div></div></div>
   </div>
 </div>
 </div>
 <script data-comp>
-/* 分类侧栏：点击左侧切分类，更新 --ct-i 滑动指示条与上下相邻圆角，同步渲染右侧商品 */
+/* Category Sidebar: Click Left Cut Category, Update --ct-i Slide indicator and top-and-down round corner, Sync Rendering Right Commodity */
 (() => {
   const DATA = [
-    { name: '人气热卖', items: [
-      ['桂花乌龙拿铁', '清香回甘 少糖推荐', 18, 'radial-gradient(circle at 50% 60%,#f6e3b4 0 26%,#c98f3e 27% 33%,transparent 34%),linear-gradient(155deg,#fdf5e4,#ebd9b6)'],
-      ['栀子生椰乳茶', '丝滑椰香 冰饮更佳', 21, 'radial-gradient(circle at 50% 58%,#fff9ec 0 25%,#d8b56d 26% 32%,transparent 33%),linear-gradient(155deg,#f6f1e6,#dfd3bc)'],
+    { name: 'Best sellers', items: [
+      ['Tea Latte', 'Smell returns Sugar advice', 18, 'radial-gradient(circle at 50% 60%,#f6e3b4 0 26%,#c98f3e 27% 33%,transparent 34%),linear-gradient(155deg,#fdf5e4,#ebd9b6)'],
+      ['The Coconut Tea', 'Sweat Coconut Ice drink better', 21, 'radial-gradient(circle at 50% 58%,#fff9ec 0 25%,#d8b56d 26% 32%,transparent 33%),linear-gradient(155deg,#f6f1e6,#dfd3bc)'],
     ]},
-    { name: '鲜果轻茶', items: [
-      ['多肉青提冰茶', '现剥果肉 清爽解腻', 19, 'radial-gradient(circle at 48% 58%,#d9f99d 0 25%,#65a30d 26% 32%,transparent 33%),linear-gradient(155deg,#ecfccb,#bbf7d0)'],
-      ['鲜榨西柚冷萃', '微苦回甘 维C满满', 20, 'radial-gradient(circle at 50% 58%,#fecaca 0 26%,#f97316 27% 33%,transparent 34%),linear-gradient(155deg,#ffedd5,#fecdd3)'],
+    { name: 'Fresh Tea', items: [
+      ['The ice tea', 'Now take the meat Clean and Smooth', 19, 'radial-gradient(circle at 48% 58%,#d9f99d 0 25%,#65a30d 26% 32%,transparent 33%),linear-gradient(155deg,#ecfccb,#bbf7d0)'],
+      ['Cold and cool', 'My little back Vee C Full', 20, 'radial-gradient(circle at 50% 58%,#fecaca 0 26%,#f97316 27% 33%,transparent 34%),linear-gradient(155deg,#ffedd5,#fecdd3)'],
     ]},
-    { name: '现磨咖啡', items: [
-      ['海盐焦糖拿铁', '浅烘拼配 绵密奶泡', 22, 'radial-gradient(circle at 50% 56%,#e7cbb0 0 25%,#78350f 26% 32%,transparent 33%),linear-gradient(155deg,#f5ebe0,#d6b89c)'],
-      ['冰橙美式特调', '鲜橙汁配双份浓缩', 17, 'radial-gradient(circle at 50% 56%,#fed7aa 0 24%,#9a3412 25% 32%,transparent 33%),linear-gradient(155deg,#fde6c4,#d9a374)'],
+    { name: 'Coffee now', items: [
+      ['Sea Salt Sugar Nate', 'Light-breaking Tight bubbles', 22, 'radial-gradient(circle at 50% 56%,#e7cbb0 0 25%,#78350f 26% 32%,transparent 33%),linear-gradient(155deg,#f5ebe0,#d6b89c)'],
+      ['American ice orange style', 'Orange juice is double-consolidated', 17, 'radial-gradient(circle at 50% 56%,#fed7aa 0 24%,#9a3412 25% 32%,transparent 33%),linear-gradient(155deg,#fde6c4,#d9a374)'],
     ]},
-    { name: '手作烘焙', items: [
-      ['海盐黄油卷', '当日现烤 外脆里软', 14, 'radial-gradient(ellipse at 50% 56%,#fde68a 0 30%,#b45309 31% 37%,transparent 38%),linear-gradient(155deg,#fef3c7,#f5cb86)'],
-      ['开心果巴斯克', '绵密流心 坚果香浓', 26, 'radial-gradient(circle at 50% 56%,#d9f99d 0 27%,#854d0e 28% 34%,transparent 35%),linear-gradient(155deg,#fef9c3,#d9e8a8)'],
+    { name: 'Hand bake', items: [
+      ['Salt roll', 'Day is cooked Soft', 14, 'radial-gradient(ellipse at 50% 56%,#fde68a 0 30%,#b45309 31% 37%,transparent 38%),linear-gradient(155deg,#fef3c7,#f5cb86)'],
+      ['Happy Basque', 'And the heart Nuts are strong', 26, 'radial-gradient(circle at 50% 56%,#d9f99d 0 27%,#854d0e 28% 34%,transparent 35%),linear-gradient(155deg,#fef9c3,#d9e8a8)'],
     ]},
   ]
   document.querySelectorAll('.c-m-category').forEach((el) => {
@@ -101,7 +101,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       const grp = DATA[i]
       head.textContent = grp.name
       list.innerHTML = grp.items.map(([n, s, p, g]) =>
-        `<div class="ct-item"><i class="ct-pic" style="--g:${g}"></i><div class="ct-info"><strong>${n}</strong><small>${s}</small><div class="ct-foot"><span class="ct-price"><i>¥</i>${p}</span><button class="ct-add" type="button" aria-label="加入${n}">+</button></div></div></div>`
+        `<div class="ct-item"><i class="ct-pic" style="--g:${g}"></i><div class="ct-info"><strong>${n}</strong><small>${s}</small><div class="ct-foot"><span class="ct-price"><i>¥</i>${p}</span><button class="ct-add" type="button" aria-label="Joining${n}">+</button></div></div></div>`
       ).join('')
       if (anim) { list.classList.remove('is-in'); void list.offsetWidth; list.classList.add('is-in') }
     }
@@ -112,21 +112,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const DEMO = {
     settle () { el.ctGo(0, false) },
     loop (later) {
@@ -146,7 +146,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

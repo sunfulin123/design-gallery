@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>邮件订阅</title>
-<script type="application/json" id="meta">{"id":"web-newsletter","zh":"邮件订阅","en":"Newsletter Box","cat":"web","desc":"输入邮箱点订阅切成功态，格式不对时输入框轻晃并红字提醒","desc_en":"Submit an email for confirmation; invalid input shakes with an inline error hint","needs":"js","play":"press","hint":"点订阅试试","hint_en":"Tap subscribe","source":{"name":"HyperUI","url":"https://github.com/markmead/hyperui/blob/main/public/examples/marketing/newsletter-signup/1.html","license":"MIT","author":"Mark Mead"},"prompt":"邮件订阅卡片：宽 296px 圆角 16px 的 --color-surface 卡片，照 HyperUI newsletter-signup/1.html 的小眉标、标题、简介、横向邮箱框加订阅按钮（不走表单提交，点击或回车直接校验）和隐私提示排布。底部提示行固定 16px 高避免切换时跳动。格式有误时输入框描边变 --color-danger 并横向抖动（0.32s）；校验通过后按钮切 --color-success「已订阅 ✓」并更新提示文案，再点可重置重玩。读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger / --color-success。","prompt_en":"Newsletter signup card, 296px wide, 16px-radius --color-surface card adapted from HyperUI newsletter-signup/1.html: eyebrow tag, title, short pitch, inline email input plus button (no form submit), and a fixed 16px helper row to avoid jumps. Invalid email highlights --color-danger and shakes horizontally (0.32s); valid submit flips the button to --color-success Confirmed and updates status (tap again to reset). Reads --color-surface/text/muted/line/primary/danger/success."}</script>
+<title>Newsletter Box</title>
+<script type="application/json" id="meta">{"id":"web-newsletter","en":"Newsletter Box","cat":"web","desc":"Submit an email for confirmation; invalid input shakes with an inline error hint","desc_en":"Submit an email for confirmation; invalid input shakes with an inline error hint","needs":"js","play":"press","hint":"Tap subscribe","hint_en":"Tap subscribe","source":{"name":"HyperUI","url":"https://github.com/markmead/hyperui/blob/main/public/examples/marketing/newsletter-signup/1.html","license":"MIT","author":"Mark Mead"},"prompt":"Newsletter signup card, 296px wide, 16px-radius --color-surface card adapted from HyperUI newsletter-signup/1.html: eyebrow tag, title, short pitch, inline email input plus button (no form submit), and a fixed 16px helper row to avoid jumps. Invalid email highlights --color-danger and shakes horizontally (0.32s); valid submit flips the button to --color-success Confirmed and updates status (tap again to reset). Reads --color-surface/text/muted/line/primary/danger/success.","prompt_en":"Newsletter signup card, 296px wide, 16px-radius --color-surface card adapted from HyperUI newsletter-signup/1.html: eyebrow tag, title, short pitch, inline email input plus button (no form submit), and a fixed 16px helper row to avoid jumps. Invalid email highlights --color-danger and shakes horizontally (0.32s); valid submit flips the button to --color-success Confirmed and updates status (tap again to reset). Reads --color-surface/text/muted/line/primary/danger/success.","zh":"Newsletter Box"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 邮件订阅 改写自 HyperUI（MIT，© Mark Mead，https://github.com/markmead/hyperui）的 marketing/newsletter-signup/1.html：眉标、标题、邮箱框与订阅按钮横排及下方说明；去 Tailwind，加校验抖动与订阅成功态。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger / --color-success */
+/* Postal subscription Adapted from  HyperUI (MIT, © Mark Mead, https://github.com/markmead/hyperui)of marketing/newsletter-signup/1.html: Header, Title, Mailbox Box and and Subdirectorate buttons; Go to Tailwind, Checked for shaking and subscription success.
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger / --color-success */
 .c-web-newsletter{box-sizing:border-box;width:296px;padding:13px 15px 12px;border-radius:16px;display:grid;gap:7px;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-web-newsletter .nl-ey{font-size:10.5px;font-weight:700;color:var(--color-primary,#0a84ff);letter-spacing:.02em}
 .c-web-newsletter h3{margin:0;font-size:15px;line-height:1.25;font-weight:700}
@@ -39,18 +39,18 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <div class="c-web-newsletter" data-comp="web-newsletter">
-  <span class="nl-ey">周五设计简报</span>
-  <h3>每周一封实用排版笔记</h3>
-  <p class="nl-sub">精选 5 篇好读短文，随时一键退订</p>
+  <span class="nl-ey">Friday Design Report</span>
+  <h3>Weekly design tips</h3>
+  <p class="nl-sub">Five short reads. Unsubscribe anytime.</p>
   <div class="nl-form">
-    <input class="nl-in" type="email" value="lin@qinghe.test" placeholder="输入邮箱地址" aria-label="邮箱地址">
-    <button class="nl-btn" type="button">订阅</button>
+    <input class="nl-in" type="email" value="lin@qinghe.test" placeholder="Enter Mailbox Address" aria-label="Chile">
+    <button class="nl-btn" type="button">Subscribe</button>
   </div>
-  <div class="nl-msg" aria-live="polite">已有 1.2 万读者加入，绝不发送垃圾邮件</div>
+  <div class="nl-msg" aria-live="polite">Existing 1.2 readers. No spam.</div>
 </div>
 </div>
 <script data-comp>
-/* 邮件订阅：校验邮箱格式，错误轻晃提醒，正确切已订阅；已订阅再点重置方便重玩 */
+/* Postal subscription: Verify Mailbox Format, A simple reminder of the error, _Other Organiser; Subscribe reset for easy replay */
 (() => {
   const RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
   document.querySelectorAll('.c-web-newsletter').forEach((el) => {
@@ -62,12 +62,12 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       el.classList.remove('is-err', 'is-ok')
       if (st === 'err') {
         void input.offsetWidth; el.classList.add('is-err')
-        btn.textContent = '订阅'; msg.textContent = '请输入正确的邮箱格式'
+        btn.textContent = 'Subscribe'; msg.textContent = 'Please enter the correct mailbox format'
       } else if (st === 'ok') {
         el.classList.add('is-ok')
-        btn.textContent = '已订阅 ✓'; msg.textContent = '欢迎加入，首期将于周五上午送达'
+        btn.textContent = 'Subscriptions ✓'; msg.textContent = 'Welcome aboard, The first part will arrive on Friday morning'
       } else {
-        btn.textContent = '订阅'; msg.textContent = '已有 1.2 万读者加入，绝不发送垃圾邮件'
+        btn.textContent = 'Subscribe'; msg.textContent = 'Existing 1.2 readers. No spam.'
       }
     }
     const go = () => {
@@ -82,21 +82,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const DEMO = {
     settle () { el.nlSet('idle', 'lin@qinghe.test') },
     loop (later) {
@@ -116,7 +116,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

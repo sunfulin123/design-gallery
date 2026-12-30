@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>手机号登录</title>
-<script type="application/json" id="meta">{"id":"m-login","zh":"手机号登录","en":"Phone Login","cat":"mobile","desc":"没勾协议点登录会晃一下并冒泡提示，勾上就能登录","desc_en":"Tapping Sign In before checking the terms shakes the row with a tooltip; check to sign in","needs":"js","play":"press","hint":"点登录试试","hint_en":"Tap sign in","source":null,"prompt":"虚构品牌「青禾」手机号登录卡片：宽 284px、圆角 18px。顶部 22px 品牌标志与标题；中间 +86 手机号输入框，聚焦描边变 --color-primary；下方同意协议复选框和主色「登录」胶囊按钮。未勾选协议就点登录时，协议行左右轻晃 0.42s、复选框描边变 --color-danger 并弹出「请先勾选协议」气泡提示；勾选后再点按钮变成 --color-success「登录成功」。","prompt_en":"Fictional brand phone sign-in card (284px, 18px radius): brand mark and title, +86 phone input with --color-primary focus ring, terms checkbox, and primary Sign In pill. Tapping Sign In unchecked shakes the terms row (.42s), highlights the box in --color-danger, and pops a reminder tip. Checking terms lets Sign In succeed in --color-success."}</script>
+<title>Phone Login</title>
+<script type="application/json" id="meta">{"id":"m-login","en":"Phone Login","cat":"mobile","desc":"Tapping Sign In before checking the terms shakes the row with a tooltip; check to sign in","desc_en":"Tapping Sign In before checking the terms shakes the row with a tooltip; check to sign in","needs":"js","play":"press","hint":"Tap sign in","hint_en":"Tap sign in","source":null,"prompt":"Fictional brand phone sign-in card (284px, 18px radius): brand mark and title, +86 phone input with --color-primary focus ring, terms checkbox, and primary Sign In pill. Tapping Sign In unchecked shakes the terms row (.42s), highlights the box in --color-danger, and pops a reminder tip. Checking terms lets Sign In succeed in --color-success.","prompt_en":"Fictional brand phone sign-in card (284px, 18px radius): brand mark and title, +86 phone input with --color-primary focus ring, terms checkbox, and primary Sign In pill. Tapping Sign In unchecked shakes the terms row (.42s), highlights the box in --color-danger, and pops a reminder tip. Checking terms lets Sign In succeed in --color-success.","zh":"Phone Login"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 手机号登录：虚构品牌原创表单，不含任何真实平台一键登录。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger / --color-success */
+/* Phone number login: Illustrative brand original form, Without any real platform key login.
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger / --color-success */
 .c-m-login{box-sizing:border-box;width:284px;padding:8px 16px 9px;border-radius:18px;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-m-login .lg-hd{display:flex;align-items:center;gap:8px}
 .c-m-login .lg-mark{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--color-primary,#0a84ff);color:#fff}
@@ -51,15 +51,15 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <div class="c-m-login" data-comp="m-login">
-  <div class="lg-hd"><i class="lg-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V11M12 13c0-5 3.5-8 8-8 0 4.5-3 8-8 8M12 11C12 7 9 5 5 5c0 4 3 6 7 6"/></svg></i><b>欢迎登录青禾</b></div>
-  <div class="lg-field"><span class="lg-code">+86</span><input class="lg-tel" type="tel" maxlength="13" value="138 0000 0000" placeholder="请输入手机号" aria-label="手机号"></div>
-  <label class="lg-agree"><input type="checkbox" aria-label="同意用户协议与隐私说明"><i class="lg-box"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3.2"/></svg></i><span>已阅读并同意<span class="lg-lk">用户协议</span>和<span class="lg-lk">隐私说明</span></span></label>
-  <div class="lg-tip-wrap"><div class="lg-tip-in"><span class="lg-tip" role="alert">请先勾选同意协议</span></div></div>
-  <button class="lg-btn" type="button">登录</button>
+  <div class="lg-hd"><i class="lg-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V11M12 13c0-5 3.5-8 8-8 0 4.5-3 8-8 8M12 11C12 7 9 5 5 5c0 4 3 6 7 6"/></svg></i><b>Welcome to Blue</b></div>
+  <div class="lg-field"><span class="lg-code">+86</span><input class="lg-tel" type="tel" maxlength="13" value="138 0000 0000" placeholder="Please enter your cell number" aria-label="Number of phone"></div>
+  <label class="lg-agree"><input type="checkbox" aria-label="Agreeing to user protocols and privacy statements"><i class="lg-box"><svg viewBox="0 0 12 12"><path d="M2 6.2 4.8 9 10 3.2"/></svg></i><span>Read and agree<span class="lg-lk">Terms</span>and<span class="lg-lk">Privacy policy</span></span></label>
+  <div class="lg-tip-wrap"><div class="lg-tip-in"><span class="lg-tip" role="alert">Please check the agreement</span></div></div>
+  <button class="lg-btn" type="button">Sign in</button>
 </div>
 </div>
 <script data-comp>
-/* 手机号登录：未勾协议点登录时晃动协议行并显示提示；勾选后点登录变为已登录 */
+/* Phone number login: Shake the protocol line and show hints when no point is checked in; Check post login to login */
 (() => {
   document.querySelectorAll('.c-m-login').forEach((el) => {
     const ck = el.querySelector('.lg-agree input')
@@ -70,7 +70,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     }
     const setOk = (ok) => {
       el.classList.toggle('is-ok', ok)
-      btn.textContent = ok ? '登录成功' : '登录'
+      btn.textContent = ok ? 'Login successful' : 'Sign in'
     }
     el.lgReset = (checked) => { ck.checked = !!checked; el.classList.remove('is-warn', 'is-shake'); setOk(false) }
     el.lgTry = () => {
@@ -84,21 +84,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const ck = el.querySelector('.lg-agree input')
   const DEMO = {
     settle () { el.lgReset(false) },
@@ -119,7 +119,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

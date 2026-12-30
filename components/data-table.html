@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>数据表格</title>
-<script type="application/json" id="meta">{"id":"data-table","zh":"数据表格","en":"Data Table","cat":"web","desc":"后台数据表格：点表头升降序，状态胶囊筛选，勾选行实时汇总","desc_en":"Admin data table with sortable headers, status filter chips and row selection with a live summary","needs":"js","play":"press","hint":"点表头排序","hint_en":"Sort and filter","source":{"name":"shadcn/ui Table","url":"https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/table.tsx","license":"MIT","author":"shadcn"},"prompt":"数据表格：318px 后台表格卡，顶部状态胶囊（全部/进行中/已完成，带数量）筛选，右侧汇总「共 N 项 / 已选 N 项 · 金额合计」。点「项目」「金额」表头切换升降序，行重排用 FLIP 0.45s cubic-bezier(.2,.8,.2,1) 平移到新位置，新出现的行淡入下滑；行首自绘复选框，表头全选支持半选态，选中行铺 10% 主色。进行中胶囊带呼吸小点。文字一律 textContent 写入。读 --color-surface / --color-text / --color-muted / --color-primary / --color-success。","prompt_en":"Data table: a 318px admin table card. Status chips (All, In progress, Done, with counts) filter rows; a summary shows the total or selected count and amount. Clicking the Project or Amount header toggles ascending/descending and rows glide to their new places with a 0.45s FLIP; newly shown rows fade in. Custom row checkboxes plus select-all with a mixed state; selected rows get a 10% primary tint. Reads --color-surface / --color-text / --color-primary / --color-success."}</script>
+<title>Data Table</title>
+<script type="application/json" id="meta">{"id":"data-table","en":"Data Table","cat":"web","desc":"Admin data table with sortable headers, status filter chips and row selection with a live summary","desc_en":"Admin data table with sortable headers, status filter chips and row selection with a live summary","needs":"js","play":"press","hint":"Sort and filter","hint_en":"Sort and filter","source":{"name":"shadcn/ui Table","url":"https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/table.tsx","license":"MIT","author":"shadcn"},"prompt":"Data table: a 318px admin table card. Status chips (All, In progress, Done, with counts) filter rows; a summary shows the total or selected count and amount. Clicking the Project or Amount header toggles ascending/descending and rows glide to their new places with a 0.45s FLIP; newly shown rows fade in. Custom row checkboxes plus select-all with a mixed state; selected rows get a 10% primary tint. Reads --color-surface / --color-text / --color-primary / --color-success.","prompt_en":"Data table: a 318px admin table card. Status chips (All, In progress, Done, with counts) filter rows; a summary shows the total or selected count and amount. Clicking the Project or Amount header toggles ascending/descending and rows glide to their new places with a 0.45s FLIP; newly shown rows fade in. Custom row checkboxes plus select-all with a mixed state; selected rows get a 10% primary tint. Reads --color-surface / --color-text / --color-primary / --color-success.","zh":"Data Table"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--color-success:#30b35a;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1);--color-success:#32c75a}
@@ -15,8 +15,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 [hidden]{display:none!important}
 </style>
 <style data-comp>
-/* 数据表格 · 改写自 shadcn/ui 的 Table（MIT，© shadcn，https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/table.tsx）
-   原版是表格样式原件，排序 / 筛选 / 勾选照它 Data Table 示例的交互；这里原生 JS，行重排用 FLIP 做位移动画 */
+/* Tables · Adapted from  shadcn/ui of Table (MIT, © shadcn, https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/table.tsx)
+   Original Table Styles, Sort / Filter / Check it out Data Table Intersection of examples; Here’s the original JS, Line Rehearsal FLIP Make a bit of a moving picture */
 .c-data-table{width:318px;padding:10px 10px 8px;box-sizing:border-box;border-radius:16px;background:var(--color-surface);box-shadow:0 0 0 .5px var(--color-line),0 16px 34px -16px rgba(0,0,0,.4);font-family:var(--font-sans);font-size:11.5px;color:var(--color-text)}
 .c-data-table .tb-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;height:26px;margin-bottom:6px}
 .c-data-table .tb-chips{flex:none;display:flex;gap:4px}
@@ -65,39 +65,39 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <div class="stage-fit">
 <div class="c-data-table" data-comp="data-table">
   <div class="tb-bar">
-    <div class="tb-chips" role="tablist" aria-label="按状态筛选">
-      <button type="button" role="tab" class="tb-chip on" data-f="all" aria-selected="true">全部<em>5</em></button>
-      <button type="button" role="tab" class="tb-chip" data-f="doing" aria-selected="false">进行中<em>3</em></button>
-      <button type="button" role="tab" class="tb-chip" data-f="done" aria-selected="false">已完成<em>2</em></button>
+    <div class="tb-chips" role="tablist" aria-label="Filter on Status">
+      <button type="button" role="tab" class="tb-chip on" data-f="all" aria-selected="true">All<em>5</em></button>
+      <button type="button" role="tab" class="tb-chip" data-f="doing" aria-selected="false">Active<em>3</em></button>
+      <button type="button" role="tab" class="tb-chip" data-f="done" aria-selected="false">Done<em>2</em></button>
     </div>
-    <span class="tb-sum" aria-live="polite">共 5 项 · ¥312,900</span>
+    <span class="tb-sum" aria-live="polite">Total 5 items · ¥312,900</span>
   </div>
-  <div role="table" aria-label="项目列表">
+  <div role="table" aria-label="Projects">
     <div class="tb-tr tb-th" role="row">
-      <span role="columnheader"><button type="button" class="tb-cb tb-all" role="checkbox" aria-checked="false" aria-label="全选"></button></span>
-      <span role="columnheader" aria-sort="none"><button type="button" class="tb-sort" data-k="name">项目<svg viewBox="0 0 8 11"><path class="up" d="M4 0 7.5 4h-7z"/><path class="dn" d="M4 11 .5 7h7z"/></svg></button></span>
-      <span role="columnheader">状态</span>
-      <span role="columnheader" class="tb-r" aria-sort="none"><button type="button" class="tb-sort" data-k="amt">金额<svg viewBox="0 0 8 11"><path class="up" d="M4 0 7.5 4h-7z"/><path class="dn" d="M4 11 .5 7h7z"/></svg></button></span>
+      <span role="columnheader"><button type="button" class="tb-cb tb-all" role="checkbox" aria-checked="false" aria-label="All"></button></span>
+      <span role="columnheader" aria-sort="none"><button type="button" class="tb-sort" data-k="name">Projects<svg viewBox="0 0 8 11"><path class="up" d="M4 0 7.5 4h-7z"/><path class="dn" d="M4 11 .5 7h7z"/></svg></button></span>
+      <span role="columnheader">Status</span>
+      <span role="columnheader" class="tb-r" aria-sort="none"><button type="button" class="tb-sort" data-k="amt">Amount<svg viewBox="0 0 8 11"><path class="up" d="M4 0 7.5 4h-7z"/><path class="dn" d="M4 11 .5 7h7z"/></svg></button></span>
     </div>
     <div class="tb-body" role="rowgroup"></div>
   </div>
 </div>
 </div>
 <script data-comp>
-/* 数据表格：排序 / 筛选都包在 flip() 里——先记每行位置，改完 DOM 再从旧位置平移回来；勾选与汇总实时联动 */
+/* Tables: Sort / Filters are all wrapped up flip() in——First place in each line, Change DOM We’ll move back from the old position; Check-to-sum real-time connection */
 (() => {
-  const DATA = [['官网改版', '林', '#ff9f0a', 'doing', 48000], ['小程序商城', '周', '#34c759', 'done', 126500], ['数据看板', '陈', '#5e5ce6', 'doing', 32800], ['品牌手册', '苏', '#ff375f', 'done', 18600], ['设计系统', '许', '#0a84ff', 'doing', 87000]]
-  const ST = { doing: '进行中', done: '已完成' }
+  const DATA = [['Official edition', 'L', '#ff9f0a', 'doing', 48000], ['Small Business City', 'wk', '#34c759', 'done', 126500], ['Data Signs', 'C', '#5e5ce6', 'doing', 32800], ['Brand manual', 'Sue', '#ff375f', 'done', 18600], ['Design system', 'Xu', '#0a84ff', 'doing', 87000]]
+  const ST = { doing: 'Active', done: 'Done' }
   document.querySelectorAll('.c-data-table').forEach((el) => {
     const body = el.querySelector('.tb-body'), all = el.querySelector('.tb-all'), sum = el.querySelector('.tb-sum')
     const chips = [...el.querySelectorAll('.tb-chip')], sorts = [...el.querySelectorAll('.tb-sort')]
     let key = '', dir = ''
     const yen = (n) => '¥' + n.toLocaleString('en-US')
     const mk = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt) n.textContent = txt; return n }
-    DATA.forEach(([name, who, c, st, amt]) => { // 行用 createElement + textContent 拼，不碰 innerHTML
+    DATA.forEach(([name, who, c, st, amt]) => { // Line createElement + textContent Spelling, No touching innerHTML
       const r = mk('div', 'tb-tr'), cb = mk('button', 'tb-cb'), av = mk('i', '', who)
       r.setAttribute('role', 'row'); Object.assign(r.dataset, { name, st, amt })
-      cb.type = 'button'; cb.setAttribute('role', 'checkbox'); cb.setAttribute('aria-checked', 'false'); cb.setAttribute('aria-label', '选择 ' + name)
+      cb.type = 'button'; cb.setAttribute('role', 'checkbox'); cb.setAttribute('aria-checked', 'false'); cb.setAttribute('aria-label', 'Select ' + name)
       av.style.setProperty('--c', c)
       const cells = [[cb], [av, name], [mk('b', 'tb-pill ' + st, ST[st])], [yen(amt)]]
       ;['', 'tb-name', '', 'tb-r tb-amt'].forEach((cls, i) => { const cell = mk('span', cls); cell.setAttribute('role', 'cell'); cell.append(...cells[i]); r.append(cell) })
@@ -120,7 +120,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       const vis = shown(), sel = vis.filter((r) => r.classList.contains('sel'))
       all.setAttribute('aria-checked', !sel.length ? 'false' : sel.length === vis.length ? 'true' : 'mixed')
       const tot = (sel.length ? sel : vis).reduce((s, r) => s + +r.dataset.amt, 0)
-      sum.textContent = (sel.length ? `已选 ${sel.length}` : `共 ${vis.length} 项`) + ' · ' + yen(tot)
+      sum.textContent = (sel.length ? `Selected ${sel.length}` : `Total ${vis.length} items`) + ' · ' + yen(tot)
       sum.classList.toggle('sel', sel.length > 0)
     }
     const setFilter = (f) => flip(() => {
@@ -150,21 +150,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const DEMO = {
     settle () { el.tbFilter('all'); el.tbSort('amt', 'desc'); el.tbClear(); el.tbMark(0, true); el.tbMark(1, true) },
     loop (later) {
@@ -188,7 +188,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

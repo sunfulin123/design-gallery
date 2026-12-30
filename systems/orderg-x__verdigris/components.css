@@ -1,9 +1,9 @@
-/* 设计系统「青瓷 Verdigris」的组件类。颜色、字号、间距全部取 tokens.css 的变量，换主题不用改这里。
-   先 link tokens.css，再 link 本文件。数字一律等宽；点击目标最小 24×24；字号最小 12px。 */
+/* Design system“Verdigris”%1. Colors, Size, Remove All Spacing tokens.css Variables, You don’t have to change the subject here.
+   First link tokens.css, Again link This document. The numbers are wide; Minimal click on target 24×24; Smallest number 12px.  */
 
 *, *::before, *::after { box-sizing: border-box; }
 
-/* ── 画布与排版 ─────────────────────────────────────────── */
+/* ── Can not open message ─────────────────────────────────────────── */
 .canvas {
   margin: 0;
   background: var(--color-bg);
@@ -35,8 +35,8 @@
 .caption { margin: 0; font: var(--weight-medium) var(--text-xs)/var(--leading-snug) var(--font-sans); color: var(--color-muted); }
 .lead { margin: 0; font: var(--weight-regular) var(--text-xl)/1.7 var(--font-sans); color: var(--color-muted); }
 
-/* ── 贴顶栏 .topbar ──────────────────────────────────────
-   贴顶 56px，九成瓷白 + 背景模糊；在卡片里做演示一律加 .topbar-static（不贴顶） */
+/* ── Topbar .topbar ──────────────────────────────────────
+   Top 56px, 90% porcelain + Background is blurred; You’re gonna have to make a presentation on the card .topbar-static (No top) */
 .topbar {
   position: sticky; top: 0; z-index: var(--z-nav);
   background: var(--color-nav);
@@ -74,8 +74,8 @@
 .topbar-links a[aria-current] { color: var(--color-primary-text); background: var(--color-primary-soft); font-weight: var(--weight-semibold); }
 .topbar-actions { display: flex; align-items: center; gap: var(--space-2); margin-left: auto; }
 
-/* ── 按钮 .btn ───────────────────────────────────────────
-   主（实心青瓷）→ 次（白底描边）→ 幽灵（纯文字）；危急操作单独用 .btn-critical */
+/* ── Buttons .btn ───────────────────────────────────────────
+   Lord (True grain)→ times (On the white bottom)→ Ghosts (Pure Text); Emergency operations stand alone .btn-critical */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: var(--control-md); padding: 0 16px;
@@ -103,7 +103,7 @@
 .btn-icon.btn-sm { width: var(--control-sm); }
 .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 
-/* ── 状态胶囊 .pill：流程状态（在院、执行中、已预约）。不用分诊色 ── */
+/* ── State capsule .pill: Process state (In the hall, Active, Booked). You don’t have to divide color ── */
 .pill {
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 24px; padding: 2px 10px;
@@ -116,12 +116,12 @@
 .pill-primary { background: var(--color-primary-soft); color: var(--color-primary-text); }
 .pill-outline { background: transparent; color: var(--color-muted); box-shadow: inset 0 0 0 1px var(--color-line-strong); }
 .pill-plain::before { display: none; }
-/* 临床提醒胶囊（过敏、隔离）：属于告警，可以用分诊浅底 */
+/* Clinical reminder capsules (Allergy, Isolation): It’s a warning, You can use a sub-section */
 .pill-normal { background: var(--color-normal-soft); color: var(--color-normal-strong); }
 .pill-caution { background: var(--color-caution-soft); color: var(--color-caution-strong); }
 .pill-critical { background: var(--color-critical-soft); color: var(--color-critical-strong); }
 
-/* ── 分诊徽标 .triage：正常 / 关注 / 危急，颜色 + 形状 + 文字三重编码 ── */
+/* ── Discreet logo .triage: OK / Attention / Critical, Colors + Shape + Three-coded text ── */
 .triage {
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 26px; padding: 3px 10px 3px 8px;
@@ -140,7 +140,7 @@
 .triage-sm { min-height: 24px; padding: 2px 8px 2px 6px; font-size: var(--text-xs); }
 .triage-sm svg { width: 12px; height: 12px; }
 
-/* ── 告警条 .alert ─────────────────────────────────────── */
+/* ── Warning .alert ─────────────────────────────────────── */
 .alert {
   display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: start;
   padding: 14px 16px;
@@ -158,7 +158,7 @@
 .alert-critical { background: var(--color-critical-soft); border-left-color: var(--color-critical); }
 .alert-critical .alert-ico { color: var(--color-critical-strong); }
 
-/* ── 表单 .field ───────────────────────────────────────── */
+/* ── Forms .field ───────────────────────────────────────── */
 .field { display: grid; gap: 6px; min-width: 0; }
 .label {
   display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
@@ -206,7 +206,7 @@
 }
 .error-text svg { width: 14px; height: 14px; flex: none; margin-top: 2px; }
 
-/* ── 范围筛选 .range：双拖柄，静态样式，设 --from / --to（0–100） ── */
+/* ── Scope Filter .range: Double Tug, Static Style, D --from / --to (0–100) ── */
 .range { position: relative; height: 24px; margin: 4px 12px; }
 .range-track {
   position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px;
@@ -231,7 +231,7 @@
   font-variant-numeric: var(--numeric);
 }
 
-/* ── 开关 .switch / 单选复选 .choice / 分段 .segmented ── */
+/* ── Switch .switch / Single Selection .choice / Parts .segmented ── */
 .switch {
   position: relative; display: inline-block; flex: none;
   width: 44px; height: 26px; padding: 0; margin: 0;
@@ -289,7 +289,7 @@
 .segmented button[aria-pressed="true"] { background: var(--color-elevated); color: var(--color-text); box-shadow: var(--shadow-xs); }
 .segmented button:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--color-focus); }
 
-/* ── 卡片 .card ────────────────────────────────────────── */
+/* ── Cards .card ────────────────────────────────────────── */
 .card {
   min-width: 0; padding: var(--space-5);
   border: var(--hairline) solid var(--color-line); border-radius: var(--radius-lg);
@@ -299,7 +299,7 @@
 .card-title { margin: 0; font: var(--weight-semibold) var(--text-lg)/1.4 var(--font-sans); }
 .card-meta { margin: 0; font: var(--weight-regular) var(--text-xs)/1.5 var(--font-sans); color: var(--color-muted); font-variant-numeric: var(--numeric); }
 
-/* ── 患者信息条 .patient ───────────────────────────────── */
+/* ── Patient information .patient ───────────────────────────────── */
 .patient {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px 18px; align-items: center;
   padding: 16px 20px;
@@ -321,8 +321,8 @@
 .patient-meta b { font-weight: var(--weight-semibold); color: var(--color-text); }
 .patient-flags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 
-/* ── 生命体征监测条 .monitor > .vital ──────────────────────
-   一格一个体征：标签 + 分诊徽标 → 等宽大数值 + 单位 → 波形或区间量尺 → 参考范围 */
+/* ── Vital signs monitor .monitor > .vital ──────────────────────
+   It’s a body sign: Tags + Discreet logo → Equivalent value + Company → Wave or inter-zone measure → References */
 .monitor {
   border: var(--hairline) solid var(--color-line); border-radius: var(--radius-lg);
   background: var(--color-elevated); box-shadow: var(--shadow-xs);
@@ -358,7 +358,7 @@
   font-variant-numeric: var(--numeric);
 }
 
-/* ── 参考区间量尺 .scale：设 --lo / --hi（正常区间）和 --pos（落点），都是 0–100 ── */
+/* ── Reference interval ruler .scale: D --lo / --hi (Normal)and --pos (Drop), Both 0–100 ── */
 .scale { position: relative; height: 8px; margin: 6px 0; border-radius: var(--radius-full); background: var(--color-surface-2); }
 .scale-band {
   position: absolute; top: 0; bottom: 0;
@@ -375,7 +375,7 @@
 .scale-row { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; gap: 8px; }
 .scale-row .caption { white-space: nowrap; }
 
-/* ── 检验参考区间卡 .lab ───────────────────────────────── */
+/* ── Check the reference area card .lab ───────────────────────────────── */
 .lab-list { margin: 0; padding: 0; list-style: none; }
 .lab {
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr) minmax(0, 1.5fr); gap: 6px 20px; align-items: center;
@@ -394,7 +394,7 @@
 .lab-ref { font: var(--weight-regular) var(--text-xs)/1.5 var(--font-sans); color: var(--color-muted); font-variant-numeric: var(--numeric); }
 .lab-flag { margin-left: 2px; }
 
-/* ── 表格 .table（医嘱、排程） ─────────────────────────── */
+/* ── Tables .table (Medical advice, Schedule) ─────────────────────────── */
 .table {
   width: 100%; border-collapse: separate; border-spacing: 0;
   font: var(--weight-regular) var(--text-md)/1.45 var(--font-sans);
@@ -413,7 +413,7 @@
 .table td small { display: block; margin-top: 2px; font: var(--weight-regular) var(--text-xs)/1.5 var(--font-sans); color: var(--color-muted); }
 .table .is-num { text-align: right; }
 
-/* ── 诊疗时间线 .timeline ─────────────────────────────── */
+/* ── Clinical timeline .timeline ─────────────────────────────── */
 .timeline { margin: 0; padding: 0; list-style: none; }
 .tl { position: relative; display: grid; grid-template-columns: 84px 20px minmax(0, 1fr); gap: 0 14px; padding-bottom: 20px; }
 .tl:last-child { padding-bottom: 0; }
@@ -431,12 +431,12 @@
 .tl-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0; font: var(--weight-semibold) var(--text-md)/1.45 var(--font-sans); }
 .tl-text { margin: 4px 0 0; font: var(--weight-regular) var(--text-sm)/1.6 var(--font-sans); color: var(--color-muted); font-variant-numeric: var(--numeric); }
 
-/* ── 小件：键值、分隔 ─────────────────────────────────── */
+/* ── Small: Key, Separated ─────────────────────────────────── */
 .kv { display: flex; align-items: center; justify-content: space-between; gap: 12px; font: var(--weight-regular) var(--text-sm)/1.6 var(--font-sans); color: var(--color-muted); font-variant-numeric: var(--numeric); }
 .kv b { color: var(--color-text); font-weight: var(--weight-semibold); }
 .divider { height: 1px; margin: var(--space-4) 0; border: 0; background: var(--color-line); }
 
-/* 中文段落避免最后一行只剩一两个字 */
+/* The Chinese paragraph avoids the last line with only one or two words left */
 .lead, .body, .callout, .footnote, .alert-text, .tl-text, .hint { text-wrap: pretty; }
 
 @media (prefers-reduced-motion: reduce) {

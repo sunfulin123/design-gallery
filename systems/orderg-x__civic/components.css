@@ -1,10 +1,10 @@
-/* 设计系统「明政 Civic」的组件类。颜色、字号、间距全部取 tokens.css 的变量，换主题不用改这里。
-   先 link tokens.css，再 link 本文件。正文 19px / 行高 1.55 / 行宽 ≤ 66ch；点击目标 ≥ 48px；圆角只有 0 和 2px；零渐变、零模糊阴影。
-   焦点一律「亮黄底块 + 纯黑下沿」：真实键盘焦点走 :focus-visible，样张里的静态演示加 .is-focus。 */
+/* Design system“Civic”%1. Colors, Size, Remove All Spacing tokens.css Variables, You don’t have to change the subject here.
+   First link tokens.css, Again link This document. Body 19px / Line height 1.55 / Width ≤ 66ch; Click the target ≥ 48px; Circle Only 0 and 2px; Zero Changes, Zero shadows.
+   Focus on all“Yellow Floor + Pure darkness”: Real keyboard focus :focus-visible, Statistical demonstration in the show .is-focus.  */
 
 *, *::before, *::after { box-sizing: border-box; }
 
-/* ── 画布与排版 ─────────────────────────────────────────── */
+/* ── Can not open message ─────────────────────────────────────────── */
 .canvas {
   margin: 0;
   background: var(--color-bg);
@@ -39,8 +39,8 @@
 .rule { height: 0; margin: var(--space-7) 0; border: 0; border-top: var(--hairline) solid var(--color-line); }
 .rule-thick { border-top-width: var(--border-thick); border-top-color: var(--color-text); }
 
-/* ── 链接 .link ─────────────────────────────────────────
-   深靛蓝 + 下划线（永远有下划线，不只靠颜色区分）；悬停加粗下划线；焦点亮黄底块 + 黑下沿 */
+/* ── Links .link ─────────────────────────────────────────
+   Deep blue + Underline (Always delineate, It’s not just color); Suspend and underline; Focus Yellow Bottom + Under the dark */
 .link, .prose a {
   color: var(--color-link);
   text-decoration: underline;
@@ -60,7 +60,7 @@
 .link-plain { text-decoration: none; }
 .link-plain:hover { text-decoration: underline; }
 
-/* 跳到正文：平时藏起来，键盘第一下 Tab 就出现 */
+/* Jump to Body: Usually hiding, Keyboard first Tab Appeared */
 .skip-link {
   position: absolute; left: var(--space-4); top: -999px;
   padding: var(--space-3) var(--space-4);
@@ -69,7 +69,7 @@
 }
 .skip-link:focus-visible, .skip-link.is-shown { position: static; display: inline-block; top: auto; text-decoration: underline; box-shadow: 0 var(--focus-edge) 0 var(--color-focus-edge); outline: 3px solid transparent; }
 
-/* 返回上一步 */
+/* Back Previous */
 .back-link {
   display: inline-flex; align-items: center; gap: 6px; min-height: var(--target-min);
   font: var(--weight-regular) var(--text-sm)/1.3 var(--font-sans);
@@ -82,9 +82,9 @@
 }
 .back-link:focus-visible, .back-link.is-focus { outline: 3px solid transparent; background: var(--color-focus); color: var(--color-focus-ink); box-shadow: 0 var(--focus-edge) 0 var(--color-focus-edge); text-decoration: none; }
 
-/* ── 按钮 .btn ──────────────────────────────────────────
-   实体台阶：底部 3px 同色深一档的实体底台（零模糊、零投影）；按下时整块下沉 3px，台阶消失。
-   一屏一个 .btn-primary；次要动作 .btn-secondary；不可撤回 .btn-danger。最小 48px 高。 */
+/* ── Buttons .btn ──────────────────────────────────────────
+   Entity Steps: Bottom 3px The same-skinned entity base (Zero Fuzzy, Zero Projection); Press the whole block to sink 3px, Steps are gone.
+   One screen one .btn-primary; Secondary Actions .btn-secondary; Irreversible .btn-danger. Minimum 48px High.  */
 .btn {
   position: relative;
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
@@ -121,8 +121,8 @@
 .btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); }
 .btn-group > .link { font-size: var(--text-body); }
 
-/* ── 状态标签 .tag ──────────────────────────────────────
-   浅底 + 深一档 -ink 字，全部 ≥ 7:1；方角、粗体，不做胶囊 */
+/* ── Status .tag ──────────────────────────────────────
+   Light + Deep -ink chars, All ≥ 7:1; Angle, Bold, No capsules */
 .tag {
   display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
   padding: 3px 8px; border-radius: 0;
@@ -136,8 +136,8 @@
 .tag-warning { color: var(--color-warning-ink); background: var(--color-warning-soft); }
 .tag-solid { color: var(--color-inverse-ink); background: var(--color-inverse); }
 
-/* ── 服务页头 .masthead 与试运行条 .phase ────────────────
-   白底 + 底部 5px 松绿粗线；服务名粗体；导航链接带下划线 */
+/* ── Service Page .masthead With Test Runbar .phase ────────────────
+   White + Bottom 5px Green grid; Service name Bold; Navigator Link Underline */
 .masthead { background: var(--color-bg); border-bottom: var(--border-thick) solid var(--color-primary); }
 .masthead-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-6); min-height: 64px; padding: var(--space-3) var(--space-6); }
 .masthead-brand { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--target-min); font: var(--weight-bold) var(--text-body)/1.25 var(--font-sans); color: var(--color-text); text-decoration: none; }
@@ -149,9 +149,9 @@
 .masthead-nav a[aria-current] { color: var(--color-text); text-decoration-thickness: 3px; }
 .phase { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); padding: var(--space-3) var(--space-6); border-bottom: var(--hairline) solid var(--color-line); font: var(--weight-regular) var(--text-sm)/1.45 var(--font-sans); }
 
-/* ── 分步办事进度 .steps ────────────────────────────────
-   顶上一句「第 2 步，共 4 步」；每步一条 8px 色带 + 编号方块 + 名称 + 状态。
-   已完成：松绿色带 + 松绿方块对勾；当前：炭墨色带 + 炭墨方块（aria-current="step"）；未到：浅灰色带 + 空心方块 */
+/* ── Step by step .steps ────────────────────────────────
+   At the top of the sentence“No. 2 steps, Total 4 steps”; One at a time 8px Color belt + Numbering Blocks + Name + Status.
+   Done: Green belt + A pine-green square pair; Current: Coal bar + Carbon ink squares (aria-current="step"); Not yet: Light gray belt + Empty */
 .steps { display: grid; grid-template-columns: repeat(var(--steps, 4), minmax(0, 1fr)); gap: var(--space-2); margin: 0; padding: 0; list-style: none; counter-reset: step; }
 .step { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: var(--space-1) var(--space-3); align-content: start; min-width: 0; padding-top: var(--space-4); border-top: 8px solid var(--color-track); }
 .step-no {
@@ -172,8 +172,8 @@
 .step.is-current .step-state { color: var(--color-text); font-weight: var(--weight-bold); }
 .step:not(.is-done):not(.is-current) .step-name { color: var(--color-muted); font-weight: var(--weight-regular); }
 
-/* ── 错误汇总框 .error-summary ──────────────────────────
-   放在页面标题之上，5px 正红粗边框；每条错误是锚点链接，点了直接跳到出错的那一格（href="#字段 id"） */
+/* ── Error summary box .error-summary ──────────────────────────
+   Above Page Title, 5px Straight Red Borders; Each error is an anchor link, It just jumped to the wrong one (href="#Fields id") */
 .error-summary { padding: var(--space-5) var(--space-6) var(--space-6); border: var(--border-thick) solid var(--color-error); background: var(--color-bg); }
 .error-summary-title { margin: 0 0 var(--space-3); font: var(--weight-bold) var(--text-h3)/var(--leading-heading) var(--font-sans); }
 .error-summary-body { margin: 0 0 var(--space-3); max-width: var(--measure); }
@@ -189,9 +189,9 @@
   box-shadow: 0 calc(-1 * var(--focus-width)) 0 var(--color-focus), 0 var(--focus-edge) 0 var(--color-focus-edge); text-decoration: none;
 }
 
-/* ── 表单 .form-group ───────────────────────────────────
-   标签粗体在上，提示次要色在中，错误说明在提示之下、输入框之上。
-   出错的整组 .is-error：左侧 5px 正红粗条 + 输入框换红边。输入框 48px 高、2px 炭墨边、直角 */
+/* ── Forms .form-group ───────────────────────────────────
+   Label Bold on Top, Reminder Secondary Color in Medium, Error description under hint, Enter box above.
+   Whole group of errors .is-error: Left 5px Red is rough + Enter box for red edge. Input 48px High, 2px Charcoal ink edge, Straight Corner */
 .form-group { margin: 0 0 var(--space-7); }
 .form-group:last-child { margin-bottom: 0; }
 .form-group.is-error { padding-left: var(--space-4); border-left: var(--border-thick) solid var(--color-error); }
@@ -236,10 +236,10 @@
 .date-input-item .label { margin: 0; font-weight: var(--weight-regular); }
 .char-count { margin: var(--space-2) 0 0; font: var(--weight-regular) var(--text-sm)/1.4 var(--font-sans); color: var(--color-muted); }
 
-/* ── 单选卡 / 复选 .choice ──────────────────────────────
-   真实 <input> 放在可见方框上面（透明），整行都是 <label>，最小 48px 高，键盘、点按都能用，零脚本。
-   可见框 32px：单选圆、复选方；选中后单选是实心圆点，复选是对勾（不画实心方块）。
-   焦点：可见框外 3px 亮黄环；卡片式 .choice-card 外沿再加 3px 亮黄 */
+/* ── Single Card / Checkbox .choice ──────────────────────────────
+   Real <input> Above Visible Box (Transparent), Whole line <label>, Minimum 48px High, Keyboard, You can use the dots, Zero scripts.
+   Visible Boxes 32px: Single circle, Reselector; Selecting a single selection is a true-heart dot, Check is for the hook (Not painting the real).
+   Focus: Visible Box Out 3px Yellow Ring; Card .choice-card On the outer side 3px Light Yellow */
 .choices { display: grid; gap: var(--space-3); }
 .choices-inline { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-7); }
 .choice {
@@ -293,9 +293,9 @@
 }
 .choice-or { margin: var(--space-1) 0; font: var(--weight-regular) var(--text-body)/1.3 var(--font-sans); color: var(--color-muted); }
 
-/* ── 通知横幅 .notice ───────────────────────────────────
-   5px 色边框 + 同色实心标题条（白字粗体，属大字）+ 纸白正文。
-   .notice-info 通知（深靛蓝）· .notice-success 办结（松绿）· .notice-warning 时限提醒（琥珀） */
+/* ── Notification banners .notice ───────────────────────────────────
+   5px Colour Borders + Same-Symmetric Title (White Bold, Large)+ Paper Text.
+   .notice-info Alerts (Deep blue)· .notice-success To finish (Pine)· .notice-warning Time Reminders (Amber) */
 .notice { border: var(--border-thick) solid var(--notice, var(--color-info)); background: var(--color-bg); }
 .notice-head {
   display: flex; align-items: center; gap: var(--space-2);
@@ -311,7 +311,7 @@
 .notice-success { --notice: var(--color-success); }
 .notice-warning { --notice: var(--color-warning); }
 
-/* 插入说明 .inset 与醒目提示 .warning-text */
+/* Insert Caption .inset ♪ With a bright tip ♪ .warning-text */
 .inset { max-width: var(--measure); margin: 0; padding: var(--space-4) 0 var(--space-4) var(--space-5); border-left: var(--border-thick) solid var(--color-line); }
 .warning-text { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: var(--space-4); align-items: start; max-width: var(--measure); margin: 0; }
 .warning-icon {
@@ -321,8 +321,8 @@
 }
 .warning-text strong { padding-top: 4px; font-weight: var(--weight-bold); }
 
-/* ── 展开详情 .details（原生 <details><summary>，零脚本） ───
-   摘要行是深靛蓝下划线文字 + 实心小三角；展开后正文在左侧 5px 灰条里 */
+/* ── Details .details (Native <details><summary>, Zero scripts) ───
+   The abstract line is deep entropy-blue underlined text + Little Triangle; Text on the left side after expansion 5px In the gray */
 .details { max-width: var(--measure); margin: 0; }
 .details-summary {
   position: relative; display: inline-block; min-height: var(--target-min);
@@ -347,8 +347,8 @@
 .details-body p { margin: 0 0 var(--space-3); }
 .details-body p:last-child { margin-bottom: 0; }
 
-/* ── 核对清单 .summary-list（提交前「核对你的回答」） ─────
-   三列：问题 / 回答 / 修改；每行底部发丝线；手机上叠成两行 */
+/* ── Checklist .summary-list (Before submission“Check your answer”) ─────
+   Three Columns: Problem / Answer / Edit; Wires at the bottom of every line; The phone is folded into two lines */
 .summary-list { margin: 0; font: var(--weight-regular) var(--text-body)/var(--leading-ui) var(--font-sans); }
 .summary-row { display: grid; grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.47fr) minmax(0, 0.15fr); gap: var(--space-4); padding: var(--space-3) 0; border-bottom: var(--hairline) solid var(--color-line); }
 .summary-row dt { font-weight: var(--weight-bold); }
@@ -356,8 +356,8 @@
 .summary-row dd.summary-action { text-align: right; }
 .summary-row .link { display: inline-block; line-height: 1.4; }
 
-/* ── 表格 .table ────────────────────────────────────────
-   直线表格：表头粗体，行间发丝线；编号、金额、日期列加 .num-col（等宽数字、右对齐） */
+/* ── Tables .table ────────────────────────────────────────
+   Line Table: Bold Headers, Wires between lines; ID, Amount, Date of Lega .num-col (Square Numbers, Right) */
 .table { width: 100%; border-collapse: collapse; font: var(--weight-regular) var(--text-body)/var(--leading-ui) var(--font-sans); }
 .table caption { margin-bottom: var(--space-3); text-align: left; font: var(--weight-bold) var(--text-h3)/var(--leading-heading) var(--font-sans); }
 .table th, .table td { padding: var(--space-3) var(--space-5) var(--space-3) 0; border-bottom: var(--hairline) solid var(--color-line); text-align: left; vertical-align: top; }
@@ -367,8 +367,8 @@
 .table code { font: var(--weight-regular) var(--text-sm)/1.3 var(--font-mono); }
 .table small { display: block; font-size: var(--text-sm); color: var(--color-muted); }
 
-/* ── 办结回执 .receipt ──────────────────────────────────
-   大松绿横幅（白字）写「已提交」+ 申请编号；下面是「接下来会怎样」三步时间表 */
+/* ── I’ll take care of it .receipt ──────────────────────────────────
+   Green shore (White text)Write“Sent”+ Application number; Here we go“What happens next”Three-step schedule */
 .receipt { border: var(--hairline) solid var(--color-line); background: var(--color-bg); }
 .receipt-banner { padding: var(--space-8) var(--space-7); text-align: center; color: var(--color-status-ink); background: var(--color-success); }
 .receipt-title { margin: 0; font: var(--weight-bold) var(--text-h1)/1.15 var(--font-sans); }
@@ -391,22 +391,22 @@
 .next-what b { display: block; font-weight: var(--weight-bold); }
 .next-what span { display: block; margin-top: 2px; font-size: var(--text-sm); line-height: 1.5; color: var(--color-muted); }
 
-/* ── 分块 .block ────────────────────────────────────────
-   暖石底的信息块，不加边、不加阴影 */
+/* ── Split .block ────────────────────────────────────────
+   Message block on the warm rock base, I don’t know, No Shadow */
 .block { padding: var(--space-6); background: var(--color-surface); }
 .block > :first-child { margin-top: 0; }
 .block > :last-child { margin-bottom: 0; }
 
-/* ── 页脚 .site-footer ─────────────────────────────────── */
+/* ── Footer .site-footer ─────────────────────────────────── */
 .site-footer { padding: var(--space-7) var(--space-6); border-top: var(--border-thick) solid var(--color-primary); background: var(--color-surface); font: var(--weight-regular) var(--text-sm)/1.5 var(--font-sans); }
 .site-footer a { color: var(--color-text); }
 
-/* 平板：四步进度改两行两列 */
+/* Tablet: Four steps to two rows */
 @media (max-width: 900px) {
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-5); }
 }
 
-/* 手机（正文 18px 在 tokens.css 里换）：步骤改竖排，核对清单叠两行 */
+/* Phone (Body 18px At tokens.css Reverse): Step to Tilt, Checklist in two rows */
 @media (max-width: 640px) {
   .steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
   .summary-row { grid-template-columns: minmax(0, 1fr) auto; }

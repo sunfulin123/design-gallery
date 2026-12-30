@@ -1,118 +1,118 @@
-/* 设计系统「衡金 Bullion」的设计变量：私人财富管理、机构资产配置、专业记账理财、严肃财务报告。
-   温润的象牙纸、洁白的账簿卡、深松墨绿，加一点哑光古铜金；衬线标题、黑体界面、等宽的财务数字。
-   复制到设计目录，每屏 <link rel="stylesheet" href="tokens.css">，再 link components.css。
-   两套主题：默认「象牙」（就是下面的 :root；也可以写 data-theme="light"，用来在深色里嵌一块浅色）；
-   <html data-theme="dark">「深夜交易厅」。
-   涨跌色：默认红涨绿跌；<html data-market="intl"> 换成国际习惯的绿涨红跌（见文件末尾）。 */
+/* Design system“Bullion”Design Variables: Private wealth management, Institutional asset allocation, Professional accounting, Serious financial reporting.
+   Ivory paper, A clean book card, Deep green, Add a muted bronze accent; Line Header, Bold Interface, Financial figures are wide-ranging.
+   Copy to Design Directory, Every Screen <link rel="stylesheet" href="tokens.css">, Again link components.css.
+   Two sets of themes: Default“Ivory” (It’s down there :root; You can write too data-theme="light", Use a dark color);
+   <html data-theme="dark">“Late night shop”.
+   Upward falling: Default red and green drops; <html data-market="intl"> Green and red for international custom (See the end of the document).  */
 :root {
   color-scheme: light;
 
-  /* 颜色：按角色定义（换主题只改这一段） */
-  --color-bg: #F7F6F2;              /* 页面背景：象牙纸，不用纯白 */
-  --color-surface: #FFFFFF;         /* 表面：账簿卡、表格、弹层 */
-  --color-surface-2: #EFECE4;       /* 次表面：淡亚麻，表头、分组、输入框底 */
-  --color-text: #121F1A;            /* 正文 · 松墨（对 bg 15.7:1） */
-  --color-muted: #5F6B63;           /* 次要 · 石灰绿灰（对 bg 5.2:1，对 surface-2 4.7:1，别再浅） */
-  --color-line: #DDD8CC;            /* 浅石线：行间分隔、卡片边（只做装饰） */
-  --color-line-strong: #7A827A;     /* 控件边：输入框、勾选框（对 surface 4.0:1，对 surface-2 3.4:1） */
-  --color-rule: #0F2E26;            /* 规则线：表头 2px 顶线、栏目开线、合计线 */
-  --color-primary: #0F2E26;         /* 主色 · 深松墨绿：主按钮、选中、当前项（对 bg 13.5:1） */
-  --color-primary-hover: #184237;   /* 主色悬停 / 按下 */
-  --color-primary-soft: #E3EAE5;    /* 墨绿浅底：选中行、当前导航（墨字 11.9:1） */
-  --color-primary-ink: #F7F6F2;     /* 墨绿底上的字（13.5:1） */
-  --color-accent: #9A7432;          /* 点缀 · 哑光古铜金：层级徽章、重要规则线、印签（对 bg 4.0:1，只做线和图形） */
+  /* Colors: By Role (Change theme to this one) */
+  --color-bg: #F7F6F2;              /* Page: Ivory paper, Not to be pure */
+  --color-surface: #FFFFFF;         /* Surface: Book Card, Tables, Blast layer */
+  --color-surface-2: #EFECE4;       /* Subsurface: Late, Header, Groups, Enter box bottom */
+  --color-text: #121F1A;            /* Body · Pine ink (Yes bg 15.7:1) */
+  --color-muted: #5F6B63;           /* Minor · Ashes and lime (Yes bg 5.2:1, Yes surface-2 4.7:1, Don’t be low) */
+  --color-line: #DDD8CC;            /* Stone Line: Separation, Card Side (Just decorate) */
+  --color-line-strong: #7A827A;     /* Control Edge: Input, Check box (Yes surface 4.0:1, Yes surface-2 3.4:1) */
+  --color-rule: #0F2E26;            /* Rule line: Header 2px Top Line, Line, Total line */
+  --color-primary: #0F2E26;         /* Primary · Deep green: Primary, Selected, Current item (Yes bg 13.5:1) */
+  --color-primary-hover: #184237;   /* Main Hanging / Pressed */
+  --color-primary-soft: #E3EAE5;    /* Green bottom: Selected rows, Current Navigation (Ink 11.9:1) */
+  --color-primary-ink: #F7F6F2;     /* Words on the ink and green bottom (13.5:1) */
+  --color-accent: #9A7432;          /* Dots · Old gold: Tier badge, Important rule line, Signs (Yes bg 4.0:1, Only line and graphics) */
   --color-accent-hover: #7F6026;
-  --color-accent-deep: #7A5A1E;     /* 古铜金的小字（对 bg 5.9:1，对 accent-soft 5.4:1） */
-  --color-accent-soft: #F3EBD9;     /* 金的浅底：尊享标识、金级徽章 */
-  --color-accent-ink: #121F1A;      /* 实心金上的松墨字（4.0:1，只给大字和印签） */
-  --color-link: #0F2E26;            /* 链接：墨绿字 + 金色下划线 */
+  --color-accent-deep: #7A5A1E;     /* A little word for gold (Yes bg 5.9:1, Yes accent-soft 5.4:1) */
+  --color-accent-soft: #F3EBD9;     /* Kim’s shallow bottom: Respect logo, Gold badge */
+  --color-accent-ink: #121F1A;      /* Pine ink on solid gold (4.0:1, Only for big letters and seals) */
+  --color-link: #0F2E26;            /* Links: Ink-Green + Underline gold */
   --color-link-line: rgb(154 116 50 / 0.6);
-  --color-success: #1B6B47;         /* 松绿：已确认、已复核 */
+  --color-success: #1B6B47;         /* Pine: Confirmed, Reviewed */
   --color-success-soft: #E2EFE6;
-  --color-success-ink: #FFFFFF;     /* 松绿底上的字（6.5:1） */
-  --color-warning: #8A5A0B;         /* 琥珀：待处理、临近上限 */
+  --color-success-ink: #FFFFFF;     /* Words on the loose green bottom (6.5:1) */
+  --color-warning: #8A5A0B;         /* Amber: Pending, Near the ceiling */
   --color-warning-soft: #F8EDD6;
-  --color-warning-fill: #BF7F0F;    /* 琥珀的点、进度条（对 surface 3.4:1，不放字） */
-  --color-warning-ink: #FFFFFF;     /* 琥珀底上的字（5.9:1） */
-  --color-danger: #A5232E;          /* 绛红：出错、驳回；一定配图标和一句说明 */
+  --color-warning-fill: #BF7F0F;    /* Amber’s point, Progress (Yes surface 3.4:1, No Words) */
+  --color-warning-ink: #FFFFFF;     /* The word on Amber’s bottom (5.9:1) */
+  --color-danger: #A5232E;          /* Red: Error, Rejected; It must be accompanied by an icon and a statement */
   --color-danger-soft: #F9E4E5;
-  --color-danger-ink: #FFFFFF;      /* 绛红底上的字（7.3:1） */
-  --color-info: #2B5486;            /* 靛蓝：一般通知、系统消息 */
+  --color-danger-ink: #FFFFFF;      /* The word on the bottom of the red (7.3:1) */
+  --color-info: #2B5486;            /* Indigo: General notice, System News */
   --color-info-soft: #E5ECF5;
-  --color-gain: #B3262A;            /* 盈亏 · 涨：朱红（对 surface 6.5:1） */
+  --color-gain: #B3262A;            /* Gains and losses · Rise: Red (Yes surface 6.5:1) */
   --color-gain-soft: #F9E6E3;
-  --color-loss: #1E6F47;            /* 盈亏 · 跌：翠绿（对 surface 6.1:1） */
+  --color-loss: #1E6F47;            /* Gains and losses · Fall: Green (Yes surface 6.1:1) */
   --color-loss-soft: #E2EFE7;
-  --color-up: var(--color-gain);        /* 涨跌色别名：默认红涨绿跌 */
+  --color-up: var(--color-gain);        /* Frozen Alimony: Default red and green drops */
   --color-up-soft: var(--color-gain-soft);
   --color-down: var(--color-loss);
   --color-down-soft: var(--color-loss-soft);
-  --color-flat: #5F6B63;            /* 平盘、不涨不跌 */
-  --color-inverse: #0F2E26;         /* 反色底：轻提示、浮动工具条 */
+  --color-flat: #5F6B63;            /* Triple, It’s not going up or down */
+  --color-inverse: #0F2E26;         /* Color bottom: Toast, Floating Toolbar */
   --color-inverse-ink: #F7F6F2;
   --color-overlay: rgb(18 31 26 / 0.48);
-  --color-focus: #0F2E26;           /* 焦点框：2px 墨绿描边，离开元素 2px */
+  --color-focus: #0F2E26;           /* Focus Box: 2px Ink-Green Side, Leave Elements 2px */
   --color-line-subtle: rgb(18 31 26 / 0.06);
 
-  /* 墨分五色：中性色阶，给占位图、骨架、图表用（换主题会跟着反过来） */
-  --ink-1: #E9E5DB;                 /* 清 */
-  --ink-2: #CFC9BA;                 /* 淡 */
-  --ink-3: #A39C8C;                 /* 重 */
-  --ink-4: #5C665F;                 /* 浓 */
-  --ink-5: #121F1A;                 /* 焦 */
+  /* Ink in five: Neutral color, Give the map, Bones, Chart Use (The other theme will be the other way around) */
+  --ink-1: #E9E5DB;                 /* Clear */
+  --ink-2: #CFC9BA;                 /* Light */
+  --ink-3: #A39C8C;                 /* Heavy */
+  --ink-4: #5C665F;                 /* Solid */
+  --ink-5: #121F1A;                 /* Focal */
 
-  /* 图表六色：类别色，对象牙纸都在 3:1 以上；第一条线用 chart-1，对比线用 chart-3 */
-  --chart-1: #0F2E26;               /* 松墨绿 */
-  --chart-2: #3F7D63;               /* 青玉 */
-  --chart-3: #9A7432;               /* 古铜金 */
-  --chart-4: #5B7285;               /* 石板蓝 */
-  --chart-5: #9A5B45;               /* 陶土 */
-  --chart-6: #74556B;               /* 灰紫 */
+  /* Chart 6 Colors: Category Color, The elephant paper is 3:1 and up; First line chart-1, Contrast Line chart-3 */
+  --chart-1: #0F2E26;               /* Pine green */
+  --chart-2: #3F7D63;               /* Qingyu */
+  --chart-3: #9A7432;               /* Cobalt gold */
+  --chart-4: #5B7285;               /* Slate Blue */
+  --chart-5: #9A5B45;               /* Terracotta */
+  --chart-6: #74556B;               /* Gray */
 
-  /* 字体：标题和资产总额用衬线（拉丁字母先走 Iowan / Palatino，中文落到宋体），界面用系统黑体，单号和流水用等宽 */
+  /* Type: Heading and total assets lined (The Latin letter goes first Iowan / Palatino, Chinese to Song body), Interfaces in System Bold, Single and current */
   --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Cambria, Charter, "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", STSong, SimSun, serif;
   --font-sans: system-ui, -apple-system, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --font-mono: "SF Mono", "JetBrains Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --font-display: var(--font-serif);
-  --numeric: tabular-nums lining-nums;   /* 所有金额、净值、收益率、占比都带上它 */
+  --numeric: tabular-nums lining-nums;   /* All amounts, Net value, Rate of return, Jimbo will take it with him */
 
-  /* 字号阶梯：界面密而小，正文 14，标题从 18 到 60 */
-  --text-2xs: 11px;   /* 脚注、免责小字 */
-  --text-xs: 12px;    /* 表头、标签、说明 */
-  --text-sm: 13px;    /* 紧凑表格、工具条 */
-  --text-md: 14px;    /* 界面正文、表格、按钮 */
-  --text-lg: 16px;    /* 输入框、卡片标题 */
-  --text-xl: 18px;    /* 区块标题 */
-  --text-2xl: 22px;   /* 页面标题 */
-  --text-3xl: 28px;   /* 大标题 */
-  --text-4xl: 36px;   /* 资产总额 */
-  --text-5xl: 48px;   /* 展示 */
-  --text-6xl: 60px;   /* 封面大字 */
+  /* Type scale: Interface is dense and small, Body 14, Title From 18 to 60 */
+  --text-2xs: 11px;   /* Footnote, Exculpatory Word */
+  --text-xs: 12px;    /* Header, Tags, Notes */
+  --text-sm: 13px;    /* Tight Tables, Toolbar */
+  --text-md: 14px;    /* Interface Body, Tables, Buttons */
+  --text-lg: 16px;    /* Input, Card title */
+  --text-xl: 18px;    /* Block Title */
+  --text-2xl: 22px;   /* Page Title */
+  --text-3xl: 28px;   /* Display */
+  --text-4xl: 36px;   /* Total Asset */
+  --text-5xl: 48px;   /* Showing */
+  --text-6xl: 60px;   /* Big cover */
 
-  /* 字重：衬线用 400 / 700，黑体用 400 / 500 / 600 */
+  /* Weight: Line 400 / 700, Bold 400 / 500 / 600 */
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;
 
-  /* 行高：表格和表单要紧，说明文字要松 */
-  --leading-display: 1.15;   /* 资产总额、大标题 */
-  --leading-tight: 1.3;      /* 标题 */
-  --leading-snug: 1.45;      /* 界面、表格、表单 */
-  --leading-normal: 1.6;     /* 正文 */
-  --leading-loose: 1.8;      /* 免责声明、脚注 */
+  /* Line height: Tables and forms matter, I’m gonna have to unwind the instructions */
+  --leading-display: 1.15;   /* Total Asset, Display */
+  --leading-tight: 1.3;      /* Title */
+  --leading-snug: 1.45;      /* Interface, Tables, Forms */
+  --leading-normal: 1.6;     /* Body */
+  --leading-loose: 1.8;      /* Disclaimer, Footnote */
 
-  /* 字距 */
-  --tracking-ui: 0.01em;     /* 中文界面略放一点 */
-  --tracking-wide: 0.08em;   /* 栏目眉 */
-  --tracking-caps: 0.14em;   /* 拉丁小型大写 */
+  /* Tracking */
+  --tracking-ui: 0.01em;     /* A little Chinese interface */
+  --tracking-wide: 0.08em;   /* Column */
+  --tracking-caps: 0.14em;   /* Latin Small Uppercase */
 
-  /* 版心 */
+  /* Cracker */
   --container: 1200px;
   --gutter: 40px;
   --measure: 40em;
 
-  /* 间距：4px 起步，8 的倍数排版 */
+  /* Spacing: 4px Started, 8 Multiplier Layouts */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -123,38 +123,38 @@
   --space-8: 64px;
   --space-9: 96px;
 
-  /* 线：细线分内容，规则线开栏目和收合计 */
+  /* Rule: Threaded Contents, Rule line opening and totals */
   --rule-thin: 1px;
   --rule-mid: 2px;
   --rule-thick: 3px;
 
-  /* 控件高、表格行高 */
+  /* Control High, Table Row High */
   --control-sm: 32px;
   --control-md: 36px;
   --control-lg: 44px;
-  --row-compact: 32px;       /* 紧凑行 */
-  --row: 44px;               /* 标准行 */
-  --row-loose: 56px;         /* 宽松行（移动端、触控） */
+  --row-compact: 32px;       /* Close */
+  --row: 44px;               /* Standard Line */
+  --row-loose: 56px;         /* Loose (Move End, To touch) */
 
-  /* 圆角：极克制，实际只用 2 和 4 两档；6 只给抽屉和大图容器 */
-  --radius-sm: 2px;          /* 按钮、输入框、标签、表格 */
-  --radius-md: 4px;          /* 卡片、面板、弹窗 */
-  --radius-lg: 4px;          /* 大面板 */
-  --radius-xl: 6px;          /* 抽屉、大图容器 */
-  --radius-full: 999px;      /* 只给涨跌胶囊、风险胶囊、开关、头像 */
+  /* Radius: Restraint, Actual use only 2 and 4 Two; 6 Only for the cranes and big dishes */
+  --radius-sm: 2px;          /* Buttons, Input, Tags, Tables */
+  --radius-md: 4px;          /* Cards, Panel, Dialogs */
+  --radius-lg: 4px;          /* Large Panel */
+  --radius-xl: 6px;          /* Drawer, Big Chart Packer */
+  --radius-full: 999px;      /* Only for the caps, Risk capsule, Switch, Avatar */
 
-  /* 层叠 */
+  /* Tiles */
   --z-sticky: 10;
   --z-dropdown: 100;
   --z-dialog: 1000;
 
-  /* 阴影：平时不用，卡片靠 1px 浅石线分层；只给浮在纸面上的东西 */
+  /* Shadow: Not normally, Cards use 1px Line of stone; Just for what’s floating on paper */
   --shadow-sm: 0 1px 0 rgb(18 31 26 / 0.04);
   --shadow-md: 0 1px 2px rgb(18 31 26 / 0.06), 0 8px 20px -10px rgb(18 31 26 / 0.22);
   --shadow-lg: 0 2px 6px rgb(18 31 26 / 0.08), 0 28px 56px -20px rgb(18 31 26 / 0.36);
   --highlight: inset 0 1px 0 rgb(255 255 255 / 0.5);
 
-  /* 动效：安静、干脆，不弹不跳 */
+  /* Motion: Be quiet, Why don’t you just, No bouncing or jumping */
   --dur-fast: 120ms;
   --dur: 180ms;
   --dur-sheet: 320ms;
@@ -163,7 +163,7 @@
   --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
 }
 
-/* 象牙（显式写法）：和上面 :root 里的颜色一一对应，只用来在深色里嵌一块浅色 */
+/* Ivory (Visible): And up there :root The color in it corresponds to the color, It’s only for a light color in the dark */
 [data-theme="light"] {
   color-scheme: light;
   --color-bg: #F7F6F2;
@@ -224,28 +224,28 @@
   --highlight: inset 0 1px 0 rgb(255 255 255 / 0.5);
 }
 
-/* 深夜交易厅：深墨绿炭底，柔金和银灰的字，不用纯黑纯白。<html data-theme="dark">。
-   主色在这里反过来：象牙色的主按钮、墨绿的底，金仍然是点缀。
-   网页要跟随系统时，把选择器换成 @media (prefers-color-scheme: dark) { :root { … } } */
+/* Late night shop: Deep green coal, Soft gold and silver ash, No purely black and white. <html data-theme="dark">.
+   Here’s the main color: Ivory main button, Bottom of the ink, Kim is still a dot.
+   When the web page follows the system, Replace Selector with @media (prefers-color-scheme: dark) { :root { … } } */
 [data-theme="dark"] {
   color-scheme: dark;
   --color-bg: #0B1311;
   --color-surface: #111B18;
   --color-surface-2: #17241F;
-  --color-text: #E9E2D3;            /* 柔金白（对 bg 14.6:1） */
-  --color-muted: #A2ADA6;           /* 银灰（对 bg 8.1:1） */
+  --color-text: #E9E2D3;            /* Soft white (Yes bg 14.6:1) */
+  --color-muted: #A2ADA6;           /* Silver ash (Yes bg 8.1:1) */
   --color-line: #243430;
-  --color-line-strong: #62736B;     /* 对 surface 3.5:1 */
+  --color-line-strong: #62736B;     /* Yes surface 3.5:1 */
   --color-rule: #C4BDA9;
-  --color-primary: #E9E2D3;         /* 主按钮、选中：象牙色（对 bg 14.6:1） */
+  --color-primary: #E9E2D3;         /* Primary, Selected: Ivory (Yes bg 14.6:1) */
   --color-primary-hover: #F6F0E2;
   --color-primary-soft: #1E2924;
-  --color-primary-ink: #0B1311;     /* 象牙底上的墨字（14.6:1） */
-  --color-accent: #C9A45C;          /* 古铜金调亮（对 bg 8.0:1） */
+  --color-primary-ink: #0B1311;     /* Ink on the ivory bottom (14.6:1) */
+  --color-accent: #C9A45C;          /* It’s gold and gold (Yes bg 8.0:1) */
   --color-accent-hover: #DBBB74;
-  --color-accent-deep: #E0C486;     /* 柔金小字（对 bg 11.1:1） */
+  --color-accent-deep: #E0C486;     /* Soft gold (Yes bg 11.1:1) */
   --color-accent-soft: #2B2416;
-  --color-accent-ink: #0B1311;      /* 金底上的墨字（8.0:1） */
+  --color-accent-ink: #0B1311;      /* Ink on the bottom of the gold (8.0:1) */
   --color-link: #E9E2D3;
   --color-link-line: rgb(201 164 92 / 0.6);
   --color-success: #7CC3A0;
@@ -268,7 +268,7 @@
   --color-inverse: #E9E2D3;
   --color-inverse-ink: #0B1311;
   --color-overlay: rgb(0 0 0 / 0.62);
-  --color-focus: #C9A45C;           /* 深色里用金描焦点，更看得见 */
+  --color-focus: #C9A45C;           /* In the dark, the focus is gold, More visible */
   --color-line-subtle: rgb(233 226 211 / 0.07);
   --ink-1: #1A2721;
   --ink-2: #2E3D36;
@@ -287,8 +287,8 @@
   --highlight: inset 0 1px 0 rgb(255 255 255 / 0.06);
 }
 
-/* 国际习惯：绿涨红跌。给 <html> 或任何一块加 data-market="intl"，组件不用改。
-   默认（不写）是境内习惯：红涨绿跌。 */
+/* International custom: Green and red and falling. To <html> Or any additional data-market="intl", Components need to be changed.
+   Default (No writing)Habit within: Red up green fall.  */
 [data-market="intl"] {
   --color-up: var(--color-loss);
   --color-up-soft: var(--color-loss-soft);

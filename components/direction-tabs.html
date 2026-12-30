@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>方向页签</title>
-<script type="application/json" id="meta">{"id":"direction-tabs","zh":"方向页签","en":"Direction Tabs","cat":"nav","desc":"胶囊气泡弹性跟随选中页签，面板按切换方向左右滑入并自适应高度","desc_en":"A springy bubble follows the active tab while panels slide in from the travel direction and the height adapts","needs":"js","play":"press","hint":"切换页签","hint_en":"Switch tabs","source":{"name":"Cult UI Direction Aware Tabs","url":"https://github.com/nolly-studio/cult-ui/blob/main/apps/www/registry/default/ui/direction-aware-tabs.tsx","license":"MIT","author":"Jordan Gilliam"},"prompt":"方向页签：卡片顶部三段胶囊页签（账户/通知/安全），--color-text 色气泡以 0.55s cubic-bezier(.3,1.4,.5,1) 弹性滑到选中项，选中文字反白。下方面板按切换方向进出：往右切新面板从右侧 64px 带 4px 模糊滑入、旧面板向左滑出，往左切则相反；容器高度 0.42s 平滑过渡到新面板高度。读 --color-surface / --color-text / --color-muted / --color-success，减少动效时直接切换。","prompt_en":"Direction-aware tabs: a three-segment pill bar where a --color-text bubble springs to the active tab (0.55s cubic-bezier(.3,1.4,.5,1)) and the label inverts. Panels slide by direction: moving right, the new panel enters from 64px right with a 4px blur while the old exits left; moving left mirrors it. The container height eases over 0.42s to fit the new panel. Reads --color-surface / --color-text / --color-muted; reduced motion switches instantly."}</script>
+<title>Direction Tabs</title>
+<script type="application/json" id="meta">{"id":"direction-tabs","en":"Direction Tabs","cat":"nav","desc":"A springy bubble follows the active tab while panels slide in from the travel direction and the height adapts","desc_en":"A springy bubble follows the active tab while panels slide in from the travel direction and the height adapts","needs":"js","play":"press","hint":"Switch tabs","hint_en":"Switch tabs","source":{"name":"Cult UI Direction Aware Tabs","url":"https://github.com/nolly-studio/cult-ui/blob/main/apps/www/registry/default/ui/direction-aware-tabs.tsx","license":"MIT","author":"Jordan Gilliam"},"prompt":"Direction-aware tabs: a three-segment pill bar where a --color-text bubble springs to the active tab (0.55s cubic-bezier(.3,1.4,.5,1)) and the label inverts. Panels slide by direction: moving right, the new panel enters from 64px right with a 4px blur while the old exits left; moving left mirrors it. The container height eases over 0.42s to fit the new panel. Reads --color-surface / --color-text / --color-muted; reduced motion switches instantly.","prompt_en":"Direction-aware tabs: a three-segment pill bar where a --color-text bubble springs to the active tab (0.55s cubic-bezier(.3,1.4,.5,1)) and the label inverts. Panels slide by direction: moving right, the new panel enters from 64px right with a 4px blur while the old exits left; moving left mirrors it. The container height eases over 0.42s to fit the new panel. Reads --color-surface / --color-text / --color-muted; reduced motion switches instantly.","zh":"Direction Tabs"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--color-success:#30b35a;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1);--color-success:#32c75a}
@@ -15,8 +15,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 [hidden]{display:none!important}
 </style>
 <style data-comp>
-/* 方向页签 · 改写自 Cult UI 的 Direction Aware Tabs（MIT，© Jordan Gilliam，https://github.com/nolly-studio/cult-ui/blob/main/apps/www/registry/default/ui/direction-aware-tabs.tsx）
-   原版 framer-motion：layoutId 气泡弹性跟随 + 面板按方向 ±x 带模糊进出 + useMeasure 自适应高度；这里原生 JS 重写 */
+/* Orientation Pages · Adapted from  Cult UI of Direction Aware Tabs (MIT, © Jordan Gilliam, https://github.com/nolly-studio/cult-ui/blob/main/apps/www/registry/default/ui/direction-aware-tabs.tsx)
+   Original framer-motion: layoutId Bubble Resilient Follow + Panel in the direction ±x Bring Fuzzy In and Out + useMeasure Adaptive to height; Here’s the original JS Rewrite */
 .c-direction-tabs{width:280px;padding:8px;box-sizing:border-box;border-radius:18px;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 14px 32px -14px rgba(0,0,0,.35);font-family:var(--font-sans,system-ui);color:var(--color-text,#141413)}
 .c-direction-tabs .dt-bar{position:relative;display:flex;padding:3px;border-radius:99px;background:color-mix(in srgb,var(--color-text,#141413) 6%,transparent)}
 .c-direction-tabs .dt-bub{position:absolute;left:0;top:3px;bottom:3px;width:0;border-radius:99px;background:var(--color-text,#141413);box-shadow:0 4px 12px -4px rgba(0,0,0,.4);transition:transform .55s cubic-bezier(.3,1.4,.5,1),width .55s cubic-bezier(.3,1.4,.5,1)}
@@ -60,31 +60,31 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <div class="c-direction-tabs" data-comp="direction-tabs">
-  <div class="dt-bar" role="tablist" aria-label="账号设置">
+  <div class="dt-bar" role="tablist" aria-label="Account setup">
     <span class="dt-bub" aria-hidden="true"></span>
-    <button type="button" role="tab" class="dt-tab on" aria-selected="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1-3.8 3.6-5.6 7-5.6s6 1.8 7 5.6"/></svg>账户</button>
-    <button type="button" role="tab" class="dt-tab" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"/></svg>通知</button>
-    <button type="button" role="tab" class="dt-tab" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6z"/></svg>安全</button>
+    <button type="button" role="tab" class="dt-tab on" aria-selected="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1-3.8 3.6-5.6 7-5.6s6 1.8 7 5.6"/></svg>Account</button>
+    <button type="button" role="tab" class="dt-tab" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"/></svg>Alerts</button>
+    <button type="button" role="tab" class="dt-tab" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6z"/></svg>Safety</button>
   </div>
   <div class="dt-view">
-    <section class="dt-pane" role="tabpanel" aria-label="账户">
-      <div class="dt-me"><span class="dt-av">林</span><div><b>林夏<em>PRO</em></b><small>linxia@studio.cn</small></div><button type="button" class="dt-mini">编辑</button></div>
-      <div class="dt-kv"><span>个人主页</span><b>studio.cn/linxia</b></div>
-      <div class="dt-kv"><span>所在时区</span><b>北京时间 UTC+8</b></div>
+    <section class="dt-pane" role="tabpanel" aria-label="Account">
+      <div class="dt-me"><span class="dt-av">L</span><div><b>Lynn<em>PRO</em></b><small>linxia@studio.cn</small></div><button type="button" class="dt-mini">Edit</button></div>
+      <div class="dt-kv"><span>Homepage</span><b>studio.cn/linxia</b></div>
+      <div class="dt-kv"><span>Organisation</span><b>Beijing Time UTC+8</b></div>
     </section>
-    <section class="dt-pane" role="tabpanel" aria-label="通知" hidden>
-      <div class="dt-row"><span><b>评论与提及</b><small>有人 @ 你时立即提醒</small></span><button type="button" class="dt-sw on" role="switch" aria-checked="true" aria-label="评论与提及"></button></div>
-      <div class="dt-row"><span><b>每周摘要</b><small>周一早上发送到邮箱</small></span><button type="button" class="dt-sw" role="switch" aria-checked="false" aria-label="每周摘要"></button></div>
-      <div class="dt-row"><span><b>新品动态</b><small>功能上新第一时间知道</small></span><button type="button" class="dt-sw on" role="switch" aria-checked="true" aria-label="新品动态"></button></div>
+    <section class="dt-pane" role="tabpanel" aria-label="Alerts" hidden>
+      <div class="dt-row"><span><b>Comments and references</b><small>Someone @ Remember you immediately</small></span><button type="button" class="dt-sw on" role="switch" aria-checked="true" aria-label="Comments and references"></button></div>
+      <div class="dt-row"><span><b>Weekly summary</b><small>Send to the mailbox on Monday morning</small></span><button type="button" class="dt-sw" role="switch" aria-checked="false" aria-label="Weekly summary"></button></div>
+      <div class="dt-row"><span><b>New item dynamics</b><small>The new function first known</small></span><button type="button" class="dt-sw on" role="switch" aria-checked="true" aria-label="New item dynamics"></button></div>
     </section>
-    <section class="dt-pane" role="tabpanel" aria-label="安全" hidden>
-      <div class="dt-safe"><span class="dt-shield"><svg viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><div><b>两步验证已开启</b><small>上次登录 · 今天 09:24 · 上海</small></div></div>
+    <section class="dt-pane" role="tabpanel" aria-label="Safety" hidden>
+      <div class="dt-safe"><span class="dt-shield"><svg viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><div><b>Two-step authentication is on</b><small>Last Login · Today 09:24 · Shanghai</small></div></div>
     </section>
   </div>
 </div>
 </div>
 <script data-comp>
-/* 方向页签：go(n) 气泡弹到新页签；新面板按方向（--d = ±1）滑入、旧面板反向滑出；容器高度从旧面板过渡到新面板 */
+/* Orientation Pages: go(n) Bubble Popup to New Pages; New panel in direction (--d = ±1)Slide into, The old panel slides backwards; Container height from old panel to new panel */
 (() => {
   document.querySelectorAll('.c-direction-tabs').forEach((el) => {
     const tabs = [...el.querySelectorAll('.dt-tab')], panes = [...el.querySelectorAll('.dt-pane')], bub = el.querySelector('.dt-bub'), view = el.querySelector('.dt-view')
@@ -121,23 +121,23 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const DEMO = {
-    settle () { el.dtGo(1, true) }, // 落定在「通知」
+    settle () { el.dtGo(1, true) }, // Set in“Alerts”
     loop (later) {
       later(() => el.dtGo(1), 500)
       later(() => el.dtGo(2), 1800)
@@ -155,7 +155,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

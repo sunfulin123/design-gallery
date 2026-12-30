@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>便当网格</title>
-<script type="application/json" id="meta">{"id":"bento-grid","zh":"便当网格","en":"Bento Grid","cat":"web","desc":"非对称便当网格展示产品特性，悬停时标题上浮、底部链接滑出","desc_en":"Asymmetric bento feature grid; on hover the title lifts and a call-to-action slides up","needs":"css","play":"hover","hint":"悬停卡片","hint_en":"Hover a tile","source":{"name":"Magic UI Bento Grid","url":"https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/bento-grid.tsx","license":"MIT","author":"Magic UI"},"prompt":"便当网格：318×190 三列两行非对称网格，左上横跨两列、右侧竖跨两行，另两个小格；每格带独立微图形（搜索框闪烁光标、协作头像与浮动光标、栅格方块、柱状图）和主色图标。悬停或聚焦时图标+标题整体上浮 15px、图标缩到 .85，底部「了解更多 →」从下方 10px 滑出淡入，卡片叠一层 3% 文字色，插画放大 1.05、柱子长高。纯 CSS，0.4s cubic-bezier(.2,.8,.2,1)。读 --color-surface / --color-text / --color-muted / --color-primary。","prompt_en":"Bento grid: a 318x190 asymmetric 3x2 grid with a wide top-left tile, a tall right tile and two small ones, each with its own micro-graphic (blinking search caret, live collaborators with floating cursors, layout tiles, bars). On hover or focus the icon and title lift 15px, the icon shrinks to .85, a Learn more link slides up 10px and fades in, a 3% tint overlays and the art scales 1.05. Pure CSS, 0.4s cubic-bezier(.2,.8,.2,1)."}</script>
+<title>Bento Grid</title>
+<script type="application/json" id="meta">{"id":"bento-grid","en":"Bento Grid","cat":"web","desc":"Asymmetric bento feature grid; on hover the title lifts and a call-to-action slides up","desc_en":"Asymmetric bento feature grid; on hover the title lifts and a call-to-action slides up","needs":"css","play":"hover","hint":"Hover a tile","hint_en":"Hover a tile","source":{"name":"Magic UI Bento Grid","url":"https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/bento-grid.tsx","license":"MIT","author":"Magic UI"},"prompt":"Bento grid: a 318x190 asymmetric 3x2 grid with a wide top-left tile, a tall right tile and two small ones, each with its own micro-graphic (blinking search caret, live collaborators with floating cursors, layout tiles, bars). On hover or focus the icon and title lift 15px, the icon shrinks to .85, a Learn more link slides up 10px and fades in, a 3% tint overlays and the art scales 1.05. Pure CSS, 0.4s cubic-bezier(.2,.8,.2,1).","prompt_en":"Bento grid: a 318x190 asymmetric 3x2 grid with a wide top-left tile, a tall right tile and two small ones, each with its own micro-graphic (blinking search caret, live collaborators with floating cursors, layout tiles, bars). On hover or focus the icon and title lift 15px, the icon shrinks to .85, a Learn more link slides up 10px and fades in, a 3% tint overlays and the art scales 1.05. Pure CSS, 0.4s cubic-bezier(.2,.8,.2,1).","zh":"Bento Grid"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--color-success:#30b35a;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1);--color-success:#32c75a}
@@ -15,8 +15,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 [hidden]{display:none!important}
 </style>
 <style data-comp>
-/* 便当网格 · 改写自 Magic UI 的 Bento Grid（MIT，© Magic UI，https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/bento-grid.tsx）
-   原版 Tailwind group-hover：内容 -translate-y-10、图标 scale-75、CTA 从 translate-y-10 滑出、背景叠 black/[.03]；这里纯 CSS 照搬并缩到小卡片尺寸 */
+/* Pocket grid · Adapted from  Magic UI of Bento Grid (MIT, © Magic UI, https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/bento-grid.tsx)
+   Original Tailwind group-hover: Content -translate-y-10, Icons scale-75, CTA From translate-y-10 Slide out, Synchronising folder black/[.03]; It’s pure here CSS Copy and shrink to the size of a small card */
 .c-bento-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:7px;width:318px;height:190px;font-family:var(--font-sans,system-ui);color:var(--color-text,#141413)}
 .c-bento-grid .bg-card{position:relative;overflow:hidden;border-radius:16px;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 1px 2px rgba(0,0,0,.04),0 10px 24px -16px rgba(0,0,0,.35);outline:none;cursor:pointer;transition:box-shadow .3s}
 .c-bento-grid .bg-a{grid-column:1/3}
@@ -71,51 +71,51 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <div class="c-bento-grid" data-comp="bento-grid">
   <article class="bg-card bg-a" tabindex="0">
     <div class="bg-art" aria-hidden="true">
-      <div class="bg-search"><svg viewBox="0 0 12 12"><circle cx="5" cy="5" r="3.4"/><path d="m7.6 7.6 2.6 2.6"/></svg><span>按钮动效</span><i class="bg-caret"></i><kbd>⌘K</kbd></div>
+      <div class="bg-search"><svg viewBox="0 0 12 12"><circle cx="5" cy="5" r="3.4"/><path d="m7.6 7.6 2.6 2.6"/></svg><span>Shortcut</span><i class="bg-caret"></i><kbd>⌘K</kbd></div>
     </div>
-    <div class="bg-body"><div class="bg-t"><span class="bg-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span><h3>智能搜索</h3></div><p>一句话找到组件、页面与素材</p></div>
-    <span class="bg-cta">了解更多 →</span>
+    <div class="bg-body"><div class="bg-t"><span class="bg-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></span><h3>Smart Search</h3></div><p>Find pages and assets</p></div>
+    <span class="bg-cta">Learn more →</span>
   </article>
   <article class="bg-card bg-b" tabindex="0">
     <div class="bg-art" aria-hidden="true">
-      <div class="bg-avs"><i style="--c:#ff9f0a">林</i><i style="--c:#34c759">周</i><i style="--c:#5e5ce6">陈</i></div>
+      <div class="bg-avs"><i style="--c:#ff9f0a">L</i><i style="--c:#34c759">wk</i><i style="--c:#5e5ce6">C</i></div>
       <div class="bg-frame"></div>
-      <span class="bg-cur bg-cur1" style="--c:#ff375f"><svg viewBox="0 0 12 12"><path d="M1 1l9 4-4 1.2L4.6 10.5z"/></svg><em>林夏</em></span>
-      <span class="bg-cur bg-cur2" style="--c:#0a84ff"><svg viewBox="0 0 12 12"><path d="M1 1l9 4-4 1.2L4.6 10.5z"/></svg><em>周默</em></span>
+      <span class="bg-cur bg-cur1" style="--c:#ff375f"><svg viewBox="0 0 12 12"><path d="M1 1l9 4-4 1.2L4.6 10.5z"/></svg><em>Lynn</em></span>
+      <span class="bg-cur bg-cur2" style="--c:#0a84ff"><svg viewBox="0 0 12 12"><path d="M1 1l9 4-4 1.2L4.6 10.5z"/></svg><em>Mo</em></span>
     </div>
-    <div class="bg-body"><div class="bg-t"><span class="bg-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.7-3 2.8-4.5 5.5-4.5s4.8 1.5 5.5 4.5M15.5 6.2a3 3 0 0 1 0 5.6M17.5 14.8c1.5.6 2.5 1.9 3 4.2"/></svg></span><h3>实时协作</h3></div><p>多人同屏编辑</p></div>
-    <span class="bg-cta">了解更多 →</span>
+    <div class="bg-body"><div class="bg-t"><span class="bg-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.7-3 2.8-4.5 5.5-4.5s4.8 1.5 5.5 4.5M15.5 6.2a3 3 0 0 1 0 5.6M17.5 14.8c1.5.6 2.5 1.9 3 4.2"/></svg></span><h3>Collaboration</h3></div><p>Live edits</p></div>
+    <span class="bg-cta">Learn more →</span>
   </article>
   <article class="bg-card bg-c" tabindex="0">
     <div class="bg-art" aria-hidden="true"><div class="bg-tiles"><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="bg-body"><div class="bg-t"><span class="bg-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 10h16M10 10v10"/></svg></span><h3>自动排版</h3></div><p>栅格自动对齐</p></div>
-    <span class="bg-cta">了解更多 →</span>
+    <div class="bg-body"><div class="bg-t"><span class="bg-ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 10h16M10 10v10"/></svg></span><h3>Auto Layout</h3></div><p>Snap to the grid</p></div>
+    <span class="bg-cta">Learn more →</span>
   </article>
   <article class="bg-card bg-d" tabindex="0">
     <div class="bg-art" aria-hidden="true"><div class="bg-bars"><i style="--h:40%;--i:0"></i><i style="--h:62%;--i:1"></i><i style="--h:48%;--i:2"></i><i style="--h:78%;--i:3"></i><i style="--h:66%;--i:4"></i><i style="--h:92%;--i:5"></i></div></div>
-    <div class="bg-body"><div class="bg-t"><span class="bg-ic"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-8"/><path d="M15 7h5v5"/></svg></span><h3>数据洞察</h3></div><p>实时看懂转化</p></div>
-    <span class="bg-cta">了解更多 →</span>
+    <div class="bg-body"><div class="bg-t"><span class="bg-ic"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-8"/><path d="M15 7h5v5"/></svg></span><h3>Data Insight</h3></div><p>Live conversions</p></div>
+    <span class="bg-cta">Learn more →</span>
   </article>
 </div>
 </div>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const cards = [...el.querySelectorAll('.bg-card')]; let k = -1
-  const hot = (i) => cards.forEach((c, j) => c.classList.toggle('is-hot', j === i)) // 演示用 .is-hot 代替真实悬停
+  const hot = (i) => cards.forEach((c, j) => c.classList.toggle('is-hot', j === i)) // Presentation .is-hot Replace the real suspension
   const DEMO = {
     settle () { hot(0) },
     loop (later) { k = (k + 1) % cards.length; hot(k); later(() => DEMO.loop(later), 1600) },
@@ -129,7 +129,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

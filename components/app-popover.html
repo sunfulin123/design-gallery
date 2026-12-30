@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>气泡菜单</title>
-<script type="application/json" id="meta">{"id":"app-popover","zh":"气泡菜单","en":"Popover Menu","cat":"mobile","desc":"右上角按钮下方弹出带尖角气泡菜单，从锚点弹性缩放展开，点选项轻反馈收起","desc_en":"Anchored top-right popover menu with pointer arrow; springs open from its trigger and dismisses on selection","needs":"js","play":"press","hint":"点加号开关","hint_en":"Toggle menu","source":{"name":"Framework7","url":"https://github.com/framework7io/framework7/blob/master/src/core/components/popover/popover-ios.less","license":"MIT","author":"2014 Vladimir Kharlampidi"},"prompt":"移动端锚点气泡菜单：宽 264px 高 172px 圆角 18px 的 --color-surface 预览屏，参照 Framework7 popover-ios.less 的锚点变换原点（right top）与弹性缩放过渡（400ms cubic-bezier(0,1,.2,1.05) 展开、260ms 收起）。顶栏右侧加号按钮正下方带小三角尖角弹出 136px 宽气泡面板，内含发起群聊、添加好友、扫一扫三行图标选项并用 0.5px --color-line 分隔。点击加号或遮罩开关气泡，点任一选项会在顶栏更新提示并收起。读 --color-surface / --color-text / --color-muted / --color-line / --color-primary。","prompt_en":"Mobile anchored popover menu: 264x172 --color-surface card (18px radius) adapted from Framework7 popover-ios.less, scaling from right top with cubic-bezier(0,1,0.2,1.05) over 400ms. A 138px pointer-arrow bubble drops below the top-right plus button with three hairline-divided icon rows. Tapping the trigger toggles it; picking a row updates the top bar and closes. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary."}</script>
+<title>Popover Menu</title>
+<script type="application/json" id="meta">{"id":"app-popover","en":"Popover Menu","cat":"mobile","desc":"Anchored top-right popover menu with pointer arrow; springs open from its trigger and dismisses on selection","desc_en":"Anchored top-right popover menu with pointer arrow; springs open from its trigger and dismisses on selection","needs":"js","play":"press","hint":"Toggle menu","hint_en":"Toggle menu","source":{"name":"Framework7","url":"https://github.com/framework7io/framework7/blob/master/src/core/components/popover/popover-ios.less","license":"MIT","author":"2014 Vladimir Kharlampidi"},"prompt":"Mobile anchored popover menu: 264x172 --color-surface card (18px radius) adapted from Framework7 popover-ios.less, scaling from right top with cubic-bezier(0,1,0.2,1.05) over 400ms. A 138px pointer-arrow bubble drops below the top-right plus button with three hairline-divided icon rows. Tapping the trigger toggles it; picking a row updates the top bar and closes. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary.","prompt_en":"Mobile anchored popover menu: 264x172 --color-surface card (18px radius) adapted from Framework7 popover-ios.less, scaling from right top with cubic-bezier(0,1,0.2,1.05) over 400ms. A 138px pointer-arrow bubble drops below the top-right plus button with three hairline-divided icon rows. Tapping the trigger toggles it; picking a row updates the top bar and closes. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary.","zh":"Popover Menu"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 气泡菜单 改写自 Framework7（MIT，© 2014 Vladimir Kharlampidi，https://github.com/framework7io/framework7）的 popover-ios.less：右上锚点 transform-origin 与 cubic-bezier(0,1,.2,1.05) 弹性缩放过渡；补写尖角箭头与三行快捷操作。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-success / --color-warning */
+/* Bubble Menu Adapted from  Framework7 (MIT, © 2014 Vladimir Kharlampidi, https://github.com/framework7io/framework7)of popover-ios.less: Top right anchor transform-origin and cubic-bezier(0,1,.2,1.05) Flexible scale transition; Fill point arrows with three line quick action.
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-success / --color-warning */
 .c-app-popover{position:relative;width:264px;height:172px;border-radius:18px;overflow:hidden;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-app-popover .po-top{height:38px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:.5px solid var(--color-line,rgba(0,0,0,.09))}
 .c-app-popover .po-top b{font-size:13.5px;font-weight:700}
@@ -48,22 +48,22 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <div class="c-app-popover is-open" data-comp="app-popover">
-  <div class="po-top"><b>消息</b><span class="po-stat"></span><button class="po-btn" type="button" aria-label="更多操作" aria-expanded="true"><svg viewBox="0 0 18 18"><path d="M9 3.5v11M3.5 9h11"/></svg></button></div>
+  <div class="po-top"><b>Inbox</b><span class="po-stat"></span><button class="po-btn" type="button" aria-label="Actions" aria-expanded="true"><svg viewBox="0 0 18 18"><path d="M9 3.5v11M3.5 9h11"/></svg></button></div>
   <div class="po-list">
-    <div class="po-msg"><i class="po-av" style="--k:var(--color-primary,#0a84ff)">夏</i><div class="po-tx"><b>林夏</b><span>明早九点会议室见</span></div></div>
-    <div class="po-msg"><i class="po-av" style="--k:var(--color-success,#30b35a)">设</i><div class="po-tx"><b>产品设计组</b><span>新版图标已同步完成</span></div></div>
-    <div class="po-msg"><i class="po-av" style="--k:var(--color-warning,#ffb340)">程</i><div class="po-tx"><b>程远</b><span>咖啡已放前台桌上</span></div></div>
+    <div class="po-msg"><i class="po-av" style="--k:var(--color-primary,#0a84ff)">L</i><div class="po-tx"><b>Lynn</b><span>Meet at nine tomorrow</span></div></div>
+    <div class="po-msg"><i class="po-av" style="--k:var(--color-success,#30b35a)">D</i><div class="po-tx"><b>Design team</b><span>Icons updated</span></div></div>
+    <div class="po-msg"><i class="po-av" style="--k:var(--color-warning,#ffb340)">C</i><div class="po-tx"><b>Casey</b><span>Coffee at reception</span></div></div>
   </div>
   <div class="po-mask"></div>
   <div class="po-menu" role="menu">
-    <button class="po-row" type="button" role="menuitem" data-a="发起群聊"><svg viewBox="0 0 20 20"><path d="M4 6h12a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 16 15H8.5L5 17.5V15H4a1.5 1.5 0 0 1-1.5-1.5v-6A1.5 1.5 0 0 1 4 6z"/></svg>发起群聊</button>
-    <button class="po-row" type="button" role="menuitem" data-a="添加好友"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="7.5" r="3"/><path d="M3.5 16c.6-2.8 2.6-4 5-4s4.4 1.2 5 4M15.5 6.5v4M13.5 8.5h4"/></svg>添加好友</button>
-    <button class="po-row" type="button" role="menuitem" data-a="扫一扫"><svg viewBox="0 0 20 20"><path d="M4 7V5a1 1 0 0 1 1-1h2m6 0h2a1 1 0 0 1 1 1v2m0 6v2a1 1 0 0 1-1 1h-2m-6 0H5a1 1 0 0 1-1-1v-2M4 10h12"/></svg>扫一扫</button>
+    <button class="po-row" type="button" role="menuitem" data-a="Group chat"><svg viewBox="0 0 20 20"><path d="M4 6h12a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 16 15H8.5L5 17.5V15H4a1.5 1.5 0 0 1-1.5-1.5v-6A1.5 1.5 0 0 1 4 6z"/></svg>Group chat</button>
+    <button class="po-row" type="button" role="menuitem" data-a="Add friend"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="7.5" r="3"/><path d="M3.5 16c.6-2.8 2.6-4 5-4s4.4 1.2 5 4M15.5 6.5v4M13.5 8.5h4"/></svg>Add friend</button>
+    <button class="po-row" type="button" role="menuitem" data-a="Scan"><svg viewBox="0 0 20 20"><path d="M4 7V5a1 1 0 0 1 1-1h2m6 0h2a1 1 0 0 1 1 1v2m0 6v2a1 1 0 0 1-1 1h-2m-6 0H5a1 1 0 0 1-1-1v-2M4 10h12"/></svg>Scan</button>
   </div>
 </div>
 </div>
 <script data-comp>
-/* 气泡菜单：点加号开关锚点气泡，点菜单项回显并收起 */
+/* Bubble Menu: Dot plus switch anchor and bubbles, Point Menu item echoes and closes */
 (() => {
   document.querySelectorAll('.c-app-popover').forEach((el) => {
     const btn = el.querySelector('.po-btn'), stat = el.querySelector('.po-stat')
@@ -90,28 +90,28 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const DEMO = {
     settle () { el.poSet(true, -1, '') },
     loop (later) {
       el.poSet(false, -1, '')
       later(() => el.poSet(true), 650)
       later(() => el.poSet(true, 2), 1800)
-      later(() => el.poSet(false, -1, '扫一扫'), 2500)
+      later(() => el.poSet(false, -1, 'Scan'), 2500)
       later(() => el.poSet(true, -1, ''), 3600)
       later(() => DEMO.loop(later), 4900)
     },
@@ -125,7 +125,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

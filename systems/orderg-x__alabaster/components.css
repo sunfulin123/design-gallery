@@ -1,27 +1,27 @@
-/* 设计系统「素瓷 Alabaster」的组件样式。全部取 tokens.css 的变量，在 tokens.css 后面 link。
-   类名：底子 .canvas .container .stage .hairline .glass
-         文字 .display .title-1 .title-2 .title-3 .headline .eyebrow .lead .body .callout .footnote .caption .num .mono .link .kbd .gradient-none
-         导航 .navbar .navbar-brand .navbar-links .navbar-actions .brand-mark .breadcrumb .tabs .tab
-         展示 .showcase .showcase-copy .showcase-art .device .finish .finishes .price .product-card .product-art .feature-row
-         对比 .compare .compare-head .compare-group .is-featured .badge-pill .yes .no
-         按钮 .btn .btn-primary .btn-secondary .btn-tinted .btn-plain .btn-outline .btn-danger .btn-sm .btn-lg .btn-xl .btn-pill .btn-icon .btn-block .btn-group
-         控件 .segmented .switch .slider .stepper .check .radio .chip .tag .badge .dot
-         设置 .settings .settings-title .settings-group .settings-row .settings-icon .settings-label .settings-value .settings-note .chevron .settings-profile
-         指标 .bento .tile .tile-lg .tile-wide .tile-tall .metric .metric-value .metric-unit .metric-label .meter .spark
-         表单 .form .field .label .input .textarea .select .input-group .input-affix .hint .error-text .success-text .is-invalid .is-valid .search .counter
-         反馈 .notice .toast .scrim .modal .modal-actions .menu .menu-item .progress .ring .spinner .empty .avatar .skeleton */
+/* Design system“Alabaster”Component Styles for. Take All tokens.css Variables, At tokens.css Back link.
+   Class Name: Bottom .canvas .container .stage .hairline .glass
+         Text .display .title-1 .title-2 .title-3 .headline .eyebrow .lead .body .callout .footnote .caption .num .mono .link .kbd .gradient-none
+         Nav .navbar .navbar-brand .navbar-links .navbar-actions .brand-mark .breadcrumb .tabs .tab
+         Showing .showcase .showcase-copy .showcase-art .device .finish .finishes .price .product-card .product-art .feature-row
+         Compare .compare .compare-head .compare-group .is-featured .badge-pill .yes .no
+         Buttons .btn .btn-primary .btn-secondary .btn-tinted .btn-plain .btn-outline .btn-danger .btn-sm .btn-lg .btn-xl .btn-pill .btn-icon .btn-block .btn-group
+         Controls .segmented .switch .slider .stepper .check .radio .chip .tag .badge .dot
+         Settings .settings .settings-title .settings-group .settings-row .settings-icon .settings-label .settings-value .settings-note .chevron .settings-profile
+         Metrics .bento .tile .tile-lg .tile-wide .tile-tall .metric .metric-value .metric-unit .metric-label .meter .spark
+         Forms .form .field .label .input .textarea .select .input-group .input-affix .hint .error-text .success-text .is-invalid .is-valid .search .counter
+         Feedback .notice .toast .scrim .modal .modal-actions .menu .menu-item .progress .ring .spinner .empty .avatar .skeleton */
 
-/* ── 底子 ─────────────────────────────────────────── */
+/* ── Bottom ─────────────────────────────────────────── */
 .canvas, [data-theme] { background-color: var(--color-bg); color: var(--color-text); }
 .canvas { margin: 0; font: var(--weight-regular) var(--text-md)/var(--leading-snug) var(--font-sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
 .container { box-sizing: border-box; width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
-/* 展示台：素瓷雾灰的大圆角面板，硬件和大数字放在上面 */
+/* Show stand: A large round-angled panel of soy ceramic ash, Hardware and big numbers on top */
 .stage { box-sizing: border-box; position: relative; overflow: hidden; border-radius: var(--radius-2xl); background: var(--color-surface); }
 .hairline { height: 0; margin: 0; border: 0; border-top: var(--hairline) solid var(--color-line); }
-/* 雾面：半透明白 + 背景模糊，只给贴顶的导航、浮动工具条、轻提示 */
+/* Fogface: Half understand + Background is blurred, Only the top-top navigation, Floating Toolbar, Toast */
 .glass { background: var(--color-glass); -webkit-backdrop-filter: saturate(var(--saturate-nav)) blur(var(--blur-nav)); backdrop-filter: saturate(var(--saturate-nav)) blur(var(--blur-nav)); }
 
-/* ── 文字 ─────────────────────────────────────────── */
+/* ── Text ─────────────────────────────────────────── */
 .display { margin: 0; font: var(--weight-bold) var(--text-8xl)/var(--leading-display) var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-text); text-wrap: balance; }
 .title-1 { margin: 0; font: var(--weight-bold) var(--text-6xl)/var(--leading-tight) var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-text); text-wrap: balance; }
 .title-2 { margin: 0; font: var(--weight-semibold) var(--text-5xl)/var(--leading-tight) var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-text); text-wrap: balance; }
@@ -43,7 +43,7 @@
 .kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: var(--radius-xs); background: var(--color-surface); box-shadow: inset 0 -1px 0 var(--color-line-strong), var(--ring-hairline); font: var(--weight-medium) var(--text-xs)/1 var(--font-sans); color: var(--color-muted); }
 :where(.canvas) :focus-visible { outline: none; box-shadow: 0 0 0 3px var(--color-focus); }
 
-/* ── 导航：雾面顶栏 ──────────────────────────────── */
+/* ── Nav: Fog Top Bar ──────────────────────────────── */
 .navbar { position: sticky; top: 0; z-index: var(--z-nav); background: var(--color-nav); -webkit-backdrop-filter: saturate(var(--saturate-nav)) blur(var(--blur-nav)); backdrop-filter: saturate(var(--saturate-nav)) blur(var(--blur-nav)); border-bottom: var(--hairline) solid var(--color-line); }
 .navbar-inner { box-sizing: border-box; display: flex; align-items: center; gap: var(--space-7); max-width: calc(var(--container) + var(--gutter) * 2); height: 52px; margin: 0 auto; padding: 0 var(--gutter); }
 .navbar-brand { display: inline-flex; align-items: center; gap: 10px; flex: none; color: var(--color-text); text-decoration: none; font: var(--weight-semibold) var(--text-md)/1 var(--font-sans); letter-spacing: var(--tracking-title); }
@@ -71,7 +71,7 @@
 .tab[aria-selected="true"] { color: var(--color-text); font-weight: var(--weight-medium); }
 .tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--color-text); }
 
-/* ── 按钮：一屏只放一个实心海蓝 ─────────────────── */
+/* ── Buttons: There’s only one solid sea blue on one screen ─────────────────── */
 .btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: var(--control-md); padding: 0 18px; border: 0; border-radius: var(--radius-md); background: var(--color-surface-2); color: var(--color-text); font: var(--weight-medium) var(--text-md)/1 var(--font-sans); letter-spacing: -0.005em; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard); }
 .btn svg { width: 18px; height: 18px; flex: none; }
 .btn:active { transform: scale(0.98); }
@@ -104,7 +104,7 @@
 .btn-block { display: flex; width: 100%; }
 .btn-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 
-/* ── 首屏展示卡：大标题 + 硬件插画 ───────────────── */
+/* ── First Screen Show Card: Display + Hardware Illustration ───────────────── */
 .showcase { box-sizing: border-box; position: relative; display: grid; justify-items: center; gap: var(--space-6); overflow: hidden; padding: var(--space-11) var(--space-9) 0; border-radius: var(--radius-2xl); background: var(--color-surface); text-align: center; }
 .showcase-copy { display: grid; justify-items: center; gap: var(--space-3); max-width: 720px; }
 .showcase-copy .title-1 { font-size: var(--text-7xl); line-height: var(--leading-display); }
@@ -116,8 +116,8 @@
 .showcase-split .showcase-art { margin: 0; }
 .new-tag { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: var(--radius-full); background: var(--color-primary-soft); color: var(--color-primary-text); font: var(--weight-semibold) var(--text-xs)/1 var(--font-sans); letter-spacing: 0.02em; }
 
-/* 硬件插画：只用 --device-* 变量填色，换主题自动跟着换。
-   类名不带祖先（.dv-body 而不是 .device .body），这样放进 <symbol> 再用 <use> 引用也能取到当前主题的变量 */
+/* Hardware Illustration: Use only --device-* Variable Fill Color, Change the subject automatically.
+   It’s not an ancestor (.dv-body Not .device .body), Put it in like this <symbol> Again <use> Reference also takes variables from the current theme */
 .device { display: block; width: 100%; height: auto; overflow: visible; }
 .dv-body { fill: var(--device-body); }
 .dv-body-2 { fill: var(--device-body-2); }
@@ -137,14 +137,14 @@
 .dv-ring { fill: none; stroke: var(--device-wall-3); stroke-width: 3; stroke-linecap: round; opacity: 0.9; }
 .dv-led { fill: var(--color-success); }
 
-/* 外观色：选机身颜色的小圆点 */
+/* Appearance: A small dot in the color of the body */
 .finishes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .finish { box-sizing: border-box; display: inline-block; width: 24px; height: 24px; border: 0; border-radius: 50%; padding: 0; background: var(--sw, var(--device-body)); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12), inset 0 -4px 6px rgb(0 0 0 / 0.06); cursor: pointer; }
 .finish[aria-pressed="true"] { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12), 0 0 0 2px var(--color-bg), 0 0 0 3.5px var(--color-primary); }
 .price { margin: 0; font: var(--weight-regular) var(--text-md)/1.4 var(--font-sans); color: var(--color-muted); font-variant-numeric: var(--numeric); }
 .price b { font-weight: var(--weight-semibold); color: var(--color-text); }
 
-/* 产品卡：雾灰底、18px 圆角、插画居中 */
+/* Product card: Fog bottom, 18px Radius, Insert Centred */
 .product-card { box-sizing: border-box; display: grid; grid-template-rows: auto 1fr auto; gap: var(--space-5); overflow: hidden; padding: var(--space-8) var(--space-7) var(--space-7); border-radius: var(--radius-xl); background: var(--color-surface); transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease); }
 .product-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
 .product-card .headline { font-size: var(--text-2xl); }
@@ -154,14 +154,14 @@
 .product-card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .product-card-white { background: var(--color-elevated); box-shadow: var(--ring-hairline), var(--shadow-xs); }
 
-/* 特性行：图标 + 一句话 */
+/* Character Rows: Icons + One word */
 .feature-row { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-4); align-items: start; }
 .feature-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); }
 .feature-ico svg { width: 22px; height: 22px; }
 .feature-row h4 { margin: 2px 0 4px; font: var(--weight-semibold) var(--text-md)/1.4 var(--font-sans); color: var(--color-text); }
 .feature-row p { margin: 0; font: var(--weight-regular) var(--text-sm)/1.6 var(--font-sans); color: var(--color-muted); }
 
-/* ── 规格 / 方案对比矩阵 ─────────────────────────── */
+/* ── Specifications / Programme comparison matrix ─────────────────────────── */
 .compare { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font: var(--weight-regular) var(--text-md)/1.45 var(--font-sans); font-variant-numeric: var(--numeric); color: var(--color-text); }
 .compare th, .compare td { padding: 14px 20px; text-align: left; vertical-align: top; border-bottom: var(--hairline) solid var(--color-line); }
 .compare thead th { position: relative; padding: 28px 20px 24px; vertical-align: bottom; border-bottom: 0; }
@@ -173,7 +173,7 @@
 .compare-price small { font-weight: var(--weight-regular); color: var(--color-muted); font-size: var(--text-sm); }
 .compare tbody th { font-weight: var(--weight-regular); color: var(--color-muted); }
 .compare tbody td small { display: block; margin-top: 2px; font-size: var(--text-sm); color: var(--color-muted); }
-/* 分组行：一个粗一点的小标题，上面一道深色线把组分开 */
+/* Group: A slightly thick little title, The upper line separates the groups */
 .compare .compare-group th, .compare .compare-group td { padding: 36px 20px 10px; border-bottom: var(--rule) solid var(--color-text); }
 .compare .compare-group th { font: var(--weight-semibold) var(--text-sm)/1.2 var(--font-sans); letter-spacing: var(--tracking-eyebrow); color: var(--color-text); }
 .compare tr > .is-featured { background: var(--color-primary-soft); }
@@ -188,7 +188,7 @@
 .badge-pill svg { width: 12px; height: 12px; }
 .badge-pill-soft { background: var(--color-primary-soft); color: var(--color-primary-text); }
 
-/* ── 胶囊分段控制器 ───────────────────────────────── */
+/* ── Capsule controller ───────────────────────────────── */
 .segmented { box-sizing: border-box; display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; padding: 3px; border-radius: var(--radius-full); background: var(--color-surface-2); }
 .segmented > * { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 16px; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--color-muted); font: var(--weight-medium) var(--text-sm)/1 var(--font-sans); white-space: nowrap; cursor: pointer; transition: color var(--dur-fast) var(--ease-standard), background-color var(--dur) var(--ease); }
 .segmented > *:hover { color: var(--color-text); }
@@ -199,7 +199,7 @@
 .segmented-lg > * { height: 40px; padding: 0 22px; font-size: var(--text-md); }
 .segmented-block { display: grid; width: 100%; }
 
-/* ── 圆角拨动开关 ─────────────────────────────────── */
+/* ── Circular to switch ─────────────────────────────────── */
 .switch { position: relative; display: inline-block; flex: none; width: 51px; height: 31px; margin: 0; padding: 0; border: 0; border-radius: var(--radius-full); background: var(--color-track); cursor: pointer; transition: background-color var(--dur) var(--ease); }
 .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: var(--color-knob); box-shadow: 0 2px 4px rgb(0 0 0 / 0.16), 0 0 0 0.5px rgb(0 0 0 / 0.04); transition: transform var(--dur) var(--ease); }
 .switch[aria-checked="true"] { background: var(--color-primary); }
@@ -210,7 +210,7 @@
 .switch-sm[aria-checked="true"]::after { transform: translateX(16px); }
 .switch-field { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
 
-/* ── 步进滑块（静态轨道：--value 填 0–100） ───────── */
+/* ── Step Slider (Static orbit: --value Fill 0–100) ───────── */
 .slider { --value: 50; position: relative; box-sizing: border-box; height: 28px; }
 .slider-track { position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: var(--radius-full); background: var(--color-track); }
 .slider-fill { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--value) * 1%); border-radius: inherit; background: var(--color-primary); }
@@ -221,7 +221,7 @@
 .slider-row { display: grid; grid-template-columns: 20px minmax(0, 1fr) 20px; align-items: center; gap: var(--space-3); color: var(--color-muted); }
 .slider-row svg { width: 18px; height: 18px; }
 
-/* 步进器：- 数字 + */
+/* Stepr: - Numbers + */
 .stepper { display: inline-flex; align-items: center; height: var(--control-sm); border-radius: var(--radius-sm); background: var(--color-surface-2); }
 .stepper button { display: grid; place-items: center; width: 40px; height: 100%; padding: 0; border: 0; background: none; color: var(--color-text); cursor: pointer; }
 .stepper button svg { width: 14px; height: 14px; }
@@ -229,7 +229,7 @@
 .stepper button[disabled] { color: var(--color-subtle); cursor: not-allowed; }
 .stepper output { min-width: 44px; text-align: center; font: var(--weight-medium) var(--text-md)/1 var(--font-sans); font-variant-numeric: var(--numeric); }
 
-/* 复选、单选：原生控件换色 */
+/* Checkbox, Radio: Original Controls Colouring */
 .check, .radio { display: inline-flex; align-items: center; gap: 10px; font: var(--weight-regular) var(--text-md)/1.4 var(--font-sans); color: var(--color-text); cursor: pointer; }
 .check input, .radio input { appearance: none; -webkit-appearance: none; display: grid; place-items: center; flex: none; width: 24px; height: 24px; margin: 0; border: 1.5px solid var(--color-line-strong); background: var(--color-elevated); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard); }
 .check input { border-radius: 7px; }
@@ -243,14 +243,14 @@
 .check input:focus-visible, .radio input:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--color-focus); }
 .check input:disabled, .radio input:disabled { opacity: 0.45; cursor: not-allowed; }
 
-/* 选项卡片：大号单选（选配置、选容量） */
+/* Options Card: Big one (Select Configuration, Select Capacity) */
 .option { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: 16px 18px; border-radius: var(--radius-md); background: var(--color-elevated); box-shadow: inset 0 0 0 1px var(--color-line-strong); cursor: pointer; transition: box-shadow var(--dur-fast) var(--ease-standard); }
 .option b { display: block; font: var(--weight-semibold) var(--text-md)/1.35 var(--font-sans); color: var(--color-text); }
 .option span { font: var(--weight-regular) var(--text-sm)/1.45 var(--font-sans); color: var(--color-muted); }
 .option em { font: normal var(--weight-medium) var(--text-sm)/1 var(--font-sans); color: var(--color-text); font-variant-numeric: var(--numeric); }
 .option[aria-checked="true"] { box-shadow: inset 0 0 0 2px var(--color-primary); }
 
-/* 标签、角标、状态点 */
+/* Tags, Corner, Status point */
 .chip { box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; border: 0; border-radius: var(--radius-full); background: var(--color-surface); color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-line); font: var(--weight-regular) var(--text-sm)/1 var(--font-sans); white-space: nowrap; cursor: pointer; }
 .chip svg { width: 14px; height: 14px; }
 .chip[aria-pressed="true"] { background: var(--color-text); color: var(--color-bg); box-shadow: none; }
@@ -267,13 +267,13 @@
 .dot-red { background: var(--color-danger); }
 .dot-blue { background: var(--color-primary); }
 
-/* ── 设置分组清单（Grouped Inset List） ───────────── */
+/* ── Set Group List (Grouped Inset List) ───────────── */
 .settings { display: grid; gap: var(--space-7); align-content: start; }
 .settings-title { margin: 0 0 8px 16px; font: var(--weight-regular) var(--text-sm)/1.3 var(--font-sans); color: var(--color-muted); }
 .settings-group { margin: 0; padding: 0; list-style: none; overflow: hidden; border-radius: var(--radius-lg); background: var(--color-elevated); box-shadow: var(--ring-hairline); }
 .settings-on-white .settings-group { background: var(--color-surface); box-shadow: none; }
 .settings-row { position: relative; box-sizing: border-box; display: flex; align-items: center; gap: var(--space-3); min-height: 48px; padding: 8px 16px; color: var(--color-text); text-decoration: none; font: var(--weight-regular) var(--text-md)/1.35 var(--font-sans); }
-/* 分隔线从文字开始，不贯穿图标 */
+/* Separator starts with text, Do not run through icons */
 .settings-row + .settings-row::before { content: ""; position: absolute; top: 0; right: 0; left: var(--inset, 16px); border-top: var(--hairline) solid var(--color-line); }
 .settings-group-icons { --inset: 56px; }
 a.settings-row:hover, button.settings-row:hover { background: color-mix(in srgb, var(--color-elevated) 94%, var(--color-text)); }
@@ -294,7 +294,7 @@ a.settings-row:hover, button.settings-row:hover { background: color-mix(in srgb,
 .settings-row-center { justify-content: center; color: var(--color-primary-text); }
 .settings-row-danger { justify-content: center; color: var(--color-danger); }
 
-/* ── 指标大数字 · Bento 亮点网格 ────────────────── */
+/* ── Big numbers · Bento Highlight Grid ────────────────── */
 .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(200px, auto); gap: var(--space-4); }
 .tile { box-sizing: border-box; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-5); grid-column: span 4; overflow: hidden; padding: var(--space-7); border-radius: var(--radius-2xl); background: var(--color-surface); }
 .tile-wide { grid-column: span 8; }
@@ -316,7 +316,7 @@ a.settings-row:hover, button.settings-row:hover { background: color-mix(in srgb,
 .tile-blue .metric-value { color: var(--color-primary-text); }
 .delta { display: inline-flex; align-items: center; gap: 4px; font: var(--weight-semibold) var(--text-sm)/1 var(--font-sans); color: var(--color-success); font-variant-numeric: var(--numeric); }
 .delta svg { width: 12px; height: 12px; }
-/* 条形量表：几项对比 */
+/* Bar Tables: Few comparisons */
 .meter { display: grid; gap: var(--space-3); }
 .meter-row { display: grid; grid-template-columns: 112px minmax(0, 1fr) 56px; align-items: center; gap: var(--space-3); font: var(--weight-regular) var(--text-sm)/1.2 var(--font-sans); color: var(--color-muted); font-variant-numeric: var(--numeric); }
 .meter-row b { justify-self: end; font-weight: var(--weight-semibold); color: var(--color-text); }
@@ -330,7 +330,7 @@ a.settings-row:hover, button.settings-row:hover { background: color-mix(in srgb,
 .spark .grid { fill: none; stroke: var(--color-line); stroke-width: 1; }
 .spark .pt { fill: var(--color-bg); stroke: var(--color-primary); stroke-width: 2.5; }
 
-/* ── 表单 ───────────────────────────────────────── */
+/* ── Forms ───────────────────────────────────────── */
 .form { display: grid; gap: var(--space-5); }
 .field { display: grid; gap: 8px; align-content: start; min-width: 0; }
 .label { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); font: var(--weight-medium) var(--text-sm)/1.3 var(--font-sans); color: var(--color-text); }
@@ -365,7 +365,7 @@ a.settings-row:hover, button.settings-row:hover { background: color-mix(in srgb,
 .fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 12px; }
 .fieldset legend { padding: 0; margin-bottom: 12px; font: var(--weight-medium) var(--text-sm)/1.3 var(--font-sans); color: var(--color-text); }
 
-/* ── 反馈 ───────────────────────────────────────── */
+/* ── Feedback ───────────────────────────────────────── */
 .notice { box-sizing: border-box; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: start; gap: var(--space-3); padding: 14px 16px; border-radius: var(--radius-lg); background: var(--color-primary-soft); color: var(--color-text); font: var(--weight-regular) var(--text-md)/1.5 var(--font-sans); }
 .notice > svg { width: 22px; height: 22px; color: var(--color-primary-text); }
 .notice b { display: block; font-weight: var(--weight-semibold); }
@@ -379,7 +379,7 @@ a.settings-row:hover, button.settings-row:hover { background: color-mix(in srgb,
 .notice-neutral { background: var(--color-surface); }
 .notice-neutral > svg { color: var(--color-muted); }
 
-/* 轻提示：雾面胶囊，从顶部落下，2–4 秒自己走 */
+/* Toast: Misty capsules, From the top tribe, 2–4 Second to go */
 .toast { box-sizing: border-box; display: inline-flex; align-items: center; gap: var(--space-3); max-width: 100%; min-height: 48px; padding: 8px 10px 8px 16px; border-radius: var(--radius-full); background: var(--color-glass); -webkit-backdrop-filter: saturate(var(--saturate-nav)) blur(20px); backdrop-filter: saturate(var(--saturate-nav)) blur(20px); box-shadow: var(--shadow-lg), var(--ring-hairline); color: var(--color-text); font: var(--weight-medium) var(--text-md)/1.35 var(--font-sans); }
 .toast > svg { width: 20px; height: 20px; flex: none; }
 .toast .toast-ok { color: var(--color-success); }
@@ -389,7 +389,7 @@ a.settings-row:hover, button.settings-row:hover { background: color-mix(in srgb,
 .toast-dark small { color: color-mix(in srgb, var(--color-inverse-ink) 70%, var(--color-inverse)); }
 .toast-dark .btn-plain { color: color-mix(in srgb, var(--color-primary-text) 60%, var(--color-inverse-ink)); }
 
-/* 模态框：白卡 18px 圆角，按钮右下；静态演示可直接把 .scrim 放进一个相对定位的盒子 */
+/* Model Box: White card 18px Radius, Bottom right button; A static presentation can be directly directed .scrim Put it in a relative-location box */
 .scrim { position: fixed; inset: 0; z-index: var(--z-overlay); display: grid; place-items: center; padding: var(--space-6); background: var(--color-overlay); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .scrim-inline { position: absolute; z-index: auto; border-radius: inherit; }
 .modal { box-sizing: border-box; position: relative; display: grid; gap: var(--space-4); width: min(100%, 440px); padding: var(--space-7); border-radius: var(--radius-xl); background: var(--color-elevated); box-shadow: var(--shadow-lg); color: var(--color-text); }
@@ -401,7 +401,7 @@ a.settings-row:hover, button.settings-row:hover { background: color-mix(in srgb,
 .modal-close { position: absolute; top: 16px; right: 16px; }
 .modal-sheet { width: min(100%, 520px); }
 
-/* 弹出菜单 */
+/* Popup Menu */
 .menu { box-sizing: border-box; display: grid; gap: 1px; min-width: 220px; margin: 0; padding: 6px; list-style: none; border-radius: var(--radius-lg); background: var(--color-glass); -webkit-backdrop-filter: saturate(var(--saturate-nav)) blur(20px); backdrop-filter: saturate(var(--saturate-nav)) blur(20px); box-shadow: var(--shadow-lg), var(--ring-hairline); }
 .menu-item { box-sizing: border-box; display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: var(--radius-sm); color: var(--color-text); font: var(--weight-regular) var(--text-md)/1 var(--font-sans); text-decoration: none; }
 .menu-item svg { width: 17px; height: 17px; flex: none; color: var(--color-muted); }
@@ -412,7 +412,7 @@ a.settings-row:hover, button.settings-row:hover { background: color-mix(in srgb,
 .menu-item.is-danger { color: var(--color-danger); }
 .menu-item.is-danger svg { color: currentColor; }
 
-/* 进度、环、转圈（静态） */
+/* Progress, Ring, Circle (Static) */
 .progress { position: relative; height: 6px; border-radius: var(--radius-full); background: var(--color-track); overflow: hidden; }
 .progress i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: inherit; background: var(--color-primary); }
 .progress-sm { height: 4px; }
@@ -425,26 +425,26 @@ a.settings-row:hover, button.settings-row:hover { background: color-mix(in srgb,
 @keyframes alabaster-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
 
-/* 空状态 */
+/* Empty */
 .empty { display: grid; justify-items: center; gap: var(--space-3); padding: var(--space-9) var(--space-6); text-align: center; }
 .empty-art { display: grid; place-items: center; width: 72px; height: 72px; margin-bottom: var(--space-2); border-radius: 50%; background: var(--color-surface); color: var(--color-subtle); }
 .empty-art svg { width: 34px; height: 34px; }
 .empty h4 { margin: 0; font: var(--weight-semibold) var(--text-xl)/1.3 var(--font-sans); letter-spacing: var(--tracking-title); }
 .empty p { margin: 0; max-width: 22em; font: var(--weight-regular) var(--text-md)/1.6 var(--font-sans); color: var(--color-muted); }
 
-/* 头像、骨架 */
+/* Avatar, Bones */
 .avatar { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--color-surface-2); color: var(--color-text); font: var(--weight-semibold) var(--text-md)/1 var(--font-sans); }
 .avatar-lg { width: 60px; height: 60px; font-size: var(--text-xl); }
 .avatar-blue { background: var(--color-primary-soft); color: var(--color-primary-text); }
 .skeleton { display: block; border-radius: var(--radius-xs); background: var(--color-surface-2); }
 
-/* 列表行（非设置）：图标 + 两行字 + 右侧 */
+/* List Rows (Non Settings): Icons + Two lines + Right */
 .row-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-4); padding: 14px 0; border-bottom: var(--hairline) solid var(--color-line); }
 .row-item:last-child { border-bottom: 0; }
 .row-item b { display: block; font: var(--weight-medium) var(--text-md)/1.35 var(--font-sans); }
 .row-item span { font: var(--weight-regular) var(--text-sm)/1.4 var(--font-sans); color: var(--color-muted); }
 
-/* 页脚 */
+/* Footer */
 .footer { padding: var(--space-9) 0 var(--space-10); background: var(--color-surface); color: var(--color-muted); font: var(--weight-regular) var(--text-xs)/1.6 var(--font-sans); }
 .footer a { color: var(--color-muted); text-decoration: none; }
 .footer a:hover { color: var(--color-text); text-decoration: underline; }

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>滑动确认</title>
-<script type="application/json" id="meta">{"id":"um-swipe-confirm","zh":"滑动确认","en":"Swipe Confirm","cat":"gesture","desc":"按住圆钮向右拖到底确认，临近终点带磁吸阻尼，中途松手弹簧弹回","desc_en":"Drag the knob to the end to confirm; magnetic resistance near the goal, spring return if released early","needs":"js","play":"drag","hint":"向右滑到底","hint_en":"Slide to end","source":{"name":"UI Moments","url":"https://github.com/guanmo-ai/ui-moments/blob/main/gallery/originals/gestures.html","license":"MIT","author":"2026 guanmo-ai"},"prompt":"滑动确认条：224×52 圆角 26px 轨道配左侧 44×44 主色圆形拖钮，轨道中央提示「滑动确认」和三枚依次呼吸的右箭头。拖钮跟手右移并同步拉宽浅色底条，终点前 12px 施加磁吸与越界橡皮筋阻尼（上限 20px）；拖过 88% 或快速轻甩即触发确认，拖钮变为 --color-success 并切出对勾，1.6 秒后弹簧复位；中途松手则按阻尼弹簧（480ms）弹回并提示「请滑到底」。颜色读 --color-text / --color-muted / --color-line / --color-primary / --color-success，减少动效直接切态。","prompt_en":"Swipe confirm: 224x52 track (26px radius), 44x44 --color-primary knob, three pulsing chevrons. Dragging fills the bar with magnetic pull over the last 12px and 20px rubber-band resistance. Passing 88% or a fast flick confirms in --color-success with a check and resets in 1.6s; early release springs back (480ms). Reads --color-text / --color-muted / --color-line / --color-primary / --color-success; reduced motion snaps."}</script>
+<title>Swipe Confirm</title>
+<script type="application/json" id="meta">{"id":"um-swipe-confirm","en":"Swipe Confirm","cat":"gesture","desc":"Drag the knob to the end to confirm; magnetic resistance near the goal, spring return if released early","desc_en":"Drag the knob to the end to confirm; magnetic resistance near the goal, spring return if released early","needs":"js","play":"drag","hint":"Slide to end","hint_en":"Slide to end","source":{"name":"UI Moments","url":"https://github.com/guanmo-ai/ui-moments/blob/main/gallery/originals/gestures.html","license":"MIT","author":"2026 guanmo-ai"},"prompt":"Swipe confirm: 224x52 track (26px radius), 44x44 --color-primary knob, three pulsing chevrons. Dragging fills the bar with magnetic pull over the last 12px and 20px rubber-band resistance. Passing 88% or a fast flick confirms in --color-success with a check and resets in 1.6s; early release springs back (480ms). Reads --color-text / --color-muted / --color-line / --color-primary / --color-success; reduced motion snaps.","prompt_en":"Swipe confirm: 224x52 track (26px radius), 44x44 --color-primary knob, three pulsing chevrons. Dragging fills the bar with magnetic pull over the last 12px and 20px rubber-band resistance. Passing 88% or a fast flick confirms in --color-success with a check and resets in 1.6s; early release springs back (480ms). Reads --color-text / --color-muted / --color-line / --color-primary / --color-success; reduced motion snaps.","zh":"Swipe Confirm"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 滑动确认：改写自 UI Moments（MIT，© 2026 guanmo-ai，https://github.com/guanmo-ai/ui-moments）的 gallery/originals/gestures.html（#swipe-confirm）与 interaction.mjs：保留 224×52 轨道、12px 终点磁吸、88% 阈值、橡皮筋与阻尼弹簧方程，改中文文案并接设计变量。
-   读 --color-text / --color-muted / --color-line / --color-primary / --color-success */
+/* Slide: Adapted from  UI Moments (MIT, © 2026 guanmo-ai, https://github.com/guanmo-ai/ui-moments)of gallery/originals/gestures.html (#swipe-confirm)and interaction.mjs: Keep 224×52 Track, 12px End-of-life magnetism, 88% Threshold, Equation of rubber bands and bouncing, Change Chinese and take design variables.
+   Read --color-text / --color-muted / --color-line / --color-primary / --color-success */
 .c-um-swipe-confirm{--sw-acc:var(--color-primary,#0a84ff);--sw-ok:var(--color-success,#30b35a);--sw-rail:color-mix(in srgb,var(--color-text,#141413) 11%,transparent);--sw-sp:cubic-bezier(.3,1.45,.5,1);--x:0;--progress:0;position:relative;box-sizing:border-box;width:224px;height:52px;border-radius:26px;background:var(--sw-rail);box-shadow:inset 0 1px 3px rgba(0,0,0,.08),0 0 0 .5px var(--color-line,rgba(0,0,0,.09));overflow:hidden;touch-action:none;font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent}
 .c-um-swipe-confirm::before{content:"";position:absolute;inset:0;border-radius:26px;background:color-mix(in srgb,var(--sw-acc) 16%,transparent);clip-path:inset(0 calc((1 - var(--progress,0)) * (100% - 52px)) 0 0 round 26px);transition:background-color .28s}
 .c-um-swipe-confirm[data-done]::before{background:color-mix(in srgb,var(--sw-ok) 18%,transparent)}
@@ -41,16 +41,16 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <div class="c-um-swipe-confirm" data-comp="um-swipe-confirm" style="--x:0;--progress:0">
-  <span class="sw-hint" aria-hidden="true"><span class="sw-msg">滑动确认</span><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></span>
-  <span class="sw-done-txt" aria-live="polite">已确认</span>
-  <button class="sw-knob" type="button" aria-label="向右滑动确认">
+  <span class="sw-hint" aria-hidden="true"><span class="sw-msg">Slide</span><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></span>
+  <span class="sw-done-txt" aria-live="polite">Confirmed</span>
+  <button class="sw-knob" type="button" aria-label="Slip to Right Confirm">
     <svg class="sw-go" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-4-4 4 4-4 4"/></svg>
     <svg class="sw-ok" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
   </button>
 </div>
 </div>
 <script data-comp>
-/* 滑动确认逻辑：橡皮筋拖拽 + 终点 12px 磁吸 + 阻尼弹簧（exp(-15t) cos/sin 13t）复位 */
+/* Slide to confirm logic: Rubber band drags + Endpoint 12px Magnetic + Bouncing spring (exp(-15t) cos/sin 13t)Reposition */
 (() => {
   const rm = matchMedia('(prefers-reduced-motion: reduce)')
   const ok = () => !rm.matches && !document.documentElement.classList.contains('paused')
@@ -80,7 +80,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       raf = requestAnimationFrame(tick)
     }
     const confirm = () => {
-      clearTimeout(hintTimer); msg.textContent = '滑动确认'
+      clearTimeout(hintTimer); msg.textContent = 'Slide'
       to(max()); el.dataset.done = ''
       if (ok()) comp = knob.animate([{ scale: '.96' }, { scale: '1.06' }, { scale: '1' }], { duration: 260, easing: 'cubic-bezier(.2,.9,.34,1.16)' })
       clearTimeout(rstTimer)
@@ -88,7 +88,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     }
     el.swSet = (nx, done = false) => {
       stopSpr(); clearTimeout(rstTimer); clearTimeout(hintTimer); comp?.cancel()
-      msg.textContent = '滑动确认'
+      msg.textContent = 'Slide'
       el.toggleAttribute('data-done', done)
       paint(done ? max() : clamp(nx, 0, max()))
     }
@@ -96,7 +96,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     el.swStop = () => { stopSpr(); clearTimeout(rstTimer); clearTimeout(hintTimer); comp?.cancel() }
     knob.addEventListener('pointerdown', (e) => {
       if (e.button !== 0 || el.hasAttribute('data-done')) return
-      stopSpr(); clearTimeout(hintTimer); msg.textContent = '滑动确认'
+      stopSpr(); clearTimeout(hintTimer); msg.textContent = 'Slide'
       const sc = el.getBoundingClientRect().width / (el.offsetWidth || 224) || 1
       drag = { sc, orig: e.clientX / sc - x, samples: [{ x: e.clientX, t: e.timeStamp }] }
       el.dataset.drag = ''; knob.setPointerCapture(e.pointerId)
@@ -118,8 +118,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
         confirm()
       } else {
         if (released && x > 24) {
-          msg.textContent = '请滑到底'
-          clearTimeout(hintTimer); hintTimer = setTimeout(() => { msg.textContent = '滑动确认' }, 1800)
+          msg.textContent = 'Please slide through'
+          clearTimeout(hintTimer); hintTimer = setTimeout(() => { msg.textContent = 'Slide' }, 1800)
         }
         to(0, vx * .4)
       }
@@ -131,21 +131,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   let raf = 0
   const slide = (ms, done) => {
     const ext = (el.offsetWidth || 224) - 52, t0 = performance.now()
@@ -174,7 +174,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

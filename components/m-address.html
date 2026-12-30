@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>地址卡片</title>
-<script type="application/json" id="meta">{"id":"m-address","zh":"地址卡片","en":"Address Card","cat":"shop","desc":"收货地址列表，带默认标签，点一条选中打勾，右侧带编辑按钮","desc_en":"Shipping address list with a default tag, tap to check, and an edit button","needs":"css","play":"press","hint":"点地址切换","hint_en":"Tap to pick","source":{"name":"TDesign 零售模板","url":"https://github.com/Tencent/tdesign-miniprogram-starter-retail/blob/main/pages/user/components/ui-address-item/index.wxml","license":"MIT","author":"2021-present TDesign"},"prompt":"收货地址列表卡片：宽 296px、圆角 16px 的 --color-surface 卡片（用 form 包裹，一页放多个不互相冲突），两条收货地址用 0.5px --color-line 分隔。每条左侧 20px 勾选圆点（选中填 --color-primary 弹簧打勾，整行带淡主色底），中间联系人与示例手机号、下方「默认」淡红胶囊或「公司」淡蓝胶囊加详细地址，右侧 30px 圆形编辑图标按钮带按压缩放反馈。纯 CSS（radio + :has）。","prompt_en":"Address list card: 296px --color-surface card (16px radius) wrapped in a form so multiple instances isolate radios. Two rows separated by a .5px --color-line hairline: left 20px check circle (fills --color-primary with a spring tick and tints the row), middle name, fake phone, Default/Office tag pill and address, right 30px edit icon button. Pure CSS radios and :has."}</script>
+<title>Address Card</title>
+<script type="application/json" id="meta">{"id":"m-address","en":"Address Card","cat":"shop","desc":"Shipping address list with a default tag, tap to check, and an edit button","desc_en":"Shipping address list with a default tag, tap to check, and an edit button","needs":"css","play":"press","hint":"Tap to pick","hint_en":"Tap to pick","source":{"name":"TDesign Retail Template","url":"https://github.com/Tencent/tdesign-miniprogram-starter-retail/blob/main/pages/user/components/ui-address-item/index.wxml","license":"MIT","author":"2021-present TDesign"},"prompt":"Address list card: 296px --color-surface card (16px radius) wrapped in a form so multiple instances isolate radios. Two rows separated by a .5px --color-line hairline: left 20px check circle (fills --color-primary with a spring tick and tints the row), middle name, fake phone, Default/Office tag pill and address, right 30px edit icon button. Pure CSS radios and :has.","prompt_en":"Address list card: 296px --color-surface card (16px radius) wrapped in a form so multiple instances isolate radios. Two rows separated by a .5px --color-line hairline: left 20px check circle (fills --color-primary with a spring tick and tints the row), middle name, fake phone, Default/Office tag pill and address, right 30px edit icon button. Pure CSS radios and :has.","zh":"Address Card"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 地址卡片 改写自 TDesign 小程序零售模板（MIT，© 2021-present TDesign，https://github.com/Tencent/tdesign-miniprogram-starter-retail）的 ui-address-item：左勾选、姓名电话与默认标签、右编辑按钮布局；去掉左滑删除，改用纯 CSS 表单单选。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger */
+/* Address Card Adapted from  TDesign Applet retail template (MIT, © 2021-present TDesign, https://github.com/Tencent/tdesign-miniprogram-starter-retail)of ui-address-item: Left Check, Name phone and default tag, Right Edit Button Layout; Take the left slide off and remove it, Change to pure CSS Select the table.
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger */
 .c-m-address{width:296px;border-radius:16px;overflow:hidden;margin:0;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-m-address .ad-row{position:relative;display:flex;align-items:center;transition:background-color .22s}
 .c-m-address .ad-row+.ad-row::before{content:"";position:absolute;left:40px;right:12px;top:0;border-top:.5px solid var(--color-line,rgba(0,0,0,.1))}
@@ -52,41 +52,41 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       <input type="radio" name="ad-pick" checked>
       <i class="ad-chk" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.4 6.2 5 8.8 9.6 3.5"/></svg></i>
       <span class="ad-info">
-        <span class="ad-hd"><strong>林小满</strong><span>138 0000 0000</span></span>
-        <span class="ad-desc"><em class="ad-tag def">默认</em>示例市青松路 88 号 3 栋 201</span>
+        <span class="ad-hd"><strong>Lynn</strong><span>138 0000 0000</span></span>
+        <span class="ad-desc"><em class="ad-tag def">Default</em>88 Park St, Apt 201</span>
       </span>
     </label>
-    <button class="ad-edit" type="button" aria-label="编辑林小满的地址"><svg viewBox="0 0 18 18"><path d="M12.6 3.2 14.8 5.4 6.6 13.6 3.6 14.4 4.4 11.4z"/><path d="M10.8 5 13 7.2"/></svg></button>
+    <button class="ad-edit" type="button" aria-label="Address by Editorial Lin"><svg viewBox="0 0 18 18"><path d="M12.6 3.2 14.8 5.4 6.6 13.6 3.6 14.4 4.4 11.4z"/><path d="M10.8 5 13 7.2"/></svg></button>
   </div>
   <div class="ad-row">
     <label class="ad-main">
       <input type="radio" name="ad-pick">
       <i class="ad-chk" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.4 6.2 5 8.8 9.6 3.5"/></svg></i>
       <span class="ad-info">
-        <span class="ad-hd"><strong>陈安宁</strong><span>139 0000 0000</span></span>
-        <span class="ad-desc"><em class="ad-tag biz">公司</em>示例市滨河路 100 号东座 502</span>
+        <span class="ad-hd"><strong>Chen Qing</strong><span>139 0000 0000</span></span>
+        <span class="ad-desc"><em class="ad-tag biz">Company</em>100 River Rd, Suite 502</span>
       </span>
     </label>
-    <button class="ad-edit" type="button" aria-label="编辑陈安宁的地址"><svg viewBox="0 0 18 18"><path d="M12.6 3.2 14.8 5.4 6.6 13.6 3.6 14.4 4.4 11.4z"/><path d="M10.8 5 13 7.2"/></svg></button>
+    <button class="ad-edit" type="button" aria-label="Address of Chen Peace"><svg viewBox="0 0 18 18"><path d="M12.6 3.2 14.8 5.4 6.6 13.6 3.6 14.4 4.4 11.4z"/><path d="M10.8 5 13 7.2"/></svg></button>
   </div>
 </form>
 </div>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const radios = el.querySelectorAll('input[type=radio]')
   const DEMO = {
     settle () { radios[0].checked = true },
@@ -105,7 +105,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

@@ -1,181 +1,180 @@
-# 明政 Civic
+# Civic
 
-给公共服务、公益组织和健康与社会保障类办事流程用的无障碍设计系统：洁白纸面、暖石分块、纯炭墨正文。主按钮是带 3px 实体底台的松绿台阶，键盘焦点是谁都看得见的亮黄底块；错误、通知、提醒各有一种颜色，而且从不只靠颜色。目标是让视力下降的老人、第一次办事的家属、只用键盘或读屏的人，都能一次把事办完。
 An accessible design system for public services, nonprofits and health or welfare forms: a white paper canvas, warm stone blocks, pure charcoal ink, solid-ledge green buttons, an unmissable yellow keyboard focus, and strict semantic colors that never rely on color alone.
 
-文件：`tokens.css`（设计变量，含「夜间护眼」深色主题）、`components.css`（组件类，全部取变量）、`components.html`（组件样张，场景是虚构的「清泉乡村适老与助学服务平台」）。新设计里先 link `tokens.css`，再 link `components.css`；body 加 `class="canvas"` 铺上画布色和默认字体。
+Files include design tokens in `tokens.css`, component styles in `components.css` and a working example in `components.html`.
 
-## 原则
+## Principles
 
-1. **一页一件事**。每页只问一个问题或只做一个决定；页面标题就是那个问题，例如「家中谁需要这次改造？」。
-2. **颜色有纪律**。松绿 `#006837` 只给「往下走」的主按钮和办结；深靛蓝 `#1D5B9B` 只给链接；正红 `#C41E1E` 只给错误与必填阻断；琥珀 `#B45309` 只给时限；亮黄 `#FFDD00` 只给键盘焦点。
-3. **从不只靠颜色**。链接永远带下划线；错误 = 红条 + 粗体说明 + 输入框 `aria-invalid="true"`；进度 = 色带 + 对勾 + 「已完成」文字。
-4. **零装饰**。零渐变、零模糊阴影；圆角只有 0 和 2px；层次靠暖石分块和实线，按钮的立体感来自 3px 实体底台。
-5. **大、稳、看得清**。正文 19px（手机 18px）、行高 1.55、行宽不超过 66ch；点击目标不小于 48×48；正文对比度 19.58 : 1，次要字对纸面 7.55 : 1。
+1. **One page one thing**. Just one question per page or one decision; The page title is the problem, For example“Who needs it at home? ”.
+2. **Colour is disciplined**. Pine `#006837` Only give“Down”Main buttons and closings; Deep blue `#1D5B9B` Only to link; Good red `#C41E1E` Only to make errors and must be blocked; Amber `#B45309` Only for time; Light Yellow `#FFDD00` Focus on the keyboard.
+3. **Never just by color**. Link always underlined; Error = Red line + Bold description + Input `aria-invalid="true"`; Progress = Color belt + Check + “Done”Text.
+4. **Zero Decoration**. Zero Changes, Zero shadows; Circle Only 0 and 2px; Level based on heat stone and line, The button sensation comes from 3px Entity Bottom.
+5. **L, Stable, See clearly**. Body 19px (Phone 18px), Line height 1.55, Length is not more 66ch; Click not less than target 48×48; Body Contrast 19.58 : 1, Secondary Words to Paper 7.55 : 1.
 
-## 颜色
+## Colors
 
-所有对比度按 WCAG 2.x 相对亮度公式计算，取两位小数后舍去，与 `components.html` 的对比度矩阵逐项一致。大字指 19px 粗体（≥ 18.66px 粗体）或 24px 以上，AAA 门槛 4.5 : 1；其余文字 AAA 门槛 7 : 1。
+All Contrast By WCAG 2.x Relative Brightness Formula, Take two small numbers, and `components.html` The matrix is consistent. Big word 19px Bold (≥ 18.66px Bold)Or 24px and up, AAA Litre 4.5 : 1; Remaining text AAA Litre 7 : 1.
 
-### 日间高对比（浅色，默认）
+### Daytime heights (Light, Default)
 
-| 角色 | 变量 | 色值 | 用在哪 · 对比度 |
+| Roles | Variables | Hex | Where to use · Contrast |
 | --- | --- | --- | --- |
-| 洁白纸面 | `--color-bg` | `#FFFFFF` | 整页画布、表单、回执；炭墨字 19.58 : 1 |
-| 暖石分块 | `--color-surface` | `#F3F4F6` | 信息块、摘要、选中卡片、次按钮；炭墨字 17.79 : 1 |
-| 次分块 | `--color-surface-2` | `#E5E7EB` | 表头、单位框、次按钮悬停；炭墨字 15.82 : 1 |
-| 分隔线 | `--color-line` | `#D1D5DB` | 行间分隔、卡片描边；只分隔，不承载信息 |
-| 控件边 | `--color-line-strong` | `#0B0C0C` | 输入框、单选、复选一律 2px；对纸面 19.58 : 1 |
-| 纯炭墨 · 正文 | `--color-text` | `#0B0C0C` | 标题、正文；对纸面 19.58 / 暖石 17.79 / 次分块 15.82 |
-| 次要文字 | `--color-muted` | `#4B5563` | 提示、说明、表头；对纸面 7.55（AAA）/ 暖石 6.86（AA） |
-| 松绿 · 主按钮 | `--color-primary` | `#006837` | 白字 6.91 : 1（19px 粗体属大字，AAA） |
-| 松绿悬停 | `--color-primary-hover` | `#005A30` | 白字 8.38 : 1 |
-| 深绿实体底台 | `--color-primary-ledge` | `#003B1F` | 按钮底部 3px 台阶；白字 12.76 : 1 |
-| 次按钮 | `--color-secondary` | `#F3F4F6` | 炭墨字 17.79 : 1；底台 `#6B7280`（对纸面 4.83 : 1） |
-| 不可撤回 | `--color-danger` | `#C41E1E` | 白字 5.91 : 1（大字 AAA）；悬停 `#A51B1B` 7.57 : 1 |
-| 深靛蓝 · 链接 | `--color-link` | `#1D5B9B` | 对纸面 6.94 / 暖石 6.31；悬停 `#003078` 12.39；访问过 `#4C2C92` 10.08 |
-| 亮黄 · 焦点 | `--color-focus` | `#FFDD00` | 炭墨字 14.54 : 1；黄对纸面只有 1.34，所以必须配纯黑下沿 |
+| White paper | `--color-bg` | `#FFFFFF` | Whole page, Forms, Review; Charcoal 19.58 : 1 |
+| Hot stone | `--color-surface` | `#F3F4F6` | InfoBox, Summary, Select Card, Secondary; Charcoal 17.79 : 1 |
+| Sub-blocks | `--color-surface-2` | `#E5E7EB` | Header, Unit Box, Subbutton suspended; Charcoal 15.82 : 1 |
+| Divider | `--color-line` | `#D1D5DB` | Separation, Cardside; Only Separate, Can not open message |
+| Control Edge | `--color-line-strong` | `#0B0C0C` | Input, Radio, All elections 2px; On paper 19.58 : 1 |
+| Pure carbon · Body | `--color-text` | `#0B0C0C` | Title, Body; On paper 19.58 / Hot Stone 17.79 / Sub-blocks 15.82 |
+| Secondary Text | `--color-muted` | `#4B5563` | Tip, Notes, Header; On paper 7.55 (AAA)/ Hot Stone 6.86 (AA) |
+| Pine · Primary | `--color-primary` | `#006837` | White text 6.91 : 1 (19px Bold is large, AAA) |
+| Pleasant green | `--color-primary-hover` | `#005A30` | White text 8.38 : 1 |
+| The deep green entity | `--color-primary-ledge` | `#003B1F` | Button Bottom 3px Steps; White text 12.76 : 1 |
+| Secondary | `--color-secondary` | `#F3F4F6` | Charcoal 17.79 : 1; Bottom `#6B7280` (On paper 4.83 : 1) |
+| Irreversible | `--color-danger` | `#C41E1E` | White text 5.91 : 1 (Display AAA); Hover `#A51B1B` 7.57 : 1 |
+| Deep blue · Links | `--color-link` | `#1D5B9B` | On paper 6.94 / Hot Stone 6.31; Hover `#003078` 12.39; Visited `#4C2C92` 10.08 |
+| Light Yellow · Focus | `--color-focus` | `#FFDD00` | Charcoal 14.54 : 1; Yellow on paper 1.34, So it must be a pure black |
 
-### 语义色（实色给色条与标题条，-ink 给小字）
+### Semantic (Color to color and title, -ink To the small word)
 
-| 语义 | 实色 · 白字 | 实色作文字（纸面 / 暖石 / 次分块） | -ink 小字 | 浅底 · ink 对浅底 |
+| Semantic | Solid Color · White text | Colour for Text (Paper / Hot Stone / Sub-blocks) | -ink Sword | Light · ink To the bottom |
 | --- | --- | --- | --- | --- |
-| 正常 / 通过 / 办结 | `#006837` · 6.91 | 6.91 / 6.28 / 5.58 | `#004B28` 对纸面 10.30 | `#E6F2EA` · 8.96 |
-| 通知 | `#1D5B9B` · 6.94 | 6.94 / 6.31 / 5.61 | `#164A80` 对纸面 9.03 | `#E8F0F8` · 7.84 |
-| 错误 / 必填阻断 | `#C41E1E` · 5.91 | 5.91 / 5.37 / 4.77 | `#9B1C1C` 对纸面 8.15、对暖石 7.40 | `#FDEEEE` · 7.23 |
-| 时限提醒 | `#B45309` · 5.02 | 5.02 / 4.56 / 4.05（只给大字） | `#8A3A0A` 对纸面 7.80、对暖石 7.09 | `#FDF3E6` · 7.11 |
+| OK / Passed / To finish | `#006837` · 6.91 | 6.91 / 6.28 / 5.58 | `#004B28` On paper 10.30 | `#E6F2EA` · 8.96 |
+| Alerts | `#1D5B9B` · 6.94 | 6.94 / 6.31 / 5.61 | `#164A80` On paper 9.03 | `#E8F0F8` · 7.84 |
+| Error / Blank | `#C41E1E` · 5.91 | 5.91 / 5.37 / 4.77 | `#9B1C1C` On paper 8.15, Heatstone 7.40 | `#FDEEEE` · 7.23 |
+| Time Reminders | `#B45309` · 5.02 | 5.02 / 4.56 / 4.05 (Just a big word) | `#8A3A0A` On paper 7.80, Heatstone 7.09 | `#FDF3E6` · 7.11 |
 
-- 实色只做三件事：5px 色条或粗边框、实心标题条（19px 粗体白字）、实心按钮。比 19px 粗体小的字一律换 -ink。
-- 次要文字放在暖石上是 6.86，只到 AA：暖石块里的说明用 19px 以上，或直接用炭墨。
-- 琥珀放在次分块上只有 4.05，不放文字。
-- 大致用量：纸面与分块九成，炭墨与次要字一成；松绿每屏最多一个实心按钮。
+- Real color only do three things: 5px Color or thick boundary, Solid Title (19px Bold White), Solid Button. More than 19px Small words change -ink.
+- The secondary text is on the warm rock 6.86, Only to AA: The explanation in the hot stone 19px and up, Or direct ink.
+- Amber is placed on the second part 4.05, Not to write.
+- General usage: Paper and 90 percent, Carbon and secondary words; A maximum of one button on each screen.
 
-### 夜间护眼（深色，`data-theme="dark"`）
+### Night eye care (Dark, `data-theme="dark"`)
 
-| 角色 | 变量 | 色值 | 对比度 |
+| Roles | Variables | Hex | Contrast |
 | --- | --- | --- | --- |
-| 深炭画布 | `--color-bg` | `#0F1214` | 正文 17.08 : 1 |
-| 分块 | `--color-surface` | `#171B1F` | 正文 15.73 : 1 |
-| 次分块 | `--color-surface-2` | `#20262B` | 正文 13.89 : 1 |
-| 控件边 | `--color-line-strong` | `#9AA4AE` | 对画布 7.42、对分块 6.83（非文字 ≥ 3） |
-| 暖石白正文 | `--color-text` | `#F3F4F6` | 对画布 17.08 / 分块 15.73 / 次分块 13.89 |
-| 次要文字 | `--color-muted` | `#B9C1CB` | 对画布 10.34 / 分块 9.52 / 次分块 8.41 |
-| 亮松绿 · 主按钮 | `--color-primary` | `#3DD68C` | 实心配炭墨字 10.44；作文字 10.02 / 9.22 / 8.15 |
-| 浅靛蓝 · 链接 | `--color-link` | `#8DBEF5` | 9.68 / 8.91 / 7.87；悬停 `#B9D7FA` 12.68 |
-| 珊瑚红 · 错误 | `--color-error` | `#FF8A80` | 8.23 / 7.58；实心配炭墨字 8.58；错误浅字 `#FFB4AD` 对画布 11.08 |
-| 明琥珀 · 提醒 | `--color-warning` | `#FBBF24` | 11.26 / 10.37 / 9.15；实心配炭墨字 11.73 |
-| 亮黄 · 焦点 | `--color-focus` | `#FFDD00` | 对画布 13.96；炭墨字 14.54；下沿换成暖石白 `#F3F4F6` |
+| Deep Charcoal | `--color-bg` | `#0F1214` | Body 17.08 : 1 |
+| Split | `--color-surface` | `#171B1F` | Body 15.73 : 1 |
+| Sub-blocks | `--color-surface-2` | `#20262B` | Body 13.89 : 1 |
+| Control Edge | `--color-line-strong` | `#9AA4AE` | To canvas 7.42, Splitting 6.83 (Non-Text ≥ 3) |
+| Hot White Text | `--color-text` | `#F3F4F6` | To canvas 17.08 / Split 15.73 / Sub-blocks 13.89 |
+| Secondary Text | `--color-muted` | `#B9C1CB` | To canvas 10.34 / Split 9.52 / Sub-blocks 8.41 |
+| Glossy green · Primary | `--color-primary` | `#3DD68C` | Solid ink with charcoal 10.44; Text 10.02 / 9.22 / 8.15 |
+| Blue · Links | `--color-link` | `#8DBEF5` | 9.68 / 8.91 / 7.87; Hover `#B9D7FA` 12.68 |
+| Coral Red · Error | `--color-error` | `#FF8A80` | 8.23 / 7.58; Solid ink with charcoal 8.58; Mistake Light `#FFB4AD` To canvas 11.08 |
+| Amber · Remembered | `--color-warning` | `#FBBF24` | 11.26 / 10.37 / 9.15; Solid ink with charcoal 11.73 |
+| Light Yellow · Focus | `--color-focus` | `#FFDD00` | To canvas 13.96; Charcoal 14.54; Change to warm white `#F3F4F6` |
 
-- 深色里实心按钮、标题条、语义实色上的字一律用炭墨 `#0B0C0C`（`--color-primary-ink` / `--color-status-ink`），不用白字。
-- 珊瑚红在次分块上只有 6.69，不放小字；只放在画布和分块上。
-- 要跟随系统时，把选择器换成 `@media (prefers-color-scheme: dark)` 里的 `:root`。
+- The dark button, Title article, The word is all with carbon `#0B0C0C` (`--color-primary-ink` / `--color-status-ink`), No White Words.
+- The coral red is only on the second part 6.69, No small words; Only on the painting and the pieces.
+- Following the system, Replace Selector with `@media (prefers-color-scheme: dark)` In `:root`.
 
-## 字体
+## Type
 
-- 只用系统字体：`--font-sans` 拉丁字母走 `system-ui`，中文落到苹方 / 冬青黑体 / 思源黑体；`--font-mono` 只给编号、色值。没有网络字体。
-- 只有两档字重：400 和 700。不用细体、不用斜体强调。
-- 编号、金额、日期一律等宽数字：`.num` 或 `font-variant-numeric: var(--numeric)`；表格里加 `.num-col`（右对齐）。
+- System font only: `--font-sans` Latin letter goes `system-ui`, Chinese in the apple / Holly Bold / Throat; `--font-mono` Only to the number, Hex. No Network Fonts.
+- Only two letters: 400 and 700. Not to detail, No need to emphasize.
+- ID, Amount, Date and number: `.num` Or `font-variant-numeric: var(--numeric)`; Table Griga `.num-col` (Right).
 
-| 档 | 变量 | 字号 / 行高 · 字重 | 用途 |
+| Queue | Variables | Size / Line height · Weight | Use |
 | --- | --- | --- | --- |
-| 首屏 | `--text-display` | 60 / 1.1 · 700 | `.title-display` |
-| 页面标题 | `--text-h1` | 44 / 1.15 · 700 | `.title-1`，就是这一页的问题 |
-| 区块标题 | `--text-h2` | 32 / 1.25 · 700 | `.title-2` |
-| 分组 · 题目 | `--text-h3` | 24 / 1.25 · 700 | `.title-3`、`.legend`、`.label-l` |
-| 导语 | `--text-lead` | 24 / 1.45 · 400 | `.lead` |
-| 正文 · 输入 · 按钮 | `--text-body` | 19 / 1.55 · 400 | `.body`、`.input`、`.btn`；手机（≤ 640px）18 |
-| 小字 · 表头 | `--text-sm` | 16 / 1.55 · 400 | `.small`、步骤状态、导航 |
-| 角标 · 色值 | `--text-xs` | 14 / 1.4 · 400 | `.caption`；最小就是 14 |
+| First Screen | `--text-display` | 60 / 1.1 · 700 | `.title-display` |
+| Page Title | `--text-h1` | 44 / 1.15 · 700 | `.title-1`, This is the issue of this page |
+| Block Title | `--text-h2` | 32 / 1.25 · 700 | `.title-2` |
+| Groups · Title | `--text-h3` | 24 / 1.25 · 700 | `.title-3`, `.legend`, `.label-l` |
+| Guide | `--text-lead` | 24 / 1.45 · 400 | `.lead` |
+| Body · Input · Buttons | `--text-body` | 19 / 1.55 · 400 | `.body`, `.input`, `.btn`; Phone (≤ 640px)18 |
+| Sword · Header | `--text-sm` | 16 / 1.55 · 400 | `.small`, Step Status, Nav |
+| Corner · Hex | `--text-xs` | 14 / 1.4 · 400 | `.caption`; Smallest is 14 |
 
-- 一屏最多 7 种字号：14 · 16 · 19 · 24 · 32 · 44 · 60，样张本身也只用这 7 档。手机上 `--text-body` 换成 18、`--text-display` 换成 44（在 `tokens.css` 里统一换）。
-- 行宽：段落、提示、错误说明都加了 `max-width: var(--measure)`（66ch，约 36 个汉字）。
-- 读距节奏：标签与提示 4，提示与输入框 12，段落之间 20，表单分组之间 32，小节之间 56，区块之间 64–96。
+- Up to one screen 7 Type of Words: 14 · 16 · 19 · 24 · 32 · 44 · 60, The example itself is only this 7 Queue. On the phone `--text-body` Change to 18, `--text-display` Change to 44 (At `tokens.css` Reverse).
+- Width: Paragraph, Tip, The errors are added `max-width: var(--measure)` (66ch, Book 36 Word).
+- Reading the rhythm: Tags and Hints 4, Tips and Input Boxes 12, Between paragraphs 20, Between Form Groups 32, Between the bars 56, Between Blocks 64–96.
 
-## 间距、圆角、线、目标
+## Spacing, Radius, Rule, Goal
 
-- 间距 4px 起步：`--space-1` 4 · 2 8 · 3 12 · 4 16 · 5 20 · 6 24 · 7 32 · 8 40 · 9 48 · 10 64 · 11 80 · 12 96。
-- 版心 `--container` 1160px，两侧 `--gutter` 32px。
-- 点击目标：`--target-min` 48px；控件高 `--control` 48，起步按钮 `--control-lg` 56；单选、复选可见框 `--choice` 32px，整行可点。
-- 圆角：`--radius-0` 0（输入框、标签、通知、卡片）· `--radius` 2px（按钮、编号方块）。不再有别的圆角。
-- 线：`--hairline` 1px 分隔 · `--border-control` 2px 控件 · `--border-thick` 5px 强调（错误条、错误框、通知边框、页头底线）· `--ledge` 3px 实体底台。
-- 阴影：零。`box-shadow` 只用来画零模糊的实体底台和焦点下沿。
-- 动效：只做颜色过渡 `--dur-fast` 100ms；按下时按钮整块下沉 3px。不弹、不闪。
+- Spacing 4px Started: `--space-1` 4 · 2 8 · 3 12 · 4 16 · 5 20 · 6 24 · 7 32 · 8 40 · 9 48 · 10 64 · 11 80 · 12 96.
+- Cracker `--container` 1160px, Both sides `--gutter` 32px.
+- Click the target: `--target-min` 48px; Control High `--control` 48, Start Button `--control-lg` 56; Radio, Check Visible Box `--choice` 32px, Complete to Point.
+- Radius: `--radius-0` 0 (Input, Tags, Alerts, Cards)· `--radius` 2px (Buttons, Numbering Blocks). There is no other corner.
+- Rule: `--hairline` 1px Separated · `--border-control` 2px Controls · `--border-thick` 5px Accent (Error bar, Error Box, Notification Borders, Bottom line)· `--ledge` 3px Entity Bottom.
+- Shadow: 0. `box-shadow` Only to draw the zero-covered substrate of the entity and the focus below.
+- Motion: Only color transitions `--dur-fast` 100ms; Press the button to drop the whole 3px. Not playing, No.
 
-## 焦点
+## Focus
 
-键盘焦点是这套系统的招牌，也是最不能省的一部分。
+The keyboard focus is the sign of this system, It’s part of the least time.
 
-- 链接、展开详情、错误汇总里的锚点：亮黄底块 + 文字换炭墨 + 上方 3px 黄延伸 + 下方 2px 纯黑下沿，下划线去掉。
-- 按钮：整块变亮黄、文字炭墨，3px 实体底台变成纯黑下沿。
-- 输入框：外圈 3px 亮黄 `outline` + 内圈 2px 炭墨，红色错误边在聚焦时让位给焦点。
-- 单选、复选：可见框外 3px 亮黄环；卡片式再加卡片外沿 3px 亮黄。
-- 真实键盘焦点走 `:focus-visible`（鼠标点击不出现）；样张里的静态演示加 `.is-focus`。
-- 深色主题：亮黄不变，纯黑下沿换成暖石白。
+- Links, Details, The errors in the summary: Yellow Floor + Text for Ink + Top 3px Yellow Extension + Below 2px Pure darkness, Line down.
+- Buttons: Whole piece is yellow, Text Charcoal, 3px The base of the entity becomes pure black.
+- Input: Outer circle 3px Light Yellow `outline` + Inner circle 2px Charcoal, Red error is focused on the focus.
+- Radio, Checkbox: Visible Box Out 3px Yellow Ring; Card-style plus card-side 3px Light Yellow.
+- Real keyboard focus `:focus-visible` (Mouse click does not appear); Statistical demonstration in the show `.is-focus`.
+- Dark Theme: Yellow is not changing, Clean black underlying to warm stone white.
 
-## 组件
+## Components
 
-### 服务页头 `.masthead` 与试运行条 `.phase`
-白底 + 底部 5px 松绿粗线；`.masthead-brand`（36px 标记 + 服务名粗体 + 一行小字）、`.masthead-nav`（链接带下划线，当前项 `aria-current` 换炭墨加粗下划线）。下面接 `.phase`：一个 `.tag` 加一句「这是新上线的服务，告诉我们哪里不好用」。页面最前面放 `.skip-link`「跳到正文」，平时藏起来，键盘第一下 Tab 就出现。
+### Service Page `.masthead` With Test Runbar `.phase`
+White + Bottom 5px Green grid; `.masthead-brand` (36px Mark + Service name Bold + Small word), `.masthead-nav` (Links underlined, Current item `aria-current` Charcoal tones and underlined). Subsequent interview `.phase`: One `.tag` Add a sentence“This is the new service, Tell us where it is bad”. Front Page `.skip-link`“Jump to Body”, Usually hiding, Keyboard first Tab Appeared.
 
-### 按钮 `.btn`
-`.btn-primary`（松绿 + 深绿底台）→ `.btn-secondary`（暖石 + 灰底台）→ `.btn-danger`（正红 + 深红底台，只用在确认页）；`.btn-start` 是 56px 高、24px 粗体、带箭头的起步按钮，每个服务只出现一次。`aria-disabled="true"` 为不可用。`.btn-group` 把按钮和一个文字链接排在一行（「保存并继续」+「稍后再填」）。
-- 宜：按钮写动作「保存并继续」「开始申请」；一屏一个松绿。
-- 忌：用深靛蓝做按钮；把链接做成按钮的样子；按钮上加投影或渐变。
+### Buttons `.btn`
+`.btn-primary` (Pine + Deep Green Bottom)→ `.btn-secondary` (Hot Stone + Grass)→ `.btn-danger` (Good red + Deep Red Bottom, Only to confirm the page); `.btn-start` Yes 56px High, 24px Bold, Start the fist button, Each service only appears once. `aria-disabled="true"` For unusable. `.btn-group` Line the button and a text link (“Save and Continue”+“Fill again later”).
+- Do: Button Write Action“Save and Continue”“Start application”; A shade of green.
+- Avoid: Make a button with deep blue; Make the link like a button; Buttons with projection or gradient.
 
-### 链接 `.link` 与返回 `.back-link`
-深靛蓝 + 永远带下划线；悬停换 `#003078` 并加粗下划线；访问过 `#4C2C92`。`.back-link` 是左上角小号的「返回上一步」，炭墨色 + 左箭头。
+### Links `.link` With return `.back-link`
+Deep blue + Always take the line; Suspend switch `#003078` And putting down the line; Visited `#4C2C92`. `.back-link` The left upper corner“Back Previous”, Carbon ink + Left Arrow.
 
-### 分步办事进度 `.steps` > `.step`
-上方写 `.caption-l`「第 2 步，共 4 步」；每步顶部 8px 色带 + 36px 编号方块 + 名称 + 状态。`.is-done` 松绿色带、松绿方块里画对勾、状态写「已完成 · 日期」；`.is-current` 炭墨色带、炭墨方块，加 `aria-current="step"`；未到的浅灰色带、空心方块、次要色名称。手机上改竖排。
+### Step by step `.steps` > `.step`
+Write above `.caption-l`“No. 2 steps, Total 4 steps”; Top of each step 8px Color belt + 36px Numbering Blocks + Name + Status. `.is-done` Green belt, Painting in the green, Status“Done · Date”; `.is-current` Coal bar, Carbon ink squares, Add `aria-current="step"`; Untouched Grey Belt, Empty, Secondary color name. Change the phone.
 
-### 错误汇总框 `.error-summary`
-放在页面标题之上：5px 正红粗边框、`role="alert"`、标题「有 3 处需要修改」、一句「改好再点保存，已填的不会丢」，下面 `.error-summary-list` 每条都是锚点，`href` 指向出错输入框的 id，点了直接跳过去、光标落进去。汇总里的文字和输入框上方的错误说明要一字不差。
+### Error summary box `.error-summary`
+Above Page Title: 5px Straight Red Borders, `role="alert"`, Title“Yes 3 Need to be modified”, One word“Save a little more, The filled will not be lost”, Below `.error-summary-list` Each is a point, `href` Point to error input box id, Going straight through, Cursor goes in. Words and error statements above the input box in the summary should be word for word.
 
-### 表单 `.form-group`
-`.label` 粗体 19px 在上 → `.hint` 次要色 → `.error-message` 错误深字粗体 → `.input`（出错时加 `aria-invalid="true"`，并用 `aria-describedby` 连上提示和错误说明）。出错的整组加 `.is-error`：左侧 5px 正红粗条、输入框边换正红。输入框 48px 高、2px 炭墨边、直角；按内容定宽：`.input-w2` `.input-w4` `.input-w6` `.input-w10` `.input-w20`。带单位用 `.input-wrap` + `.input-affix`（「¥」「元」「米」）。一组选项用 `.fieldset` + `.legend`。
-- 宜：错误说明写「怎么改」：「邮政编码应为 6 位数字」。
-- 忌：「格式错误」「输入有误」；只把边框变红不写字；占位字代替标签。
+### Forms `.form-group`
+`.label` Bold 19px Up → `.hint` Secondary Color → `.error-message` Bold for error depth → `.input` (Time of mistake `aria-invalid="true"`, And use `aria-describedby` Combined tips and errors). The wrong group `.is-error`: Left 5px Red is rough, Enter box for bright red. Input 48px High, 2px Charcoal ink edge, Straight Corner; Width by Content: `.input-w2` `.input-w4` `.input-w6` `.input-w10` `.input-w20`. With unit `.input-wrap` + `.input-affix` (“¥”“CNY”“m”). Set of Options `.fieldset` + `.legend`.
+- Do: Error description“How to change”: “Post code should be 6 Bits”.
+- Avoid: “Format Error”“Input error”; Make borders red and not write; Replace the label.
 
-### 单选卡与复选框 `.choice`
-真实的单选、复选输入框透明地叠在 32px 可见框上，整行是 label，键盘和点按都能用，零脚本。`.choice-radio` 圆形、选中是实心圆点；`.choice-check` 方形、选中是对勾（不画实心方块）。`.choice-card` 是大点击区资格卡：72px 起、2px 边，选中后换炭墨边 + 暖石底，右侧可放 `.choice-meta` 状态标签。互斥的最后一项前面放 `.choice-or`「或」。`.choices-inline` 给「能 / 需要扶 / 不能」这类短选项横排。
+### Single card and check box `.choice`
+Real one, The selection box is transparently covered 32px Visible Box, Whole is label, Keyboard and button can be used, Zero scripts. `.choice-radio` Circle, Select a solid dot; `.choice-check` Square, Choice is to compare (Not painting the real). `.choice-card` The big click area qualification card: 72px from, 2px Ed, Change the coal after choice + Warm stone, Right `.choice-meta` Status. The last one of each other `.choice-or`“Or”. `.choices-inline` To“Can / Need to help / Cannot”This short option is over.
 
-### 公共通知横幅 `.notice`
-5px 色边框 + 同色实心标题条（图标 + 19px 粗体白字）+ 纸白正文（`.notice-heading` 24px 粗体 + 一句说明）。`.notice-info` 通知（深靛蓝）、`.notice-success` 已办结（松绿）、`.notice-warning` 时限提醒（琥珀）。时限提醒一定写具体日期和时刻。
+### Public Notification `.notice`
+5px Colour Borders + Same-Symmetric Title (Icons + 19px Bold White)+ Paper Text (`.notice-heading` 24px Bold + Statement). `.notice-info` Alerts (Deep blue), `.notice-success` Done (Pine), `.notice-warning` Time Reminders (Amber). Time-bound reminder must include a specific date and moment.
 
-### 展开详情 `.details`
-原生 details 与 summary 元素，零脚本可展开。摘要行 `.details-summary` 是深靛蓝下划线文字 + 实心小三角（展开后朝下）；正文 `.details-body` 在左侧 5px 灰条里。用来放「什么样的扶手可以申请」这类大多数人不需要、少数人一定要看的说明。
+### Details `.details`
+Native details and summary Elements, Zero scripts can be opened. Summary rows `.details-summary` It is a deep blue line + Little Triangle (Expand Backwards); Body `.details-body` On the left 5px In the gray. Used to put“What kind of helper can apply for”Most people do not need this, The minority must see the explanation.
 
-### 插入说明 `.inset`、醒目提示 `.warning-text`、分块 `.block`
-`.inset` 左侧 5px 灰条，放补充规则；`.warning-text` 是 36px 炭墨圆里一个「!」加一句粗体（「施工前请不要自行拆除原有扶手」），图标用 `role="img"` 加 `aria-label="注意"`；`.block` 是暖石底的信息块，放「需要准备的材料」。
+### Insert Caption `.inset`, Visible tip `.warning-text`, Split `.block`
+`.inset` Left 5px Grey, Additional rules; `.warning-text` Yes 36px One in the coal“!”Add a bold (“Please don’t remove your old arm until work is done”), Icon `role="img"` Add `aria-label="Note"`; `.block` The hot stone information, Fire“Materials to be prepared”.
 
-### 核对清单 `.summary-list`
-提交前的「核对你的回答」：每行 `.summary-row` 三列「问题 / 回答 / 修改」，修改链接用 `aria-label` 写全问题名（「修改申请人姓名」），读屏不会只念一串「修改」。
+### Checklist `.summary-list`
+Before submitted“Check your answer”: Each row `.summary-row` Three Columns“Problem / Answer / Edit”, Modify Link Use `aria-label` Write the full question name (“Changing the applicant name”), Not just reading a series“Edit”.
 
-### 状态标签 `.tag`
-方角、粗体 16px、浅底 + 深一档 ink：`.tag-success` 符合 / 已完成，`.tag-info` 待评估 / 试运行，`.tag-error` 未通过，`.tag-warning` 即将截止，默认中性，`.tag-solid` 炭墨反白。全部 ≥ 7 : 1。
+### Status `.tag`
+Angle, Bold 16px, Light + Deep ink: `.tag-success` Match / Done, `.tag-info` To evaluate / Test Run, `.tag-error` Not passed, `.tag-warning` Nearing closure, Neutrality is, `.tag-solid` Charcoal Invert. All ≥ 7 : 1.
 
-### 结果确认回执 `.receipt`
-`.receipt-banner` 大松绿横幅（白字）：44px「申请已提交」+「你的申请编号」+ 32px 等宽 `.receipt-code`（样张用 `CQ-2026-0418`）。`.receipt-body` 写一句回执存在哪里，再用 `.next` 列「接下来会怎样」三步：编号方块 + 具体日期 + 一句会发生什么。办结页不再出现松绿主按钮，只留「打印回执」次按钮和「回到首页」链接。
+### Confirmed return `.receipt`
+`.receipt-banner` Green shore (White text): 44px“Application submitted”+“Your application number”+ 32px Mono `.receipt-code` (Sample `CQ-2026-0418`). `.receipt-body` Where to write a word, Again `.next` Columns“What happens next”Three steps: Numbering Blocks + Date + What happens a word. No more pine-green master buttons on the wrapping page, Only stay“Printback”Subbutton and“Home”Links.
 
-### 表格 `.table`
-直线表格：表头 2px 炭墨底线，行间 1px 分隔线；编号用 `code`，金额和日期列 `.num-col` 等宽右对齐。
+### Tables `.table`
+Line Table: Header 2px Coal line, Lines 1px Divider; Numbered by `code`, Amount and date `.num-col` Right to the right.
 
-## 夜间护眼（深色主题）
+## Night eye care (Dark Theme)
 
-给根元素或某一块加 `data-theme="dark"`：画布 `#0F1214`、分块 `#171B1F`、次分块 `#20262B`；正文 `#F3F4F6`（17.08 : 1）、次要字 `#B9C1CB`（10.34 : 1）；主按钮亮松绿 `#3DD68C` 配炭墨字 10.44，链接浅靛蓝 `#8DBEF5`，错误珊瑚红 `#FF8A80`，提醒明琥珀 `#FBBF24`。焦点仍是亮黄底块，下沿换成暖石白。样张末尾用一个局部 `data-theme="dark"` 容器实景演示了按钮、错误汇总框、输入框焦点、资格卡焦点和对比度矩阵。
+Add root elements or a piece `data-theme="dark"`: Canvas `#0F1214`, Split `#171B1F`, Sub-blocks `#20262B`; Body `#F3F4F6` (17.08 : 1), Secondary `#B9C1CB` (10.34 : 1); The main button is green `#3DD68C` Ink with Charcoal 10.44, Link to Blue `#8DBEF5`, Wrong coral red `#FF8A80`, Remind Meen Amber `#FBBF24`. The focus is still the bright yellow bottom, Change to warm white. Ended with a local `data-theme="dark"` The container shows the button, Error summary box, Enter Box Focus, Qualification card focus and contrast matrix.
 
-## 文案
+## Document
 
-- 用「你」，不用「您」「用户」「申请者」；一句话只讲一件事。
-- 标题就是问题：「家中哪里需要加装扶手？」，不是「改造位置信息」。
-- 日期写全：「12 月 31 日 17:00 截止」，不写「近期」「尽快」。
-- 不让人垫钱、不让人猜：补贴怎么发、谁来结算、多久有结果，在回执里一次写清。
+- Use“You”, Not needed“You”“User”“Applicant”; One word says only one thing.
+- Title is the problem: “Where do you need a rail? ”, Not“Modify Location Information”.
+- Dates written: “12 mo 31 day 17:00 Due”, No writing“Recent”“As soon as possible”.
+- No money, I can’t guess: How to Subsidy, Who to compare, How long is the result, In the reversal one time.
 
-## 宜 / 忌速查
+## Do / Fast Check
 
-- 宜：每个输入框都有可见的标签；错误汇总和字段错误一字不差；编号等宽。
-- 宜：焦点态在样张里单独演示；深色主题里实心色上的字换炭墨。
-- 宜：示例数据一律虚构，编号用 `CQ-2026-0418` 这种明显的样张格式，邮政编码用 `100000`。
-- 忌：渐变、模糊阴影、大圆角、细体字、比 14px 更小的字、比 48px 更小的点击目标。
-- 忌：只用颜色表达状态；把亮黄用作装饰或品牌色；把松绿用在「往回走」的动作上。
-- 忌：在样张或实际设计里出现真实机构名、品牌名、标志或可扫描的码。
+- Do: Visible labels for each input box; Error summation and field error do not differ; Number is wide.
+- Do: Focus on a stand-alone presentation; Ink for solid color in dark theme.
+- Do: Example data are all fictional, Numbered by `CQ-2026-0418` This clear form, Postal coding `100000`.
+- Avoid: Gradient, Blur Shadows, Big corner, Fine, More than 14px Less Words, More than 48px Less than a target.
+- Avoid: State in colour only; Use bright yellow as decoration or brand colour; Use the green“Go back”On the action.
+- Avoid: The real agency name appears in the sample or actual design, Brand name, Mark or Scannable Code.

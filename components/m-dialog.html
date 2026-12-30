@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>确认弹窗</title>
-<script type="application/json" id="meta">{"id":"m-dialog","zh":"确认弹窗","en":"Confirm Dialog","cat":"mobile","desc":"点删除订单弹出居中确认框，蒙层淡入、框体轻微放大弹出","desc_en":"Tap Delete Order to fade in the backdrop and pop a centered confirm dialog","needs":"css","play":"press","hint":"点删除订单","hint_en":"Tap delete","source":{"name":"WeUI","url":"https://github.com/Tencent/weui/blob/master/src/style/widget/weui-tips/weui-dialog.less","license":"MIT","author":"2017 THL A29 Limited (Tencent)"},"prompt":"移动端居中确认弹窗：248×172 圆角 22px 的小屏幕内，底层是一张订单摘要和「删除订单」描边红按钮。点击后半透明黑色蒙层淡入（.24s），12px 圆角的 --color-surface 确认框从 0.88 倍轻微放大弹出（.3s 弹簧曲线），内含标题、说明文字、顶部 0.5px --color-line 分隔线与左右均分的「取消」（--color-muted）和「确定」（--color-danger）按钮，中间竖线分隔，按下变浅灰；点按钮或蒙层关闭。纯 CSS（label 包 checkbox）。","prompt_en":"Mobile confirm dialog in a 248×172 screen (22px radius): an order card and outlined red Delete Order button sit underneath. Tapping fades in a dim backdrop (.24s) and pops a 12px-radius --color-surface dialog from 0.88× scale (.3s spring) with title, body, hairline top border, and equal Cancel (--color-muted) and Confirm (--color-danger) buttons split by a hairline. Tapping buttons or backdrop closes it. Pure CSS checkbox."}</script>
+<title>Confirm Dialog</title>
+<script type="application/json" id="meta">{"id":"m-dialog","en":"Confirm Dialog","cat":"mobile","desc":"Tap Delete Order to fade in the backdrop and pop a centered confirm dialog","desc_en":"Tap Delete Order to fade in the backdrop and pop a centered confirm dialog","needs":"css","play":"press","hint":"Tap delete","hint_en":"Tap delete","source":{"name":"WeUI","url":"https://github.com/Tencent/weui/blob/master/src/style/widget/weui-tips/weui-dialog.less","license":"MIT","author":"2017 THL A29 Limited (Tencent)"},"prompt":"Mobile confirm dialog in a 248×172 screen (22px radius): an order card and outlined red Delete Order button sit underneath. Tapping fades in a dim backdrop (.24s) and pops a 12px-radius --color-surface dialog from 0.88× scale (.3s spring) with title, body, hairline top border, and equal Cancel (--color-muted) and Confirm (--color-danger) buttons split by a hairline. Tapping buttons or backdrop closes it. Pure CSS checkbox.","prompt_en":"Mobile confirm dialog in a 248×172 screen (22px radius): an order card and outlined red Delete Order button sit underneath. Tapping fades in a dim backdrop (.24s) and pops a 12px-radius --color-surface dialog from 0.88× scale (.3s spring) with title, body, hairline top border, and equal Cancel (--color-muted) and Confirm (--color-danger) buttons split by a hairline. Tapping buttons or backdrop closes it. Pure CSS checkbox.","zh":"Confirm Dialog"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 确认弹窗 改写自 WeUI（MIT，© 2017 THL A29 Limited，https://github.com/Tencent/weui）的 weui-dialog.less：居中圆角框、标题正文与底部分栏双按钮；增加蒙层淡入与框体轻微放大弹出，改用纯 CSS 开关。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger */
+/* Confirm the window Adapted from  WeUI (MIT, © 2017 THL A29 Limited, https://github.com/Tencent/weui)of weui-dialog.less: Centred Round Box, Header Body and Bottom Column Double Button; Increase masked desorption with a slight magnification of frame, Change to pure CSS Switch.
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger */
 .c-m-dialog{position:relative;display:block;cursor:pointer;width:248px;height:172px;border-radius:22px;overflow:hidden;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-m-dialog input{position:absolute;opacity:0;pointer-events:none}
 .c-m-dialog .dg-page,.c-m-dialog .dg-mask,.c-m-dialog .dg-box,.c-m-dialog .dg-hd,.c-m-dialog .dg-bd,.c-m-dialog .dg-ft{display:block}
@@ -46,35 +46,35 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <label class="c-m-dialog" data-comp="m-dialog">
-  <input type="checkbox" aria-label="删除订单">
+  <input type="checkbox" aria-label="Delete">
   <span class="dg-page">
-    <span class="dg-card"><i class="dg-pic" aria-hidden="true"></i><span class="dg-lines"><b>桂花乌龙奶茶</b><span>已完成 实付 ¥42</span></span></span>
-    <span class="dg-open">删除订单</span>
+    <span class="dg-card"><i class="dg-pic" aria-hidden="true"></i><span class="dg-lines"><b>Milk tea</b><span>Done Paid ¥42</span></span></span>
+    <span class="dg-open">Delete</span>
   </span>
   <span class="dg-mask"></span>
-  <span class="dg-box" role="dialog" aria-label="删除订单确认">
-    <span class="dg-hd">删除订单</span>
-    <span class="dg-bd">删除后订单记录无法恢复<br>确认要删除吗？</span>
-    <span class="dg-ft"><span class="dg-btn dg-cancel">取消</span><span class="dg-btn dg-ok">确定</span></span>
+  <span class="dg-box" role="dialog" aria-label="Delete order confirmation">
+    <span class="dg-hd">Delete</span>
+    <span class="dg-bd">This cannot be undone.<br>Delete order? </span>
+    <span class="dg-ft"><span class="dg-btn dg-cancel">Cancel</span><span class="dg-btn dg-ok">OK</span></span>
   </span>
 </label>
 </div>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const box = el.querySelector('input')
   const DEMO = {
     settle () { box.checked = true },
@@ -94,7 +94,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

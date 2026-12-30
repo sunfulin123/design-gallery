@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>思考流光字</title>
-<script type="application/json" id="meta">{"id":"text-shimmer","zh":"思考流光字","en":"Text Shimmer","cat":"ai","desc":"AI 对话里经典的「正在深度思考…」扫光文字，可切换思考、检索、生成三个阶段","desc_en":"The classic AI thinking shimmer text, switchable across thinking, searching and writing stages","needs":"js","play":"auto","hint":"点阶段切换","hint_en":"Tap a stage","source":{"name":"Motion Primitives Text Shimmer","url":"https://github.com/ibelick/motion-primitives/blob/main/components/core/text-shimmer.tsx","license":"MIT","author":"Julien Thibeaut"},"prompt":"思考流光字：300×180 对话面板，上方主色用户气泡，下方 AI 行：旋转的 conic 渐变头像 + 状态胶囊（阶段图标 + 流光文字 + 计秒）+ 两条骨架条。流光文字把两层背景裁进文字（background-clip:text、文字透明）：窄高光带 linear-gradient(90deg, 透明 50%-宽, --color-text, 透明 50%+宽) 叠在 --color-muted 底色上，高光半宽 = 字数 × 3px，background-size 250%，2s 线性从 100% 扫到 0%（从左往右掠过）。底部三段胶囊「思考中 / 检索中 / 生成中」切换文字、图标，新文字模糊淡入，骨架条变长，计时归零。减少动效时高光停在文字中间。","prompt_en":"Text shimmer: a 300×180 chat panel with a primary user bubble and an AI row: spinning conic avatar, status capsule (stage icon, shimmer text, seconds) and skeleton bars. The text clips two backgrounds: a narrow band linear-gradient(90deg, transparent, --color-text, transparent) over --color-muted; half-width = chars × 3px, size 250%, sweeping 100% to 0% in 2s. Three chips switch stages with a blur-in. Reduced motion: band parked mid-text."}</script>
+<title>Text Shimmer</title>
+<script type="application/json" id="meta">{"id":"text-shimmer","en":"Text Shimmer","cat":"ai","desc":"The classic AI thinking shimmer text, switchable across thinking, searching and writing stages","desc_en":"The classic AI thinking shimmer text, switchable across thinking, searching and writing stages","needs":"js","play":"auto","hint":"Tap a stage","hint_en":"Tap a stage","source":{"name":"Motion Primitives Text Shimmer","url":"https://github.com/ibelick/motion-primitives/blob/main/components/core/text-shimmer.tsx","license":"MIT","author":"Julien Thibeaut"},"prompt":"Text shimmer: a 300×180 chat panel with a primary user bubble and an AI row: spinning conic avatar, status capsule (stage icon, shimmer text, seconds) and skeleton bars. The text clips two backgrounds: a narrow band linear-gradient(90deg, transparent, --color-text, transparent) over --color-muted; half-width = chars × 3px, size 250%, sweeping 100% to 0% in 2s. Three chips switch stages with a blur-in. Reduced motion: band parked mid-text.","prompt_en":"Text shimmer: a 300×180 chat panel with a primary user bubble and an AI row: spinning conic avatar, status capsule (stage icon, shimmer text, seconds) and skeleton bars. The text clips two backgrounds: a narrow band linear-gradient(90deg, transparent, --color-text, transparent) over --color-muted; half-width = chars × 3px, size 250%, sweeping 100% to 0% in 2s. Three chips switch stages with a blur-in. Reduced motion: band parked mid-text.","zh":"Text Shimmer"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--color-success:#2eb85c;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.12);--color-primary:#3898ff}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 思考流光字 · 改写自 Motion Primitives 的 Text Shimmer（MIT，© Julien Thibeaut / ibelick，https://github.com/ibelick/motion-primitives/blob/main/components/core/text-shimmer.tsx）
-   原版是 React + framer-motion 动 background-position，这里改成纯 CSS 动画：两层背景（窄高光带 + 底色）裁进文字，高光宽度跟字数走，2 秒从左扫到右。读 --color-surface / --color-text / --color-muted / --color-line / --color-primary */
+/* Thinking the word · Adapted from  Motion Primitives of Text Shimmer (MIT, © Julien Thibeaut / ibelick, https://github.com/ibelick/motion-primitives/blob/main/components/core/text-shimmer.tsx)
+   Original is React + framer-motion Move background-position, It’s pure here CSS Animation: Two levels of background (Narrow high light belt + Base)Adjust Text, High light width and word count, 2 Swipe the second from left to right. Read --color-surface / --color-text / --color-muted / --color-line / --color-primary */
 .c-text-shimmer{position:relative;width:300px;height:180px;box-sizing:border-box;padding:15px 16px 13px;border-radius:18px;display:flex;flex-direction:column;font-family:var(--font-sans,system-ui);color:var(--color-text,#141413);background:var(--color-surface,#fff);box-shadow:inset 0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 14px 32px -16px rgba(0,0,0,.3)}
 .c-text-shimmer .ts-user{align-self:flex-end;max-width:80%;padding:7px 12px;border-radius:14px 14px 4px 14px;font-size:12px;line-height:1.4;color:#fff;background:var(--color-primary,#0a84ff)}
 .c-text-shimmer .ts-ai{display:flex;gap:9px;margin-top:13px}
@@ -53,24 +53,24 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <div class="c-text-shimmer" data-comp="text-shimmer" data-ph="0">
-  <div class="ts-user">帮我总结一下 Q3 用户增长报告</div>
+  <div class="ts-user">Help me to summarize Q3 User growth report</div>
   <div class="ts-ai">
     <span class="ts-av" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/></svg></span>
     <div class="ts-col">
       <div class="ts-cap" aria-live="polite">
         <svg class="ts-ic" viewBox="0 0 24 24" aria-hidden="true"><g class="ts-g0"><path d="M9 18.5h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8v.3h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></g><g class="ts-g1"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></g><g class="ts-g2"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></g></svg>
-        <span class="ts-sh">正在深度思考…</span><em class="ts-sec">0s</em>
+        <span class="ts-sh">Thinking deeply…</span><em class="ts-sec">0s</em>
       </div>
       <div class="ts-sk" aria-hidden="true"><i></i><i></i></div>
     </div>
   </div>
-  <div class="ts-ph" role="group" aria-label="AI 状态"><button type="button" aria-pressed="true">思考中</button><button type="button" aria-pressed="false">检索中</button><button type="button" aria-pressed="false">生成中</button></div>
+  <div class="ts-ph" role="group" aria-label="AI Status"><button type="button" aria-pressed="true">Thinking</button><button type="button" aria-pressed="false">Retrieving</button><button type="button" aria-pressed="false">Generating</button></div>
 </div>
 </div>
 <script data-comp>
-/* 思考流光字逻辑：点阶段胶囊切换「思考 / 检索 / 生成」：换文字（高光宽度跟字数走）、换图标、骨架条变长，计时从 0 重新数（舞台暂停时不数） */
+/* Thinking about fluorescent logic: A point capsule switch“Thinking / Search / Generate”: Change Text (High light width and word count), Change Icon, Bones are getting longer, Timed from 0 Renumber (The stage’s been suspended) */
 (() => {
-  const TEXT = ['正在深度思考…', '正在检索 12 篇资料…', '正在生成回答…']
+  const TEXT = ['Thinking deeply…', 'Is searching 12 Information…', 'Generating answer…']
   const root = document.documentElement
   document.querySelectorAll('.c-text-shimmer').forEach((el) => {
     const sh = el.querySelector('.ts-sh'); const sec = el.querySelector('.ts-sec'); const tabs = [...el.querySelectorAll('.ts-ph button')]; let n = 0, timer = 0
@@ -89,29 +89,29 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     new MutationObserver(syncTimer).observe(root, { attributes: true, attributeFilter: ['class'] })
     syncTimer()
     sh.style.setProperty('--ts-n', [...TEXT[0]].length)
-    el.tsShow = show; el.tsSec = (v) => { n = v; sec.textContent = v + 's' } // 给演示舞台用
+    el.tsShow = show; el.tsSec = (v) => { n = v; sec.textContent = v + 's' } // To show the stage
   })
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const DEMO = {
-    settle () { el.tsShow(0, true); el.tsSec(4) }, // 落定：「正在深度思考…」，高光停在文字中间（减少动效时）
-    loop (later) { later(() => { el.tsShow((+el.dataset.ph + 1) % 3); DEMO.loop(later) }, 3400) }, // 每 3.4 秒推进一个阶段，循环
+    settle () { el.tsShow(0, true); el.tsSec(4) }, // Set: “Thinking deeply…”, High light stops in the middle of text (Reducing Effect)
+    loop (later) { later(() => { el.tsShow((+el.dataset.ph + 1) % 3); DEMO.loop(later) }, 3400) }, // Every 3.4 Seconds to move a stage, Cycle
     stop () {},
   }
   // =====================
@@ -122,7 +122,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

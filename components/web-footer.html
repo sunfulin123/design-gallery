@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>网页页脚</title>
-<script type="application/json" id="meta">{"id":"web-footer","zh":"网页页脚","en":"Website Footer","cat":"web","desc":"多栏品牌与导航链接配底部状态和语言切换胶囊","desc_en":"Multi-column brand and link footer with status dot and language switch pill","needs":"css","play":"press","hint":"切换语言胶囊","hint_en":"Toggle language","source":{"name":"daisyUI","url":"https://github.com/saadeghi/daisyui/blob/master/packages/daisyui/src/components/footer.css","license":"MIT","author":"2020 Pouya Saadeghi"},"prompt":"网站紧凑多栏页脚：宽 298px 圆角 16px 的 --color-surface 卡片，照 daisyUI footer.css 的多列网格与弱化分栏标题（footer-title）排布。左侧为「云杉工坊」标志、一句话简介与三枚内联抽象社区图标；右侧「产品」「支持」两列链接，悬停切 --color-primary 高亮；底栏由 0.5px --color-line 分隔，左版权与绿色在线状态点，右纯 CSS checkbox 胶囊在「中文 / EN」间弹簧滑动切换。读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-success。","prompt_en":"Compact web footer, 298px, 16px-radius --color-surface card adapted from daisyUI footer.css multi-column grid and muted section headings. Left holds a fictional brand mark, tagline and three SVG icons; right holds Product and Support columns with --color-primary hover. Bottom .5px --color-line bar pairs copyright, a --color-success dot and a pure-CSS spring language switch pill. Reads --color-surface/text/muted/line/primary/success."}</script>
+<title>Website Footer</title>
+<script type="application/json" id="meta">{"id":"web-footer","en":"Website Footer","cat":"web","desc":"Multi-column brand and link footer with status dot and language switch pill","desc_en":"Multi-column brand and link footer with status dot and language switch pill","needs":"css","play":"press","hint":"Toggle language","hint_en":"Toggle language","source":{"name":"daisyUI","url":"https://github.com/saadeghi/daisyui/blob/master/packages/daisyui/src/components/footer.css","license":"MIT","author":"2020 Pouya Saadeghi"},"prompt":"Compact web footer, 298px, 16px-radius --color-surface card adapted from daisyUI footer.css multi-column grid and muted section headings. Left holds a fictional brand mark, tagline and three SVG icons; right holds Product and Support columns with --color-primary hover. Bottom .5px --color-line bar pairs copyright, a --color-success dot and a pure-CSS spring language switch pill. Reads --color-surface/text/muted/line/primary/success.","prompt_en":"Compact web footer, 298px, 16px-radius --color-surface card adapted from daisyUI footer.css multi-column grid and muted section headings. Left holds a fictional brand mark, tagline and three SVG icons; right holds Product and Support columns with --color-primary hover. Bottom .5px --color-line bar pairs copyright, a --color-success dot and a pure-CSS spring language switch pill. Reads --color-surface/text/muted/line/primary/success.","zh":"Website Footer"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 网页页脚 改写自 daisyUI（MIT，© 2020 Pouya Saadeghi，https://github.com/saadeghi/daisyui）的 packages/daisyui/src/components/footer.css：多栏网格与弱化分栏标题层次；去 Tailwind，缩成紧凑卡片并加语言切换胶囊。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-success */
+/* Web Footer Adapted from  daisyUI (MIT, © 2020 Pouya Saadeghi, https://github.com/saadeghi/daisyui)of packages/daisyui/src/components/footer.css: Multiple Bar Grid and Fragmentation Column Header Level; Go to Tailwind, Condensed to a compact card with language to switch capsules.
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-success */
 .c-web-footer{--ft-sp:linear(0,.07,.245,.475,.716,.931,1.1,1.212,1.267,1.272,1.239,1.184,1.118,1.054,.999,.958,.934,.925,.928,.94,.956,.975,.992,1.005,1.015,1.02,1.021,1.019,1.015,1.01,1.005,1.001,.997,.995,.994,.994,.995,.996,.998,.999,1);box-sizing:border-box;width:298px;padding:13px 14px 10px;border-radius:16px;display:grid;gap:10px;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-web-footer .ft-cols{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:10px;align-items:start}
 .c-web-footer .ft-brand{display:grid;gap:6px}
@@ -50,39 +50,39 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <footer class="c-web-footer" data-comp="web-footer">
   <div class="ft-cols">
     <div class="ft-brand">
-      <div class="ft-logo"><i class="ft-mark"><svg viewBox="0 0 16 16"><path d="M8 2.5L3 13h10L8 2.5z"/></svg></i>云杉工坊</div>
-      <p class="ft-bio">轻巧顺手的网页模块与配色工具</p>
+      <div class="ft-logo"><i class="ft-mark"><svg viewBox="0 0 16 16"><path d="M8 2.5L3 13h10L8 2.5z"/></svg></i>Clouds</div>
+      <p class="ft-bio">Easy and handy web modules and coloring tools</p>
       <div class="ft-soc" aria-hidden="true">
         <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M2.5 8h11M8 2.5c1.8 1.6 1.8 9.4 0 11M8 2.5c-1.8 1.6-1.8 9.4 0 11"/></svg></span>
         <span><svg viewBox="0 0 16 16"><path d="M3 4.5h10v7H6.5L3 13.5v-9z"/></svg></span>
         <span><svg viewBox="0 0 16 16"><rect x="2.5" y="4" width="11" height="8" rx="1.5"/><path d="M3 4.5L8 8.5l5-4"/></svg></span>
       </div>
     </div>
-    <div class="ft-col"><div class="ft-title">产品</div><span class="ft-link">设计模板</span><span class="ft-link">组件合集</span><span class="ft-link">更新日志</span></div>
-    <div class="ft-col"><div class="ft-title">支持</div><span class="ft-link">帮助中心</span><span class="ft-link">服务条款</span><span class="ft-link">联系我们</span></div>
+    <div class="ft-col"><div class="ft-title">Products</div><span class="ft-link">Design Templates</span><span class="ft-link">Component Collection</span><span class="ft-link">Update Log</span></div>
+    <div class="ft-col"><div class="ft-title">Support</div><span class="ft-link">Help</span><span class="ft-link">Terms of service</span><span class="ft-link">Contact us</span></div>
   </div>
   <div class="ft-bot">
-    <span class="ft-copy"><i class="ft-dot"></i>© 2026 云杉工坊</span>
-    <label class="ft-lang"><input type="checkbox" aria-label="切换语言"><i class="ft-thumb"></i><span class="ft-zh">中文</span><span class="ft-en">EN</span></label>
+    <span class="ft-copy"><i class="ft-dot"></i>© 2026 Clouds</span>
+    <label class="ft-lang"><input type="checkbox" aria-label="Toggle Language"><i class="ft-thumb"></i><span class="ft-zh">English</span><span class="ft-en">EN</span></label>
   </div>
 </footer>
 </div>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const box = el.querySelector('input')
   const DEMO = {
     settle () { box.checked = false },
@@ -101,7 +101,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

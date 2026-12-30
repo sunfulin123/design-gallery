@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>液体进度条</title>
-<script type="application/json" id="meta">{"id":"liquid-progress","zh":"液体进度条","en":"Liquid Progress","cat":"loading","desc":"胶囊内水位缓缓上涨，两层错开波浪晃动，百分比随水位同步涨落","desc_en":"Water rises in the capsule, two waves sway, and the percentage climbs with it","needs":"css","play":"auto","hint":"点一下重注","hint_en":"Tap to refill","source":null,"prompt":"液体进度胶囊：214×86 圆角玻璃胶囊容器（--color-surface + 内凹影 + 顶部镜面高光），水位从底向上平滑上涨（4.4s 循环）；水面叠加前后两层相位错开的矢量正弦波浪反向流动（2.2s / 3.1s），液面内有细微气泡上浮。中央等宽百分比采用双层数字滚筒（底字 --color-text、上层纯白配 clip-path 随水位同步裁切），水位漫过处数字实时反白。纯 CSS（checkbox 双动画重播），按下轻压回弹。颜色读 --color-surface / --color-text / --color-primary / --color-line，减少动效定格在 81% 波浪水位态。","prompt_en":"Liquid progress: 214×86 glass capsule. Water rises in a 4.4s loop; two phase-offset SVG sine waves drift opposite ways (2.2s / 3.1s); bubbles rise. A tabular percentage reel is doubled: --color-text below, white above, clip-path synced to the water so digits invert. Pure CSS (checkbox swaps animations to replay). Reads --color-surface / --color-text / --color-primary / --color-line; reduced motion: frozen at 81%."}</script>
+<title>Liquid Progress</title>
+<script type="application/json" id="meta">{"id":"liquid-progress","en":"Liquid Progress","cat":"loading","desc":"Water rises in the capsule, two waves sway, and the percentage climbs with it","desc_en":"Water rises in the capsule, two waves sway, and the percentage climbs with it","needs":"css","play":"auto","hint":"Tap to refill","hint_en":"Tap to refill","source":null,"prompt":"Liquid progress: 214×86 glass capsule. Water rises in a 4.4s loop; two phase-offset SVG sine waves drift opposite ways (2.2s / 3.1s); bubbles rise. A tabular percentage reel is doubled: --color-text below, white above, clip-path synced to the water so digits invert. Pure CSS (checkbox swaps animations to replay). Reads --color-surface / --color-text / --color-primary / --color-line; reduced motion: frozen at 81%.","prompt_en":"Liquid progress: 214×86 glass capsule. Water rises in a 4.4s loop; two phase-offset SVG sine waves drift opposite ways (2.2s / 3.1s); bubbles rise. A tabular percentage reel is doubled: --color-text below, white above, clip-path synced to the water so digits invert. Pure CSS (checkbox swaps animations to replay). Reads --color-surface / --color-text / --color-primary / --color-line; reduced motion: frozen at 81%.","zh":"Liquid Progress"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--color-success:#2eb85c;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.13);--color-primary:#2e93ff}
@@ -14,7 +14,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 液体进度条 · 纯 CSS 双层错位波浪上涨 + 水线反白百分比。颜色读设计变量：--color-surface / --color-text / --color-primary / --color-line */
+/* Liquid progress bar · Pure CSS Double-story mispositioning wave rises + Percentage of water line inverted. Colour Read Design Variables: --color-surface / --color-text / --color-primary / --color-line */
 .c-liquid-progress{--lp-w:214px;--lp-h:86px;--lp-acc:var(--color-primary,#0a84ff);--lp-spring:linear(0,.05,.18,.36,.56,.75,.91,1.03,1.1,1.12,1.1,1.07,1.03,.99,.97,.96,.97,.98,1,1.01,1.01,1,1,1);position:relative;display:inline-grid;place-items:center;width:var(--lp-w);height:var(--lp-h);cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:var(--font-sans,system-ui)}
 .c-liquid-progress input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer;z-index:5}
 .c-liquid-progress .lp-tank{position:relative;width:var(--lp-w);height:var(--lp-h);border-radius:43px;overflow:hidden;background:var(--color-surface,#fff);box-shadow:inset 0 2px 6px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.45),0 0 0 .5px var(--color-line,rgba(0,0,0,.11)),0 2px 5px rgba(0,0,0,.06),0 18px 36px -14px color-mix(in srgb,var(--lp-acc) 36%,rgba(0,0,0,.32));transition:transform .56s var(--lp-spring),box-shadow .35s ease;isolation:isolate}
@@ -62,7 +62,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <label class="c-liquid-progress" data-comp="liquid-progress">
-  <input type="checkbox" aria-label="重新注水演示">
+  <input type="checkbox" aria-label="Re-water the demo">
   <span class="lp-tank">
     <span class="lp-num ink" aria-hidden="true"><span class="lp-win"><span class="lp-reel"><b>12%</b><b>24%</b><b>36%</b><b>48%</b><b>59%</b><b>68%</b><b>81%</b><b>92%</b><b>100%</b></span></span></span>
     <span class="lp-fill" aria-hidden="true">
@@ -78,25 +78,25 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 </label>
 </div>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const box = el.querySelector('input')
   const DEMO = {
-    settle () { box.checked = false }, // 落定状态：81%，水面在数字上方，数字整个泡在水里
-    loop () {}, // 纯 CSS 4.4s 持续注水波动循环
+    settle () { box.checked = false }, // Disable Status: 81%, The water above the numbers, The numbers are in the water
+    loop () {}, // Pure CSS 4.4s Continuous fluctuation cycle
     stop () { el.classList.remove('is-press') },
   }
   // =====================
@@ -107,7 +107,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

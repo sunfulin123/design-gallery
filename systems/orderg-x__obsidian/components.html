@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dsh-design" content="web">
-<title>组件 · 黑曜 Obsidian</title>
+<title>Obsidian · Design system</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
 <style>
@@ -271,117 +271,117 @@
 </svg>
 
 <header class="wrap topnav" id="top">
-  <a class="brand" href="#top"><span class="ws-mark"><svg class="i"><use href="#i-shard"/></svg></span>黑曜 Obsidian<span class="badge is-outline is-mono">v1</span></a>
-  <nav class="toc" aria-label="目录">
-    <a href="#sec-color">颜色</a><a href="#sec-type">字体</a><a href="#sec-layout">版式</a><a href="#sec-buttons">按钮</a><a href="#sec-cmdk">命令面板</a><a href="#sec-issues">议题</a><a href="#sec-agent">AI 工作台</a><a href="#sec-code">Diff 与终端</a><a href="#sec-nav">导航</a><a href="#sec-forms">表单</a><a href="#sec-feedback">反馈</a><a href="#sec-data">数据</a><a href="#sec-themes">主题</a>
+  <a class="brand" href="#top"><span class="ws-mark"><svg class="i"><use href="#i-shard"/></svg></span>Obsidian<span class="badge is-outline is-mono">v1</span></a>
+  <nav class="toc" aria-label="Contents">
+    <a href="#sec-color">Colors</a><a href="#sec-type">Type</a><a href="#sec-layout">Layout</a><a href="#sec-buttons">Buttons</a><a href="#sec-cmdk">Commands</a><a href="#sec-issues">Issues</a><a href="#sec-agent">AI Workspace</a><a href="#sec-code">Diff and terminal</a><a href="#sec-nav">Nav</a><a href="#sec-forms">Forms</a><a href="#sec-feedback">Feedback</a><a href="#sec-data">Data</a><a href="#sec-themes">Theme</a>
   </nav>
-  <span class="topnav-end"><span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span>跳转</span>
+  <span class="topnav-end"><span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span>Open</span>
 </header>
 
 <main class="wrap">
 
   <section class="hero" aria-labelledby="hero-title">
     <div>
-      <p class="eyebrow"><span class="badge is-accent is-mono">SYSTEM</span>设计系统 · 工程团队与智能体工作台</p>
-      <h1 class="display" id="hero-title">黑曜 <span>Obsidian</span></h1>
-      <p class="dek">给工程团队、项目管理和 AI 智能体工作台的精密暗黑设计系统。四级深冷石墨台阶、1px 发丝冷边、钛白主操作、一点冷钴青；键盘优先，信息密而不挤。附一套「白昼实验室」浅色主题。</p>
+      <p class="eyebrow"><span class="badge is-accent is-mono">SYSTEM</span>Design system · Engineering and AI workspaces</p>
+      <h1 class="display" id="hero-title">Obsidian</h1>
+      <p class="dek">A keyboard-first workspace for engineers and AI agents. Four steel tones and fine borders separate dense views. White highlights primary actions. Switch to the light theme for daytime use. </p>
       <div class="hero-actions">
-        <a class="btn btn-primary is-lg" href="#sec-cmdk">从命令面板看起<span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span></a>
-        <a class="btn btn-secondary is-lg" href="#sec-color">色板与对比度</a>
-        <a class="btn btn-ghost is-lg" href="#sec-themes"><svg class="i"><use href="#i-sun"/></svg>白昼主题</a>
+        <a class="btn btn-primary is-lg" href="#sec-cmdk">From the command panel<span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span></a>
+        <a class="btn btn-secondary is-lg" href="#sec-color">Color and contrast</a>
+        <a class="btn btn-ghost is-lg" href="#sec-themes"><svg class="i"><use href="#i-sun"/></svg>Day theme</a>
       </div>
     </div>
     <div>
       <dl class="facts">
-        <div><dt>界面基准字号</dt><dd>13<small>px</small></dd></div>
-        <div><dt>列表行高</dt><dd>36<small>px</small></dd></div>
-        <div><dt>圆角三档</dt><dd>4 · 6 · 8</dd></div>
-        <div><dt>主题</dt><dd>2<small>暗 / 明</small></dd></div>
+        <div><dt>Interface reference number</dt><dd>13<small>px</small></dd></div>
+        <div><dt>List Row High</dt><dd>36<small>px</small></dd></div>
+        <div><dt>Circular Three</dt><dd>4 · 6 · 8</dd></div>
+        <div><dt>Theme</dt><dd>2<small>Dark / By</small></dd></div>
       </dl>
       <div class="files"><span class="ref-chip"><svg class="i"><use href="#i-file"/></svg>tokens.css</span><span class="ref-chip"><svg class="i"><use href="#i-file"/></svg>components.css</span><span class="ref-chip"><svg class="i"><use href="#i-file"/></svg>components.html</span><span class="ref-chip"><svg class="i"><use href="#i-file"/></svg>DESIGN.md</span></div>
     </div>
   </section>
 
-  <div class="app-window" aria-label="应用示例">
-    <div class="window-bar"><span class="term-dots"><i></i><i></i><i></i></span><span class="title">Obsidian Lab · 平台 · 议题</span><span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span></div>
+  <div class="app-window" aria-label="Apply Example">
+    <div class="window-bar"><span class="term-dots"><i></i><i></i><i></i></span><span class="title">Obsidian Lab · Platform · Issues</span><span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span></div>
     <div class="app has-panel">
-      <nav class="sidebar" aria-label="主导航">
+      <nav class="sidebar" aria-label="Main menu">
         <a class="sidebar-head" href="#sec-nav"><span class="ws-mark"><svg class="i"><use href="#i-shard"/></svg></span>Obsidian Lab<svg class="i"><use href="#i-chev-d"/></svg></a>
-        <a class="nav-search" href="#sec-cmdk"><svg class="i is-sm"><use href="#i-search"/></svg>搜索或跳转<span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span></a>
-        <a class="nav-item" href="#sec-nav"><svg class="i"><use href="#i-inbox"/></svg>收件箱<span class="counter is-accent">4</span></a>
-        <a class="nav-item" href="#sec-nav"><svg class="i"><use href="#i-user"/></svg>我的议题<span class="nav-count">12</span></a>
-        <a class="nav-item" href="#sec-agent"><svg class="i"><use href="#i-sparkle"/></svg>智能体<span class="nav-count"><span class="dot is-live hue-green"></span> 2</span></a>
-        <a class="nav-item" href="#sec-nav"><svg class="i"><use href="#i-layers"/></svg>视图</a>
-        <p class="nav-section">团队</p>
-        <a class="nav-item" href="#sec-nav"><span class="team-mark hue-cyan">平</span>平台<svg class="i chev"><use href="#i-chev-d"/></svg></a>
-        <a class="nav-item is-child" href="#sec-issues" aria-current="page">议题</a>
-        <a class="nav-item is-child" href="#sec-nav">周期</a>
-        <a class="nav-item is-child" href="#sec-nav">项目</a>
-        <a class="nav-item" href="#sec-nav"><span class="team-mark hue-amber">端</span>客户端<svg class="i chev"><use href="#i-chev-r"/></svg></a>
-        <a class="nav-item" href="#sec-nav"><span class="team-mark hue-green">数</span>数据<svg class="i chev"><use href="#i-chev-r"/></svg></a>
-        <div class="sidebar-foot"><span class="avatar is-online hue-cyan">林</span>林夕<span class="spacer"></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-sliders"/></svg></span></div>
+        <a class="nav-search" href="#sec-cmdk"><svg class="i is-sm"><use href="#i-search"/></svg>Search or Jump<span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span></a>
+        <a class="nav-item" href="#sec-nav"><svg class="i"><use href="#i-inbox"/></svg>Inbox<span class="counter is-accent">4</span></a>
+        <a class="nav-item" href="#sec-nav"><svg class="i"><use href="#i-user"/></svg>My topic<span class="nav-count">12</span></a>
+        <a class="nav-item" href="#sec-agent"><svg class="i"><use href="#i-sparkle"/></svg>Smart body<span class="nav-count"><span class="dot is-live hue-green"></span> 2</span></a>
+        <a class="nav-item" href="#sec-nav"><svg class="i"><use href="#i-layers"/></svg>View</a>
+        <p class="nav-section">Team</p>
+        <a class="nav-item" href="#sec-nav"><span class="team-mark hue-cyan">P</span>Platform<svg class="i chev"><use href="#i-chev-d"/></svg></a>
+        <a class="nav-item is-child" href="#sec-issues" aria-current="page">Issues</a>
+        <a class="nav-item is-child" href="#sec-nav">Cycle</a>
+        <a class="nav-item is-child" href="#sec-nav">Projects</a>
+        <a class="nav-item" href="#sec-nav"><span class="team-mark hue-amber">End</span>Client<svg class="i chev"><use href="#i-chev-r"/></svg></a>
+        <a class="nav-item" href="#sec-nav"><span class="team-mark hue-green">D</span>Data<svg class="i chev"><use href="#i-chev-r"/></svg></a>
+        <div class="sidebar-foot"><span class="avatar is-online hue-cyan">L</span>LIN<span class="spacer"></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-sliders"/></svg></span></div>
       </nav>
 
       <div class="app-main">
         <div class="view-head">
-          <nav class="crumbs" aria-label="位置"><span class="team-mark hue-cyan">平</span><a href="#sec-nav">平台</a><svg class="i sep"><use href="#i-chev-r"/></svg><span aria-current="page">议题</span></nav>
-          <nav class="tabs is-pill" aria-label="视图"><a class="tab" href="#sec-issues">全部</a><a class="tab" href="#sec-issues" aria-current="page">进行中</a><a class="tab" href="#sec-issues">评审中</a></nav>
+          <nav class="crumbs" aria-label="Location"><span class="team-mark hue-cyan">P</span><a href="#sec-nav">Platform</a><svg class="i sep"><use href="#i-chev-r"/></svg><span aria-current="page">Issues</span></nav>
+          <nav class="tabs is-pill" aria-label="View"><a class="tab" href="#sec-issues">All</a><a class="tab" href="#sec-issues" aria-current="page">Active</a><a class="tab" href="#sec-issues">Under review</a></nav>
           <span class="spacer"></span>
-          <div class="segmented is-icon" role="group" aria-label="布局"><button class="seg" type="button" aria-pressed="true" aria-label="列表"><svg class="i"><use href="#i-list"/></svg></button><button class="seg" type="button" aria-pressed="false" aria-label="看板"><svg class="i"><use href="#i-board"/></svg></button></div>
-          <a class="btn btn-primary is-sm" href="#sec-issues"><svg class="i"><use href="#i-plus"/></svg>新建<kbd class="kbd">C</kbd></a>
+          <div class="segmented is-icon" role="group" aria-label="Layout"><button class="seg" type="button" aria-pressed="true" aria-label="List"><svg class="i"><use href="#i-list"/></svg></button><button class="seg" type="button" aria-pressed="false" aria-label="Signs of"><svg class="i"><use href="#i-board"/></svg></button></div>
+          <a class="btn btn-primary is-sm" href="#sec-issues"><svg class="i"><use href="#i-plus"/></svg>New<kbd class="kbd">C</kbd></a>
         </div>
         <div class="filter-bar">
-          <span class="filter-chip"><span class="k"><span class="status is-progress"></span>状态</span><span class="op">是</span><span>进行中</span><span class="x"><svg class="i"><use href="#i-x"/></svg></span></span>
-          <span class="filter-chip"><span class="k"><svg class="i"><use href="#i-tag"/></svg>标签</span><span class="op">含</span><span>网络</span><span class="x"><svg class="i"><use href="#i-x"/></svg></span></span>
-          <a class="btn btn-ghost is-sm" href="#sec-issues"><svg class="i"><use href="#i-filter"/></svg>筛选</a>
+          <span class="filter-chip"><span class="k"><span class="status is-progress"></span>Status</span><span class="op">Yes</span><span>Active</span><span class="x"><svg class="i"><use href="#i-x"/></svg></span></span>
+          <span class="filter-chip"><span class="k"><svg class="i"><use href="#i-tag"/></svg>Tags</span><span class="op">Ham</span><span>Network</span><span class="x"><svg class="i"><use href="#i-x"/></svg></span></span>
+          <a class="btn btn-ghost is-sm" href="#sec-issues"><svg class="i"><use href="#i-filter"/></svg>Filter</a>
           <span class="spacer"></span>
-          <span class="faint mono" style="font-size:12px">8 个议题</span>
+          <span class="faint mono" style="font-size:12px">8 Topic</span>
         </div>
         <div class="issue-list is-flush">
-          <div class="issue-group"><span class="status is-progress"></span>进行中<span class="count">4</span></div>
-          <a class="issue-row is-selected" href="#sec-issues"><span class="prio is-urgent" aria-label="紧急">!</span><span class="issue-id">OBS-482</span><span class="status is-progress"></span><span class="issue-title">灰度时重试打满连接池</span><span class="issue-meta"><span class="tag hue-red">事故</span></span><span class="avatar hue-cyan">林</span><span class="issue-date">12-05</span></a>
-          <a class="issue-row" href="#sec-issues"><span class="prio is-high"><i></i><i></i><i></i></span><span class="issue-id">OBS-479</span><span class="status is-progress"></span><span class="issue-title">命令面板支持拼音匹配</span><span class="issue-meta"><span class="tag hue-cyan">体验</span></span><span class="avatar hue-amber">周</span><span class="issue-date">12-06</span></a>
-          <a class="issue-row" href="#sec-issues"><span class="prio is-med"><i></i><i></i><i></i></span><span class="issue-id">OBS-476</span><span class="status is-progress"></span><span class="issue-title">工具调用加超时与取消</span><span class="issue-meta"><span class="tag hue-teal">AI</span></span><span class="avatar hue-green">许</span><span class="issue-date">12-08</span></a>
-          <a class="issue-row" href="#sec-issues"><span class="prio is-low"><i></i><i></i><i></i></span><span class="issue-id">OBS-470</span><span class="status is-progress"></span><span class="issue-title">十万行列表滚动掉帧</span><span class="issue-meta"><span class="tag hue-amber">性能</span></span><span class="avatar hue-sand">陈</span><span class="issue-date">12-09</span></a>
-          <div class="issue-group"><span class="status is-review"></span>评审中<span class="count">2</span></div>
-          <a class="issue-row" href="#sec-issues"><span class="prio is-high"><i></i><i></i><i></i></span><span class="issue-id">OBS-468</span><span class="status is-review"></span><span class="issue-title">Diff 视图按词高亮</span><span class="issue-meta"><span class="tag hue-sand">编辑器</span></span><span class="avatar hue-steel">宋</span><span class="issue-date">12-05</span></a>
-          <a class="issue-row" href="#sec-issues"><span class="prio is-med"><i></i><i></i><i></i></span><span class="issue-id">OBS-466</span><span class="status is-review"></span><span class="issue-title">白昼主题对比度复查</span><span class="issue-meta"><span class="tag hue-green">设计</span></span><span class="avatar hue-cyan">林</span><span class="issue-date">12-06</span></a>
-          <div class="issue-group"><span class="status is-todo"></span>待办<span class="count">2</span></div>
-          <a class="issue-row" href="#sec-issues"><span class="prio is-none"><i></i><i></i><i></i></span><span class="issue-id">OBS-490</span><span class="status is-todo"></span><span class="issue-title">终端输出支持 256 色</span><span class="issue-meta"><span class="tag hue-steel">终端</span></span><span class="avatar is-empty"><svg class="i is-xs"><use href="#i-user"/></svg></span><span class="issue-date">—</span></a>
-          <a class="issue-row" href="#sec-issues"><span class="prio is-med"><i></i><i></i><i></i></span><span class="issue-id">OBS-488</span><span class="status is-todo"></span><span class="issue-title">周期报告导出表格</span><span class="issue-meta"><span class="tag hue-teal">数据</span></span><span class="avatar hue-green">许</span><span class="issue-date">12-12</span></a>
+          <div class="issue-group"><span class="status is-progress"></span>Active<span class="count">4</span></div>
+          <a class="issue-row is-selected" href="#sec-issues"><span class="prio is-urgent" aria-label="Emergency">!</span><span class="issue-id">OBS-482</span><span class="status is-progress"></span><span class="issue-title">Try to fill the connector again</span><span class="issue-meta"><span class="tag hue-red">Accidents</span></span><span class="avatar hue-cyan">L</span><span class="issue-date">12-05</span></a>
+          <a class="issue-row" href="#sec-issues"><span class="prio is-high"><i></i><i></i><i></i></span><span class="issue-id">OBS-479</span><span class="status is-progress"></span><span class="issue-title">Command panel supports spelling matches</span><span class="issue-meta"><span class="tag hue-cyan">UX</span></span><span class="avatar hue-amber">wk</span><span class="issue-date">12-06</span></a>
+          <a class="issue-row" href="#sec-issues"><span class="prio is-med"><i></i><i></i><i></i></span><span class="issue-id">OBS-476</span><span class="status is-progress"></span><span class="issue-title">Tool Call Timeout and Cancel</span><span class="issue-meta"><span class="tag hue-teal">AI</span></span><span class="avatar hue-green">Xu</span><span class="issue-date">12-08</span></a>
+          <a class="issue-row" href="#sec-issues"><span class="prio is-low"><i></i><i></i><i></i></span><span class="issue-id">OBS-470</span><span class="status is-progress"></span><span class="issue-title">100,000 lines of list rolled down</span><span class="issue-meta"><span class="tag hue-amber">Performance</span></span><span class="avatar hue-sand">C</span><span class="issue-date">12-09</span></a>
+          <div class="issue-group"><span class="status is-review"></span>Under review<span class="count">2</span></div>
+          <a class="issue-row" href="#sec-issues"><span class="prio is-high"><i></i><i></i><i></i></span><span class="issue-id">OBS-468</span><span class="status is-review"></span><span class="issue-title">Diff View is clear</span><span class="issue-meta"><span class="tag hue-sand">Editor</span></span><span class="avatar hue-steel">S</span><span class="issue-date">12-05</span></a>
+          <a class="issue-row" href="#sec-issues"><span class="prio is-med"><i></i><i></i><i></i></span><span class="issue-id">OBS-466</span><span class="status is-review"></span><span class="issue-title">Day theme contrast review</span><span class="issue-meta"><span class="tag hue-green">Design</span></span><span class="avatar hue-cyan">L</span><span class="issue-date">12-06</span></a>
+          <div class="issue-group"><span class="status is-todo"></span>To do<span class="count">2</span></div>
+          <a class="issue-row" href="#sec-issues"><span class="prio is-none"><i></i><i></i><i></i></span><span class="issue-id">OBS-490</span><span class="status is-todo"></span><span class="issue-title">Terminal Output Support 256 Color</span><span class="issue-meta"><span class="tag hue-steel">Terminal</span></span><span class="avatar is-empty"><svg class="i is-xs"><use href="#i-user"/></svg></span><span class="issue-date">—</span></a>
+          <a class="issue-row" href="#sec-issues"><span class="prio is-med"><i></i><i></i><i></i></span><span class="issue-id">OBS-488</span><span class="status is-todo"></span><span class="issue-title">Cycle report exporting table</span><span class="issue-meta"><span class="tag hue-teal">Data</span></span><span class="avatar hue-green">Xu</span><span class="issue-date">12-12</span></a>
         </div>
       </div>
 
-      <aside class="app-panel hero-panel" aria-label="智能体面板">
-        <div class="panel-head"><span class="agent-mark is-running"><svg class="i"><use href="#i-shard"/></svg></span>黑曜助手<span class="badge is-accent"><span class="spinner is-sm"></span>运行中</span><span class="spacer"></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-expand"/></svg></span></div>
+      <aside class="app-panel hero-panel" aria-label="Intelligent body panel">
+        <div class="panel-head"><span class="agent-mark is-running"><svg class="i"><use href="#i-shard"/></svg></span>Saturday Assistant<span class="badge is-accent"><span class="spinner is-sm"></span>Running</span><span class="spacer"></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-expand"/></svg></span></div>
         <div class="panel-body">
           <div class="thread">
             <div class="msg msg-user">
-              <span class="avatar is-md hue-cyan">林</span>
+              <span class="avatar is-md hue-cyan">L</span>
               <div class="msg-body">
-                <div class="msg-meta"><b>林夕</b><time>10:42</time></div>
-                <p class="msg-text">找到重试逻辑，加上抖动和上限，再跑一遍网络包测试。</p>
+                <div class="msg-meta"><b>LIN</b><time>10:42</time></div>
+                <p class="msg-text">Find Retry Logic, Additional vibration and upper limit, Run the web bag again. </p>
               </div>
             </div>
             <div class="msg">
               <span class="agent-mark is-md"><svg class="i"><use href="#i-shard"/></svg></span>
               <div class="msg-body">
-                <div class="msg-meta"><b>黑曜助手</b><time>10:42</time></div>
+                <div class="msg-meta"><b>Saturday Assistant</b><time>10:42</time></div>
                 <details class="reasoning">
-                  <summary><svg class="i chev"><use href="#i-chev-r"/></svg>思考了 14 秒<span class="reasoning-sub">5 步</span></summary>
+                  <summary><svg class="i chev"><use href="#i-chev-r"/></svg>Thinking 14 sec<span class="reasoning-sub">5 steps</span></summary>
                 </details>
                 <div class="tool-call" style="margin-top:8px"><div class="tool-head"><span class="tool-badge is-search"><svg class="i"><use href="#i-search"/></svg>search_code</span><span class="tool-args">withRetry</span><span class="tool-time">0.4s</span></div></div>
                 <div class="tool-call"><div class="tool-head"><span class="tool-badge is-write"><svg class="i"><use href="#i-pencil"/></svg>apply_patch</span><span class="tool-args">retry.ts</span><span class="tool-time">0.2s</span></div></div>
-                <div class="tool-call"><div class="tool-head"><span class="tool-badge is-exec"><svg class="i"><use href="#i-play"/></svg>run_tests</span><span class="tool-args shimmer">执行中</span><span class="spinner is-sm"></span></div></div>
-                <p class="msg-text">补丁已就绪：全抖动退避，单次等待封顶 1000ms，总预算 8 秒。</p>
+                <div class="tool-call"><div class="tool-head"><span class="tool-badge is-exec"><svg class="i"><use href="#i-play"/></svg>run_tests</span><span class="tool-args shimmer">Active</span><span class="spinner is-sm"></span></div></div>
+                <p class="msg-text">Patch ready: All shake away, Waiting for the cover 1000ms, Total budget 8 sec. </p>
               </div>
             </div>
           </div>
         </div>
         <div class="panel-foot">
           <div class="composer">
-            <textarea class="composer-input" rows="2" aria-label="继续对话" placeholder="继续追问，或输入 / 调用工具"></textarea>
-            <div class="composer-bar"><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-clip"/></svg></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-at"/></svg></span><span class="spacer"></span><span class="hint-keys"><span class="kbd-combo"><kbd class="kbd is-sm">⌘</kbd><kbd class="kbd is-sm">↵</kbd></span>发送</span><button class="btn btn-primary is-icon is-sm" type="button" aria-label="发送"><svg class="i"><use href="#i-send"/></svg></button></div>
+            <textarea class="composer-input" rows="2" aria-label="Continued the dialogue" placeholder="Keep asking, Or input / Call Tool"></textarea>
+            <div class="composer-bar"><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-clip"/></svg></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-at"/></svg></span><span class="spacer"></span><span class="hint-keys"><span class="kbd-combo"><kbd class="kbd is-sm">⌘</kbd><kbd class="kbd is-sm">↵</kbd></span>Send</span><button class="btn btn-primary is-icon is-sm" type="button" aria-label="Send"><svg class="i"><use href="#i-send"/></svg></button></div>
           </div>
         </div>
       </aside>
@@ -389,109 +389,109 @@
   </div>
 
   <section class="sec" id="sec-color">
-    <div class="sec-head"><span class="sec-no">01</span><h2>颜色<small>Color</small></h2><p>层级靠四级石墨灰和 1px 发丝冷边，不靠阴影和发光。主操作是钛白，点缀是冷钴青，二者加起来一屏不超过三处。所有文字对比度都标了真实数值。</p></div>
-    <p class="sub">石墨台阶 · 从画布到抬升，每级亮一档 · <code>--color-*</code></p>
+    <div class="sec-head"><span class="sec-no">01</span><h2>Colors<small>Color</small></h2><p>The fourth level of grain and 1px Cold side, Not by shadow and light. The main operation is white, The point is cold, Together, not more than three screens. All the text comparisons are real numbers. </p></div>
+    <p class="sub">Steel · From canvas to lift, One for each level · <code>--color-*</code></p>
     <div class="grid-75">
       <div class="ladder">
-        <div style="background:var(--color-bg);height:150px"><b>画布</b>界面最底层<code>bg</code><code>#0A0B0E</code></div>
-        <div style="background:var(--color-sunken);height:172px"><b>凹陷</b>代码、Diff、日志<code>sunken</code><code>#0D0F13</code></div>
-        <div style="background:var(--color-surface);height:194px"><b>表面</b>列表、面板、卡片<code>surface</code><code>#111318</code></div>
-        <div style="background:var(--color-surface-2);height:216px"><b>次表面</b>输入框与表头<code>surface-2</code><code>#171A21</code></div>
-        <div style="background:var(--color-surface-3);height:238px"><b>抬升</b>悬停、选中、键帽<code>surface-3</code><code>#1E222B</code></div>
+        <div style="background:var(--color-bg);height:150px"><b>Canvas</b>Bottom of Interface<code>bg</code><code>#0A0B0E</code></div>
+        <div style="background:var(--color-sunken);height:172px"><b>Dimple</b>Code, Diff, Log<code>sunken</code><code>#0D0F13</code></div>
+        <div style="background:var(--color-surface);height:194px"><b>Surface</b>List, Panel, Cards<code>surface</code><code>#111318</code></div>
+        <div style="background:var(--color-surface-2);height:216px"><b>Subsurface</b>Input box and table<code>surface-2</code><code>#171A21</code></div>
+        <div style="background:var(--color-surface-3);height:238px"><b>Raise</b>Hover, Selected, Keycaps<code>surface-3</code><code>#1E222B</code></div>
       </div>
       <div class="stack is-sm">
         <div class="hair">
-          <div><b>发丝边</b><i style="background:var(--color-line)"></i><code>--color-line · 8%</code></div>
-          <div><b>控件边</b><i style="background:var(--color-line-2)"></i><code>--color-line-2 · 12%</code></div>
-          <div><b>勾选框外圈</b><i style="background:var(--color-line-strong)"></i><code>line-strong · 3.1:1</code></div>
-          <div><b>焦点</b><i style="background:var(--color-focus);height:2px"></i><code>--color-focus · 2px</code></div>
+          <div><b>Flying edges</b><i style="background:var(--color-line)"></i><code>--color-line · 8%</code></div>
+          <div><b>Control Edge</b><i style="background:var(--color-line-2)"></i><code>--color-line-2 · 12%</code></div>
+          <div><b>Select the outer box</b><i style="background:var(--color-line-strong)"></i><code>line-strong · 3.1:1</code></div>
+          <div><b>Focus</b><i style="background:var(--color-focus);height:2px"></i><code>--color-focus · 2px</code></div>
         </div>
-        <p class="note">边一律 1px、白色低透明度，这样放在任何一级台阶上都是同一种「冷」。浮层用发丝边加一道顶部内高光（<span class="code-inline">--highlight-top</span>），代替发光。</p>
+        <p class="note">By all 1px, White low opacity, That is the same thing on any staircase“Cold”. The floats use the hair and a high light on the top (<span class="code-inline">--highlight-top</span>), Instead of glowing. </p>
       </div>
     </div>
 
-    <p class="sub">主操作 · 点缀 · 文字三档</p>
+    <p class="sub">Primary · Dots · Text 3</p>
     <div class="grid-3">
-      <figure class="big-sw"><div class="chip-area" style="background:var(--color-primary);color:var(--color-primary-ink)"><b>Aa</b><span>深墨字<br>18.0 : 1</span></div><figcaption><strong>钛白 · 主操作</strong><span><span class="code-inline">--color-primary</span> #F1F5F9；主按钮、选中的勾选框、页签下划线。一屏只有一个钛白按钮。</span></figcaption></figure>
-      <figure class="big-sw"><div class="chip-area" style="background:var(--color-accent);color:var(--color-accent-ink)"><b>Aa</b><span>深墨字<br>7.5 : 1</span></div><figcaption><strong>冷钴青 · 点缀</strong><span><span class="code-inline">--color-accent</span> #4EA8DE；链接、焦点、选中行标记、运行中的智能体。表面上 7.1:1。</span></figcaption></figure>
-      <figure class="big-sw"><div class="textlv"><p style="color:var(--color-text)">正文 · 标题<span>16.0 : 1</span></p><p style="color:var(--color-muted)">次要 · 元信息<span>7.2 : 1</span></p><p style="color:var(--color-faint)">弱 · 占位与行号<span>5.0 : 1</span></p></div><figcaption><strong>文字三档</strong><span><span class="code-inline">text</span> #E6E8EC · <span class="code-inline">muted</span> #9BA1AD · <span class="code-inline">faint</span> #7E8595。三档全过 AA 对比。</span></figcaption></figure>
+      <figure class="big-sw"><div class="chip-area" style="background:var(--color-primary);color:var(--color-primary-ink)"><b>Aa</b><span>Dark Ink<br>18.0 : 1</span></div><figcaption><strong>Titanic · Primary</strong><span><span class="code-inline">--color-primary</span> #F1F5F9; Primary, Selected tickboxes, Page Signs the line. Only one button. </span></figcaption></figure>
+      <figure class="big-sw"><div class="chip-area" style="background:var(--color-accent);color:var(--color-accent-ink)"><b>Aa</b><span>Dark Ink<br>7.5 : 1</span></div><figcaption><strong>Cold blue · Dots</strong><span><span class="code-inline">--color-accent</span> #4EA8DE; Links, Focus, Select the mark, Running Smart Body. Surface 7.1:1. </span></figcaption></figure>
+      <figure class="big-sw"><div class="textlv"><p style="color:var(--color-text)">Body · Title<span>16.0 : 1</span></p><p style="color:var(--color-muted)">Minor · MetaInfo<span>7.2 : 1</span></p><p style="color:var(--color-faint)">Weak · Place and Line Numbers<span>5.0 : 1</span></p></div><figcaption><strong>Text 3</strong><span><span class="code-inline">text</span> #E6E8EC · <span class="code-inline">muted</span> #9BA1AD · <span class="code-inline">faint</span> #7E8595. Three of them AA Compare. </span></figcaption></figure>
     </div>
 
-    <p class="sub">语义色 · 软底配同色字，实心底配深墨字</p>
+    <p class="sub">Semantic · Soft Base Synchronization, Deep ink in the heart</p>
     <div class="tones">
-      <div class="tone"><div class="tone-top"><div class="swatches"><i style="background:var(--color-success)"></i><i style="background:var(--color-success-soft)"></i></div><span class="row"><span class="badge is-success"><span class="dot"></span>通过</span><span class="chip"><span class="status is-done"></span>已完成</span></span></div><div class="tone-cap"><strong>翠绿 · 成功</strong>完成、通过、新增行<code>#4CC38A · 8.4:1 / 白昼 #167A52 · 5.3:1</code></div></div>
-      <div class="tone"><div class="tone-top"><div class="swatches"><i style="background:var(--color-warning)"></i><i style="background:var(--color-warning-soft)"></i></div><span class="row"><span class="badge is-warning"><span class="dot"></span>待确认</span><span class="chip"><span class="status is-progress"></span>进行中</span></span></div><div class="tone-cap"><strong>琥珀 · 提醒</strong>进行中、慢、即将到期<code>#E5A443 · 8.6:1 / 白昼 #9A5B06 · 5.4:1</code></div></div>
-      <div class="tone"><div class="tone-top"><div class="swatches"><i style="background:var(--color-danger)"></i><i style="background:var(--color-danger-soft)"></i></div><span class="row"><span class="badge is-danger"><span class="dot"></span>失败</span><span class="chip"><span class="prio is-urgent">!</span>紧急</span></span></div><div class="tone-cap"><strong>绯红 · 错误</strong>失败、阻塞、删除行<code>#F0616D · 5.9:1 / 白昼 #C0313D · 5.6:1</code></div></div>
-      <div class="tone"><div class="tone-top"><div class="swatches"><i style="background:var(--color-info)"></i><i style="background:var(--color-info-soft)"></i></div><span class="row"><span class="badge is-info"><span class="dot"></span>已归档</span><span class="chip"><span class="status is-canceled"></span>已取消</span></span></div><div class="tone-cap"><strong>冷灰 · 信息</strong>系统事件、已取消、离线<code>#8B93A1 · 6.0:1 / 白昼 #5B6473 · 6.0:1</code></div></div>
+      <div class="tone"><div class="tone-top"><div class="swatches"><i style="background:var(--color-success)"></i><i style="background:var(--color-success-soft)"></i></div><span class="row"><span class="badge is-success"><span class="dot"></span>Passed</span><span class="chip"><span class="status is-done"></span>Done</span></span></div><div class="tone-cap"><strong>Green · Success</strong>Done, Passed, Add Row<code>#4CC38A · 8.4:1 / Day #167A52 · 5.3:1</code></div></div>
+      <div class="tone"><div class="tone-top"><div class="swatches"><i style="background:var(--color-warning)"></i><i style="background:var(--color-warning-soft)"></i></div><span class="row"><span class="badge is-warning"><span class="dot"></span>Pending</span><span class="chip"><span class="status is-progress"></span>Active</span></span></div><div class="tone-cap"><strong>Amber · Remembered</strong>Active, Slow, Expiration<code>#E5A443 · 8.6:1 / Day #9A5B06 · 5.4:1</code></div></div>
+      <div class="tone"><div class="tone-top"><div class="swatches"><i style="background:var(--color-danger)"></i><i style="background:var(--color-danger-soft)"></i></div><span class="row"><span class="badge is-danger"><span class="dot"></span>Failed</span><span class="chip"><span class="prio is-urgent">!</span>Emergency</span></span></div><div class="tone-cap"><strong>Red · Error</strong>Failed, Block, Delete Row<code>#F0616D · 5.9:1 / Day #C0313D · 5.6:1</code></div></div>
+      <div class="tone"><div class="tone-top"><div class="swatches"><i style="background:var(--color-info)"></i><i style="background:var(--color-info-soft)"></i></div><span class="row"><span class="badge is-info"><span class="dot"></span>Argued</span><span class="chip"><span class="status is-canceled"></span>Canceled</span></span></div><div class="tone-cap"><strong>Cold ash · Info</strong>System Events, Canceled, Offline<code>#8B93A1 · 6.0:1 / Day #5B6473 · 6.0:1</code></div></div>
     </div>
 
-    <p class="sub">标签色相 · 议题标签、团队、头像，暗色在表面上 ≥ 5.8:1（六色 ≥ 7:1）</p>
+    <p class="sub">Label Color · Issue label, Team, Avatar, Dark on the surface ≥ 5.8:1 (Six ≥ 7:1)</p>
     <div class="hues">
-      <div class="hue-red"><i></i><span class="tag hue-red">事故</span><code>--hue-red</code></div>
-      <div class="hue-amber"><i></i><span class="tag hue-amber">性能</span><code>--hue-amber</code></div>
-      <div class="hue-green"><i></i><span class="tag hue-green">设计</span><code>--hue-green</code></div>
-      <div class="hue-cyan"><i></i><span class="tag hue-cyan">体验</span><code>--hue-cyan</code></div>
+      <div class="hue-red"><i></i><span class="tag hue-red">Accidents</span><code>--hue-red</code></div>
+      <div class="hue-amber"><i></i><span class="tag hue-amber">Performance</span><code>--hue-amber</code></div>
+      <div class="hue-green"><i></i><span class="tag hue-green">Design</span><code>--hue-green</code></div>
+      <div class="hue-cyan"><i></i><span class="tag hue-cyan">UX</span><code>--hue-cyan</code></div>
       <div class="hue-teal"><i></i><span class="tag hue-teal">AI</span><code>--hue-teal</code></div>
-      <div class="hue-steel"><i></i><span class="tag hue-steel">终端</span><code>--hue-steel</code></div>
-      <div class="hue-sand"><i></i><span class="tag hue-sand">编辑器</span><code>--hue-sand</code></div>
+      <div class="hue-steel"><i></i><span class="tag hue-steel">Terminal</span><code>--hue-steel</code></div>
+      <div class="hue-sand"><i></i><span class="tag hue-sand">Editor</span><code>--hue-sand</code></div>
     </div>
 
-    <p class="sub">对比度 · 实测数值（WCAG 2.x）</p>
+    <p class="sub">Contrast · Actual (WCAG 2.x)</p>
     <div class="table-wrap">
       <table class="table">
-        <thead><tr><th>组合</th><th>用在哪</th><th class="num">黑曜</th><th class="num">白昼实验室</th><th>结论</th></tr></thead>
+        <thead><tr><th>Group</th><th>Where to use</th><th class="num">Obsidian</th><th class="num">Day lab</th><th>Conclusions</th></tr></thead>
         <tbody>
-          <tr><td>正文 / 画布</td><td class="muted">标题、正文、列表标题</td><td class="num">16.0 : 1</td><td class="num">17.8 : 1</td><td><span class="badge is-success">AAA</span></td></tr>
-          <tr><td>次要 / 表面</td><td class="muted">元信息、说明、未选中的导航</td><td class="num">7.2 : 1</td><td class="num">6.6 : 1</td><td><span class="badge is-success">AAA</span> <span class="badge is-success">AA</span></td></tr>
-          <tr><td>弱 / 表面</td><td class="muted">占位字、行号、禁用</td><td class="num">5.0 : 1</td><td class="num">5.4 : 1</td><td><span class="badge is-success">AA</span></td></tr>
-          <tr><td>主按钮字 / 钛白（石墨）</td><td class="muted">主按钮</td><td class="num">18.0 : 1</td><td class="num">18.1 : 1</td><td><span class="badge is-success">AAA</span></td></tr>
-          <tr><td>钴青 / 表面</td><td class="muted">链接、选中标记</td><td class="num">7.1 : 1</td><td class="num">5.4 : 1</td><td><span class="badge is-success">AA</span></td></tr>
-          <tr><td>翠绿 · 琥珀 · 绯红 / 表面</td><td class="muted">状态字、徽章</td><td class="num">8.4 · 8.6 · 5.9</td><td class="num">5.3 · 5.4 · 5.6</td><td><span class="badge is-success">AA</span></td></tr>
-          <tr><td>勾选框外圈 / 表面</td><td class="muted">非文字界面元素</td><td class="num">3.1 : 1</td><td class="num">3.1 : 1</td><td><span class="badge is-info">≥ 3 : 1</span></td></tr>
+          <tr><td>Body / Canvas</td><td class="muted">Title, Body, List Title</td><td class="num">16.0 : 1</td><td class="num">17.8 : 1</td><td><span class="badge is-success">AAA</span></td></tr>
+          <tr><td>Minor / Surface</td><td class="muted">MetaInfo, Notes, Unselected navigation</td><td class="num">7.2 : 1</td><td class="num">6.6 : 1</td><td><span class="badge is-success">AAA</span> <span class="badge is-success">AA</span></td></tr>
+          <tr><td>Weak / Surface</td><td class="muted">Placeholder, Number, Disabled</td><td class="num">5.0 : 1</td><td class="num">5.4 : 1</td><td><span class="badge is-success">AA</span></td></tr>
+          <tr><td>Main Button / Titanic (Graphite)</td><td class="muted">Primary</td><td class="num">18.0 : 1</td><td class="num">18.1 : 1</td><td><span class="badge is-success">AAA</span></td></tr>
+          <tr><td>Cobalt / Surface</td><td class="muted">Links, Select Tags</td><td class="num">7.1 : 1</td><td class="num">5.4 : 1</td><td><span class="badge is-success">AA</span></td></tr>
+          <tr><td>Green · Amber · Red / Surface</td><td class="muted">Status Word, Insignia</td><td class="num">8.4 · 8.6 · 5.9</td><td class="num">5.3 · 5.4 · 5.6</td><td><span class="badge is-success">AA</span></td></tr>
+          <tr><td>Select the outer box / Surface</td><td class="muted">Non-text interface elements</td><td class="num">3.1 : 1</td><td class="num">3.1 : 1</td><td><span class="badge is-info">≥ 3 : 1</span></td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section class="sec" id="sec-type">
-    <div class="sec-head"><span class="sec-no">02</span><h2>字体<small>Typography</small></h2><p>系统黑体管界面，等宽字管编号、哈希、代码和时间。界面基准 13px，标题从 20px 起跳；所有数字都用等宽数字，列表里的编号和金额永远对齐。</p></div>
+    <div class="sec-head"><span class="sec-no">02</span><h2>Type<small>Typography</small></h2><p>System Bold Tube Interface, The number of broadboards, Hashi, Code and Time. Interface Standards 13px, Title From 20px Jump; All numbers are broad numbers, Number and amount in the list are always matched. </p></div>
     <div class="grid-2">
       <div class="specimen">
-        <div class="glyph">黑曜 Aa<small>--font-sans<br>400 · 500 · 600 · 700</small></div>
-        <p>界面字。按钮、导航、列表、对话都用它。中文落在各平台自带的系统黑体上，拉丁字母走系统 UI 字体，零网络字体。</p>
-        <div class="weights"><span style="font-weight:400">议题<small>400</small></span><span style="font-weight:500">议题<small>500</small></span><span style="font-weight:600">议题<small>600</small></span><span style="font-weight:700">议题<small>700</small></span></div>
-        <p class="stackline">system-ui → 各平台中文系统黑体 → "Noto Sans SC" → sans-serif</p>
+        <div class="glyph">Obsidian Aa<small>--font-sans<br>400 · 500 · 600 · 700</small></div>
+        <p>Interface. Buttons, Nav, List, Dialogue uses it. Chinese is on the system in bold on each platform, The Latin alphabet system UI Type, Zero Network Fonts. </p>
+        <div class="weights"><span style="font-weight:400">Issues<small>400</small></span><span style="font-weight:500">Issues<small>500</small></span><span style="font-weight:600">Issues<small>600</small></span><span style="font-weight:700">Issues<small>700</small></span></div>
+        <p class="stackline">system-ui → The Chinese system black → "Noto Sans SC" → sans-serif</p>
       </div>
       <div class="specimen">
-        <div class="glyph is-mono">OBS-482<small>--font-mono<br>12.5px · 行高 1.65</small></div>
-        <p>等宽字。议题编号、提交哈希、文件路径、Diff、终端、键盘之外的所有「机器写的字」。0 和 O、1 和 l 一眼能分。</p>
+        <div class="glyph is-mono">OBS-482<small>--font-mono<br>12.5px · Line height 1.65</small></div>
+        <p>Waiting Word. Issue number, To Hash, File Path, Diff, Terminal, All outside the keyboard“Written by machine”. 0 and O, 1 and l One look can be divided. </p>
         <p class="mono-line">0O 1lI {} =&gt; a3f9c21 · 12:04:38.120</p>
-        <p class="stackline">系统等宽 → 常见开源等宽 → ui-monospace → monospace</p>
+        <p class="stackline">System equivalent → Common open source → ui-monospace → monospace</p>
       </div>
     </div>
-    <p class="sub">字号阶梯</p>
+    <p class="sub">Type scale</p>
     <div class="scale">
-      <div><code>--text-2xs</code><span>12 / 1.0</span><p style="font-size:12px">键帽、徽章、分组小标题 <kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></p></div>
-      <div><code>--text-xs</code><span>12 / 1.5</span><p style="font-size:12px;color:var(--color-muted)">元信息、标签、表头 · 林夕 3 分钟前更新</p></div>
-      <div><code>--text-sm</code><span>13 / 1.55</span><p style="font-size:13px">界面正文、列表行、按钮。默认字号，绝大多数文字都是它。</p></div>
-      <div><code>--text-md</code><span>14 / 1.7</span><p style="font-size:14px">表单值与对话正文，长一点的句子读起来更松。</p></div>
-      <div><code>--text-lg</code><span>16 / 1.4</span><p style="font-size:16px;font-weight:600">面板标题：智能体运行记录</p></div>
-      <div><code>--text-xl</code><span>20 / 1.3</span><p style="font-size:20px;font-weight:600;letter-spacing:-0.02em">页面标题：平台 · 周期 24</p></div>
-      <div><code>--text-3xl</code><span>32 / 1.2</span><p style="font-size:32px;font-weight:600;letter-spacing:-0.02em">区块大标题</p></div>
-      <div><code>--text-4xl</code><span>44 / 1.05</span><p style="font-size:44px;font-weight:600;letter-spacing:-0.035em">1,284 次运行 · 97.4%</p></div>
+      <div><code>--text-2xs</code><span>12 / 1.0</span><p style="font-size:12px">Keycaps, Insignia, Group subheadings <kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></p></div>
+      <div><code>--text-xs</code><span>12 / 1.5</span><p style="font-size:12px;color:var(--color-muted)">MetaInfo, Tags, Header · LIN 3 Update minutes ago</p></div>
+      <div><code>--text-sm</code><span>13 / 1.55</span><p style="font-size:13px">Interface Body, List Rows, Buttons. Default number, Most of the words are it. </p></div>
+      <div><code>--text-md</code><span>14 / 1.7</span><p style="font-size:14px">Form Value and Dialogue, Read a lot longer sentence. </p></div>
+      <div><code>--text-lg</code><span>16 / 1.4</span><p style="font-size:16px;font-weight:600">Panel title: Smart Run Records</p></div>
+      <div><code>--text-xl</code><span>20 / 1.3</span><p style="font-size:20px;font-weight:600;letter-spacing:-0.02em">Page Title: Platform · Cycle 24</p></div>
+      <div><code>--text-3xl</code><span>32 / 1.2</span><p style="font-size:32px;font-weight:600;letter-spacing:-0.02em">Block Header</p></div>
+      <div><code>--text-4xl</code><span>44 / 1.05</span><p style="font-size:44px;font-weight:600;letter-spacing:-0.035em">1,284 Subrun · 97.4%</p></div>
     </div>
-    <p class="sub">数字一律等宽 · <code>font-variant-numeric: tabular-nums</code></p>
+    <p class="sub">The numbers are wide · <code>font-variant-numeric: tabular-nums</code></p>
     <div class="numcmp">
-      <div class="numcol is-prop"><p class="lab">比例数字：小数点对不齐</p><p>11,111.11</p><p>88,048.90</p><p>1,710.41</p></div>
-      <div class="numcol"><p class="lab">等宽数字：一列像一把尺</p><p>11,111.11</p><p>88,048.90</p><p>1,710.41</p></div>
+      <div class="numcol is-prop"><p class="lab">Proportional figures: Decimal dots do not match</p><p>11,111.11</p><p>88,048.90</p><p>1,710.41</p></div>
+      <div class="numcol"><p class="lab">Square Numbers: A row like a ruler</p><p>11,111.11</p><p>88,048.90</p><p>1,710.41</p></div>
     </div>
   </section>
 
   <section class="sec" id="sec-layout">
-    <div class="sec-head"><span class="sec-no">03</span><h2>间距 · 圆角 · 层级<small>Layout</small></h2><p>4px 基准，2 和 6 只给控件内部。圆角只有 4 / 6 / 8 三档加一个全圆。控件高度从 20 到 40 六档，列表行 36。</p></div>
+    <div class="sec-head"><span class="sec-no">03</span><h2>Spacing · Radius · Level<small>Layout</small></h2><p>4px Benchmark, 2 and 6 Only inside control. Circle Only 4 / 6 / 8 Three and one full circle. Control height from 20 to 40 Six, List Rows 36. </p></div>
     <div class="grid-2">
       <div>
-        <p class="sub">间距</p>
+        <p class="sub">Spacing</p>
         <div class="spacing">
           <div>--space-0-5<span>2</span><i style="width:2px"></i></div>
           <div>--space-1<span>4</span><i style="width:4px"></i></div>
@@ -509,96 +509,96 @@
         </div>
       </div>
       <div>
-        <p class="sub">圆角</p>
+        <p class="sub">Radius</p>
         <div class="radii">
-          <div style="border-radius:var(--radius-sm)"><b>4px</b>键帽、徽章、勾选框</div>
-          <div style="border-radius:var(--radius-md)"><b>6px</b>按钮、输入框、行</div>
-          <div style="border-radius:var(--radius-lg)"><b>8px</b>卡片、面板、浮层</div>
-          <div style="border-radius:46px;align-items:center;text-align:center"><b>999</b>头像、标签</div>
+          <div style="border-radius:var(--radius-sm)"><b>4px</b>Keycaps, Insignia, Check box</div>
+          <div style="border-radius:var(--radius-md)"><b>6px</b>Buttons, Input, Row</div>
+          <div style="border-radius:var(--radius-lg)"><b>8px</b>Cards, Panel, Overlay</div>
+          <div style="border-radius:46px;align-items:center;text-align:center"><b>999</b>Avatar, Tags</div>
         </div>
-        <p class="sub">控件高度</p>
+        <p class="sub">Control height</p>
         <div class="heights">
           <div><i style="height:20px"></i>20<b>xs</b></div>
           <div><i style="height:24px"></i>24<b>sm</b></div>
           <div><i style="height:28px"></i>28<b>md</b></div>
           <div><i style="height:32px"></i>32<b>lg</b></div>
-          <div><i style="height:36px"></i>36<b>行</b></div>
+          <div><i style="height:36px"></i>36<b>Row</b></div>
           <div><i style="height:40px"></i>40<b>xl</b></div>
         </div>
       </div>
     </div>
-    <p class="sub">层级 · 暗色里阴影几乎看不见，所以浮层 = 发丝边 + 顶部内高光 + 深投影</p>
+    <p class="sub">Level · The shadow is almost unseen, So, the float = Flying edges + High top light + Deep Projection</p>
     <div class="elev">
-      <div style="background:var(--color-surface);box-shadow:inset 0 0 0 1px var(--color-line)"><b>平面</b>表面 + 发丝边</div>
-      <div style="background:var(--color-surface-3);box-shadow:inset 0 0 0 1px var(--color-line)"><b>抬升</b>悬停、选中</div>
-      <div style="background:var(--color-popover);box-shadow:var(--shadow-md)"><b>浮层</b>菜单、轻提示 · <span class="mono">shadow-md</span></div>
-      <div style="background:var(--color-popover);box-shadow:var(--shadow-lg)"><b>弹层</b>命令面板、对话框 · <span class="mono">shadow-lg</span></div>
+      <div style="background:var(--color-surface);box-shadow:inset 0 0 0 1px var(--color-line)"><b>Plane</b>Surface + Flying edges</div>
+      <div style="background:var(--color-surface-3);box-shadow:inset 0 0 0 1px var(--color-line)"><b>Raise</b>Hover, Selected</div>
+      <div style="background:var(--color-popover);box-shadow:var(--shadow-md)"><b>Overlay</b>Menu, Toast · <span class="mono">shadow-md</span></div>
+      <div style="background:var(--color-popover);box-shadow:var(--shadow-lg)"><b>Blast layer</b>Commands, Dialog · <span class="mono">shadow-lg</span></div>
     </div>
   </section>
 
   <section class="sec" id="sec-buttons">
-    <div class="sec-head"><span class="sec-no">04</span><h2>按钮与快捷键<small>Buttons · Kbd</small></h2><p>主按钮是钛白配深墨字，一屏一个。按钮右侧可以带快捷键键帽，告诉人下一次不用点。键帽 18px、4px 圆角、底边多一道 1px 的「键程」。</p></div>
+    <div class="sec-head"><span class="sec-no">04</span><h2>Buttons and shortcuts<small>Buttons · Kbd</small></h2><p>The main button is titanium with ink, One screen one. Button to the right with a shortcut key hat, Tell them not to use it next time. Keycaps 18px, 4px Radius, More on the bottom 1px of“Keyboard”. </p></div>
     <div class="grid-75">
       <div class="demo">
-        <p class="lab">变体 · <code>.btn-primary / -secondary / -ghost / -accent / -danger / -danger-solid</code></p>
+        <p class="lab">Variants · <code>.btn-primary / -secondary / -ghost / -accent / -danger / -danger-solid</code></p>
         <div class="row">
-          <a class="btn btn-primary" href="#sec-buttons"><svg class="i"><use href="#i-plus"/></svg>新建议题<kbd class="kbd">C</kbd></a>
-          <a class="btn btn-secondary" href="#sec-buttons"><svg class="i"><use href="#i-link"/></svg>复制链接</a>
-          <a class="btn btn-ghost" href="#sec-buttons">取消</a>
-          <a class="btn btn-accent" href="#sec-buttons"><svg class="i"><use href="#i-sparkle"/></svg>交给智能体</a>
-          <a class="btn btn-danger" href="#sec-buttons"><svg class="i"><use href="#i-trash"/></svg>删除</a>
-          <a class="btn btn-danger-solid" href="#sec-buttons">强制回滚</a>
+          <a class="btn btn-primary" href="#sec-buttons"><svg class="i"><use href="#i-plus"/></svg>New Item<kbd class="kbd">C</kbd></a>
+          <a class="btn btn-secondary" href="#sec-buttons"><svg class="i"><use href="#i-link"/></svg>Copy Links</a>
+          <a class="btn btn-ghost" href="#sec-buttons">Cancel</a>
+          <a class="btn btn-accent" href="#sec-buttons"><svg class="i"><use href="#i-sparkle"/></svg>Given to the Intelligent Body</a>
+          <a class="btn btn-danger" href="#sec-buttons"><svg class="i"><use href="#i-trash"/></svg>Delete</a>
+          <a class="btn btn-danger-solid" href="#sec-buttons">Force Roll Back</a>
         </div>
-        <p class="lab" style="margin-top:24px">尺寸 · <code>.is-sm 24 / 默认 28 / .is-lg 32 / .is-xl 40</code></p>
+        <p class="lab" style="margin-top:24px">Size · <code>.is-sm 24 / Default 28 / .is-lg 32 / .is-xl 40</code></p>
         <div class="row">
-          <a class="btn btn-primary is-sm" href="#sec-buttons">保存<kbd class="kbd">⌘S</kbd></a>
-          <a class="btn btn-primary" href="#sec-buttons">保存<kbd class="kbd">⌘S</kbd></a>
-          <a class="btn btn-primary is-lg" href="#sec-buttons">保存<kbd class="kbd">⌘S</kbd></a>
-          <a class="btn btn-primary is-xl" href="#sec-buttons">保存更改<kbd class="kbd">⌘S</kbd></a>
+          <a class="btn btn-primary is-sm" href="#sec-buttons">Save<kbd class="kbd">⌘S</kbd></a>
+          <a class="btn btn-primary" href="#sec-buttons">Save<kbd class="kbd">⌘S</kbd></a>
+          <a class="btn btn-primary is-lg" href="#sec-buttons">Save<kbd class="kbd">⌘S</kbd></a>
+          <a class="btn btn-primary is-xl" href="#sec-buttons">Save changes<kbd class="kbd">⌘S</kbd></a>
           <span class="divider-v" style="height:24px;align-self:center"></span>
-          <a class="btn btn-secondary is-sm" href="#sec-buttons">小号</a>
-          <a class="btn btn-secondary" href="#sec-buttons">默认</a>
-          <a class="btn btn-secondary is-lg" href="#sec-buttons">大号</a>
+          <a class="btn btn-secondary is-sm" href="#sec-buttons">Small</a>
+          <a class="btn btn-secondary" href="#sec-buttons">Default</a>
+          <a class="btn btn-secondary is-lg" href="#sec-buttons">Large</a>
         </div>
-        <p class="lab" style="margin-top:24px">图标按钮 · 组合 · 状态 · <code>.icon-btn / .btn.is-icon / .btn-group / .is-loading / [disabled]</code></p>
+        <p class="lab" style="margin-top:24px">Icon · Group · Status · <code>.icon-btn / .btn.is-icon / .btn-group / .is-loading / [disabled]</code></p>
         <div class="row">
           <span class="icon-btn"><svg class="i"><use href="#i-filter"/></svg></span>
           <span class="icon-btn" aria-pressed="true"><svg class="i"><use href="#i-sidebar"/></svg></span>
           <span class="icon-btn"><svg class="i"><use href="#i-more"/></svg></span>
-          <a class="btn btn-secondary is-icon" href="#sec-buttons" aria-label="刷新"><svg class="i"><use href="#i-refresh"/></svg></a>
-          <span class="btn-group"><a class="btn btn-primary" href="#sec-buttons"><svg class="i"><use href="#i-merge"/></svg>合并</a><a class="btn btn-primary is-icon" href="#sec-buttons" aria-label="更多合并方式"><svg class="i"><use href="#i-chev-d"/></svg></a></span>
-          <span class="btn-group"><a class="btn btn-secondary" href="#sec-buttons">上一个</a><a class="btn btn-secondary" href="#sec-buttons">下一个</a></span>
-          <a class="btn btn-primary is-loading" href="#sec-buttons">部署中</a>
-          <button class="btn btn-secondary" type="button" disabled>已锁定</button>
+          <a class="btn btn-secondary is-icon" href="#sec-buttons" aria-label="Refresh"><svg class="i"><use href="#i-refresh"/></svg></a>
+          <span class="btn-group"><a class="btn btn-primary" href="#sec-buttons"><svg class="i"><use href="#i-merge"/></svg>Merge</a><a class="btn btn-primary is-icon" href="#sec-buttons" aria-label="More Merge"><svg class="i"><use href="#i-chev-d"/></svg></a></span>
+          <span class="btn-group"><a class="btn btn-secondary" href="#sec-buttons">Prev</a><a class="btn btn-secondary" href="#sec-buttons">Next</a></span>
+          <a class="btn btn-primary is-loading" href="#sec-buttons">In deployment</a>
+          <button class="btn btn-secondary" type="button" disabled>Locked</button>
         </div>
         <div class="rules">
-          <div class="do"><svg class="i"><use href="#i-check"/></svg><p><b>宜</b>一屏只放一个钛白主按钮，其他用次按钮或幽灵按钮。快捷键写在按钮里，比写在帮助页里有用。</p></div>
-          <div class="dont"><svg class="i"><use href="#i-x"/></svg><p><b>忌</b>给按钮加彩色渐变、外发光或大圆角。钴青软底按钮只给「交给智能体」这类特殊动作。</p></div>
+          <div class="do"><svg class="i"><use href="#i-check"/></svg><p><b>Do</b>One screen only puts one butter, Other buttons or ghost buttons. Shortcuts written in buttons, More useful than writing on a help page. </p></div>
+          <div class="dont"><svg class="i"><use href="#i-x"/></svg><p><b>Avoid</b>Add the button to color, Outdoor or large round. The soft bottom button only gives“Given to the Intelligent Body”Such special actions. </p></div>
         </div>
       </div>
       <div class="stack">
         <div class="demo">
-          <p class="lab">键帽 · <code>.kbd / .kbd.is-sm / .kbd.is-lg / .kbd.is-pressed</code></p>
+          <p class="lab">Keycaps · <code>.kbd / .kbd.is-sm / .kbd.is-lg / .kbd.is-pressed</code></p>
           <div class="keys">
             <kbd class="kbd">⌘</kbd><kbd class="kbd">⇧</kbd><kbd class="kbd">⌥</kbd><kbd class="kbd">⌃</kbd><kbd class="kbd">↵</kbd><kbd class="kbd">esc</kbd><kbd class="kbd">tab</kbd><kbd class="kbd">⌫</kbd><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd>
           </div>
           <div class="keys" style="margin-top:12px">
             <kbd class="kbd is-sm">K</kbd><kbd class="kbd">K</kbd><kbd class="kbd is-lg">K</kbd><kbd class="kbd is-lg is-pressed">K</kbd>
             <span class="divider-v" style="height:18px;align-self:center"></span>
-            <span class="kbd-combo"><kbd class="kbd">G</kbd><span class="kbd-then">然后</span><kbd class="kbd">I</kbd></span>
+            <span class="kbd-combo"><kbd class="kbd">G</kbd><span class="kbd-then">Then</span><kbd class="kbd">I</kbd></span>
           </div>
-          <p class="lab" style="margin-top:20px">气泡里的快捷键 · <code>.tooltip</code></p>
-          <div class="row"><span class="tooltip">新建议题<kbd class="kbd">C</kbd></span><span class="tooltip">切换侧边栏<span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">\</kbd></span></span></div>
+          <p class="lab" style="margin-top:20px">Shortcut Keys in Bubble · <code>.tooltip</code></p>
+          <div class="row"><span class="tooltip">New Item<kbd class="kbd">C</kbd></span><span class="tooltip">Toggle Sidebar<span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">\</kbd></span></span></div>
         </div>
         <div class="demo is-tight">
-          <p class="lab">快捷键速查 · <code>.shortcut-list</code></p>
+          <p class="lab">Quick checking · <code>.shortcut-list</code></p>
           <dl class="shortcut-list">
-            <div><dt>打开命令面板</dt><dd><span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span></dd></div>
-            <div><dt>新建议题</dt><dd><kbd class="kbd">C</kbd></dd></div>
-            <div><dt>指派给我</dt><dd><kbd class="kbd">I</kbd></dd></div>
-            <div><dt>设置状态</dt><dd><kbd class="kbd">S</kbd></dd></div>
-            <div><dt>跳到收件箱</dt><dd><span class="kbd-combo"><kbd class="kbd">G</kbd><span class="kbd-then">然后</span><kbd class="kbd">I</kbd></span></dd></div>
-            <div><dt>交给智能体</dt><dd><span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">J</kbd></span></dd></div>
+            <div><dt>Open command panel</dt><dd><span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span></dd></div>
+            <div><dt>New Item</dt><dd><kbd class="kbd">C</kbd></dd></div>
+            <div><dt>Assigned to me</dt><dd><kbd class="kbd">I</kbd></dd></div>
+            <div><dt>Set State</dt><dd><kbd class="kbd">S</kbd></dd></div>
+            <div><dt>Jump to the receipt box</dt><dd><span class="kbd-combo"><kbd class="kbd">G</kbd><span class="kbd-then">Then</span><kbd class="kbd">I</kbd></span></dd></div>
+            <div><dt>Given to the Intelligent Body</dt><dd><span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">J</kbd></span></dd></div>
           </dl>
         </div>
       </div>
@@ -606,208 +606,208 @@
   </section>
 
   <section class="sec" id="sec-cmdk">
-    <div class="sec-head"><span class="sec-no">05</span><h2>命令面板<small>Command palette</small></h2><p>整套系统的入口：<kbd class="kbd">⌘</kbd> <kbd class="kbd">K</kbd> 打开，能跳转、能执行、能把事交给智能体。宽 640，浮在 72% 的遮罩上；选中行是抬升色加一道 2px 钴青竖线。</p></div>
+    <div class="sec-head"><span class="sec-no">05</span><h2>Commands<small>Command palette</small></h2><p>Access to the whole system: <kbd class="kbd">⌘</kbd> <kbd class="kbd">K</kbd> Open, Can jump, Can be implemented, Can give things to the smart body. Width 640, Floating 72% On the mask; The choice is to raise the color 2px Blue line. </p></div>
     <div class="grid-75">
       <div class="stage">
         <div class="stage-bg" aria-hidden="true">
           <div><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></div>
           <div><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></div>
         </div>
-        <div class="cmdk" role="dialog" aria-label="命令面板">
+        <div class="cmdk" role="dialog" aria-label="Commands">
           <div class="cmdk-head">
-            <span class="cmdk-scope"><svg class="i"><use href="#i-shard"/></svg>平台</span>
+            <span class="cmdk-scope"><svg class="i"><use href="#i-shard"/></svg>Platform</span>
             <svg class="i"><use href="#i-search"/></svg>
-            <input class="cmdk-field" type="text" value="部署" aria-label="搜索命令、议题或文件">
+            <input class="cmdk-field" type="text" value="Deploy" aria-label="Search Command, Theme or document">
             <kbd class="kbd">esc</kbd>
           </div>
-          <div class="cmdk-list" role="listbox" aria-label="结果">
-            <p class="cmdk-label">建议</p>
-            <a class="cmdk-item" role="option" aria-selected="true" href="#sec-cmdk"><svg class="i"><use href="#i-zap"/></svg><span class="cmdk-text"><mark>部署</mark>到预览环境</span><span class="cmdk-desc is-mono">fix/retry-jitter</span><kbd class="kbd">↵</kbd></a>
-            <a class="cmdk-item" role="option" aria-selected="false" href="#sec-cmdk"><svg class="i"><use href="#i-history"/></svg><span class="cmdk-text">回滚上一次<mark>部署</mark></span><span class="cmdk-desc">生产 · 12-04 21:40</span></a>
-            <p class="cmdk-label">议题</p>
-            <a class="cmdk-item" role="option" aria-selected="false" href="#sec-cmdk"><span class="status is-progress"></span><span class="cmdk-text">灰度<mark>部署</mark>时重试打满连接池</span><span class="cmdk-desc is-mono">OBS-482</span></a>
-            <a class="cmdk-item" role="option" aria-selected="false" href="#sec-cmdk"><span class="status is-review"></span><span class="cmdk-text"><mark>部署</mark>脚本支持并行回滚</span><span class="cmdk-desc is-mono">OBS-471</span></a>
-            <p class="cmdk-label">智能体</p>
-            <a class="cmdk-item" role="option" aria-selected="false" href="#sec-cmdk"><svg class="i"><use href="#i-sparkle"/></svg><span class="cmdk-text">让智能体检查这次<mark>部署</mark>的差异</span><span class="cmdk-desc"></span><span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">J</kbd></span></a>
-            <p class="cmdk-label">跳转</p>
-            <a class="cmdk-item" role="option" aria-selected="false" href="#sec-cmdk"><svg class="i"><use href="#i-sliders"/></svg><span class="cmdk-text">设置 › <mark>部署</mark>环境</span><span class="cmdk-desc"></span><span class="kbd-combo"><kbd class="kbd">G</kbd><span class="kbd-then">然后</span><kbd class="kbd">D</kbd></span></a>
+          <div class="cmdk-list" role="listbox" aria-label="Results">
+            <p class="cmdk-label">Recommendations</p>
+            <a class="cmdk-item" role="option" aria-selected="true" href="#sec-cmdk"><svg class="i"><use href="#i-zap"/></svg><span class="cmdk-text"><mark>Deploy</mark>To the environment</span><span class="cmdk-desc is-mono">fix/retry-jitter</span><kbd class="kbd">↵</kbd></a>
+            <a class="cmdk-item" role="option" aria-selected="false" href="#sec-cmdk"><svg class="i"><use href="#i-history"/></svg><span class="cmdk-text">Go back last time<mark>Deploy</mark></span><span class="cmdk-desc">Production · 12-04 21:40</span></a>
+            <p class="cmdk-label">Issues</p>
+            <a class="cmdk-item" role="option" aria-selected="false" href="#sec-cmdk"><span class="status is-progress"></span><span class="cmdk-text">Ash<mark>Deploy</mark>Try to fill the connector</span><span class="cmdk-desc is-mono">OBS-482</span></a>
+            <a class="cmdk-item" role="option" aria-selected="false" href="#sec-cmdk"><span class="status is-review"></span><span class="cmdk-text"><mark>Deploy</mark>Script supports parallel rollbacks</span><span class="cmdk-desc is-mono">OBS-471</span></a>
+            <p class="cmdk-label">Smart body</p>
+            <a class="cmdk-item" role="option" aria-selected="false" href="#sec-cmdk"><svg class="i"><use href="#i-sparkle"/></svg><span class="cmdk-text">Let the smart body check this out<mark>Deploy</mark>Variance</span><span class="cmdk-desc"></span><span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">J</kbd></span></a>
+            <p class="cmdk-label">Open</p>
+            <a class="cmdk-item" role="option" aria-selected="false" href="#sec-cmdk"><svg class="i"><use href="#i-sliders"/></svg><span class="cmdk-text">Settings › <mark>Deploy</mark>Environment</span><span class="cmdk-desc"></span><span class="kbd-combo"><kbd class="kbd">G</kbd><span class="kbd-then">Then</span><kbd class="kbd">D</kbd></span></a>
           </div>
-          <div class="cmdk-foot"><span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd>移动</span><span><kbd class="kbd">↵</kbd>执行</span><span><kbd class="kbd">⌘</kbd><kbd class="kbd">↵</kbd>在侧栏打开</span><span class="spacer"></span><span>6 条结果</span></div>
+          <div class="cmdk-foot"><span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd>Move</span><span><kbd class="kbd">↵</kbd>Execution</span><span><kbd class="kbd">⌘</kbd><kbd class="kbd">↵</kbd>Open in Sidebar</span><span class="spacer"></span><span>6 Outcome</span></div>
         </div>
       </div>
       <div class="stack">
         <ol class="anatomy">
-          <li><div><b>作用域</b>左上角的小胶囊说明「在哪儿搜」。按 <kbd class="kbd">⌫</kbd> 退出作用域，回到全局。</div></li>
-          <li><div><b>输入行</b>52px 高、15px 字，光标是钴青。不写「请输入」，占位字直接写能做什么。</div></li>
-          <li><div><b>分组</b>建议 → 议题 → 智能体 → 跳转。分组名 12px、弱字、字距放宽。</div></li>
-          <li><div><b>选中行</b>抬升色 + 2px 钴青竖线；命中的字用钴青加粗，不加底色。右边放回车或快捷键。</div></li>
-          <li><div><b>底栏</b>键盘操作说明。结果条数用等宽数字，放最右边。</div></li>
+          <li><div><b>Scope</b>The little capsule at the top left“Where to Search”. By <kbd class="kbd">⌫</kbd> Exit Field, Back to the whole. </div></li>
+          <li><div><b>Input Lines</b>52px High, 15px chars, Light is blue. No writing“Please enter”, What’s a word for word. </div></li>
+          <li><div><b>Groups</b>Recommendations → Issues → Smart body → Open. Group Name 12px, Weak, Word Width. </div></li>
+          <li><div><b>Selected rows</b>Raise color + 2px Blue line; The word of life is thin, No background. Right back to the car or shortcuts. </div></li>
+          <li><div><b>Underbar</b>Keyboard Operation Description. The results are broad numbers, Put on the right. </div></li>
         </ol>
         <div class="rules" style="grid-template-columns:1fr;margin-top:0">
-          <div class="do"><svg class="i"><use href="#i-check"/></svg><p><b>宜</b>每个能点的动作都能从命令面板搜到，并在右侧标出它自己的快捷键，让人慢慢学会不打开面板。</p></div>
-          <div class="dont"><svg class="i"><use href="#i-x"/></svg><p><b>忌</b>在面板里放大图、卡片或广告位。它是一张纯文字的清单，行高 36，键盘上下就能走完。</p></div>
+          <div class="do"><svg class="i"><use href="#i-check"/></svg><p><b>Do</b>Each power point can be found from the command panel, And mark its own shortcuts on the right, It slows you to learn not to open the panel. </p></div>
+          <div class="dont"><svg class="i"><use href="#i-x"/></svg><p><b>Avoid</b>Zoom in on the panel, Card or ad slot. It’s a list of pure words, Line height 36, The keyboard can be finished. </p></div>
         </div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="sec-issues">
-    <div class="sec-head"><span class="sec-no">06</span><h2>高密度议题列表<small>Issue list</small></h2><p>一行 36px 放下优先级、编号、状态、标题、子议题、标签、估点、负责人和日期。编号和日期用等宽字，状态用圆环的填充比例表示进度。</p></div>
+    <div class="sec-head"><span class="sec-no">06</span><h2>High-tensity topics list<small>Issue list</small></h2><p>One line 36px Drop Priority, ID, Status, Title, Subtopics, Tags, Assessment, Director and Date. Number and date use, The state with the round filling ratio indicates progress. </p></div>
     <div class="frame">
       <div class="view-head">
-        <nav class="crumbs" aria-label="位置"><span class="team-mark hue-cyan">平</span><a href="#sec-issues">平台</a><svg class="i sep"><use href="#i-chev-r"/></svg><a href="#sec-issues">周期 24</a><svg class="i sep"><use href="#i-chev-r"/></svg><span aria-current="page">全部议题</span></nav>
+        <nav class="crumbs" aria-label="Location"><span class="team-mark hue-cyan">P</span><a href="#sec-issues">Platform</a><svg class="i sep"><use href="#i-chev-r"/></svg><a href="#sec-issues">Cycle 24</a><svg class="i sep"><use href="#i-chev-r"/></svg><span aria-current="page">All issues</span></nav>
         <span class="badge is-outline is-mono">12-01 → 12-14</span>
         <span class="spacer"></span>
-        <div class="segmented" role="group" aria-label="分组方式"><button class="seg" type="button" aria-pressed="true">按状态</button><button class="seg" type="button" aria-pressed="false">按负责人</button><button class="seg" type="button" aria-pressed="false">按项目</button></div>
+        <div class="segmented" role="group" aria-label="Grouping"><button class="seg" type="button" aria-pressed="true">By Status</button><button class="seg" type="button" aria-pressed="false">By Head</button><button class="seg" type="button" aria-pressed="false">By project</button></div>
         <span class="icon-btn"><svg class="i"><use href="#i-sliders"/></svg></span>
-        <a class="btn btn-primary is-sm" href="#sec-issues"><svg class="i"><use href="#i-plus"/></svg>新建议题<kbd class="kbd">C</kbd></a>
+        <a class="btn btn-primary is-sm" href="#sec-issues"><svg class="i"><use href="#i-plus"/></svg>New Item<kbd class="kbd">C</kbd></a>
       </div>
       <div class="issue-list is-flush">
-        <div class="issue-group"><span class="status is-progress"></span>进行中<span class="count">4</span><span class="icon-btn is-xs"><svg class="i"><use href="#i-plus"/></svg></span></div>
-        <a class="issue-row is-selected" href="#sec-issues"><span class="prio is-urgent" aria-label="紧急">!</span><span class="issue-id">OBS-482</span><span class="status is-progress"></span><span class="issue-title">灰度发布时重试风暴打满连接池</span><span class="issue-sub"><svg class="i"><use href="#i-layers"/></svg>2/5</span><span class="issue-meta"><span class="tag hue-red">事故</span><span class="tag hue-steel">网络</span></span><span class="issue-est">5</span><span class="avatar-stack"><span class="avatar hue-cyan">林</span><span class="agent-mark" style="width:20px;height:20px;border-radius:50%"><svg class="i" style="width:11px;height:11px"><use href="#i-shard"/></svg></span></span><span class="issue-date">12-05</span></a>
-        <a class="issue-row" href="#sec-issues"><span class="prio is-high"><i></i><i></i><i></i></span><span class="issue-id">OBS-479</span><span class="status is-progress"></span><span class="issue-title">命令面板支持模糊拼音匹配</span><span class="issue-meta"><span class="tag hue-cyan">体验</span></span><span class="issue-est">3</span><span class="avatar hue-amber">周</span><span class="issue-date">12-06</span></a>
-        <a class="issue-row" href="#sec-issues"><span class="prio is-med"><i></i><i></i><i></i></span><span class="issue-id">OBS-476</span><span class="status is-progress" style="--p:25"></span><span class="issue-title">智能体工具调用加超时与取消</span><span class="issue-sub"><svg class="i"><use href="#i-layers"/></svg>1/4</span><span class="issue-meta"><span class="tag hue-teal">AI</span><span class="tag hue-steel">平台</span></span><span class="issue-est">8</span><span class="avatar hue-green">许</span><span class="issue-date">12-08</span></a>
-        <a class="issue-row is-focused" href="#sec-issues"><span class="prio is-low"><i></i><i></i><i></i></span><span class="issue-id">OBS-470</span><span class="status is-progress" style="--p:75"></span><span class="issue-title">列表虚拟滚动在十万行下掉帧</span><span class="issue-meta"><span class="tag hue-amber">性能</span></span><span class="issue-est">2</span><span class="avatar hue-sand">陈</span><span class="issue-date">12-09</span></a>
-        <div class="issue-group"><span class="status is-review"></span>评审中<span class="count">2</span><span class="icon-btn is-xs"><svg class="i"><use href="#i-plus"/></svg></span></div>
-        <a class="issue-row" href="#sec-issues"><span class="prio is-high"><i></i><i></i><i></i></span><span class="issue-id">OBS-468</span><span class="status is-review"></span><span class="issue-title">Diff 视图支持按词高亮</span><span class="issue-meta"><span class="tag hue-sand">编辑器</span></span><span class="issue-est">3</span><span class="avatar hue-steel">宋</span><span class="issue-date">12-05</span></a>
-        <a class="issue-row" href="#sec-issues"><span class="prio is-med"><i></i><i></i><i></i></span><span class="issue-id">OBS-466</span><span class="status is-review"></span><span class="issue-title">白昼实验室主题对比度复查</span><span class="issue-meta"><span class="tag hue-green">设计</span></span><span class="issue-est">1</span><span class="avatar hue-cyan">林</span><span class="issue-date">12-06</span></a>
-        <div class="issue-group"><span class="status is-todo"></span>待办<span class="count">3</span><span class="icon-btn is-xs"><svg class="i"><use href="#i-plus"/></svg></span></div>
-        <a class="issue-row" href="#sec-issues"><span class="prio is-none"><i></i><i></i><i></i></span><span class="issue-id">OBS-490</span><span class="status is-todo"></span><span class="issue-title">终端输出支持 256 色</span><span class="issue-meta"><span class="tag hue-steel">终端</span></span><span class="issue-est">—</span><span class="avatar is-empty"><svg class="i is-xs"><use href="#i-user"/></svg></span><span class="issue-date">—</span></a>
-        <a class="issue-row" href="#sec-issues"><span class="prio is-med"><i></i><i></i><i></i></span><span class="issue-id">OBS-488</span><span class="status is-todo"></span><span class="issue-title">周期报告导出为表格文件</span><span class="issue-meta"><span class="tag hue-teal">数据</span></span><span class="issue-est">2</span><span class="avatar hue-green">许</span><span class="issue-date">12-12</span></a>
-        <a class="issue-row" href="#sec-issues"><span class="prio is-low"><i></i><i></i><i></i></span><span class="issue-id">OBS-485</span><span class="status is-backlog"></span><span class="issue-title">快捷键速查表可打印</span><span class="issue-meta"><span class="tag hue-steel">文档</span></span><span class="issue-est">1</span><span class="avatar hue-amber">周</span><span class="issue-date">12-13</span></a>
-        <div class="issue-group"><span class="status is-done"></span>已完成<span class="count">2</span><span class="icon-btn is-xs"><svg class="i"><use href="#i-plus"/></svg></span></div>
-        <a class="issue-row is-done" href="#sec-issues"><span class="prio is-med"><i></i><i></i><i></i></span><span class="issue-id">OBS-461</span><span class="status is-done"></span><span class="issue-title">侧边栏折叠时记住上次状态</span><span class="issue-meta"><span class="tag hue-cyan">体验</span></span><span class="issue-est">1</span><span class="avatar hue-steel">宋</span><span class="issue-date">12-02</span></a>
-        <a class="issue-row is-done" href="#sec-issues"><span class="prio is-none"><i></i><i></i><i></i></span><span class="issue-id">OBS-459</span><span class="status is-canceled"></span><span class="issue-title">旧版看板的拖拽动画</span><span class="issue-meta"><span class="tag hue-sand">编辑器</span></span><span class="issue-est">—</span><span class="avatar hue-sand">陈</span><span class="issue-date">12-01</span></a>
+        <div class="issue-group"><span class="status is-progress"></span>Active<span class="count">4</span><span class="icon-btn is-xs"><svg class="i"><use href="#i-plus"/></svg></span></div>
+        <a class="issue-row is-selected" href="#sec-issues"><span class="prio is-urgent" aria-label="Emergency">!</span><span class="issue-id">OBS-482</span><span class="status is-progress"></span><span class="issue-title">The gray release re-tests storm filled the connective pool</span><span class="issue-sub"><svg class="i"><use href="#i-layers"/></svg>2/5</span><span class="issue-meta"><span class="tag hue-red">Accidents</span><span class="tag hue-steel">Network</span></span><span class="issue-est">5</span><span class="avatar-stack"><span class="avatar hue-cyan">L</span><span class="agent-mark" style="width:20px;height:20px;border-radius:50%"><svg class="i" style="width:11px;height:11px"><use href="#i-shard"/></svg></span></span><span class="issue-date">12-05</span></a>
+        <a class="issue-row" href="#sec-issues"><span class="prio is-high"><i></i><i></i><i></i></span><span class="issue-id">OBS-479</span><span class="status is-progress"></span><span class="issue-title">Command panel supports fuzzy spelling matches</span><span class="issue-meta"><span class="tag hue-cyan">UX</span></span><span class="issue-est">3</span><span class="avatar hue-amber">wk</span><span class="issue-date">12-06</span></a>
+        <a class="issue-row" href="#sec-issues"><span class="prio is-med"><i></i><i></i><i></i></span><span class="issue-id">OBS-476</span><span class="status is-progress" style="--p:25"></span><span class="issue-title">Smart Tool Call Timeout and Cancel</span><span class="issue-sub"><svg class="i"><use href="#i-layers"/></svg>1/4</span><span class="issue-meta"><span class="tag hue-teal">AI</span><span class="tag hue-steel">Platform</span></span><span class="issue-est">8</span><span class="avatar hue-green">Xu</span><span class="issue-date">12-08</span></a>
+        <a class="issue-row is-focused" href="#sec-issues"><span class="prio is-low"><i></i><i></i><i></i></span><span class="issue-id">OBS-470</span><span class="status is-progress" style="--p:75"></span><span class="issue-title">Virtually scroll the list down 100,000 lines</span><span class="issue-meta"><span class="tag hue-amber">Performance</span></span><span class="issue-est">2</span><span class="avatar hue-sand">C</span><span class="issue-date">12-09</span></a>
+        <div class="issue-group"><span class="status is-review"></span>Under review<span class="count">2</span><span class="icon-btn is-xs"><svg class="i"><use href="#i-plus"/></svg></span></div>
+        <a class="issue-row" href="#sec-issues"><span class="prio is-high"><i></i><i></i><i></i></span><span class="issue-id">OBS-468</span><span class="status is-review"></span><span class="issue-title">Diff View supports the word</span><span class="issue-meta"><span class="tag hue-sand">Editor</span></span><span class="issue-est">3</span><span class="avatar hue-steel">S</span><span class="issue-date">12-05</span></a>
+        <a class="issue-row" href="#sec-issues"><span class="prio is-med"><i></i><i></i><i></i></span><span class="issue-id">OBS-466</span><span class="status is-review"></span><span class="issue-title">Day lab thematic contrast review</span><span class="issue-meta"><span class="tag hue-green">Design</span></span><span class="issue-est">1</span><span class="avatar hue-cyan">L</span><span class="issue-date">12-06</span></a>
+        <div class="issue-group"><span class="status is-todo"></span>To do<span class="count">3</span><span class="icon-btn is-xs"><svg class="i"><use href="#i-plus"/></svg></span></div>
+        <a class="issue-row" href="#sec-issues"><span class="prio is-none"><i></i><i></i><i></i></span><span class="issue-id">OBS-490</span><span class="status is-todo"></span><span class="issue-title">Terminal Output Support 256 Color</span><span class="issue-meta"><span class="tag hue-steel">Terminal</span></span><span class="issue-est">—</span><span class="avatar is-empty"><svg class="i is-xs"><use href="#i-user"/></svg></span><span class="issue-date">—</span></a>
+        <a class="issue-row" href="#sec-issues"><span class="prio is-med"><i></i><i></i><i></i></span><span class="issue-id">OBS-488</span><span class="status is-todo"></span><span class="issue-title">Periodic Report Export to Table File</span><span class="issue-meta"><span class="tag hue-teal">Data</span></span><span class="issue-est">2</span><span class="avatar hue-green">Xu</span><span class="issue-date">12-12</span></a>
+        <a class="issue-row" href="#sec-issues"><span class="prio is-low"><i></i><i></i><i></i></span><span class="issue-id">OBS-485</span><span class="status is-backlog"></span><span class="issue-title">Quick key check can be printed</span><span class="issue-meta"><span class="tag hue-steel">Docs</span></span><span class="issue-est">1</span><span class="avatar hue-amber">wk</span><span class="issue-date">12-13</span></a>
+        <div class="issue-group"><span class="status is-done"></span>Done<span class="count">2</span><span class="icon-btn is-xs"><svg class="i"><use href="#i-plus"/></svg></span></div>
+        <a class="issue-row is-done" href="#sec-issues"><span class="prio is-med"><i></i><i></i><i></i></span><span class="issue-id">OBS-461</span><span class="status is-done"></span><span class="issue-title">Remember last state when sidebar folds</span><span class="issue-meta"><span class="tag hue-cyan">UX</span></span><span class="issue-est">1</span><span class="avatar hue-steel">S</span><span class="issue-date">12-02</span></a>
+        <a class="issue-row is-done" href="#sec-issues"><span class="prio is-none"><i></i><i></i><i></i></span><span class="issue-id">OBS-459</span><span class="status is-canceled"></span><span class="issue-title">The drag animation of the old board</span><span class="issue-meta"><span class="tag hue-sand">Editor</span></span><span class="issue-est">—</span><span class="avatar hue-sand">C</span><span class="issue-date">12-01</span></a>
       </div>
     </div>
     <div class="grid-3" style="margin-top:24px">
       <div class="demo is-tight">
-        <p class="lab">状态圆环 · <code>.status.is-*</code>，进度用 <code>--p</code></p>
+        <p class="lab">Status Circle · <code>.status.is-*</code>, Progress <code>--p</code></p>
         <div class="legend">
-          <div><span class="status is-backlog"></span>储备<code>is-backlog</code></div>
-          <div><span class="status is-todo"></span>待办<code>is-todo</code></div>
-          <div><span class="status is-progress"></span>进行中<code>is-progress · --p</code></div>
-          <div><span class="status is-review"></span>评审中<code>is-review</code></div>
-          <div><span class="status is-done"></span>已完成<code>is-done</code></div>
-          <div><span class="status is-canceled"></span>已取消<code>is-canceled</code></div>
+          <div><span class="status is-backlog"></span>Reserves<code>is-backlog</code></div>
+          <div><span class="status is-todo"></span>To do<code>is-todo</code></div>
+          <div><span class="status is-progress"></span>Active<code>is-progress · --p</code></div>
+          <div><span class="status is-review"></span>Under review<code>is-review</code></div>
+          <div><span class="status is-done"></span>Done<code>is-done</code></div>
+          <div><span class="status is-canceled"></span>Canceled<code>is-canceled</code></div>
         </div>
       </div>
       <div class="demo is-tight">
-        <p class="lab">优先级 · <code>.prio.is-*</code>，三根竖条点亮几根</p>
+        <p class="lab">Priority · <code>.prio.is-*</code>, Three bars. Light a few</p>
         <div class="legend">
-          <div><span class="prio is-urgent">!</span>紧急<code>is-urgent</code></div>
-          <div><span class="prio is-high"><i></i><i></i><i></i></span>高<code>is-high</code></div>
-          <div><span class="prio is-med"><i></i><i></i><i></i></span>中<code>is-med</code></div>
-          <div><span class="prio is-low"><i></i><i></i><i></i></span>低<code>is-low</code></div>
-          <div><span class="prio is-none"><i></i><i></i><i></i></span>未设置<code>is-none</code></div>
-          <div><span class="issue-est">5</span>估点<code>.issue-est</code></div>
+          <div><span class="prio is-urgent">!</span>Emergency<code>is-urgent</code></div>
+          <div><span class="prio is-high"><i></i><i></i><i></i></span>High<code>is-high</code></div>
+          <div><span class="prio is-med"><i></i><i></i><i></i></span>Mid<code>is-med</code></div>
+          <div><span class="prio is-low"><i></i><i></i><i></i></span>Low<code>is-low</code></div>
+          <div><span class="prio is-none"><i></i><i></i><i></i></span>Unset<code>is-none</code></div>
+          <div><span class="issue-est">5</span>Assessment<code>.issue-est</code></div>
         </div>
       </div>
       <div class="demo is-tight">
-        <p class="lab">标签胶囊与头像 · <code>.tag / .avatar / .avatar-stack</code></p>
-        <div class="row" style="gap:6px"><span class="tag hue-red">事故</span><span class="tag hue-steel">网络</span><span class="tag hue-teal">AI</span><span class="tag is-filled hue-cyan">体验</span><span class="tag is-plain">无色</span></div>
-        <div class="row" style="margin-top:16px"><span class="avatar is-xs hue-cyan">林</span><span class="avatar hue-amber">周</span><span class="avatar is-md hue-green">许</span><span class="avatar is-lg is-online hue-steel">宋</span><span class="avatar is-xl hue-sand">陈</span><span class="avatar is-empty"><svg class="i is-xs"><use href="#i-user"/></svg></span></div>
-        <div class="row" style="margin-top:16px"><span class="avatar-stack"><span class="avatar is-md hue-cyan">林</span><span class="avatar is-md hue-amber">周</span><span class="avatar is-md hue-green">许</span><span class="avatar is-md hue-steel">宋</span><span class="more">+3</span></span><span class="agent-mark is-md"><svg class="i"><use href="#i-shard"/></svg></span><span class="muted" style="font-size:12px">智能体用钛白晶面标记</span></div>
+        <p class="lab">Capsules and head images · <code>.tag / .avatar / .avatar-stack</code></p>
+        <div class="row" style="gap:6px"><span class="tag hue-red">Accidents</span><span class="tag hue-steel">Network</span><span class="tag hue-teal">AI</span><span class="tag is-filled hue-cyan">UX</span><span class="tag is-plain">Colorless</span></div>
+        <div class="row" style="margin-top:16px"><span class="avatar is-xs hue-cyan">L</span><span class="avatar hue-amber">wk</span><span class="avatar is-md hue-green">Xu</span><span class="avatar is-lg is-online hue-steel">S</span><span class="avatar is-xl hue-sand">C</span><span class="avatar is-empty"><svg class="i is-xs"><use href="#i-user"/></svg></span></div>
+        <div class="row" style="margin-top:16px"><span class="avatar-stack"><span class="avatar is-md hue-cyan">L</span><span class="avatar is-md hue-amber">wk</span><span class="avatar is-md hue-green">Xu</span><span class="avatar is-md hue-steel">S</span><span class="more">+3</span></span><span class="agent-mark is-md"><svg class="i"><use href="#i-shard"/></svg></span><span class="muted" style="font-size:12px">Smart body marked with titanium crystal</span></div>
         <div class="row" style="margin-top:16px"><span class="counter">12</span><span class="counter is-accent">4</span><span class="badge is-mono">a3f9c21</span><span class="chip is-mono"><svg class="i"><use href="#i-branch"/></svg>fix/retry-jitter</span></div>
       </div>
     </div>
     <div class="rules">
-      <div class="do"><svg class="i"><use href="#i-check"/></svg><p><b>宜</b>键盘当光标：<kbd class="kbd">J</kbd> <kbd class="kbd">K</kbd> 上下移动，焦点行只描一圈钴青细边；<kbd class="kbd">X</kbd> 选中后整行变钴青软底并加左侧竖线。</p></div>
-      <div class="dont"><svg class="i"><use href="#i-x"/></svg><p><b>忌</b>给每行加卡片阴影或斑马纹。行与行之间只有 1px 发丝边，信息靠列对齐，不靠框。</p></div>
+      <div class="do"><svg class="i"><use href="#i-check"/></svg><p><b>Do</b>Keyboard as Cursor: <kbd class="kbd">J</kbd> <kbd class="kbd">K</kbd> Moving upwards, The focus line only drains a round of blue; <kbd class="kbd">X</kbd> Select the line to turn to the blue soft bottom and add the left vertical line. </p></div>
+      <div class="dont"><svg class="i"><use href="#i-x"/></svg><p><b>Avoid</b>Give each line of shadow or zebra tracks. Only between rows and rows 1px Flying edges, Information is matched, Do Not Box. </p></div>
     </div>
   </section>
 
   <section class="sec" id="sec-agent">
-    <div class="sec-head"><span class="sec-no">07</span><h2>AI 工作台<small>Agent workbench</small></h2><p>人发一句话，智能体回一串可以展开的思考步骤、工具调用和一张结构化输出卡。人能看清它做了什么、用了多久、改了哪里，然后一键采纳。</p></div>
+    <div class="sec-head"><span class="sec-no">07</span><h2>AI Workspace<small>Agent workbench</small></h2><p>One word to one, The brain returns to a series of open-ended thinking steps, Tool call and a structured output card. A man can see what he did, How long it took, Where to change, Then a key to accept. </p></div>
     <div class="grid-75">
       <div class="card workbench">
-        <div class="card-head"><span class="agent-mark is-md is-running"><svg class="i"><use href="#i-shard"/></svg></span><p class="card-title">部署守望者</p><span class="badge is-outline">推理 · 高</span><span class="badge is-accent"><span class="spinner is-sm"></span>第 4 / 5 步</span><span class="spacer"></span><nav class="tabs is-pill" aria-label="工作台"><a class="tab" href="#sec-agent" aria-current="page">会话</a><a class="tab" href="#sec-agent">运行记录</a><a class="tab" href="#sec-agent">上下文</a></nav></div>
+        <div class="card-head"><span class="agent-mark is-md is-running"><svg class="i"><use href="#i-shard"/></svg></span><p class="card-title">Deploy monitor</p><span class="badge is-outline">Logic · High</span><span class="badge is-accent"><span class="spinner is-sm"></span>No. 4 / 5 steps</span><span class="spacer"></span><nav class="tabs is-pill" aria-label="Workspace"><a class="tab" href="#sec-agent" aria-current="page">Session</a><a class="tab" href="#sec-agent">Run Records</a><a class="tab" href="#sec-agent">Context</a></nav></div>
         <div class="card-body">
           <div class="thread">
             <div class="msg msg-user">
-              <span class="avatar is-md hue-cyan">林</span>
+              <span class="avatar is-md hue-cyan">L</span>
               <div class="msg-body">
-                <div class="msg-meta"><b>林夕</b><time>10:42:05</time></div>
-                <p class="msg-text">OBS-482 灰度时重试打满了连接池。帮我找到重试逻辑，加上抖动和上限，再跑一遍网络包的测试。</p>
+                <div class="msg-meta"><b>LIN</b><time>10:42:05</time></div>
+                <p class="msg-text">OBS-482 The grid is re-tasting the connection pool. Help me to find the logic, Additional vibration and upper limit, Run the web bag again. </p>
                 <div class="msg-refs"><span class="ref-chip"><span class="status is-progress"></span>OBS-482</span><span class="ref-chip"><svg class="i"><use href="#i-file"/></svg>src/retry.ts</span></div>
               </div>
             </div>
             <div class="msg">
               <span class="agent-mark is-md"><svg class="i"><use href="#i-shard"/></svg></span>
               <div class="msg-body">
-                <div class="msg-meta"><b>部署守望者</b><span class="badge">智能体</span><time>10:42:18</time></div>
+                <div class="msg-meta"><b>Deploy monitor</b><span class="badge">Smart body</span><time>10:42:18</time></div>
                 <details class="reasoning" open>
-                  <summary><svg class="i chev"><use href="#i-chev-r"/></svg>思考了 14 秒<span class="reasoning-sub">5 步 · 4 次调用</span></summary>
+                  <summary><svg class="i chev"><use href="#i-chev-r"/></svg>Thinking 14 sec<span class="reasoning-sub">5 steps · 4 Sub-call</span></summary>
                   <ol class="steps">
-                    <li class="step is-done"><span class="step-mark"><svg class="i"><use href="#i-check"/></svg></span><div><p class="step-title">定位重试入口</p><p class="step-desc">网络包里有 3 处调用 withRetry，入口在 retry.ts 第 38 行。</p><div class="tool-call"><div class="tool-head"><span class="tool-badge is-search"><svg class="i"><use href="#i-search"/></svg>search_code</span><span class="tool-args">"withRetry(" · packages/net</span><span class="tool-time">0.4s</span></div><pre class="tool-out"><span class="hl">src/retry.ts:38</span>    export async function withRetry(
+                    <li class="step is-done"><span class="step-mark"><svg class="i"><use href="#i-check"/></svg></span><div><p class="step-title">Re-testing entrance</p><p class="step-desc">Web bag 3 Calling to withRetry, Entrance is retry.ts No. 38 Row. </p><div class="tool-call"><div class="tool-head"><span class="tool-badge is-search"><svg class="i"><use href="#i-search"/></svg>search_code</span><span class="tool-args">"withRetry(" · packages/net</span><span class="tool-time">0.4s</span></div><pre class="tool-out"><span class="hl">src/retry.ts:38</span>    export async function withRetry(
 <span class="hl">src/client.ts:112</span>  return withRetry(send, opts)
 <span class="hl">src/stream.ts:57</span>   await withRetry(open, { tries: 5 })</pre></div></div><span class="step-time">1.2s</span></li>
-                    <li class="step is-done"><span class="step-mark"><svg class="i"><use href="#i-check"/></svg></span><div><p class="step-title">读取当前实现</p><p class="step-desc">退避是固定 2 倍增长，没有抖动，也没有总时长上限。</p><div class="tool-call"><div class="tool-head"><span class="tool-badge is-read"><svg class="i"><use href="#i-file"/></svg>open_file</span><span class="tool-args">retry.ts · L30–L72</span><span class="tool-time">0.1s</span></div></div></div><span class="step-time">0.3s</span></li>
-                    <li class="step is-done"><span class="step-mark"><svg class="i"><use href="#i-check"/></svg></span><div><p class="step-title">生成补丁</p><p class="step-desc">全抖动退避，单次等待封顶 1000ms，总预算 8 秒。</p><div class="tool-call"><div class="tool-head"><span class="tool-badge is-write"><svg class="i"><use href="#i-pencil"/></svg>apply_patch</span><span class="tool-args">retry.ts · +14 −6</span><span class="tool-time">0.2s</span></div></div></div><span class="step-time">6.8s</span></li>
-                    <li class="step is-running"><span class="step-mark"></span><div><p class="step-title">运行网络包测试</p><p class="step-desc shimmer">正在执行 39 个用例，已完成 31 个</p><div class="tool-call"><div class="tool-head"><span class="tool-badge is-exec"><svg class="i"><use href="#i-play"/></svg>run_tests</span><span class="tool-args">--filter net</span><span class="spinner is-sm"></span></div></div></div><span class="step-time">5.1s</span></li>
-                    <li class="step is-pending"><span class="step-mark"></span><div><p class="step-title">汇总结果并更新议题</p></div><span class="step-time">—</span></li>
+                    <li class="step is-done"><span class="step-mark"><svg class="i"><use href="#i-check"/></svg></span><div><p class="step-title">Read Current Implementation</p><p class="step-desc">Evasion is fixed 2 Multiplier, No shaking, There is no long term limit. </p><div class="tool-call"><div class="tool-head"><span class="tool-badge is-read"><svg class="i"><use href="#i-file"/></svg>open_file</span><span class="tool-args">retry.ts · L30–L72</span><span class="tool-time">0.1s</span></div></div></div><span class="step-time">0.3s</span></li>
+                    <li class="step is-done"><span class="step-mark"><svg class="i"><use href="#i-check"/></svg></span><div><p class="step-title">Generate patches</p><p class="step-desc">All shake away, Waiting for the cover 1000ms, Total budget 8 sec. </p><div class="tool-call"><div class="tool-head"><span class="tool-badge is-write"><svg class="i"><use href="#i-pencil"/></svg>apply_patch</span><span class="tool-args">retry.ts · +14 −6</span><span class="tool-time">0.2s</span></div></div></div><span class="step-time">6.8s</span></li>
+                    <li class="step is-running"><span class="step-mark"></span><div><p class="step-title">Running the network test</p><p class="step-desc shimmer">Is implemented 39 Example, Done 31 pcs</p><div class="tool-call"><div class="tool-head"><span class="tool-badge is-exec"><svg class="i"><use href="#i-play"/></svg>run_tests</span><span class="tool-args">--filter net</span><span class="spinner is-sm"></span></div></div></div><span class="step-time">5.1s</span></li>
+                    <li class="step is-pending"><span class="step-mark"></span><div><p class="step-title">Summary of results and update of issues</p></div><span class="step-time">—</span></li>
                   </ol>
                 </details>
-                <p class="msg-text">补丁已就绪，测试跑完后我会把结果写回 OBS-482。下面是这次变更的结构化摘要：</p>
-                <section class="output-card" aria-label="变更摘要">
-                  <div class="output-head"><svg class="i is-sm" style="color:var(--color-muted)"><use href="#i-db"/></svg><p class="output-title">变更摘要</p><span class="badge is-accent">结构化输出</span><span class="badge is-outline is-mono">schema v2</span></div>
+                <p class="msg-text">Patch ready, I’ll write back the results after the test runs OBS-482. Here is a structural summary of this change: </p>
+                <section class="output-card" aria-label="Summary of changes">
+                  <div class="output-head"><svg class="i is-sm" style="color:var(--color-muted)"><use href="#i-db"/></svg><p class="output-title">Summary of changes</p><span class="badge is-accent">Structured Output</span><span class="badge is-outline is-mono">schema v2</span></div>
                   <dl class="output-grid">
-                    <dt>议题</dt><dd><span class="ref-chip">OBS-482</span><span class="chip"><span class="status is-progress"></span>进行中</span><svg class="i is-xs faint"><use href="#i-chev-r"/></svg><span class="chip"><span class="status is-review"></span>评审中</span></dd>
-                    <dt>文件</dt><dd><span class="ref-chip"><svg class="i"><use href="#i-file"/></svg>retry.ts</span><span class="ref-chip"><svg class="i"><use href="#i-file"/></svg>jitter.spec.ts</span></dd>
-                    <dt>变更</dt><dd><span class="diff-stat"><span class="is-add">+14</span><span class="is-del">−6</span></span><span class="diff-blocks" aria-hidden="true"><i class="a"></i><i class="a"></i><i class="a"></i><i class="d"></i><i></i></span></dd>
-                    <dt>风险</dt><dd><span class="badge is-warning">中</span>改变了重试时序，首次重试可能接近 0ms</dd>
-                    <dt>下一步</dt><dd><span class="avatar hue-steel">宋</span>请宋原评审，合并后观察 30 分钟错误率</dd>
+                    <dt>Issues</dt><dd><span class="ref-chip">OBS-482</span><span class="chip"><span class="status is-progress"></span>Active</span><svg class="i is-xs faint"><use href="#i-chev-r"/></svg><span class="chip"><span class="status is-review"></span>Under review</span></dd>
+                    <dt>Files</dt><dd><span class="ref-chip"><svg class="i"><use href="#i-file"/></svg>retry.ts</span><span class="ref-chip"><svg class="i"><use href="#i-file"/></svg>jitter.spec.ts</span></dd>
+                    <dt>Change</dt><dd><span class="diff-stat"><span class="is-add">+14</span><span class="is-del">−6</span></span><span class="diff-blocks" aria-hidden="true"><i class="a"></i><i class="a"></i><i class="a"></i><i class="d"></i><i></i></span></dd>
+                    <dt>Risk</dt><dd><span class="badge is-warning">Mid</span>Changed time order for retry, First try may be close 0ms</dd>
+                    <dt>Next</dt><dd><span class="avatar hue-steel">S</span>Please review the original, Merge and observe 30 Minutes of error</dd>
                   </dl>
-                  <div class="output-foot"><a class="btn btn-primary is-sm" href="#sec-code">采纳并提交<span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">↵</kbd></span></a><a class="btn btn-secondary is-sm" href="#sec-code"><svg class="i"><use href="#i-split"/></svg>查看 Diff</a><a class="btn btn-ghost is-sm" href="#sec-agent"><svg class="i"><use href="#i-refresh"/></svg>重新生成</a><span class="spacer"></span><span class="meta">1.2k tokens · 3.8s</span></div>
+                  <div class="output-foot"><a class="btn btn-primary is-sm" href="#sec-code">Adopt and submit<span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">↵</kbd></span></a><a class="btn btn-secondary is-sm" href="#sec-code"><svg class="i"><use href="#i-split"/></svg>View Diff</a><a class="btn btn-ghost is-sm" href="#sec-agent"><svg class="i"><use href="#i-refresh"/></svg>Regenerate</a><span class="spacer"></span><span class="meta">1.2k tokens · 3.8s</span></div>
                 </section>
-                <div class="msg-actions"><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-copy"/></svg></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-refresh"/></svg></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-link"/></svg></span><span class="sep"></span><span class="meta">推理 14s · 输出 1.2k · 4 次调用</span></div>
+                <div class="msg-actions"><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-copy"/></svg></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-refresh"/></svg></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-link"/></svg></span><span class="sep"></span><span class="meta">Logic 14s · Output 1.2k · 4 Sub-call</span></div>
               </div>
             </div>
           </div>
         </div>
         <div class="card-foot">
           <div class="composer">
-            <div class="composer-ctx"><span class="ref-chip"><svg class="i"><use href="#i-file"/></svg>retry.ts</span><span class="ref-chip"><span class="status is-progress"></span>OBS-482</span><span class="ref-chip is-sans"><svg class="i"><use href="#i-plus"/></svg>添加上下文</span></div>
-            <textarea class="composer-input" rows="2" aria-label="给智能体的消息" placeholder="继续追问，或输入 / 调用工具、@ 引用文件"></textarea>
-            <div class="composer-bar"><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-clip"/></svg></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-at"/></svg></span><div class="segmented is-sm" role="group" aria-label="模式"><button class="seg" type="button" aria-pressed="false">问答</button><button class="seg" type="button" aria-pressed="true">智能体</button></div><span class="spacer"></span><span class="hint-keys"><span class="kbd-combo"><kbd class="kbd is-sm">⌘</kbd><kbd class="kbd is-sm">↵</kbd></span>发送</span><button class="btn btn-primary is-icon" type="button" aria-label="发送"><svg class="i"><use href="#i-send"/></svg></button></div>
+            <div class="composer-ctx"><span class="ref-chip"><svg class="i"><use href="#i-file"/></svg>retry.ts</span><span class="ref-chip"><span class="status is-progress"></span>OBS-482</span><span class="ref-chip is-sans"><svg class="i"><use href="#i-plus"/></svg>Add Context</span></div>
+            <textarea class="composer-input" rows="2" aria-label="Message to the Smart Body" placeholder="Keep asking, Or input / Call Tool, @ Quote File"></textarea>
+            <div class="composer-bar"><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-clip"/></svg></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-at"/></svg></span><div class="segmented is-sm" role="group" aria-label="Mode"><button class="seg" type="button" aria-pressed="false">Question</button><button class="seg" type="button" aria-pressed="true">Smart body</button></div><span class="spacer"></span><span class="hint-keys"><span class="kbd-combo"><kbd class="kbd is-sm">⌘</kbd><kbd class="kbd is-sm">↵</kbd></span>Send</span><button class="btn btn-primary is-icon" type="button" aria-label="Send"><svg class="i"><use href="#i-send"/></svg></button></div>
           </div>
         </div>
       </div>
       <div class="stack">
         <div class="demo is-tight">
-          <p class="lab">工具徽章 · <code>.tool-badge.is-*</code>，颜色按动作的风险分</p>
+          <p class="lab">Tool badge · <code>.tool-badge.is-*</code>, Color by movement risk</p>
           <div class="tool-legend">
-            <div><span class="tool-badge is-search"><svg class="i"><use href="#i-search"/></svg>search_code</span>只读搜索。青绿，最安全。</div>
-            <div><span class="tool-badge is-read"><svg class="i"><use href="#i-file"/></svg>open_file</span>只读打开。钢蓝。</div>
-            <div><span class="tool-badge is-write"><svg class="i"><use href="#i-pencil"/></svg>apply_patch</span>会改代码。琥珀，默认要人确认。</div>
-            <div><span class="tool-badge is-exec"><svg class="i"><use href="#i-play"/></svg>run_tests</span>会执行。钴青，显示用时。</div>
-            <div><span class="tool-badge is-fail"><svg class="i"><use href="#i-x-c"/></svg>run_tests</span>失败。绯红，自动展开输出。</div>
+            <div><span class="tool-badge is-search"><svg class="i"><use href="#i-search"/></svg>search_code</span>Read-only search. Green, Safest. </div>
+            <div><span class="tool-badge is-read"><svg class="i"><use href="#i-file"/></svg>open_file</span>Read-only open. Steel Blue. </div>
+            <div><span class="tool-badge is-write"><svg class="i"><use href="#i-pencil"/></svg>apply_patch</span>Change the code. Amber, Default VIP confirmation. </div>
+            <div><span class="tool-badge is-exec"><svg class="i"><use href="#i-play"/></svg>run_tests</span>Will be implemented. Cobalt, Show Time. </div>
+            <div><span class="tool-badge is-fail"><svg class="i"><use href="#i-x-c"/></svg>run_tests</span>Failed. Red, Automatic start output. </div>
           </div>
         </div>
         <div class="demo is-tight mini-steps">
-          <p class="lab">思考步骤 · <code>.step.is-done / -running / -pending / -error</code></p>
+          <p class="lab">Thoughting steps · <code>.step.is-done / -running / -pending / -error</code></p>
           <ol class="steps">
-            <li class="step is-done"><span class="step-mark"><svg class="i"><use href="#i-check"/></svg></span><div><p class="step-title">已完成</p><p class="step-desc">翠绿软底圆 + 对勾，右侧等宽用时。</p></div><span class="step-time">1.2s</span></li>
-            <li class="step is-running"><span class="step-mark"></span><div><p class="step-title">进行中</p><p class="step-desc">钴青转圈；说明文字用流光，减少动效时静止。</p></div><span class="step-time">5.1s</span></li>
-            <li class="step is-pending"><span class="step-mark"></span><div><p class="step-title">等待中</p><p class="step-desc">虚线圆，标题降为次要色。</p></div><span class="step-time">—</span></li>
-            <li class="step is-error"><span class="step-mark"><svg class="i"><use href="#i-x"/></svg></span><div><p class="step-title">失败</p><div class="tool-call"><div class="tool-head"><span class="tool-badge is-fail"><svg class="i"><use href="#i-x-c"/></svg>run_tests</span><span class="tool-args">exit 1</span><span class="tool-time">2.0s</span></div><pre class="tool-out"><span class="bad">✗ jitter.spec.ts</span> 抖动下限不低于 base / 2
-  期望 ≥ 50，实际 3</pre></div></div><span class="step-time">2.0s</span></li>
+            <li class="step is-done"><span class="step-mark"><svg class="i"><use href="#i-check"/></svg></span><div><p class="step-title">Done</p><p class="step-desc">Green, soft circle + Check, Right level is wide. </p></div><span class="step-time">1.2s</span></li>
+            <li class="step is-running"><span class="step-mark"></span><div><p class="step-title">Active</p><p class="step-desc">Cobalt Turn; Description Text Fluid, Stay when reducing activity. </p></div><span class="step-time">5.1s</span></li>
+            <li class="step is-pending"><span class="step-mark"></span><div><p class="step-title">Waiting</p><p class="step-desc">Dotted Circle, Heading Down to Secondary Color. </p></div><span class="step-time">—</span></li>
+            <li class="step is-error"><span class="step-mark"><svg class="i"><use href="#i-x"/></svg></span><div><p class="step-title">Failed</p><div class="tool-call"><div class="tool-head"><span class="tool-badge is-fail"><svg class="i"><use href="#i-x-c"/></svg>run_tests</span><span class="tool-args">exit 1</span><span class="tool-time">2.0s</span></div><pre class="tool-out"><span class="bad">✗ jitter.spec.ts</span> Threshold as low as possible base / 2
+  Expectations ≥ 50, Actual 3</pre></div></div><span class="step-time">2.0s</span></li>
           </ol>
         </div>
         <div class="rules" style="grid-template-columns:1fr;margin-top:0">
-          <div class="do"><svg class="i"><use href="#i-check"/></svg><p><b>宜</b>思考过程默认折叠成一行「思考了 14 秒」，点开才看步骤；会改东西的工具调用必须显示参数和结果。</p></div>
-          <div class="dont"><svg class="i"><use href="#i-x"/></svg><p><b>忌</b>给智能体气泡加紫色渐变、星光粒子或打字机光标。它和人一样用同一套字号和颜色，只靠钛白晶面头像区分。</p></div>
+          <div class="do"><svg class="i"><use href="#i-check"/></svg><p><b>Do</b>Thinking process is defaultly folded into one line“Thinking 14 sec”, Start and see the steps; Tools that change things must show parameters and results. </p></div>
+          <div class="dont"><svg class="i"><use href="#i-x"/></svg><p><b>Avoid</b>A purple gradient for an intelligent bubble, Starlight particles or typewriter cursors. It’s the same number and color as a man, Only by the white crystal face. </p></div>
         </div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="sec-code">
-    <div class="sec-head"><span class="sec-no">08</span><h2>Diff 与终端<small>Diff · Terminal</small></h2><p>代码永远在凹陷色上：增删行是 10% 的翠绿 / 绯红底，行号槽再深一档，改动的词再深一档。终端在两套主题里都是黑底，像窗口里的窗口。</p></div>
+    <div class="sec-head"><span class="sec-no">08</span><h2>Diff and terminal<small>Diff · Terminal</small></h2><p>Code is always on the shrink: Added removal is 10% Green / Red bottom, The line is deeper, The word changed deeper. The terminal is black in both sets of themes, Like a window in a window. </p></div>
     <div class="grid-75">
       <div class="diff">
-        <div class="diff-head"><svg class="i"><use href="#i-file"/></svg><span class="diff-path">packages/net/src/<b>retry.ts</b></span><span class="diff-stat"><span class="is-add">+14</span><span class="is-del">−6</span></span><span class="diff-blocks" aria-hidden="true"><i class="a"></i><i class="a"></i><i class="a"></i><i class="d"></i><i></i></span><span class="spacer"></span><div class="segmented is-sm is-icon" role="group" aria-label="视图"><button class="seg" type="button" aria-pressed="true" aria-label="统一"><svg class="i"><use href="#i-unified"/></svg></button><button class="seg" type="button" aria-pressed="false" aria-label="并排"><svg class="i"><use href="#i-split"/></svg></button></div><a class="btn btn-secondary is-sm" href="#sec-code"><svg class="i"><use href="#i-check"/></svg>已看过</a></div>
-        <div class="diff-body" role="table" aria-label="retry.ts 的改动">
+        <div class="diff-head"><svg class="i"><use href="#i-file"/></svg><span class="diff-path">packages/net/src/<b>retry.ts</b></span><span class="diff-stat"><span class="is-add">+14</span><span class="is-del">−6</span></span><span class="diff-blocks" aria-hidden="true"><i class="a"></i><i class="a"></i><i class="a"></i><i class="d"></i><i></i></span><span class="spacer"></span><div class="segmented is-sm is-icon" role="group" aria-label="View"><button class="seg" type="button" aria-pressed="true" aria-label="United"><svg class="i"><use href="#i-unified"/></svg></button><button class="seg" type="button" aria-pressed="false" aria-label="Side"><svg class="i"><use href="#i-split"/></svg></button></div><a class="btn btn-secondary is-sm" href="#sec-code"><svg class="i"><use href="#i-check"/></svg>Have seen</a></div>
+        <div class="diff-body" role="table" aria-label="retry.ts Changes">
           <div class="dl is-hunk"><span class="ln"></span><span class="ln"></span><span class="sg"></span><code>@@ -38,12 +38,20 @@ export async function withRetry</code></div>
           <div class="dl"><span class="ln">38</span><span class="ln">38</span><span class="sg"></span><code><span class="tk-k">export async function</span> <span class="tk-f">withRetry</span><span class="tk-p">&lt;</span><span class="tk-t">T</span><span class="tk-p">&gt;(</span></code></div>
           <div class="dl"><span class="ln">39</span><span class="ln">39</span><span class="sg"></span><code>  run<span class="tk-p">:</span> <span class="tk-p">() =&gt;</span> <span class="tk-t">Promise</span><span class="tk-p">&lt;</span><span class="tk-t">T</span><span class="tk-p">&gt;,</span></code></div>
@@ -823,30 +823,30 @@
           <div class="dl is-del"><span class="ln">47</span><span class="ln"></span><span class="sg">−</span><code>      <span class="tk-k">await</span> <span class="tk-f">sleep</span><span class="tk-p">(</span><span class="w-del">base <span class="tk-p">*</span> <span class="tk-n">2</span> <span class="tk-p">**</span> i</span><span class="tk-p">)</span></code></div>
           <div class="dl is-add"><span class="ln"></span><span class="ln">47</span><span class="sg">+</span><code>      <span class="tk-k">if</span> <span class="tk-p">(</span>i <span class="tk-p">===</span> tries <span class="tk-p">-</span> <span class="tk-n">1</span><span class="w-add"> <span class="tk-p">||</span> <span class="tk-v">Date</span><span class="tk-p">.</span><span class="tk-f">now</span><span class="tk-p">() &gt;</span> deadline</span><span class="tk-p">)</span> <span class="tk-k">throw</span> err</code></div>
           <div class="dl is-add"><span class="ln"></span><span class="ln">48</span><span class="sg">+</span><code>      <span class="tk-k">const</span> wait <span class="tk-p">=</span> <span class="tk-v">Math</span><span class="tk-p">.</span><span class="tk-f">min</span><span class="tk-p">(</span>cap<span class="tk-p">,</span> base <span class="tk-p">*</span> <span class="tk-n">2</span> <span class="tk-p">**</span> i<span class="tk-p">)</span></code></div>
-          <div class="dl is-add"><span class="ln"></span><span class="ln">49</span><span class="sg">+</span><code>      <span class="tk-k">await</span> <span class="tk-f">sleep</span><span class="tk-p">(</span><span class="w-add"><span class="tk-v">Math</span><span class="tk-p">.</span><span class="tk-f">random</span><span class="tk-p">() *</span> wait</span><span class="tk-p">)</span>  <span class="tk-c">// 全抖动</span></code></div>
+          <div class="dl is-add"><span class="ln"></span><span class="ln">49</span><span class="sg">+</span><code>      <span class="tk-k">await</span> <span class="tk-f">sleep</span><span class="tk-p">(</span><span class="w-add"><span class="tk-v">Math</span><span class="tk-p">.</span><span class="tk-f">random</span><span class="tk-p">() *</span> wait</span><span class="tk-p">)</span>  <span class="tk-c">// All shakes</span></code></div>
           <div class="diff-comment">
-            <div class="diff-comment-head"><span class="agent-mark"><svg class="i"><use href="#i-shard"/></svg></span><b>部署守望者</b><span class="badge is-accent">建议</span><span class="mono">L49</span><span class="spacer"></span><span class="mono">10:44</span></div>
-            <p>全抖动会让首次重试有概率接近 0ms。上游有限流时，建议把下限设为 <span class="code-inline">base / 2</span>，等待落在 base / 2 到 wait 之间。</p>
-            <div class="diff-comment-foot"><a class="btn btn-primary is-sm" href="#sec-code">采纳建议</a><a class="btn btn-ghost is-sm" href="#sec-code">回复</a><span class="spacer"></span><span class="avatar-stack"><span class="avatar is-xs hue-steel">宋</span><span class="avatar is-xs hue-cyan">林</span></span></div>
+            <div class="diff-comment-head"><span class="agent-mark"><svg class="i"><use href="#i-shard"/></svg></span><b>Deploy monitor</b><span class="badge is-accent">Recommendations</span><span class="mono">L49</span><span class="spacer"></span><span class="mono">10:44</span></div>
+            <p>The full shake will bring the possibility of a first retry closer 0ms. Upward limitation, Suggested lower limit as <span class="code-inline">base / 2</span>, Waiting for falling base / 2 to wait Between. </p>
+            <div class="diff-comment-foot"><a class="btn btn-primary is-sm" href="#sec-code">Adopt the recommendation</a><a class="btn btn-ghost is-sm" href="#sec-code">Reply</a><span class="spacer"></span><span class="avatar-stack"><span class="avatar is-xs hue-steel">S</span><span class="avatar is-xs hue-cyan">L</span></span></div>
           </div>
           <div class="dl"><span class="ln">48</span><span class="ln">50</span><span class="sg"></span><code>    <span class="tk-p">}</span></code></div>
           <div class="dl"><span class="ln">49</span><span class="ln">51</span><span class="sg"></span><code>  <span class="tk-p">}</span></code></div>
-          <div class="dl is-fold"><span class="ln">⋯</span><span class="ln">⋯</span><span class="sg"></span><code>展开下面 12 行未改动的代码</code></div>
+          <div class="dl is-fold"><span class="ln">⋯</span><span class="ln">⋯</span><span class="sg"></span><code>Expand Under 12 Unchanged code</code></div>
         </div>
       </div>
       <div class="stack">
         <div class="terminal">
-          <div class="term-head"><span class="term-dots"><i></i><i></i><i></i></span><span class="term-tab"><span class="dot is-live"></span>obs-api · 测试</span><span class="spacer"></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-copy"/></svg></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-expand"/></svg></span></div>
+          <div class="term-head"><span class="term-dots"><i></i><i></i><i></i></span><span class="term-tab"><span class="dot is-live"></span>obs-api · Test</span><span class="spacer"></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-copy"/></svg></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-expand"/></svg></span></div>
 <pre class="term-body"><span class="t-prompt">obs-api</span> <span class="t-branch">fix/retry-jitter</span> <span class="t-prompt">❯</span> pnpm test --filter net
 
  <span class="t-ok">✓</span> retry/backoff.spec.ts <span class="t-dim">(9)</span>        <span class="t-dim">38ms</span>
  <span class="t-ok">✓</span> retry/budget.spec.ts <span class="t-dim">(6)</span>         <span class="t-dim">21ms</span>
  <span class="t-ok">✓</span> client/timeout.spec.ts <span class="t-dim">(12)</span>      <span class="t-dim">64ms</span>
  <span class="t-err">✗</span> retry/jitter.spec.ts <span class="t-dim">(4)</span>         <span class="t-dim">17ms</span>
-   <span class="t-err">× 抖动下限不低于 base / 2</span>
-     <span class="t-dim">期望 ≥ 50，实际 3</span>
+   <span class="t-err">× Threshold as low as possible base / 2</span>
+     <span class="t-dim">Expectations ≥ 50, Actual 3</span>
  <span class="t-ok">✓</span> stream/reopen.spec.ts <span class="t-dim">(8)</span>        <span class="t-dim">45ms</span>
- <span class="t-warn">!</span> client/pool.spec.ts <span class="t-dim">慢于 200ms 阈值</span>
+ <span class="t-warn">!</span> client/pool.spec.ts <span class="t-dim">Slow 200ms Threshold</span>
 
  <span class="t-dim">Test Files</span>  <span class="t-err">1 failed</span> <span class="t-dim">·</span> <span class="t-ok">5 passed</span> <span class="t-dim">(6)</span>
       <span class="t-dim">Tests</span>  <span class="t-err">1 failed</span> <span class="t-dim">·</span> <span class="t-ok">38 passed</span> <span class="t-dim">(39)</span>
@@ -855,8 +855,8 @@
 <span class="t-prompt">obs-api</span> <span class="t-branch">fix/retry-jitter</span> <span class="t-prompt">❯</span> <span class="t-cursor"></span></pre>
         </div>
         <div>
-          <p class="lab">代码块与高亮记号 · <code>.code-block .tk-k / -s / -f / -n / -t / -c</code></p>
-<pre class="code-block"><span class="tk-c">// 智能体输出卡的结构</span>
+          <p class="lab">Code block and highlight mark · <code>.code-block .tk-k / -s / -f / -n / -t / -c</code></p>
+<pre class="code-block"><span class="tk-c">// Structure of smart output cards</span>
 <span class="tk-k">type</span> <span class="tk-t">ChangeSummary</span> <span class="tk-p">= {</span>
   issue<span class="tk-p">:</span> <span class="tk-s">`OBS-${</span><span class="tk-t">number</span><span class="tk-s">}`</span>
   files<span class="tk-p">:</span> <span class="tk-t">string</span><span class="tk-p">[]</span>
@@ -869,198 +869,198 @@
   </section>
 
   <section class="sec" id="sec-nav">
-    <div class="sec-head"><span class="sec-no">09</span><h2>导航<small>Navigation</small></h2><p>侧边栏是画布色，比主区暗一级；当前项用抬升色，不用彩色。顶栏 44px，面包屑、页签、分段控制、筛选条都在这一行里解决。</p></div>
+    <div class="sec-head"><span class="sec-no">09</span><h2>Nav<small>Navigation</small></h2><p>The sidebar is a canvas, The main area is dark; Currently, the color is up, No color. Top Bar 44px, Bread chips, Page signs, Section control, The filters are settled in this line. </p></div>
     <div class="grid-nav">
       <div class="nav-frame">
-        <nav class="sidebar" aria-label="侧边栏示例">
+        <nav class="sidebar" aria-label="Sidebar Example">
           <a class="sidebar-head" href="#sec-nav"><span class="ws-mark"><svg class="i"><use href="#i-shard"/></svg></span>Obsidian Lab<svg class="i"><use href="#i-chev-d"/></svg></a>
-          <a class="nav-search" href="#sec-cmdk"><svg class="i is-sm"><use href="#i-search"/></svg>搜索或跳转<span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span></a>
-          <a class="nav-item" href="#sec-nav" aria-current="page"><svg class="i"><use href="#i-inbox"/></svg>收件箱<span class="counter is-accent">4</span></a>
-          <a class="nav-item" href="#sec-nav"><svg class="i"><use href="#i-user"/></svg>我的议题<span class="nav-count">12</span></a>
-          <a class="nav-item" href="#sec-nav"><svg class="i"><use href="#i-bell"/></svg>提及<span class="nav-count">3</span></a>
-          <p class="nav-section">工作区</p>
-          <a class="nav-item" href="#sec-nav"><svg class="i"><use href="#i-box"/></svg>项目</a>
-          <a class="nav-item" href="#sec-nav"><svg class="i"><use href="#i-cycle"/></svg>周期</a>
-          <a class="nav-item" href="#sec-nav"><svg class="i"><use href="#i-map"/></svg>路线图</a>
-          <p class="nav-section">智能体</p>
-          <a class="nav-item" href="#sec-agent"><span class="agent-mark" style="width:16px;height:16px;border-radius:4px"><svg class="i" style="width:10px;height:10px"><use href="#i-shard"/></svg></span>部署守望者<span class="nav-count"><span class="spinner is-sm"></span></span></a>
-          <a class="nav-item" href="#sec-agent"><span class="agent-mark" style="width:16px;height:16px;border-radius:4px"><svg class="i" style="width:10px;height:10px"><use href="#i-shard"/></svg></span>评审助手<span class="nav-count">空闲</span></a>
-          <p class="nav-section">团队</p>
-          <a class="nav-item" href="#sec-nav"><span class="team-mark hue-cyan">平</span>平台<svg class="i chev"><use href="#i-chev-r"/></svg></a>
-          <a class="nav-item" href="#sec-nav"><span class="team-mark hue-amber">端</span>客户端<svg class="i chev"><use href="#i-chev-r"/></svg></a>
-          <a class="nav-item" href="#sec-nav"><span class="team-mark hue-green">数</span>数据<svg class="i chev"><use href="#i-chev-r"/></svg></a>
-          <div class="sidebar-foot"><span class="avatar is-online hue-cyan">林</span>林夕<span class="spacer"></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-sliders"/></svg></span></div>
+          <a class="nav-search" href="#sec-cmdk"><svg class="i is-sm"><use href="#i-search"/></svg>Search or Jump<span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span></a>
+          <a class="nav-item" href="#sec-nav" aria-current="page"><svg class="i"><use href="#i-inbox"/></svg>Inbox<span class="counter is-accent">4</span></a>
+          <a class="nav-item" href="#sec-nav"><svg class="i"><use href="#i-user"/></svg>My topic<span class="nav-count">12</span></a>
+          <a class="nav-item" href="#sec-nav"><svg class="i"><use href="#i-bell"/></svg>Reference<span class="nav-count">3</span></a>
+          <p class="nav-section">Workspace</p>
+          <a class="nav-item" href="#sec-nav"><svg class="i"><use href="#i-box"/></svg>Projects</a>
+          <a class="nav-item" href="#sec-nav"><svg class="i"><use href="#i-cycle"/></svg>Cycle</a>
+          <a class="nav-item" href="#sec-nav"><svg class="i"><use href="#i-map"/></svg>Road map</a>
+          <p class="nav-section">Smart body</p>
+          <a class="nav-item" href="#sec-agent"><span class="agent-mark" style="width:16px;height:16px;border-radius:4px"><svg class="i" style="width:10px;height:10px"><use href="#i-shard"/></svg></span>Deploy monitor<span class="nav-count"><span class="spinner is-sm"></span></span></a>
+          <a class="nav-item" href="#sec-agent"><span class="agent-mark" style="width:16px;height:16px;border-radius:4px"><svg class="i" style="width:10px;height:10px"><use href="#i-shard"/></svg></span>Assistent of judgment<span class="nav-count">Free</span></a>
+          <p class="nav-section">Team</p>
+          <a class="nav-item" href="#sec-nav"><span class="team-mark hue-cyan">P</span>Platform<svg class="i chev"><use href="#i-chev-r"/></svg></a>
+          <a class="nav-item" href="#sec-nav"><span class="team-mark hue-amber">End</span>Client<svg class="i chev"><use href="#i-chev-r"/></svg></a>
+          <a class="nav-item" href="#sec-nav"><span class="team-mark hue-green">D</span>Data<svg class="i chev"><use href="#i-chev-r"/></svg></a>
+          <div class="sidebar-foot"><span class="avatar is-online hue-cyan">L</span>LIN<span class="spacer"></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-sliders"/></svg></span></div>
         </nav>
       </div>
       <div class="stack">
         <div>
-          <p class="lab">顶栏 · <code>.view-head + .crumbs</code></p>
-          <div class="frame"><div class="view-head" style="border-bottom:0"><nav class="crumbs" aria-label="位置"><span class="team-mark hue-cyan">平</span><a href="#sec-nav">平台</a><svg class="i sep"><use href="#i-chev-r"/></svg><a href="#sec-nav">议题</a><svg class="i sep"><use href="#i-chev-r"/></svg><span class="mono" aria-current="page">OBS-482</span></nav><span class="spacer"></span><span class="avatar-stack"><span class="avatar hue-cyan">林</span><span class="avatar hue-steel">宋</span></span><span class="icon-btn"><svg class="i"><use href="#i-link"/></svg></span><a class="btn btn-secondary is-sm" href="#sec-nav">订阅</a></div></div>
+          <p class="lab">Top Bar · <code>.view-head + .crumbs</code></p>
+          <div class="frame"><div class="view-head" style="border-bottom:0"><nav class="crumbs" aria-label="Location"><span class="team-mark hue-cyan">P</span><a href="#sec-nav">Platform</a><svg class="i sep"><use href="#i-chev-r"/></svg><a href="#sec-nav">Issues</a><svg class="i sep"><use href="#i-chev-r"/></svg><span class="mono" aria-current="page">OBS-482</span></nav><span class="spacer"></span><span class="avatar-stack"><span class="avatar hue-cyan">L</span><span class="avatar hue-steel">S</span></span><span class="icon-btn"><svg class="i"><use href="#i-link"/></svg></span><a class="btn btn-secondary is-sm" href="#sec-nav">Subscribe</a></div></div>
         </div>
         <div>
-          <p class="lab">页签 · <code>.tabs</code>，当前项是钛白 2px 下划线</p>
-          <nav class="tabs" aria-label="议题状态"><a class="tab" href="#sec-nav">全部<span class="counter">48</span></a><a class="tab" href="#sec-nav" aria-current="page">进行中<span class="counter">12</span></a><a class="tab" href="#sec-nav">评审中<span class="counter">5</span></a><a class="tab" href="#sec-nav">待办<span class="counter">19</span></a><a class="tab" href="#sec-nav">已完成</a></nav>
+          <p class="lab">Page signs · <code>.tabs</code>, The current item is white 2px Underline</p>
+          <nav class="tabs" aria-label="Issue Status"><a class="tab" href="#sec-nav">All<span class="counter">48</span></a><a class="tab" href="#sec-nav" aria-current="page">Active<span class="counter">12</span></a><a class="tab" href="#sec-nav">Under review<span class="counter">5</span></a><a class="tab" href="#sec-nav">To do<span class="counter">19</span></a><a class="tab" href="#sec-nav">Done</a></nav>
         </div>
         <div>
-          <p class="lab">胶囊页签 · <code>.tabs.is-pill</code></p>
-          <nav class="tabs is-pill" aria-label="活动"><a class="tab" href="#sec-nav" aria-current="page">活动</a><a class="tab" href="#sec-nav">评论</a><a class="tab" href="#sec-nav">提交</a><a class="tab" href="#sec-nav">智能体运行</a></nav>
+          <p class="lab">Caption Pages · <code>.tabs.is-pill</code></p>
+          <nav class="tabs is-pill" aria-label="Move"><a class="tab" href="#sec-nav" aria-current="page">Move</a><a class="tab" href="#sec-nav">Comments</a><a class="tab" href="#sec-nav">Submit</a><a class="tab" href="#sec-nav">Smart Run</a></nav>
         </div>
         <div>
-          <p class="lab">分段控制 · <code>.segmented / .is-sm / .is-icon</code></p>
+          <p class="lab">Section control · <code>.segmented / .is-sm / .is-icon</code></p>
           <div class="row">
-            <div class="segmented" role="group" aria-label="布局"><button class="seg" type="button" aria-pressed="true"><svg class="i"><use href="#i-list"/></svg>列表</button><button class="seg" type="button" aria-pressed="false"><svg class="i"><use href="#i-board"/></svg>看板</button><button class="seg" type="button" aria-pressed="false"><svg class="i"><use href="#i-timeline"/></svg>时间线</button></div>
-            <div class="segmented is-icon" role="group" aria-label="Diff 视图"><button class="seg" type="button" aria-pressed="false" aria-label="统一"><svg class="i"><use href="#i-unified"/></svg></button><button class="seg" type="button" aria-pressed="true" aria-label="并排"><svg class="i"><use href="#i-split"/></svg></button></div>
-            <div class="segmented is-sm" role="group" aria-label="范围"><button class="seg" type="button" aria-pressed="false">日</button><button class="seg" type="button" aria-pressed="true">周</button><button class="seg" type="button" aria-pressed="false">周期</button></div>
+            <div class="segmented" role="group" aria-label="Layout"><button class="seg" type="button" aria-pressed="true"><svg class="i"><use href="#i-list"/></svg>List</button><button class="seg" type="button" aria-pressed="false"><svg class="i"><use href="#i-board"/></svg>Signs of</button><button class="seg" type="button" aria-pressed="false"><svg class="i"><use href="#i-timeline"/></svg>Timeline</button></div>
+            <div class="segmented is-icon" role="group" aria-label="Diff View"><button class="seg" type="button" aria-pressed="false" aria-label="United"><svg class="i"><use href="#i-unified"/></svg></button><button class="seg" type="button" aria-pressed="true" aria-label="Side"><svg class="i"><use href="#i-split"/></svg></button></div>
+            <div class="segmented is-sm" role="group" aria-label="Range"><button class="seg" type="button" aria-pressed="false">day</button><button class="seg" type="button" aria-pressed="true">wk</button><button class="seg" type="button" aria-pressed="false">Cycle</button></div>
           </div>
         </div>
         <div>
-          <p class="lab">筛选条 · <code>.filter-bar + .filter-chip</code></p>
-          <div class="frame"><div class="filter-bar" style="border-bottom:0"><span class="filter-chip"><span class="k"><span class="status is-progress"></span>状态</span><span class="op">是</span><span>进行中</span><span class="x"><svg class="i"><use href="#i-x"/></svg></span></span><span class="filter-chip"><span class="k"><svg class="i"><use href="#i-user"/></svg>负责人</span><span class="op">是</span><span>我</span><span class="x"><svg class="i"><use href="#i-x"/></svg></span></span><a class="btn btn-ghost is-sm" href="#sec-nav"><svg class="i"><use href="#i-plus"/></svg>筛选</a><span class="spacer"></span><span class="faint mono" style="font-size:12px">9 / 48</span></div></div>
+          <p class="lab">Filter bar · <code>.filter-bar + .filter-chip</code></p>
+          <div class="frame"><div class="filter-bar" style="border-bottom:0"><span class="filter-chip"><span class="k"><span class="status is-progress"></span>Status</span><span class="op">Yes</span><span>Active</span><span class="x"><svg class="i"><use href="#i-x"/></svg></span></span><span class="filter-chip"><span class="k"><svg class="i"><use href="#i-user"/></svg>Chief</span><span class="op">Yes</span><span>Me</span><span class="x"><svg class="i"><use href="#i-x"/></svg></span></span><a class="btn btn-ghost is-sm" href="#sec-nav"><svg class="i"><use href="#i-plus"/></svg>Filter</a><span class="spacer"></span><span class="faint mono" style="font-size:12px">9 / 48</span></div></div>
         </div>
         <div>
-          <p class="lab">详情页头 · <code>.view-head + .chip + .tabs</code> 组合</p>
+          <p class="lab">Details Page · <code>.view-head + .chip + .tabs</code> Group</p>
           <div class="frame">
             <div class="detail-head">
-              <p class="detail-id"><span class="prio is-urgent">!</span>OBS-482<span class="badge is-danger">事故</span><span class="spacer"></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-link"/></svg></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-more"/></svg></span></p>
-              <h3 class="detail-title">灰度发布时重试风暴打满连接池</h3>
-              <div class="detail-props"><span class="chip"><span class="status is-progress"></span>进行中</span><span class="chip"><span class="avatar hue-cyan">林</span>林夕</span><span class="chip"><svg class="i"><use href="#i-cycle"/></svg>周期 24</span><span class="chip is-mono"><svg class="i"><use href="#i-branch"/></svg>fix/retry-jitter</span><span class="tag hue-steel">网络</span></div>
+              <p class="detail-id"><span class="prio is-urgent">!</span>OBS-482<span class="badge is-danger">Accidents</span><span class="spacer"></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-link"/></svg></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-more"/></svg></span></p>
+              <h3 class="detail-title">The gray release re-tests storm filled the connective pool</h3>
+              <div class="detail-props"><span class="chip"><span class="status is-progress"></span>Active</span><span class="chip"><span class="avatar hue-cyan">L</span>LIN</span><span class="chip"><svg class="i"><use href="#i-cycle"/></svg>Cycle 24</span><span class="chip is-mono"><svg class="i"><use href="#i-branch"/></svg>fix/retry-jitter</span><span class="tag hue-steel">Network</span></div>
             </div>
-            <nav class="tabs" aria-label="详情"><a class="tab" href="#sec-nav" aria-current="page">活动</a><a class="tab" href="#sec-nav">评论<span class="counter">3</span></a><a class="tab" href="#sec-nav">提交<span class="counter">2</span></a><a class="tab" href="#sec-nav">智能体运行<span class="counter">1</span></a></nav>
+            <nav class="tabs" aria-label="Details"><a class="tab" href="#sec-nav" aria-current="page">Move</a><a class="tab" href="#sec-nav">Comments<span class="counter">3</span></a><a class="tab" href="#sec-nav">Submit<span class="counter">2</span></a><a class="tab" href="#sec-nav">Smart Run<span class="counter">1</span></a></nav>
           </div>
         </div>
       </div>
       <div class="stack">
         <div>
-          <p class="lab">右键菜单 · <code>.menu</code></p>
-          <div class="menu" role="menu" aria-label="议题操作">
+          <p class="lab">Right Key Menu · <code>.menu</code></p>
+          <div class="menu" role="menu" aria-label="Organisation">
             <p class="menu-label">OBS-482</p>
-            <a class="menu-item is-active" role="menuitem" href="#sec-nav"><span class="status is-progress"></span>设置状态<span class="kbd-combo"><kbd class="kbd">S</kbd></span></a>
-            <a class="menu-item" role="menuitem" href="#sec-nav"><svg class="i"><use href="#i-user"/></svg>指派给<kbd class="kbd" style="margin-left:auto">I</kbd></a>
-            <a class="menu-item" role="menuitem" href="#sec-nav"><svg class="i"><use href="#i-bars"/></svg>优先级<kbd class="kbd" style="margin-left:auto">P</kbd></a>
-            <a class="menu-item" role="menuitem" href="#sec-nav"><svg class="i"><use href="#i-tag"/></svg>标签<svg class="i end"><use href="#i-chev-r"/></svg></a>
+            <a class="menu-item is-active" role="menuitem" href="#sec-nav"><span class="status is-progress"></span>Set State<span class="kbd-combo"><kbd class="kbd">S</kbd></span></a>
+            <a class="menu-item" role="menuitem" href="#sec-nav"><svg class="i"><use href="#i-user"/></svg>Assign to<kbd class="kbd" style="margin-left:auto">I</kbd></a>
+            <a class="menu-item" role="menuitem" href="#sec-nav"><svg class="i"><use href="#i-bars"/></svg>Priority<kbd class="kbd" style="margin-left:auto">P</kbd></a>
+            <a class="menu-item" role="menuitem" href="#sec-nav"><svg class="i"><use href="#i-tag"/></svg>Tags<svg class="i end"><use href="#i-chev-r"/></svg></a>
             <div class="menu-sep"></div>
-            <a class="menu-item" role="menuitem" href="#sec-nav"><svg class="i"><use href="#i-copy"/></svg>复制编号<span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">.</kbd></span></a>
-            <a class="menu-item" role="menuitem" href="#sec-nav"><svg class="i"><use href="#i-sparkle"/></svg>交给智能体<span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">J</kbd></span></a>
+            <a class="menu-item" role="menuitem" href="#sec-nav"><svg class="i"><use href="#i-copy"/></svg>Copy Numbering<span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">.</kbd></span></a>
+            <a class="menu-item" role="menuitem" href="#sec-nav"><svg class="i"><use href="#i-sparkle"/></svg>Given to the Intelligent Body<span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">J</kbd></span></a>
             <div class="menu-sep"></div>
-            <a class="menu-item is-danger" role="menuitem" href="#sec-nav"><svg class="i"><use href="#i-trash"/></svg>删除<span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">⌫</kbd></span></a>
+            <a class="menu-item is-danger" role="menuitem" href="#sec-nav"><svg class="i"><use href="#i-trash"/></svg>Delete<span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">⌫</kbd></span></a>
           </div>
         </div>
         <div>
-          <p class="lab">勾选菜单 · 当前项打钴青对勾</p>
-          <div class="menu" role="menu" aria-label="分组">
-            <p class="menu-label">分组方式</p>
-            <a class="menu-item" role="menuitemradio" aria-checked="true" href="#sec-nav">状态<svg class="i check-mark"><use href="#i-check"/></svg></a>
-            <a class="menu-item" role="menuitemradio" aria-checked="false" href="#sec-nav">负责人</a>
-            <a class="menu-item" role="menuitemradio" aria-checked="false" href="#sec-nav">项目</a>
+          <p class="lab">Tick Menu · Currently, the blue-colored</p>
+          <div class="menu" role="menu" aria-label="Groups">
+            <p class="menu-label">Grouping</p>
+            <a class="menu-item" role="menuitemradio" aria-checked="true" href="#sec-nav">Status<svg class="i check-mark"><use href="#i-check"/></svg></a>
+            <a class="menu-item" role="menuitemradio" aria-checked="false" href="#sec-nav">Chief</a>
+            <a class="menu-item" role="menuitemradio" aria-checked="false" href="#sec-nav">Projects</a>
           </div>
         </div>
         <div>
-          <p class="lab">气泡 · <code>.tooltip / .is-inverse</code></p>
-          <div class="row"><span class="tooltip">指派给我<kbd class="kbd">I</kbd></span><span class="tooltip is-inverse">已复制</span></div>
+          <p class="lab">Bubbles · <code>.tooltip / .is-inverse</code></p>
+          <div class="row"><span class="tooltip">Assigned to me<kbd class="kbd">I</kbd></span><span class="tooltip is-inverse">Copied</span></div>
         </div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="sec-forms">
-    <div class="sec-head"><span class="sec-no">10</span><h2>表单<small>Forms</small></h2><p>输入框 32px、6px 圆角、次表面填充加控件边；聚焦时边变钴青，外加 3px 钴青软光圈。标签在上、说明在下，出错用一句绯红的话说清怎么改。</p></div>
+    <div class="sec-head"><span class="sec-no">10</span><h2>Forms<small>Forms</small></h2><p>Input 32px, 6px Radius, Subsurface fill with controls; Focus on the time, Plus 3px Cobalt Cyan Soft Hair. Label on top, Explain below, Wrong to say a word red. </p></div>
     <div class="grid-75">
       <div class="card settings-card">
-        <div class="card-head"><span class="agent-mark"><svg class="i"><use href="#i-shard"/></svg></span><p class="card-title">智能体设置</p><span class="card-sub">部署守望者</span><span class="spacer"></span><span class="badge is-success"><span class="dot"></span>已启用</span></div>
+        <div class="card-head"><span class="agent-mark"><svg class="i"><use href="#i-shard"/></svg></span><p class="card-title">Smart Body Settings</p><span class="card-sub">Deploy monitor</span><span class="spacer"></span><span class="badge is-success"><span class="dot"></span>Enabled</span></div>
         <div class="card-body">
           <div class="two">
-            <div class="field"><label class="label" for="f-name">名称</label><input class="input" id="f-name" type="text" value="部署守望者"><p class="hint">在议题、评论和命令面板里显示。</p></div>
-            <div class="field"><label class="label" for="f-model">推理档位</label><span class="select-wrap"><select class="select" id="f-model"><option>高 · 更慢、更准</option><option>中 · 默认</option><option>低 · 最快</option></select><svg class="i"><use href="#i-updown"/></svg></span><p class="hint">档位越高，单步用时越长。</p></div>
+            <div class="field"><label class="label" for="f-name">Name</label><input class="input" id="f-name" type="text" value="Deploy monitor"><p class="hint">On the subject, Show comment and command panel. </p></div>
+            <div class="field"><label class="label" for="f-model">Logic</label><span class="select-wrap"><select class="select" id="f-model"><option>High · Slower, Better</option><option>Mid · Default</option><option>Low · Best</option></select><svg class="i"><use href="#i-updown"/></svg></span><p class="hint">Higher gear, The longer the single step. </p></div>
           </div>
-          <div class="field"><label class="label" for="f-desc">职责<span class="opt">选填</span></label><textarea class="textarea" id="f-desc" rows="3">盯着每一次灰度发布：错误率超过 2% 就暂停，五分钟内没恢复就回滚，并在对应议题里留下原因和数据。</textarea><p class="hint">写清楚它什么时候该停手，比写它能做什么更重要。</p></div>
+          <div class="field"><label class="label" for="f-desc">Duties<span class="opt">Optional</span></label><textarea class="textarea" id="f-desc" rows="3">Look at every gray release: Error rate exceeded 2% To suspend, Not recovered in five minutes, And leave behind the reasons and data on the subject. </textarea><p class="hint">Write down when it should stop, It’s more important than what it can do. </p></div>
           <div class="two">
-            <div class="field"><span class="label">随机度<span class="opt">temperature</span></span><div class="slider-row"><input class="slider" type="range" min="0" max="1" step="0.1" value="0.2" style="--v:20%" aria-label="随机度"><output>0.2</output></div></div>
-            <div class="field"><label class="label" for="f-dir">工作目录</label><div class="input-group"><span class="affix">obs-api/</span><input id="f-dir" type="text" value="packages/net"></div></div>
+            <div class="field"><span class="label">Randomity<span class="opt">temperature</span></span><div class="slider-row"><input class="slider" type="range" min="0" max="1" step="0.1" value="0.2" style="--v:20%" aria-label="Randomity"><output>0.2</output></div></div>
+            <div class="field"><label class="label" for="f-dir">Work Directory</label><div class="input-group"><span class="affix">obs-api/</span><input id="f-dir" type="text" value="packages/net"></div></div>
           </div>
-          <div class="field"><label class="label" for="f-token">访问令牌</label><div class="input-group"><svg class="i"><use href="#i-key"/></svg><input class="is-mono" id="f-token" type="text" value="obs_live_••••••••••••••••7Q2f" readonly><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-eye"/></svg></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-copy"/></svg></span><span class="divider-v"></span><a class="btn btn-ghost is-sm" href="#sec-forms">轮换</a></div><p class="hint"><svg class="i"><use href="#i-clock"/></svg>只读仓库与议题权限，7 天后到期。</p></div>
+          <div class="field"><label class="label" for="f-token">Access the tokens</label><div class="input-group"><svg class="i"><use href="#i-key"/></svg><input class="is-mono" id="f-token" type="text" value="obs_live_••••••••••••••••7Q2f" readonly><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-eye"/></svg></span><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-copy"/></svg></span><span class="divider-v"></span><a class="btn btn-ghost is-sm" href="#sec-forms">Rotation</a></div><p class="hint"><svg class="i"><use href="#i-clock"/></svg>Read-only repository and issue privileges, 7 days left. </p></div>
           <div class="two">
-            <div class="field"><label class="label" for="f-branch">分支前缀</label><input class="input is-mono" id="f-branch" type="text" value="Fix/Retry" aria-invalid="true"><p class="hint is-error"><svg class="i"><use href="#i-alert"/></svg>只能用小写字母、数字、- 和 /，比如 fix/retry。</p></div>
-            <div class="field"><label class="label" for="f-ok">通知频道</label><input class="input" id="f-ok" type="text" value="#platform-oncall"><p class="hint is-success"><svg class="i"><use href="#i-check-c"/></svg>频道可用，最近 24 小时有 3 条消息。</p></div>
+            <div class="field"><label class="label" for="f-branch">Branch Prefix</label><input class="input is-mono" id="f-branch" type="text" value="Fix/Retry" aria-invalid="true"><p class="hint is-error"><svg class="i"><use href="#i-alert"/></svg>Only with small letters, Numbers, - and /, For example fix/retry. </p></div>
+            <div class="field"><label class="label" for="f-ok">Inform Channel</label><input class="input" id="f-ok" type="text" value="#platform-oncall"><p class="hint is-success"><svg class="i"><use href="#i-check-c"/></svg>Channel available, Recent 24 Hour 3 Message. </p></div>
           </div>
         </div>
-        <div class="card-foot"><a class="btn btn-danger is-sm" href="#sec-forms">停用</a><span class="spacer"></span><a class="btn btn-ghost" href="#sec-forms">取消</a><a class="btn btn-primary" href="#sec-forms">保存<span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">S</kbd></span></a></div>
+        <div class="card-foot"><a class="btn btn-danger is-sm" href="#sec-forms">Disable</a><span class="spacer"></span><a class="btn btn-ghost" href="#sec-forms">Cancel</a><a class="btn btn-primary" href="#sec-forms">Save<span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">S</kbd></span></a></div>
       </div>
       <div class="stack">
         <div class="demo is-tight">
-          <fieldset class="fieldset"><legend>允许的工具 · <span class="mono muted">.check</span></legend>
-            <label class="check"><input type="checkbox" checked>search_code · 搜索代码</label>
-            <label class="check"><input type="checkbox" checked>open_file · 读取文件</label>
-            <label class="check"><input type="checkbox" class="is-mixed">apply_patch · 修改代码（部分仓库）</label>
-            <label class="check"><input type="checkbox">run_tests · 运行测试</label>
-            <label class="check"><input type="checkbox" disabled>deploy · 发布（仅管理员可开）</label>
+          <fieldset class="fieldset"><legend>Allow Tools · <span class="mono muted">.check</span></legend>
+            <label class="check"><input type="checkbox" checked>search_code · Search Code</label>
+            <label class="check"><input type="checkbox" checked>open_file · Read File</label>
+            <label class="check"><input type="checkbox" class="is-mixed">apply_patch · Modify Code (Partial warehouse)</label>
+            <label class="check"><input type="checkbox">run_tests · Run Test</label>
+            <label class="check"><input type="checkbox" disabled>deploy · Release (Only administrators can open)</label>
           </fieldset>
         </div>
         <div class="demo is-tight">
-          <fieldset class="fieldset"><legend>执行前确认 · <span class="mono muted">.radio</span></legend>
-            <label class="radio is-top"><input type="radio" name="confirm"><span>每一步都确认<span class="sub">最稳，适合刚接入的智能体。</span></span></label>
-            <label class="radio is-top"><input type="radio" name="confirm" checked><span>只确认会改东西的步骤<span class="sub">读和搜自动执行，写和执行要人点头。</span></span></label>
-            <label class="radio is-top"><input type="radio" name="confirm"><span>全自动<span class="sub">只在出错时叫人。</span></span></label>
+          <fieldset class="fieldset"><legend>Pre-implementation confirmation · <span class="mono muted">.radio</span></legend>
+            <label class="radio is-top"><input type="radio" name="confirm"><span>Confirmed every step<span class="sub">Most stable, Fits for a new-accessed intelligence. </span></span></label>
+            <label class="radio is-top"><input type="radio" name="confirm" checked><span>Only the steps that will change things<span class="sub">Read and search auto-execution, Write and execute VIP nods. </span></span></label>
+            <label class="radio is-top"><input type="radio" name="confirm"><span>Automatically<span class="sub">Call people when they’re wrong. </span></span></label>
           </fieldset>
         </div>
         <div class="demo is-tight">
-          <p class="lab">开关 · <code>.switch</code></p>
-          <div class="setting-row" style="padding-top:0"><div><h4>运行完成后通知我</h4><p>在收件箱和通知频道各发一条。</p></div><label class="switch"><input type="checkbox" role="switch" checked aria-label="运行完成后通知我"></label></div>
-          <div class="setting-row"><div><h4>把思考过程写进议题</h4><p>默认只写结论和变更摘要。</p></div><label class="switch"><input type="checkbox" role="switch" aria-label="把思考过程写进议题"></label></div>
-          <div class="setting-row" style="padding-bottom:0"><div><h4>失败时自动回滚</h4><p>只对它自己发起的部署生效。</p></div><label class="switch"><input type="checkbox" role="switch" checked aria-label="失败时自动回滚"></label></div>
+          <p class="lab">Switch · <code>.switch</code></p>
+          <div class="setting-row" style="padding-top:0"><div><h4>Call me when you’re done</h4><p>Send one each in the inbox and on the notice channel. </p></div><label class="switch"><input type="checkbox" role="switch" checked aria-label="Call me when you’re done"></label></div>
+          <div class="setting-row"><div><h4>Write the process into the subject</h4><p>By default, write only conclusions and change summary. </p></div><label class="switch"><input type="checkbox" role="switch" aria-label="Write the process into the subject"></label></div>
+          <div class="setting-row" style="padding-bottom:0"><div><h4>Autoroll back on failure</h4><p>It only works for its own deployment. </p></div><label class="switch"><input type="checkbox" role="switch" checked aria-label="Autoroll back on failure"></label></div>
         </div>
         <div class="demo is-tight">
-          <p class="lab">搜索框 · <code>.input-group</code></p>
-          <div class="input-group"><svg class="i"><use href="#i-search"/></svg><input type="text" placeholder="搜索议题、文件或命令" aria-label="搜索"><kbd class="kbd">/</kbd></div>
+          <p class="lab">Search · <code>.input-group</code></p>
+          <div class="input-group"><svg class="i"><use href="#i-search"/></svg><input type="text" placeholder="Search Subjects, File or Command" aria-label="Search"><kbd class="kbd">/</kbd></div>
         </div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="sec-feedback">
-    <div class="sec-head"><span class="sec-no">11</span><h2>时间轴与通知<small>Timeline · Feedback</small></h2><p>议题的每一次变化都进时间轴：人、智能体、系统事件用同一条竖线串起来。提示条贴在内容里，轻提示从右下角浮起、5 秒消失、永远带撤销。</p></div>
+    <div class="sec-head"><span class="sec-no">11</span><h2>Time axis and notification<small>Timeline · Feedback</small></h2><p>Every change in the subject is in the timeline: guests, Smart body, The system incident is connected with the same line. Captions in content, A light hint floats from the lower right corner, 5 Seconds disappear, Always Undo. </p></div>
     <div class="grid-2" style="align-items:start">
       <div class="stack">
       <div class="card">
-        <div class="card-head"><p class="card-title">活动</p><span class="card-sub mono">OBS-482</span><span class="spacer"></span><nav class="tabs is-pill" aria-label="活动筛选"><a class="tab" href="#sec-feedback" aria-current="page">全部</a><a class="tab" href="#sec-feedback">评论</a><a class="tab" href="#sec-feedback">系统</a></nav></div>
+        <div class="card-head"><p class="card-title">Move</p><span class="card-sub mono">OBS-482</span><span class="spacer"></span><nav class="tabs is-pill" aria-label="Active Filter"><a class="tab" href="#sec-feedback" aria-current="page">All</a><a class="tab" href="#sec-feedback">Comments</a><a class="tab" href="#sec-feedback">System</a></nav></div>
         <div class="card-body">
           <ol class="timeline">
-            <li class="tl-item"><span class="tl-node is-avatar"><span class="avatar hue-cyan">林</span></span><p class="tl-text"><b>林夕</b> 创建了议题<time class="tl-time">12-03 09:14</time></p></li>
-            <li class="tl-item"><span class="tl-node is-warning"><svg class="i"><use href="#i-alert"/></svg></span><p class="tl-text"><b>监控</b> 关联了告警 <span class="chip is-mono">conn_pool_exhausted</span><time class="tl-time">09:15</time></p></li>
-            <li class="tl-item"><span class="tl-node"><svg class="i"><use href="#i-cycle"/></svg></span><p class="tl-text"><b>林夕</b> 把状态从 <span class="chip"><span class="status is-todo"></span>待办</span> 改为 <span class="chip"><span class="status is-progress"></span>进行中</span><time class="tl-time">09:20</time></p></li>
-            <li class="tl-item"><span class="tl-node is-avatar"><span class="agent-mark"><svg class="i"><use href="#i-shard"/></svg></span></span><div><p class="tl-text"><b>部署守望者</b> 运行了 5 步，提交了 <span class="chip is-mono"><svg class="i"><use href="#i-commit"/></svg>a3f9c21</span><time class="tl-time">10:42</time></p><div class="tl-card"><p>全抖动退避，单次等待封顶 1000ms，总预算 8 秒。网络包测试 38 / 39 通过。</p><div class="tl-card-foot"><span class="diff-stat"><span class="is-add">+14</span><span class="is-del">−6</span></span><span>·</span><span class="mono">run_tests 1.42s</span></div></div></div></li>
-            <li class="tl-item"><span class="tl-node is-danger"><svg class="i"><use href="#i-x"/></svg></span><p class="tl-text"><b>流水线</b> 网络包测试 1 项未通过<time class="tl-time">10:44</time></p></li>
-            <li class="tl-item"><span class="tl-node is-avatar"><span class="avatar hue-steel">宋</span></span><div><p class="tl-text"><b>宋原</b> 评论<time class="tl-time">11:02</time></p><div class="tl-card"><p>下限取 base / 2 我同意，顺手把总预算做成可配置，默认 8 秒。</p></div></div></li>
-            <li class="tl-item"><span class="tl-node is-success"><svg class="i"><use href="#i-check"/></svg></span><p class="tl-text"><b>宋原</b> 批准了合并请求 <span class="chip is-mono"><svg class="i"><use href="#i-merge"/></svg>!218</span><time class="tl-time">11:30</time></p></li>
-            <li class="tl-item"><span class="tl-node is-accent"><svg class="i"><use href="#i-cycle"/></svg></span><p class="tl-text">状态变为 <span class="chip"><span class="status is-review"></span>评审中</span><time class="tl-time">11:31</time></p></li>
+            <li class="tl-item"><span class="tl-node is-avatar"><span class="avatar hue-cyan">L</span></span><p class="tl-text"><b>LIN</b> _Other Organiser<time class="tl-time">12-03 09:14</time></p></li>
+            <li class="tl-item"><span class="tl-node is-warning"><svg class="i"><use href="#i-alert"/></svg></span><p class="tl-text"><b>Monitoring</b> Related to Police <span class="chip is-mono">conn_pool_exhausted</span><time class="tl-time">09:15</time></p></li>
+            <li class="tl-item"><span class="tl-node"><svg class="i"><use href="#i-cycle"/></svg></span><p class="tl-text"><b>LIN</b> Take the state from <span class="chip"><span class="status is-todo"></span>To do</span> Changed to <span class="chip"><span class="status is-progress"></span>Active</span><time class="tl-time">09:20</time></p></li>
+            <li class="tl-item"><span class="tl-node is-avatar"><span class="agent-mark"><svg class="i"><use href="#i-shard"/></svg></span></span><div><p class="tl-text"><b>Deploy monitor</b> Has operated 5 steps, Submitted <span class="chip is-mono"><svg class="i"><use href="#i-commit"/></svg>a3f9c21</span><time class="tl-time">10:42</time></p><div class="tl-card"><p>All shake away, Waiting for the cover 1000ms, Total budget 8 sec. Network Package Test 38 / 39 Passed. </p><div class="tl-card-foot"><span class="diff-stat"><span class="is-add">+14</span><span class="is-del">−6</span></span><span>·</span><span class="mono">run_tests 1.42s</span></div></div></div></li>
+            <li class="tl-item"><span class="tl-node is-danger"><svg class="i"><use href="#i-x"/></svg></span><p class="tl-text"><b>Waterlines</b> Network Package Test 1 Not passed<time class="tl-time">10:44</time></p></li>
+            <li class="tl-item"><span class="tl-node is-avatar"><span class="avatar hue-steel">S</span></span><div><p class="tl-text"><b>Songs of</b> Comments<time class="tl-time">11:02</time></p><div class="tl-card"><p>Lowest base / 2 I agree, Make the total budget possible, Default 8 sec. </p></div></div></li>
+            <li class="tl-item"><span class="tl-node is-success"><svg class="i"><use href="#i-check"/></svg></span><p class="tl-text"><b>Songs of</b> Merger requests approved <span class="chip is-mono"><svg class="i"><use href="#i-merge"/></svg>!218</span><time class="tl-time">11:30</time></p></li>
+            <li class="tl-item"><span class="tl-node is-accent"><svg class="i"><use href="#i-cycle"/></svg></span><p class="tl-text">Status To <span class="chip"><span class="status is-review"></span>Under review</span><time class="tl-time">11:31</time></p></li>
           </ol>
         </div>
       </div>
         <div class="card">
           <div class="empty">
             <span class="empty-icon"><svg class="i"><use href="#i-inbox"/></svg></span>
-            <p class="empty-title">收件箱清空了</p>
-            <p>新的指派、提及和评审请求会出现在这里。智能体跑完的任务也会。</p>
-            <div class="empty-actions"><a class="btn btn-secondary is-sm" href="#sec-issues">看我的议题<span class="kbd-combo"><kbd class="kbd">G</kbd><kbd class="kbd">M</kbd></span></a><a class="btn btn-ghost is-sm" href="#sec-nav">通知设置</a></div>
+            <p class="empty-title">The inbox is empty</p>
+            <p>New Assign, The reference and review requests will appear here. The smart body will be running the task. </p>
+            <div class="empty-actions"><a class="btn btn-secondary is-sm" href="#sec-issues">See my topic<span class="kbd-combo"><kbd class="kbd">G</kbd><kbd class="kbd">M</kbd></span></a><a class="btn btn-ghost is-sm" href="#sec-nav">Notification setup</a></div>
           </div>
         </div>
       </div>
       <div class="stack">
         <div>
-          <p class="lab">提示条 · <code>.notice.is-accent / -success / -warning / -danger / .is-bar</code></p>
+          <p class="lab">Caption · <code>.notice.is-accent / -success / -warning / -danger / .is-bar</code></p>
           <div class="stack is-sm">
-            <div class="notice is-accent" role="status"><span class="spinner"></span><div><span class="notice-title">智能体正在运行</span><p>部署守望者在执行第 4 / 5 步，预计 30 秒内完成。</p></div><div class="notice-actions"><a class="btn btn-ghost is-sm" href="#sec-agent">查看</a></div></div>
-            <div class="notice is-success" role="status"><svg class="i"><use href="#i-check-c"/></svg><div><span class="notice-title">补丁已合并</span><p>!218 已合进主干，预览环境 2 分钟后可用。</p></div><div class="notice-actions"></div></div>
-            <div class="notice is-warning" role="status"><svg class="i"><use href="#i-alert"/></svg><div><span class="notice-title">访问令牌 7 天后到期</span><p>到期后智能体无法读取仓库和议题。</p></div><div class="notice-actions"><a class="btn btn-secondary is-sm" href="#sec-forms">轮换</a></div></div>
-            <div class="notice is-danger" role="alert"><svg class="i"><use href="#i-x-c"/></svg><div><span class="notice-title">测试未通过</span><p>jitter.spec.ts 有 1 项断言失败。</p></div><div class="notice-actions"><a class="btn btn-danger is-sm" href="#sec-code">查看日志</a></div></div>
-            <div class="notice is-bar is-quiet" role="status"><svg class="i"><use href="#i-info"/></svg><div>离线中：改动会在恢复连接后自动同步。</div><div class="notice-actions"><span class="icon-btn is-xs"><svg class="i"><use href="#i-x"/></svg></span></div></div>
+            <div class="notice is-accent" role="status"><span class="spinner"></span><div><span class="notice-title">Smart body running</span><p>The guard is in execution 4 / 5 steps, Est. 30 Completed in seconds. </p></div><div class="notice-actions"><a class="btn btn-ghost is-sm" href="#sec-agent">View</a></div></div>
+            <div class="notice is-success" role="status"><svg class="i"><use href="#i-check-c"/></svg><div><span class="notice-title">Patch merged</span><p>!218 Join the master, Preview Environment 2 Available in a minute. </p></div><div class="notice-actions"></div></div>
+            <div class="notice is-warning" role="status"><svg class="i"><use href="#i-alert"/></svg><div><span class="notice-title">Access the tokens 7 days left</span><p>Unable to read repository and topic after maturity. </p></div><div class="notice-actions"><a class="btn btn-secondary is-sm" href="#sec-forms">Rotation</a></div></div>
+            <div class="notice is-danger" role="alert"><svg class="i"><use href="#i-x-c"/></svg><div><span class="notice-title">Test failed</span><p>jitter.spec.ts Yes 1 Confirmation failed. </p></div><div class="notice-actions"><a class="btn btn-danger is-sm" href="#sec-code">View Log</a></div></div>
+            <div class="notice is-bar is-quiet" role="status"><svg class="i"><use href="#i-info"/></svg><div>Offline: Changes are automatically synchronized after the connection is restored. </div><div class="notice-actions"><span class="icon-btn is-xs"><svg class="i"><use href="#i-x"/></svg></span></div></div>
           </div>
         </div>
         <div>
-          <p class="lab">轻提示 · <code>.toast</code>，永远带撤销或去处</p>
+          <p class="lab">Toast · <code>.toast</code>, Always withdraw or go</p>
           <div class="toast-stack">
-            <div class="toast" role="status"><svg class="i is-success"><use href="#i-check-c"/></svg><span class="toast-text">已把 <b>3 个议题</b>移到 进行中</span><a class="toast-action" href="#sec-feedback">撤销<span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">Z</kbd></span></a><span class="icon-btn is-xs"><svg class="i"><use href="#i-x"/></svg></span></div>
-            <div class="toast" role="status"><span class="spinner"></span><span class="toast-text">正在生成周期 24 报告</span><span class="icon-btn is-xs"><svg class="i"><use href="#i-x"/></svg></span></div>
-            <div class="toast" role="alert"><svg class="i is-danger"><use href="#i-x-c"/></svg><span class="toast-text">推送失败：分支受保护</span><a class="toast-action" href="#sec-feedback">重试</a><span class="icon-btn is-xs"><svg class="i"><use href="#i-x"/></svg></span></div>
+            <div class="toast" role="status"><svg class="i is-success"><use href="#i-check-c"/></svg><span class="toast-text">Has been <b>3 Topic</b>Move to Active</span><a class="toast-action" href="#sec-feedback">Undo<span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">Z</kbd></span></a><span class="icon-btn is-xs"><svg class="i"><use href="#i-x"/></svg></span></div>
+            <div class="toast" role="status"><span class="spinner"></span><span class="toast-text">Generating cycle 24 Report</span><span class="icon-btn is-xs"><svg class="i"><use href="#i-x"/></svg></span></div>
+            <div class="toast" role="alert"><svg class="i is-danger"><use href="#i-x-c"/></svg><span class="toast-text">Failed to push: Branch Protection</span><a class="toast-action" href="#sec-feedback">Retry</a><span class="icon-btn is-xs"><svg class="i"><use href="#i-x"/></svg></span></div>
           </div>
         </div>
       </div>
@@ -1068,54 +1068,54 @@
   </section>
 
   <section class="sec" id="sec-data">
-    <div class="sec-head"><span class="sec-no">12</span><h2>指标与表格<small>Data</small></h2><p>数字是主角：26px 半粗、等宽数字、负字距。变化量用等宽小字加方向色，迷你折线只用一种颜色。表格行高 38，数字列右对齐。</p></div>
+    <div class="sec-head"><span class="sec-no">12</span><h2>Indicators and tables<small>Data</small></h2><p>Numbers are the lead: 26px Half-bought, Square Numbers, Short distance. Changes in size and direction, The miniline only uses one color. Table Row High 38, The number right. </p></div>
     <div class="stats">
-      <div class="stat"><span class="stat-label"><svg class="i is-sm"><use href="#i-cycle"/></svg>周期 24 完成</span><span class="stat-value">38<small>/ 52</small></span><div class="cycle"><span class="progress is-stacked" aria-hidden="true"><i style="width:73%;background:var(--color-success)"></i><i style="width:15%;background:var(--color-warning)"></i><i style="width:12%;background:var(--color-surface-3)"></i></span><div class="cycle-legend"><span><i style="background:var(--color-success)"></i>完成 38</span><span><i style="background:var(--color-warning)"></i>进行 8</span><span><i style="background:var(--color-surface-3)"></i>待办 6</span></div></div></div>
-      <div class="stat"><span class="stat-label"><svg class="i is-sm"><use href="#i-clock"/></svg>平均周转</span><span class="stat-value">2.4<small>天</small><span class="delta is-up">−0.3</span></span><svg class="spark" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="M0 10 L14 12 L28 9 L42 16 L56 15 L70 21 L84 22 L100 26 L100 34 L0 34Z"/><polyline class="line" points="0,10 14,12 28,9 42,16 56,15 70,21 84,22 100,26"/></svg></div>
-      <div class="stat"><span class="stat-label"><svg class="i is-sm"><use href="#i-sparkle"/></svg>智能体运行</span><span class="stat-value">1,284<span class="delta is-up">+18%</span></span><svg class="spark is-success" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="M0 28 L14 26 L28 27 L42 20 L56 22 L70 14 L84 12 L100 6 L100 34 L0 34Z"/><polyline class="line" points="0,28 14,26 28,27 42,20 56,22 70,14 84,12 100,6"/></svg></div>
-      <div class="stat"><span class="stat-label"><svg class="i is-sm"><use href="#i-check-c"/></svg>测试通过率</span><span class="stat-value">97.4<small>%</small><span class="delta is-down">−0.8</span></span><div class="bars" aria-hidden="true"><i class="on" style="height:70%"></i><i class="on" style="height:82%"></i><i class="on" style="height:76%"></i><i class="on" style="height:90%"></i><i class="on" style="height:88%"></i><i class="on" style="height:94%"></i><i class="on" style="height:86%"></i><i class="on" style="height:96%"></i><i class="on" style="height:92%"></i><i class="on is-hl" style="height:98%"></i><i style="height:80%"></i><i style="height:84%"></i></div></div>
+      <div class="stat"><span class="stat-label"><svg class="i is-sm"><use href="#i-cycle"/></svg>Cycle 24 Done</span><span class="stat-value">38<small>/ 52</small></span><div class="cycle"><span class="progress is-stacked" aria-hidden="true"><i style="width:73%;background:var(--color-success)"></i><i style="width:15%;background:var(--color-warning)"></i><i style="width:12%;background:var(--color-surface-3)"></i></span><div class="cycle-legend"><span><i style="background:var(--color-success)"></i>Done 38</span><span><i style="background:var(--color-warning)"></i>Conduct 8</span><span><i style="background:var(--color-surface-3)"></i>To do 6</span></div></div></div>
+      <div class="stat"><span class="stat-label"><svg class="i is-sm"><use href="#i-clock"/></svg>Average turnover</span><span class="stat-value">2.4<small>days</small><span class="delta is-up">−0.3</span></span><svg class="spark" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="M0 10 L14 12 L28 9 L42 16 L56 15 L70 21 L84 22 L100 26 L100 34 L0 34Z"/><polyline class="line" points="0,10 14,12 28,9 42,16 56,15 70,21 84,22 100,26"/></svg></div>
+      <div class="stat"><span class="stat-label"><svg class="i is-sm"><use href="#i-sparkle"/></svg>Smart Run</span><span class="stat-value">1,284<span class="delta is-up">+18%</span></span><svg class="spark is-success" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="M0 28 L14 26 L28 27 L42 20 L56 22 L70 14 L84 12 L100 6 L100 34 L0 34Z"/><polyline class="line" points="0,28 14,26 28,27 42,20 56,22 70,14 84,12 100,6"/></svg></div>
+      <div class="stat"><span class="stat-label"><svg class="i is-sm"><use href="#i-check-c"/></svg>Test pass rate</span><span class="stat-value">97.4<small>%</small><span class="delta is-down">−0.8</span></span><div class="bars" aria-hidden="true"><i class="on" style="height:70%"></i><i class="on" style="height:82%"></i><i class="on" style="height:76%"></i><i class="on" style="height:90%"></i><i class="on" style="height:88%"></i><i class="on" style="height:94%"></i><i class="on" style="height:86%"></i><i class="on" style="height:96%"></i><i class="on" style="height:92%"></i><i class="on is-hl" style="height:98%"></i><i style="height:80%"></i><i style="height:84%"></i></div></div>
     </div>
-    <p class="sub">智能体运行记录 · <code>.table</code></p>
+    <p class="sub">Smart Run Records · <code>.table</code></p>
     <div class="table-wrap">
       <table class="table">
-        <thead><tr><th>运行</th><th>智能体</th><th>触发</th><th>状态</th><th class="num">步数</th><th class="num"><span class="sort">用时<svg class="i"><use href="#i-down"/></svg></span></th><th class="num">Tokens</th><th>开始于</th><th></th></tr></thead>
+        <thead><tr><th>Uptime</th><th>Smart body</th><th>Trigger</th><th>Status</th><th class="num">Steps</th><th class="num"><span class="sort">Time<svg class="i"><use href="#i-down"/></svg></span></th><th class="num">Tokens</th><th>Start on</th><th></th></tr></thead>
         <tbody>
-          <tr><td class="mono">#4821</td><td><span class="cell"><span class="agent-mark"><svg class="i"><use href="#i-shard"/></svg></span>部署守望者</span></td><td><span class="ref-chip"><span class="status is-progress"></span>OBS-482</span></td><td><span class="badge is-accent"><span class="spinner is-sm"></span>运行中</span></td><td class="num">4 / 5</td><td class="num">14.2s</td><td class="num">1,204</td><td class="mono">12-05 10:42</td><td><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-more"/></svg></span></td></tr>
-          <tr><td class="mono">#4819</td><td><span class="cell"><span class="agent-mark"><svg class="i"><use href="#i-shard"/></svg></span>评审助手</span></td><td><span class="ref-chip"><span class="status is-review"></span>OBS-468</span></td><td><span class="badge is-success"><span class="dot"></span>完成</span></td><td class="num">7</td><td class="num">32.8s</td><td class="num">4,860</td><td class="mono">12-05 09:58</td><td><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-more"/></svg></span></td></tr>
-          <tr><td class="mono">#4816</td><td><span class="cell"><span class="agent-mark"><svg class="i"><use href="#i-shard"/></svg></span>部署守望者</span></td><td><span class="ref-chip"><svg class="i"><use href="#i-branch"/></svg>release/2.18</span></td><td><span class="badge is-danger"><span class="dot"></span>失败</span></td><td class="num">3</td><td class="num">8.1s</td><td class="num">902</td><td class="mono">12-05 08:17</td><td><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-more"/></svg></span></td></tr>
-          <tr><td class="mono">#4811</td><td><span class="cell"><span class="agent-mark"><svg class="i"><use href="#i-shard"/></svg></span>评审助手</span></td><td><span class="ref-chip"><span class="status is-done"></span>OBS-461</span></td><td><span class="badge is-success"><span class="dot"></span>完成</span></td><td class="num">5</td><td class="num">19.6s</td><td class="num">2,317</td><td class="mono">12-04 22:03</td><td><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-more"/></svg></span></td></tr>
-          <tr><td class="mono">#4807</td><td><span class="cell"><span class="agent-mark"><svg class="i"><use href="#i-shard"/></svg></span>部署守望者</span></td><td><span class="ref-chip"><svg class="i"><use href="#i-clock"/></svg>每日巡检</span></td><td><span class="badge is-info"><span class="dot"></span>已取消</span></td><td class="num">1</td><td class="num">0.9s</td><td class="num">88</td><td class="mono">12-04 21:40</td><td><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-more"/></svg></span></td></tr>
+          <tr><td class="mono">#4821</td><td><span class="cell"><span class="agent-mark"><svg class="i"><use href="#i-shard"/></svg></span>Deploy monitor</span></td><td><span class="ref-chip"><span class="status is-progress"></span>OBS-482</span></td><td><span class="badge is-accent"><span class="spinner is-sm"></span>Running</span></td><td class="num">4 / 5</td><td class="num">14.2s</td><td class="num">1,204</td><td class="mono">12-05 10:42</td><td><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-more"/></svg></span></td></tr>
+          <tr><td class="mono">#4819</td><td><span class="cell"><span class="agent-mark"><svg class="i"><use href="#i-shard"/></svg></span>Assistent of judgment</span></td><td><span class="ref-chip"><span class="status is-review"></span>OBS-468</span></td><td><span class="badge is-success"><span class="dot"></span>Done</span></td><td class="num">7</td><td class="num">32.8s</td><td class="num">4,860</td><td class="mono">12-05 09:58</td><td><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-more"/></svg></span></td></tr>
+          <tr><td class="mono">#4816</td><td><span class="cell"><span class="agent-mark"><svg class="i"><use href="#i-shard"/></svg></span>Deploy monitor</span></td><td><span class="ref-chip"><svg class="i"><use href="#i-branch"/></svg>release/2.18</span></td><td><span class="badge is-danger"><span class="dot"></span>Failed</span></td><td class="num">3</td><td class="num">8.1s</td><td class="num">902</td><td class="mono">12-05 08:17</td><td><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-more"/></svg></span></td></tr>
+          <tr><td class="mono">#4811</td><td><span class="cell"><span class="agent-mark"><svg class="i"><use href="#i-shard"/></svg></span>Assistent of judgment</span></td><td><span class="ref-chip"><span class="status is-done"></span>OBS-461</span></td><td><span class="badge is-success"><span class="dot"></span>Done</span></td><td class="num">5</td><td class="num">19.6s</td><td class="num">2,317</td><td class="mono">12-04 22:03</td><td><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-more"/></svg></span></td></tr>
+          <tr><td class="mono">#4807</td><td><span class="cell"><span class="agent-mark"><svg class="i"><use href="#i-shard"/></svg></span>Deploy monitor</span></td><td><span class="ref-chip"><svg class="i"><use href="#i-clock"/></svg>Daily inspections</span></td><td><span class="badge is-info"><span class="dot"></span>Canceled</span></td><td class="num">1</td><td class="num">0.9s</td><td class="num">88</td><td class="mono">12-04 21:40</td><td><span class="icon-btn is-sm"><svg class="i is-sm"><use href="#i-more"/></svg></span></td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section class="sec" id="sec-themes">
-    <div class="sec-head"><span class="sec-no">13</span><h2>明暗两套主题<small>Themes</small></h2><p>同一套变量两组值。给 html 或任意一块加 <span class="code-inline">data-theme="light"</span> 就换成「白昼实验室」：冷白台阶、石墨主按钮、更深的钴青。组件一行不用改，终端在两边都是黑底。</p></div>
+    <div class="sec-head"><span class="sec-no">13</span><h2>Two dark topics<small>Themes</small></h2><p>The same variable set of two values. To html Or an arbitrary addition <span class="code-inline">data-theme="light"</span> And exchange to“Day lab”: Cold White Steps, Master button, Deeper blue. The component is not to change, The terminal is dark on both sides. </p></div>
     <div class="themes">
       <div class="theme-pane canvas" data-theme="dark">
-        <p class="theme-title"><svg class="i"><use href="#i-moon"/></svg>黑曜 · 默认<code>data-theme="dark"</code></p>
+        <p class="theme-title"><svg class="i"><use href="#i-moon"/></svg>Obsidian · Default<code>data-theme="dark"</code></p>
         <div class="theme-sw"><i style="background:var(--color-bg)"></i><i style="background:var(--color-surface)"></i><i style="background:var(--color-surface-2)"></i><i style="background:var(--color-surface-3)"></i><i style="background:var(--color-primary)"></i><i style="background:var(--color-accent)"></i></div>
         <div class="issue-list">
-          <a class="issue-row is-selected" href="#sec-themes"><span class="prio is-urgent">!</span><span class="issue-id">OBS-482</span><span class="status is-progress"></span><span class="issue-title">重试打满连接池</span><span class="tag hue-red">事故</span><span class="avatar hue-cyan">林</span></a>
-          <a class="issue-row" href="#sec-themes"><span class="prio is-high"><i></i><i></i><i></i></span><span class="issue-id">OBS-468</span><span class="status is-review"></span><span class="issue-title">Diff 按词高亮</span><span class="tag hue-sand">编辑器</span><span class="avatar hue-steel">宋</span></a>
-          <a class="issue-row is-done" href="#sec-themes"><span class="prio is-med"><i></i><i></i><i></i></span><span class="issue-id">OBS-461</span><span class="status is-done"></span><span class="issue-title">侧边栏记住状态</span><span class="tag hue-cyan">体验</span><span class="avatar hue-amber">周</span></a>
+          <a class="issue-row is-selected" href="#sec-themes"><span class="prio is-urgent">!</span><span class="issue-id">OBS-482</span><span class="status is-progress"></span><span class="issue-title">Retry full connection pool</span><span class="tag hue-red">Accidents</span><span class="avatar hue-cyan">L</span></a>
+          <a class="issue-row" href="#sec-themes"><span class="prio is-high"><i></i><i></i><i></i></span><span class="issue-id">OBS-468</span><span class="status is-review"></span><span class="issue-title">Diff Word Highlighting</span><span class="tag hue-sand">Editor</span><span class="avatar hue-steel">S</span></a>
+          <a class="issue-row is-done" href="#sec-themes"><span class="prio is-med"><i></i><i></i><i></i></span><span class="issue-id">OBS-461</span><span class="status is-done"></span><span class="issue-title">Sidebar Remembers Status</span><span class="tag hue-cyan">UX</span><span class="avatar hue-amber">wk</span></a>
         </div>
-        <div class="row"><a class="btn btn-primary" href="#sec-themes">新建<kbd class="kbd">C</kbd></a><a class="btn btn-secondary" href="#sec-themes">分享</a><a class="btn btn-accent" href="#sec-themes"><svg class="i"><use href="#i-sparkle"/></svg>交给智能体</a><span class="spacer"></span><label class="switch"><input type="checkbox" role="switch" checked aria-label="示例开关"></label><label class="check"><input type="checkbox" checked aria-label="示例勾选"></label></div>
+        <div class="row"><a class="btn btn-primary" href="#sec-themes">New<kbd class="kbd">C</kbd></a><a class="btn btn-secondary" href="#sec-themes">Share</a><a class="btn btn-accent" href="#sec-themes"><svg class="i"><use href="#i-sparkle"/></svg>Given to the Intelligent Body</a><span class="spacer"></span><label class="switch"><input type="checkbox" role="switch" checked aria-label="Example Switches"></label><label class="check"><input type="checkbox" checked aria-label="Example ticking"></label></div>
         <div class="tool-call"><div class="tool-head"><span class="tool-badge is-search"><svg class="i"><use href="#i-search"/></svg>search_code</span><span class="tool-args">withRetry · net</span><span class="tool-time">0.4s</span></div></div>
-        <div class="notice is-bar is-accent"><svg class="i"><use href="#i-info"/></svg><div>智能体正在运行第 4 / 5 步</div><div class="notice-actions"><span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">J</kbd></span></div></div>
+        <div class="notice is-bar is-accent"><svg class="i"><use href="#i-info"/></svg><div>The smart body is running 4 / 5 steps</div><div class="notice-actions"><span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">J</kbd></span></div></div>
       </div>
       <div class="theme-pane canvas" data-theme="light">
-        <p class="theme-title"><svg class="i"><use href="#i-sun"/></svg>白昼实验室<code>data-theme="light"</code></p>
+        <p class="theme-title"><svg class="i"><use href="#i-sun"/></svg>Day lab<code>data-theme="light"</code></p>
         <div class="theme-sw"><i style="background:var(--color-bg)"></i><i style="background:var(--color-surface)"></i><i style="background:var(--color-surface-2)"></i><i style="background:var(--color-surface-3)"></i><i style="background:var(--color-primary)"></i><i style="background:var(--color-accent)"></i></div>
         <div class="issue-list">
-          <a class="issue-row is-selected" href="#sec-themes"><span class="prio is-urgent">!</span><span class="issue-id">OBS-482</span><span class="status is-progress"></span><span class="issue-title">重试打满连接池</span><span class="tag hue-red">事故</span><span class="avatar hue-cyan">林</span></a>
-          <a class="issue-row" href="#sec-themes"><span class="prio is-high"><i></i><i></i><i></i></span><span class="issue-id">OBS-468</span><span class="status is-todo"></span><span class="issue-title">Diff 按词高亮</span><span class="tag hue-sand">编辑器</span><span class="avatar hue-steel">宋</span></a>
-          <a class="issue-row is-done" href="#sec-themes"><span class="prio is-med"><i></i><i></i><i></i></span><span class="issue-id">OBS-461</span><span class="status is-done"></span><span class="issue-title">侧边栏记住状态</span><span class="tag hue-cyan">体验</span><span class="avatar hue-amber">周</span></a>
+          <a class="issue-row is-selected" href="#sec-themes"><span class="prio is-urgent">!</span><span class="issue-id">OBS-482</span><span class="status is-progress"></span><span class="issue-title">Retry full connection pool</span><span class="tag hue-red">Accidents</span><span class="avatar hue-cyan">L</span></a>
+          <a class="issue-row" href="#sec-themes"><span class="prio is-high"><i></i><i></i><i></i></span><span class="issue-id">OBS-468</span><span class="status is-todo"></span><span class="issue-title">Diff Word Highlighting</span><span class="tag hue-sand">Editor</span><span class="avatar hue-steel">S</span></a>
+          <a class="issue-row is-done" href="#sec-themes"><span class="prio is-med"><i></i><i></i><i></i></span><span class="issue-id">OBS-461</span><span class="status is-done"></span><span class="issue-title">Sidebar Remembers Status</span><span class="tag hue-cyan">UX</span><span class="avatar hue-amber">wk</span></a>
         </div>
-        <div class="row"><a class="btn btn-primary" href="#sec-themes">新建<kbd class="kbd">C</kbd></a><a class="btn btn-secondary" href="#sec-themes">分享</a><a class="btn btn-accent" href="#sec-themes"><svg class="i"><use href="#i-sparkle"/></svg>交给智能体</a><span class="spacer"></span><label class="switch"><input type="checkbox" role="switch" checked aria-label="示例开关"></label><label class="check"><input type="checkbox" checked aria-label="示例勾选"></label></div>
+        <div class="row"><a class="btn btn-primary" href="#sec-themes">New<kbd class="kbd">C</kbd></a><a class="btn btn-secondary" href="#sec-themes">Share</a><a class="btn btn-accent" href="#sec-themes"><svg class="i"><use href="#i-sparkle"/></svg>Given to the Intelligent Body</a><span class="spacer"></span><label class="switch"><input type="checkbox" role="switch" checked aria-label="Example Switches"></label><label class="check"><input type="checkbox" checked aria-label="Example ticking"></label></div>
         <div class="tool-call"><div class="tool-head"><span class="tool-badge is-search"><svg class="i"><use href="#i-search"/></svg>search_code</span><span class="tool-args">withRetry · net</span><span class="tool-time">0.4s</span></div></div>
-        <div class="notice is-bar is-accent"><svg class="i"><use href="#i-info"/></svg><div>智能体正在运行第 4 / 5 步</div><div class="notice-actions"><span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">J</kbd></span></div></div>
+        <div class="notice is-bar is-accent"><svg class="i"><use href="#i-info"/></svg><div>The smart body is running 4 / 5 steps</div><div class="notice-actions"><span class="kbd-combo"><kbd class="kbd">⌘</kbd><kbd class="kbd">J</kbd></span></div></div>
       </div>
     </div>
   </section>
@@ -1124,9 +1124,9 @@
 
 <footer class="wrap colophon">
   <span class="ws-mark"><svg class="i"><use href="#i-shard"/></svg></span>
-  <span>黑曜 Obsidian · 设计系统 v1 · CC0-1.0</span>
+  <span>Obsidian · Design system v1 · CC0-1.0</span>
   <span class="ref-chip">tokens.css</span><span class="ref-chip">components.css</span><span class="ref-chip">DESIGN.md</span>
-  <span class="end">示例数据均为虚构 · 联系 ops@example.com · <a class="link" href="#top">回到顶部</a></span>
+  <span class="end">The data is all fictional · Contact ops@example.com · <a class="link" href="#top">Top</a></span>
 </footer>
 </body>
 </html>

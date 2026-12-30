@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>磁吸按钮</title>
-<script type="application/json" id="meta">{"id":"magnetic-button","zh":"磁吸按钮","en":"Magnetic Button","cat":"button","desc":"指针一靠近，按钮和里面的文字以不同力度被吸过去，离开后弹簧回位","desc_en":"As the pointer nears, the button and its label get pulled with different strengths, then spring back","needs":"js","play":"hover","hint":"靠近试试","hint_en":"Move closer","source":{"name":"Motion Primitives Magnetic","url":"https://github.com/ibelick/motion-primitives/blob/main/components/core/magnetic.tsx","license":"MIT","author":"Julien Thibeaut"},"prompt":"磁吸按钮：320×200 区域中央一个深色胶囊按钮「开始创作 →」（底 --color-text、字 --color-surface）。指针到按钮静止中心的距离小于 110px 时，按钮位移 = 偏移 × 0.32，里面文字再叠加 × 0.2（共 0.52 倍，形成层次），按钮同时变 --color-primary；超出范围目标归零。每个量用弹簧（刚度 26.7、阻尼 4.1、质量 0.2，2ms 小步积分）跟随，会微微过冲再落定。按钮周围有 220px 虚线磁场圈和主色柔光，随接近程度（1.6 倍范围起）淡入放大，阴影同步加深；按下缩到 .94。减少动效时直接到位、无弹簧。","prompt_en":"Magnetic button: a dark pill (--color-text bg, --color-surface label) centered in 320×200. Within 110px of its rest center the button moves offset × 0.32 and the label adds × 0.2 (0.52 total) while turning --color-primary; outside, targets return to 0. Each value follows a substepped spring (stiffness 26.7, damping 4.1, mass 0.2) with slight overshoot. A dashed 220px field ring fades in with proximity; press scales .94. Reduced motion: instant, no spring."}</script>
+<title>Magnetic Button</title>
+<script type="application/json" id="meta">{"id":"magnetic-button","en":"Magnetic Button","cat":"button","desc":"As the pointer nears, the button and its label get pulled with different strengths, then spring back","desc_en":"As the pointer nears, the button and its label get pulled with different strengths, then spring back","needs":"js","play":"hover","hint":"Move closer","hint_en":"Move closer","source":{"name":"Motion Primitives Magnetic","url":"https://github.com/ibelick/motion-primitives/blob/main/components/core/magnetic.tsx","license":"MIT","author":"Julien Thibeaut"},"prompt":"Magnetic button: a dark pill (--color-text bg, --color-surface label) centered in 320×200. Within 110px of its rest center the button moves offset × 0.32 and the label adds × 0.2 (0.52 total) while turning --color-primary; outside, targets return to 0. Each value follows a substepped spring (stiffness 26.7, damping 4.1, mass 0.2) with slight overshoot. A dashed 220px field ring fades in with proximity; press scales .94. Reduced motion: instant, no spring.","prompt_en":"Magnetic button: a dark pill (--color-text bg, --color-surface label) centered in 320×200. Within 110px of its rest center the button moves offset × 0.32 and the label adds × 0.2 (0.52 total) while turning --color-primary; outside, targets return to 0. Each value follows a substepped spring (stiffness 26.7, damping 4.1, mass 0.2) with slight overshoot. A dashed 220px field ring fades in with proximity; press scales .94. Reduced motion: instant, no spring.","zh":"Magnetic Button"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--color-success:#2eb85c;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.12);--color-primary:#3898ff}
@@ -15,8 +15,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 #ghost{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.25);opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
 </style>
 <style data-comp>
-/* 磁吸按钮 · 改写自 Motion Primitives 的 Magnetic（MIT，© Julien Thibeaut / ibelick，https://github.com/ibelick/motion-primitives/blob/main/components/core/magnetic.tsx）
-   原版是 React + framer-motion 嵌两层 Magnetic，这里改成原生：指针进 110px 磁吸区，按钮本体跟 0.32 倍、里面文字再多跟 0.2 倍；弹簧照原版（刚度 26.7、阻尼 4.1、质量 0.2）。脚本只写 --mg-bx/by/lx/ly（px）、--mg-s（按压）、--mg-near（接近程度 0–1）。读 --color-text / --color-surface / --color-muted / --color-primary */
+/* Magnetic button · Adapted from  Motion Primitives of Magnetic (MIT, © Julien Thibeaut / ibelick, https://github.com/ibelick/motion-primitives/blob/main/components/core/magnetic.tsx)
+   Original is React + framer-motion Embedded two layers Magnetic, It’s original here: Pointer in 110px Magnetic desorption zone, Button Body 0.32 ×, There’s more to it 0.2 ×; Spring as original (Kong 26.7, To stop 4.1, Quality 0.2). Script only --mg-bx/by/lx/ly (px), --mg-s (Press pressure), --mg-near (Closeness 0–1). Read --color-text / --color-surface / --color-muted / --color-primary */
 .c-magnetic-button{--mg-near:0;position:relative;width:320px;height:200px;display:grid;place-items:center;font-family:var(--font-sans,system-ui);touch-action:none}
 .c-magnetic-button .mg-field{position:absolute;left:50%;top:50%;width:220px;height:220px;margin:-110px;box-sizing:border-box;border-radius:50%;pointer-events:none;border:1px dashed color-mix(in srgb,var(--color-primary,#0a84ff) 45%,transparent);background:radial-gradient(closest-side,color-mix(in srgb,var(--color-primary,#0a84ff) 16%,transparent),transparent 75%);opacity:var(--mg-near);transform:scale(calc(.8 + var(--mg-near)*.2))}
 .c-magnetic-button .mg-btn{position:relative;height:48px;padding:0 26px;border:0;border-radius:99px;cursor:pointer;font:600 14.5px/48px var(--font-sans,system-ui);color:var(--color-surface,#fff);background:var(--color-text,#141413);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 calc(6px + var(--mg-near)*8px) calc(14px + var(--mg-near)*14px) -8px rgba(0,0,0,.45);transform:translate(var(--mg-bx,0px),var(--mg-by,0px)) scale(var(--mg-s,1));transition:background-color .3s,color .3s;-webkit-tap-highlight-color:transparent}
@@ -32,13 +32,13 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <div class="stage-fit">
 <div class="c-magnetic-button" data-comp="magnetic-button">
   <i class="mg-field" aria-hidden="true"></i>
-  <button class="mg-btn" type="button"><span class="mg-in">开始创作<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg></span></button>
-  <span class="mg-hint">把指针移近按钮试试</span>
+  <button class="mg-btn" type="button"><span class="mg-in">Start writing<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg></span></button>
+  <span class="mg-hint">Try moving the pointer close to the button</span>
 </div>
 </div>
 <div id="ghost"></div>
 <script data-comp>
-/* 磁吸按钮逻辑：指针到按钮「静止中心」的距离 < 110px 时，目标 = 偏移 × 0.32（按钮）/ × 0.2（文字，叠在按钮上）；超出范围目标归零。每个量各自一根弹簧（k 26.7、c 4.1、m 0.2），2ms 小步积分 */
+/* Magnetic button logic: Point to the button“Geostationary Centre”Distance < 110px hr, Goal = Offset × 0.32 (Buttons)/ × 0.2 (Text, On the button); Zero for beyond range. One spring each (k 26.7, c 4.1, m 0.2), 2ms Small step */
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const RANGE = 110, M = 0.2, SPRING = { bx: [26.7, 4.1], by: [26.7, 4.1], lx: [26.7, 4.1], ly: [26.7, 4.1], s: [80, 6], n: [20, 4] }
@@ -57,12 +57,12 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       paint(); raf = moving ? requestAnimationFrame(tick) : 0; if (!raf) last = 0
     }
     const kick = () => { if (reduced) { Object.assign(S, T); paint() } else if (!raf) raf = requestAnimationFrame(tick) }
-    const target = (dx, dy) => { // dx/dy：组件内 px，相对按钮静止中心
+    const target = (dx, dy) => { // dx/dy: Inner Component px, Reverse button station centre
       const d = Math.hypot(dx, dy), on = d <= RANGE
       T.bx = on ? dx * 0.32 : 0; T.by = on ? dy * 0.32 : 0; T.lx = on ? dx * 0.2 : 0; T.ly = on ? dy * 0.2 : 0
       T.n = Math.max(0, Math.min(1, (RANGE * 1.6 - d) / (RANGE * 0.8))); el.classList.toggle('is-near', on)
     }
-    const aim = (cx, cy) => { // 屏幕坐标；不传 = 指针离开
+    const aim = (cx, cy) => { // Screen Coordinates; Not communicated = Pointer leaves
       if (cx === undefined) target(1e4, 0)
       else { const r = el.getBoundingClientRect(), k = r.width / el.offsetWidth || 1; target((cx - r.left) / k - el.offsetWidth / 2, (cy - r.top) / k - el.offsetHeight / 2) }
       kick()
@@ -72,33 +72,33 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     btn.addEventListener('pointerdown', () => { T.s = 0.94; kick() })
     const up = () => { T.s = 1; kick() }
     btn.addEventListener('pointerup', up); btn.addEventListener('pointerleave', up)
-    el.mgAim = aim; el.mgPress = (on) => { T.s = on ? 0.94 : 1; kick() } // 给演示舞台用
+    el.mgAim = aim; el.mgPress = (on) => { T.s = on ? 0.94 : 1; kick() } // To show the stage
     el.mgPose = (dx, dy) => { cancelAnimationFrame(raf); raf = 0; target(dx, dy); Object.assign(S, T); for (const k in V) V[k] = 0; paint() }
   })
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const ghost = document.getElementById('ghost'); let raf = 0
   const at = (x, y) => { const r = el.getBoundingClientRect(), k = r.width / el.offsetWidth; const cx = r.left + x * k, cy = r.top + y * k; ghost.style.transform = `translate(${cx}px,${cy}px)`; ghost.style.opacity = '1'; el.mgAim(cx, cy) }
   const ease = (e) => e * e * (3 - 2 * e)
   const DEMO = {
-    settle () { el.mgPose(38, -24) }, // 落定：指针在按钮右上方，按钮和文字被吸过去、磁场圈亮起
-    loop (later) { // 隐形手指：从右上角滑进磁吸区 → 绕按钮转一圈（中途按一下）→ 滑出左下
+    settle () { el.mgPose(38, -24) }, // Set: The pointer is above the right button, Button and text are pulled, Magnetic field is lit
+    loop (later) { // Invisible fingers: Slides from the top right corner into the magnetic area → Turn around the button (Press the middle)→ Sliding to the left
       const t0 = performance.now()
       const f = (t) => {
         const k = (t - t0) / 5600
@@ -121,7 +121,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

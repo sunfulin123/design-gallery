@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>取餐叫号</title>
-<script type="application/json" id="meta">{"id":"mp-queue","zh":"取餐叫号","en":"Pickup Queue","cat":"shop","desc":"茶饮取餐号牌，点一下推进制作到叫号取餐，铃铛轻晃亮绿牌","desc_en":"Pickup ticket card; tap to advance from making to ready with a ringing bell","needs":"js","play":"press","hint":"点推进状态","hint_en":"Next stage","source":null,"prompt":"取餐叫号卡片：宽 292px、圆角 16px。顶部显示虚构门店名与右侧状态胶囊（制作中用 --color-primary 浅底，叫号取餐用 --color-success 实心并带轻晃铃铛）；中段左侧大号等宽取餐号「A038」，右侧前方杯数与预计时间，虚线隔开底部三步进度（已接单、制作中、请取餐）与进度推进按钮。点按钮在「已接单、制作中、请取餐」间平滑推进，进度线拉长。","prompt_en":"Pickup queue ticket (292px, 16px radius): store title and status badge (--color-primary tint while making, solid --color-success with a wiggling bell when ready). Middle pairs big tabular number A038 with cups-ahead and ETA. Below a dashed ticket divider sit a three-stage progress bar and a button to step through Ordered, Making, and Ready."}</script>
+<title>Pickup Queue</title>
+<script type="application/json" id="meta">{"id":"mp-queue","en":"Pickup Queue","cat":"shop","desc":"Pickup ticket card; tap to advance from making to ready with a ringing bell","desc_en":"Pickup ticket card; tap to advance from making to ready with a ringing bell","needs":"js","play":"press","hint":"Next stage","hint_en":"Next stage","source":null,"prompt":"Pickup queue ticket (292px, 16px radius): store title and status badge (--color-primary tint while making, solid --color-success with a wiggling bell when ready). Middle pairs big tabular number A038 with cups-ahead and ETA. Below a dashed ticket divider sit a three-stage progress bar and a button to step through Ordered, Preparing, and Ready.","prompt_en":"Pickup queue ticket (292px, 16px radius): store title and status badge (--color-primary tint while making, solid --color-success with a wiggling bell when ready). Middle pairs big tabular number A038 with cups-ahead and ETA. Below a dashed ticket divider sit a three-stage progress bar and a button to step through Ordered, Preparing, and Ready.","zh":"Pickup Queue"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,7 +14,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 取餐叫号：大号取餐码 + 三步出餐进度 + 叫号铃铛轻晃。读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-success / --color-warning */
+/* Meal is called: Big one’s taking the number + Three steps to dinner + Call the bell and shake it. Read --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-success / --color-warning */
 .c-mp-queue{box-sizing:border-box;width:292px;padding:11px 14px 11px;border-radius:16px;display:grid;gap:9px;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-mp-queue .qu-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .c-mp-queue .qu-shop{font-size:12px;font-weight:600;color:var(--color-muted,#76756f)}
@@ -54,26 +54,26 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <div class="stage-fit">
 <div class="c-mp-queue" data-comp="mp-queue">
   <div class="qu-hd">
-    <span class="qu-shop">山岚茶铺 青松店</span>
-    <span class="qu-st" aria-live="polite"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7a3.5 3.5 0 0 1 7 0c0 3 1.5 3.8 1.5 4.5H3c0-.7 1.5-1.5 1.5-4.5M6.7 13.5h2.6"/></svg><span>制作中</span></span>
+    <span class="qu-shop">Mountain tea shop Qing Pong Shop</span>
+    <span class="qu-st" aria-live="polite"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7a3.5 3.5 0 0 1 7 0c0 3 1.5 3.8 1.5 4.5H3c0-.7 1.5-1.5 1.5-4.5M6.7 13.5h2.6"/></svg><span>Preparing</span></span>
   </div>
   <div class="qu-mid">
-    <div class="qu-code"><small>取餐码</small><b>A038</b></div>
-    <div class="qu-meta"><strong>前方还有 2 杯</strong><span>预计 3 分钟出餐</span></div>
+    <div class="qu-code"><small>Pickup no.</small><b>A038</b></div>
+    <div class="qu-meta"><strong>Ahead 2 cups</strong><span>Est. 3 min</span></div>
   </div>
   <div class="qu-ft">
-    <div class="qu-steps"><span class="qu-line" style="--qu-w:34%"></span><span class="qu-sp on"><i></i>已接单</span><span class="qu-sp on"><i></i>制作中</span><span class="qu-sp"><i></i>请取餐</span></div>
-    <button class="qu-btn" type="button">下一步</button>
+    <div class="qu-steps"><span class="qu-line" style="--qu-w:34%"></span><span class="qu-sp on"><i></i>Billed</span><span class="qu-sp on"><i></i>Preparing</span><span class="qu-sp"><i></i>Dinner, please</span></div>
+    <button class="qu-btn" type="button">Next</button>
   </div>
 </div>
 </div>
 <script data-comp>
-/* 取餐叫号：在已接单(0)、制作中(1)、请取餐(2)三态间切换，更新杯数与进度条 */
+/* Meal is called: On the order(0), Preparing(1), Dinner, please(2)Three-state switch, Update cups and progress bar */
 (() => {
   const STAGES = [
-    { st: '已接单', main: '前方还有 5 杯', sub: '预计 7 分钟出餐', w: '0%', btn: '下一步', ready: false },
-    { st: '制作中', main: '前方还有 2 杯', sub: '预计 3 分钟出餐', w: '34%', btn: '下一步', ready: false },
-    { st: '请取餐', main: '2 号取餐口已出餐', sub: '请凭 A038 取走', w: '68%', btn: '已取餐', ready: true },
+    { st: 'Billed', main: 'Ahead 5 cups', sub: 'Est. 7 min', w: '0%', btn: 'Next', ready: false },
+    { st: 'Preparing', main: 'Ahead 2 cups', sub: 'Est. 3 min', w: '34%', btn: 'Next', ready: false },
+    { st: 'Dinner, please', main: '2 The restaurant has been mealed', sub: 'Please A038 Take away', w: '68%', btn: 'Eating', ready: true },
   ]
   document.querySelectorAll('.c-mp-queue').forEach((el) => {
     const st = el.querySelector('.qu-st span'), main = el.querySelector('.qu-meta strong'), sub = el.querySelector('.qu-meta span')
@@ -92,21 +92,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const btn = el.querySelector('.qu-btn')
   const tap = (later, i) => { btn.classList.add('is-press'); later(() => { btn.classList.remove('is-press'); el.quSet(i) }, 110) }
   const DEMO = {
@@ -128,7 +128,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

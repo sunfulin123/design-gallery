@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>逐词浮现</title>
-<script type="application/json" id="meta">{"id":"text-effect","zh":"逐词浮现","en":"Text Effect","cat":"text","desc":"一句话按词错峰模糊浮现，三种预设随点随播","desc_en":"A sentence reveals word by word with staggered blur; three presets replay on click","needs":"js","play":"press","hint":"点标签重播","hint_en":"Pick a preset","source":{"name":"Motion Primitives Text Effect","url":"https://github.com/ibelick/motion-primitives/blob/main/components/core/text-effect.tsx","license":"MIT","author":"Julien Thibeaut"},"prompt":"逐词浮现：两行大标题按词拆成 span 错峰浮现。三种预设：柔和模糊（blur 12px→0、上移 5px，0.9s，间隔 95ms）、弹性上浮（从下方 24px 弹起，cubic-bezier(.34,1.56,.64,1)，间隔 80ms）、逐字显现（按字 scale .6→1 带轻模糊，间隔 48ms）。下方胶囊分段标签，--color-primary 滑块弹性跟随，点标签或点句子立即重播。读 --color-text / --color-muted / --color-primary，减少动效时直接显示全文。","prompt_en":"Text effect: a two-line headline split into spans that reveal with stagger. Presets: soft blur (12px to 0, rise 5px, 0.9s, 95ms apart), spring lift (from 24px below, cubic-bezier(.34,1.56,.64,1), 80ms apart) and per character (scale .6 to 1 with light blur, 48ms apart). A pill tab bar below with a springy --color-primary thumb; clicking a tab or the text replays. Reduced motion shows the text at once."}</script>
+<title>Text Effect</title>
+<script type="application/json" id="meta">{"id":"text-effect","en":"Text Effect","cat":"text","desc":"A sentence reveals word by word with staggered blur; three presets replay on click","desc_en":"A sentence reveals word by word with staggered blur; three presets replay on click","needs":"js","play":"press","hint":"Pick a preset","hint_en":"Pick a preset","source":{"name":"Motion Primitives Text Effect","url":"https://github.com/ibelick/motion-primitives/blob/main/components/core/text-effect.tsx","license":"MIT","author":"Julien Thibeaut"},"prompt":"Text effect: a two-line headline split into spans that reveal with stagger. Presets: soft blur (12px to 0, rise 5px, 0.9s, 95ms apart), spring lift (from 24px below, cubic-bezier(.34,1.56,.64,1), 80ms apart) and per character (scale .6 to 1 with light blur, 48ms apart). A pill tab bar below with a springy --color-primary thumb; clicking a tab or the text replays. Reduced motion shows the text at once.","prompt_en":"Text effect: a two-line headline split into spans that reveal with stagger. Presets: soft blur (12px to 0, rise 5px, 0.9s, 95ms apart), spring lift (from 24px below, cubic-bezier(.34,1.56,.64,1), 80ms apart) and per character (scale .6 to 1 with light blur, 48ms apart). A pill tab bar below with a springy --color-primary thumb; clicking a tab or the text replays. Reduced motion shows the text at once.","zh":"Text Effect"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--color-success:#30b35a;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1);--color-success:#32c75a}
@@ -15,8 +15,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 [hidden]{display:none!important}
 </style>
 <style data-comp>
-/* 逐词浮现 · 改写自 Motion Primitives 的 TextEffect（MIT，© Julien Thibeaut，https://github.com/ibelick/motion-primitives/blob/main/components/core/text-effect.tsx）
-   原版 framer-motion 按 word / char 拆分 + staggerChildren，预设 blur / fade-in-blur / slide；这里原生 JS 拆 span + CSS 动画错峰 */
+/* Words appear · Adapted from  Motion Primitives of TextEffect (MIT, © Julien Thibeaut, https://github.com/ibelick/motion-primitives/blob/main/components/core/text-effect.tsx)
+   Original framer-motion By word / char Split + staggerChildren, Preset blur / fade-in-blur / slide; Here’s the original JS Open it span + CSS Animation of the wrong peak */
 .c-text-effect{width:300px;display:flex;flex-direction:column;align-items:center;text-align:center;font-family:var(--font-sans,system-ui);color:var(--color-text,#141413)}
 .c-text-effect .te-eye{margin:0;display:flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--color-muted,#76756f)}
 .c-text-effect .te-eye::before,.c-text-effect .te-eye::after{content:"";width:18px;height:1px;background:var(--color-line,rgba(0,0,0,.1))}
@@ -43,19 +43,19 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <div class="stage-fit">
 <section class="c-text-effect" data-comp="text-effect" data-preset="blur">
   <p class="te-eye">TEXT EFFECT</p>
-  <h2 class="te-line" aria-label="好的动效，让界面像呼吸一样自然"></h2>
-  <div class="te-tabs" role="tablist" aria-label="动效预设">
+  <h2 class="te-line" aria-label="Good move, Make the interface as natural as breathing"></h2>
+  <div class="te-tabs" role="tablist" aria-label="Activation preset">
     <span class="te-pill" aria-hidden="true"></span>
-    <button type="button" role="tab" class="te-tab on" data-p="blur" aria-selected="true">柔和模糊</button>
-    <button type="button" role="tab" class="te-tab" data-p="lift" aria-selected="false">弹性上浮</button>
-    <button type="button" role="tab" class="te-tab" data-p="char" aria-selected="false">逐字显现</button>
+    <button type="button" role="tab" class="te-tab on" data-p="blur" aria-selected="true">Soft and Blur</button>
+    <button type="button" role="tab" class="te-tab" data-p="lift" aria-selected="false">Flexible up</button>
+    <button type="button" role="tab" class="te-tab" data-p="char" aria-selected="false">Word by word</button>
   </div>
 </section>
 </div>
 <script data-comp>
-/* 逐词浮现：按预设把句子拆成词（或字）span，写好错峰序号 --i，加 .run 播放；点标签 / 点句子重播 */
+/* Words appear: Break the sentence into words by preset (Or word)span, Write the wrong peak number --i, Add .run Play; Point Label / Replay the sentence */
 (() => {
-  const TEXT = '好的 动效，|让界面 像呼吸 一样 *自然' // 空格分词，| 换行，* 标主色
+  const TEXT = 'Okay Motion, |Let interfaces Like breathing As well *Nature' // Space Words, | Line Break, * Puzzle Main
   document.querySelectorAll('.c-text-effect').forEach((el) => {
     const line = el.querySelector('.te-line'), tabs = [...el.querySelectorAll('.te-tab')], pill = el.querySelector('.te-pill')
     const build = () => {
@@ -89,21 +89,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const P = ['blur', 'lift', 'char']; let k = -1
   const DEMO = {
     settle () { el.tePlay('blur', true) },
@@ -118,7 +118,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

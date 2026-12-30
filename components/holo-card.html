@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>镭射会员卡</title>
-<script type="application/json" id="meta">{"id":"holo-card","zh":"镭射会员卡","en":"Holo Member Card","cat":"card","desc":"会员卡跟着鼠标倾斜，彩虹镭射和高光斑在卡面上流动","desc_en":"The member card tilts with the pointer as rainbow foil and highlights move across it","needs":"js","play":"hover","hint":"移动看看","hint_en":"Move around","source":null,"prompt":"镭射会员卡：外层 228×144 不动、只收指针（perspective 700px），里面的卡片按指针位置 rotateX ±12°、rotateY ±16°，用小步积分弹簧跟随，离开后弹回平放；按下缩到 .97。卡面深色底（--color-primary 混深灰），叠三层：彩虹斜条纹 color-dodge（背景位置跟指针走、强度随倾斜变大）、细镭射纹只在指针附近露出、白色高光斑 radial-gradient 跟着指针。地上的影子朝反方向挪。脚本只写 --hc-rx/ry/gx/gy/hm/s 六个变量。方向键也能倾斜。减少动效时不用弹簧、直接到位。","prompt_en":"Holo card: a fixed 228×144 outer (perspective 700px) tracks the pointer; the inner card tilts rotateX ±12° / rotateY ±16° on a substepped spring, flat on leave; press .97. Dark face (--color-primary into dark gray), three layers: color-dodge rainbow stripes following the pointer, fine foil only near it, white radial-gradient glare. Script writes only --hc-rx/ry/gx/gy/hm/s. Arrow keys tilt; reduced motion: no spring."}</script>
+<title>Holo Member Card</title>
+<script type="application/json" id="meta">{"id":"holo-card","en":"Holo Member Card","cat":"card","desc":"The member card tilts with the pointer as rainbow foil and highlights move across it","desc_en":"The member card tilts with the pointer as rainbow foil and highlights move across it","needs":"js","play":"hover","hint":"Move around","hint_en":"Move around","source":null,"prompt":"Holo card: a fixed 228×144 outer (perspective 700px) tracks the pointer; the inner card tilts rotateX ±12° / rotateY ±16° on a substepped spring, flat on leave; press .97. Dark face (--color-primary into dark gray), three layers: color-dodge rainbow stripes following the pointer, fine foil only near it, white radial-gradient glare. Script writes only --hc-rx/ry/gx/gy/hm/s. Arrow keys tilt; reduced motion: no spring.","prompt_en":"Holo card: a fixed 228×144 outer (perspective 700px) tracks the pointer; the inner card tilts rotateX ±12° / rotateY ±16° on a substepped spring, flat on leave; press .97. Dark face (--color-primary into dark gray), three layers: color-dodge rainbow stripes following the pointer, fine foil only near it, white radial-gradient glare. Script writes only --hc-rx/ry/gx/gy/hm/s. Arrow keys tilt; reduced motion: no spring.","zh":"Holo Member Card"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,7 +14,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 镭射会员卡 · 脚本只写卡片上的 --hc-rx/ry（角度）、--hc-gx/gy（指针 0–100）、--hc-hm（倾斜强度 0–1）、--hc-s（按压缩放）。读 --color-primary / --color-warning / --font-sans */
+/* Laser membership card · Scripts are just on the card --hc-rx/ry (Angle), --hc-gx/gy (Pointers 0–100), --hc-hm (Tilt Strength 0–1), --hc-s (Press Compressed). Read --color-primary / --color-warning / --font-sans */
 .c-holo-card{position:relative;width:228px;height:144px;perspective:700px;outline:none;touch-action:none;cursor:pointer;font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent}
 .c-holo-card .hc-shadow{position:absolute;left:10%;right:10%;bottom:-14px;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.42),transparent);filter:blur(8px);transform:translate(calc(var(--hc-ry,0)*-.7px),calc(var(--hc-rx,0)*.4px)) scale(calc(1 - var(--hc-hm,0)*.08));opacity:calc(.75 + var(--hc-hm,0)*.25)}
 .c-holo-card .hc-card{--hc-c:var(--color-primary,#0a84ff);position:absolute;inset:0;border-radius:14px;overflow:hidden;isolation:isolate;color:#fff;background:radial-gradient(130% 120% at 0% 0%,color-mix(in srgb,var(--hc-c) 55%,#1b1b22),transparent 70%),linear-gradient(150deg,#2a2a35,#121217);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,.25),0 1px 2px rgba(0,0,0,.2);transform:rotateX(calc(var(--hc-rx,0)*1deg)) rotateY(calc(var(--hc-ry,0)*1deg)) scale(var(--hc-s,1));will-change:transform}
@@ -35,27 +35,27 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 </head>
 <body>
 <div class="stage-fit">
-<div class="c-holo-card" data-comp="holo-card" tabindex="0" role="img" aria-label="雾屿书店常青会员卡">
+<div class="c-holo-card" data-comp="holo-card" tabindex="0" role="img" aria-label="The Cloud Bookstore is a regular member card">
   <div class="hc-shadow"></div>
   <div class="hc-card">
     <div class="hc-holo"></div><div class="hc-foil"></div>
     <div class="hc-in">
-      <span class="hc-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5zM12 6.5v13"/></svg>雾屿书店</span>
-      <span class="hc-tier">常青</span>
+      <span class="hc-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5zM12 6.5v13"/></svg>Misty Bookshop</span>
+      <span class="hc-tier">Blue</span>
       <span class="hc-chip" aria-hidden="true"><svg viewBox="0 0 32 24" fill="rgba(80,45,0,.5)"><path d="M16 4.5l2.2 4.5 5 .7-3.6 3.5.9 4.9L16 15.8l-4.5 2.3.9-4.9-3.6-3.5 5-.7z"/></svg></span>
-      <span class="hc-num"><span>No.&nbsp;0618</span><span>积分 2,480</span></span>
+      <span class="hc-num"><span>No.&nbsp;0618</span><span>Points 2,480</span></span>
     </div>
     <div class="hc-glare"></div>
   </div>
 </div>
 </div>
 <script data-comp>
-/* 镭射会员卡逻辑：指针 → 目标倾斜 → 弹簧跟随（小步积分，帧卡了也不炸）；离开弹回平放。一页可放多个。 */
+/* Laser Membership Card Logic: Pointers → Target tilted → Spring Follow (Small step, I’m not going to blow up the frame); Get away from popping back. More than one page.  */
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   document.querySelectorAll('.c-holo-card').forEach((el) => {
     const card = el.querySelector('.hc-card')
-    const S = { x: 0, y: 0, s: 1 }; const V = { x: 0, y: 0, s: 0 }; const T = { x: 0, y: 0, s: 1 } // x/y：指针位置 -1..1
+    const S = { x: 0, y: 0, s: 1 }; const V = { x: 0, y: 0, s: 0 }; const T = { x: 0, y: 0, s: 1 } // x/y: Pointer Position -1..1
     let raf = 0, last = 0
     const paint = () => {
       const st = card.style, mag = Math.min(1, Math.hypot(S.x, S.y))
@@ -83,32 +83,32 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     el.addEventListener('lostpointercapture', (e) => { const r = el.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) aim(0, 0) })
     el.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-0.4, 0], ArrowRight: [0.4, 0], ArrowUp: [0, -0.4], ArrowDown: [0, 0.4] }[e.key]; if (d) { e.preventDefault(); aim(T.x + d[0], T.y + d[1]) } else if (e.key === 'Escape') aim(0, 0) })
     el.addEventListener('blur', () => aim(0, 0))
-    el.hcAim = aim // 给演示舞台用
+    el.hcAim = aim // To show the stage
     el.hcPose = (x, y) => { T.x = S.x = x; T.y = S.y = y; V.x = V.y = 0; paint() }
     paint()
   })
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   let raf = 0
   const DEMO = {
-    settle () { el.hcPose(0.62, -0.5) }, // 落定：右上抬起，镭射和高光正好亮在右上角
-    loop (later) { // 假手指沿「∞」字划过卡面 3.6 秒，然后放平歇一会
+    settle () { el.hcPose(0.62, -0.5) }, // Set: Raise right up, The laser and the high light are right on the upper right corner
+    loop (later) { // Fake Fingers“∞”Words on the card 3.6 sec, And then relax a moment
       const t0 = performance.now()
       const f = (t) => { const k = (t - t0) / 3600; if (k >= 1) { raf = 0; el.hcAim(0, 0); return } const a = k * Math.PI * 2; const e = Math.sin(k * Math.PI); el.hcAim(Math.sin(a + 0.6) * 0.85 * e + 0.15 * e, Math.sin(a * 2) * 0.6 * e - 0.25 * e); raf = requestAnimationFrame(f) }
       raf = requestAnimationFrame(f)
@@ -124,7 +124,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

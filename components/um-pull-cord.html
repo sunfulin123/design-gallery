@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>拉绳灯</title>
-<script type="application/json" id="meta">{"zh":"拉绳灯","en":"Pull Cord Lamp","cat":"input","desc":"按住灯绳末端的拉珠往下拉，拉过一截松手即开关台灯，灯泡亮起投下暖色光锥，拉珠阻尼回弹","desc_en":"Pull the bead down and let go to switch the lamp; the bulb glows, a warm light cone fades in and the cord springs back","needs":"js","play":"drag","hint":"往下拉","hint_en":"Pull down","source":{"name":"UI Moments","url":"https://github.com/guanmo-ai/ui-moments/blob/main/gallery/originals/color.html","license":"MIT","author":"2026 guanmo-ai"},"prompt":"拉绳灯开关：120×150 吊灯，64×34 灯罩下露出 22px 灯泡，右侧 2px 灯绳末端挂 16×20 圆角拉珠。按住拉珠向下拖，0–40px 行程带 16px 橡皮筋阻尼，灯绳按 (52+位移)/100 同步拉长；拉过 18px、快速下甩或轻点即切换开关，松手按阻尼弹簧（exp(-15t)·cos 13t，480ms）回弹。开灯时灯泡变 --color-warning 并发 18px 柔光，下方淡入 150×120 梯形暖色光锥。颜色读 --color-surface / --color-text / --color-muted / --color-line / --color-warning，减少动效直接切态。","prompt_en":"Pull cord lamp: 120x150 pendant with a 64x34 shade, 22px bulb and a 2px cord ending in a 16x20 bead. Dragging the bead travels 0-40px with 16px rubber-band resistance while the cord stretches in sync; passing 18px, a downward flick or a tap toggles it and release springs back (damped spring, 480ms). On, the bulb glows --color-warning and a 150x120 warm cone fades in. Reads --color-surface / --color-text / --color-muted / --color-line / --color-warning; reduced motion snaps.","id":"um-pull-cord"}</script>
+<title>Pull Cord Lamp</title>
+<script type="application/json" id="meta">{"en":"Pull Cord Lamp","cat":"input","desc":"Pull the bead down and let go to switch the lamp; the bulb glows, a warm light cone fades in and the cord springs back","desc_en":"Pull the bead down and let go to switch the lamp; the bulb glows, a warm light cone fades in and the cord springs back","needs":"js","play":"drag","hint":"Pull down","hint_en":"Pull down","source":{"name":"UI Moments","url":"https://github.com/guanmo-ai/ui-moments/blob/main/gallery/originals/color.html","license":"MIT","author":"2026 guanmo-ai"},"prompt":"Pull cord lamp: 120x150 pendant with a 64x34 shade, 22px bulb and a 2px cord ending in a 16x20 bead. Dragging the bead travels 0-40px with 16px rubber-band resistance while the cord stretches in sync; passing 18px, a downward flick or a tap toggles it and release springs back (damped spring, 480ms). On, the bulb glows --color-warning and a 150x120 warm cone fades in. Reads --color-surface / --color-text / --color-muted / --color-line / --color-warning; reduced motion snaps.","prompt_en":"Pull cord lamp: 120x150 pendant with a 64x34 shade, 22px bulb and a 2px cord ending in a 16x20 bead. Dragging the bead travels 0-40px with 16px rubber-band resistance while the cord stretches in sync; passing 18px, a downward flick or a tap toggles it and release springs back (damped spring, 480ms). On, the bulb glows --color-warning and a 150x120 warm cone fades in. Reads --color-surface / --color-text / --color-muted / --color-line / --color-warning; reduced motion snaps.","id":"um-pull-cord","zh":"Pull Cord Lamp"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -15,8 +15,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 #ghost{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.25);opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
 </style>
 <style data-comp>
-/* 拉绳灯：改写自 UI Moments（MIT，© 2026 guanmo-ai，https://github.com/guanmo-ai/ui-moments）的 gallery/originals/color.html（#pull-cord）：保留 120×150 灯体、灯绳 scaleY 联动、0–40px 橡皮筋行程（16px 阻尼）、超过 18px / 下甩 / 轻点即切换与阻尼弹簧回弹，补一段吊线，灯光改读 --color-warning 并接设计变量。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-warning */
+/* Lamp: Adapted from  UI Moments (MIT, © 2026 guanmo-ai, https://github.com/guanmo-ai/ui-moments)of gallery/originals/color.html (#pull-cord): Keep 120×150 Lamp, Lampline scaleY Connect, 0–40px Rubber band (16px To stop), Over 18px / Drop it / Gently, switch to the bouncy springs, Get you a hanger, Lights are changing --color-warning And design variables.
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-warning */
 .c-um-pull-cord{--pc-glow:var(--color-warning,#ffb340);--pc-rail:color-mix(in srgb,var(--color-text,#141413) 11%,transparent);--pull:0px;--cord:.52;position:relative;width:120px;height:150px;font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent}
 .c-um-pull-cord .pc-light{position:absolute;top:40px;left:50%;width:150px;height:120px;margin-left:-75px;background:radial-gradient(ellipse 50% 70% at 50% 0,color-mix(in srgb,var(--pc-glow) 45%,transparent),transparent 70%);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);opacity:0;transition:opacity .35s;pointer-events:none}
 .c-um-pull-cord .pc-shade{position:absolute;top:6px;left:50%;width:64px;height:34px;margin-left:-32px;border-radius:32px 32px 8px 8px;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.09)),0 1px 2px rgba(0,0,0,.1),0 6px 18px rgba(0,0,0,.07)}
@@ -36,18 +36,18 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <div class="stage-fit">
 <div class="c-um-pull-cord" data-comp="um-pull-cord" data-on>
   <span class="pc-light" aria-hidden="true"></span><span class="pc-shade" aria-hidden="true"></span><span class="pc-bulb" aria-hidden="true"></span><span class="pc-cord" aria-hidden="true"></span>
-  <button class="pc-bead" type="button" role="switch" aria-checked="true" aria-label="拉绳开关灯"></button>
+  <button class="pc-bead" type="button" role="switch" aria-checked="true" aria-label="Lamp is turned off"></button>
 </div>
 </div>
 <div id="ghost"></div>
 <script data-comp>
-/* 拉绳灯逻辑：拉珠 0–40px 橡皮筋下拉，灯绳同步拉长；拉过 18px、快速下甩或轻点即开关灯，松手阻尼弹簧回弹 */
+/* Rope light logic: Lajoll 0–40px Rubber band pulls, Lamplines are pulled in parallel; Pull over 18px, Quick drop or lightly turn off the lights, Let go of the spring */
 (() => {
   const rm = matchMedia('(prefers-reduced-motion: reduce)')
   const ok = () => !rm.matches && !document.documentElement.classList.contains('paused')
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
   const rubber = (v, a, b, lim = 28) => { const e = clamp(v, a, b), ex = (v - e) * .35; return e + ex / (1 + Math.abs(ex) / lim) }
-  // 原版 interaction.mjs 的阻尼弹簧：exp(-15t)·(cos 13t, sin 13t)，最长 480ms，中途打断保留当前位置
+  // Original interaction.mjs Bouncing springs: exp(-15t)·(cos 13t, sin 13t), Maximum 480ms, Interrupt the current position
   const spring = (v, paint) => {
     let raf = 0
     const stop = () => { cancelAnimationFrame(raf); raf = 0 }
@@ -66,7 +66,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     }
     return { get value () { return v }, set, to, stop }
   }
-  // 拖拽：按住捕获指针，记最近 100ms 的轨迹算松手速度（松手前停顿越久速度越小）
+  // Drag: Hold on to the catch, Recently recorded 100ms The trail is fast (The longer the speed the smaller the longer the small)
   const drag = (h, o) => {
     let id = null, s = []
     h.addEventListener('pointerdown', (e) => {
@@ -113,24 +113,24 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const ghost = document.getElementById('ghost'), bead = el.querySelector('.pc-bead'); let raf = 0
   const hand = (on) => { const r = bead.getBoundingClientRect(); ghost.style.transform = `translate(${r.left + r.width / 2}px,${r.top + r.height / 2}px)`; ghost.style.opacity = on ? '1' : '0' }
-  const pull = (later, on) => { // 隐形手指捏住拉珠往下拉 34px，停一下再松手
+  const pull = (later, on) => { // The blind finger is putting the pearl down 34px, Stop and relax
     let t0 = 0
     const f = (t) => {
       t0 = t0 || t
@@ -142,7 +142,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     raf = requestAnimationFrame(f)
   }
   const DEMO = {
-    settle () { cancelAnimationFrame(raf); el.pcSet(true) }, // 落定：灯亮着
+    settle () { cancelAnimationFrame(raf); el.pcSet(true) }, // Set: Light is
     loop (later) {
       later(() => pull(later, false), 600)
       later(() => pull(later, true), 2700)
@@ -158,7 +158,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

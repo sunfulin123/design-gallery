@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>数字步进器</title>
-<script type="application/json" id="meta">{"id":"number-stepper","zh":"数字步进器","en":"Number Stepper","cat":"input","desc":"加减按钮带上下翻滚数字，长按越按越快，到边界轻轻一抖","desc_en":"Plus/minus stepper with rolling digits, accelerating hold-to-repeat and a gentle shake at the limits","needs":"js","play":"press","hint":"点或长按","hint_en":"Tap or hold","source":{"name":"Origin UI comp-29","url":"https://github.com/origin-space/originui/blob/main/apps/origin/registry/default/components/comp-29.tsx","license":"MIT","author":"Origin UI"},"prompt":"数字步进器：商品行下方的胶囊步进条，左侧淡色减号、右侧 --color-primary 加号，范围 1–10。数字变化时新数字从下方（减少时从上方）翻入、旧数字反向翻出，0.32s cubic-bezier(.2,.9,.3,1.25) 带轻微过冲；长按 420ms 后开始连发，间隔从 160ms 每次 ×0.8 加速到 40ms；越界时整条左右轻抖并把限购提示标红，小计实时更新。按钮都是 type=button，方向键也能加减。读 --color-surface / --color-text / --color-primary / --color-danger。","prompt_en":"Number stepper: a pill stepper under a product row, muted minus and --color-primary plus, range 1-10. New digits roll in from below when increasing (from above when decreasing) while the old one rolls out, 0.32s cubic-bezier(.2,.9,.3,1.25). Holding repeats after 420ms, accelerating from 160ms by x0.8 down to 40ms. Hitting a limit shakes the pill and flags the limit note in --color-danger; the subtotal updates live. Arrow keys step too."}</script>
+<title>Number Stepper</title>
+<script type="application/json" id="meta">{"id":"number-stepper","en":"Number Stepper","cat":"input","desc":"Plus/minus stepper with rolling digits, accelerating hold-to-repeat and a gentle shake at the limits","desc_en":"Plus/minus stepper with rolling digits, accelerating hold-to-repeat and a gentle shake at the limits","needs":"js","play":"press","hint":"Tap or hold","hint_en":"Tap or hold","source":{"name":"Origin UI comp-29","url":"https://github.com/origin-space/originui/blob/main/apps/origin/registry/default/components/comp-29.tsx","license":"MIT","author":"Origin UI"},"prompt":"Number stepper: a pill stepper under a product row, muted minus and --color-primary plus, range 1-10. New digits roll in from below when increasing (from above when decreasing) while the old one rolls out, 0.32s cubic-bezier(.2,.9,.3,1.25). Holding repeats after 420ms, accelerating from 160ms by x0.8 down to 40ms. Hitting a limit shakes the pill and flags the limit note in --color-danger; the subtotal updates live. Arrow keys step too.","prompt_en":"Number stepper: a pill stepper under a product row, muted minus and --color-primary plus, range 1-10. New digits roll in from below when increasing (from above when decreasing) while the old one rolls out, 0.32s cubic-bezier(.2,.9,.3,1.25). Holding repeats after 420ms, accelerating from 160ms by x0.8 down to 40ms. Hitting a limit shakes the pill and flags the limit note in --color-danger; the subtotal updates live. Arrow keys step too.","zh":"Number Stepper"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--color-success:#30b35a;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1);--color-success:#32c75a}
@@ -15,8 +15,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 [hidden]{display:none!important}
 </style>
 <style data-comp>
-/* 数字步进器 · 改写自 Origin UI comp-29 带加减按钮的数字输入（MIT，© Origin UI，https://github.com/origin-space/originui/blob/main/apps/origin/registry/default/components/comp-29.tsx）
-   原版是 react-aria NumberField 的 − / + 按钮；这里原生 JS 加上数字上下翻滚、长按连发加速、到边界轻抖 */
+/* Digital step-in · Adapted from  Origin UI comp-29 Numeric input with plus or minus buttons (MIT, © Origin UI, https://github.com/origin-space/originui/blob/main/apps/origin/registry/default/components/comp-29.tsx)
+   Original is react-aria NumberField of − / + Buttons; Here’s the original JS Plus the numbers roll up and down, Long and fast, To the border */
 .c-number-stepper{width:290px;padding:14px;box-sizing:border-box;border-radius:18px;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 16px 34px -16px rgba(0,0,0,.4);font-family:var(--font-sans,system-ui);color:var(--color-text,#141413)}
 .c-number-stepper .ns-item{display:flex;align-items:center;gap:10px}
 .c-number-stepper .ns-pic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#c58a57,#6b3f22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
@@ -55,22 +55,22 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <div class="c-number-stepper" data-comp="number-stepper">
   <div class="ns-item">
     <span class="ns-pic" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6" ry="8.6" transform="rotate(35 12 12)"/><path d="M8.6 6.6c3.2 2.4 3.4 8.4 6.8 10.8"/></svg></span>
-    <div class="ns-info"><b>手冲咖啡豆</b><small>耶加雪菲 · 浅烘 · 250g</small></div>
+    <div class="ns-info"><b>Coffee beans</b><small>Yirgacheffe · Light · 250g</small></div>
     <span class="ns-price">¥99</span>
   </div>
   <div class="ns-row">
-    <div class="ns-box" role="group" aria-label="购买数量">
-      <button type="button" class="ns-btn" data-d="-1" aria-label="减少"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+    <div class="ns-box" role="group" aria-label="Number of purchases">
+      <button type="button" class="ns-btn" data-d="-1" aria-label="Reduced"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
       <span class="ns-num" aria-live="polite"><span class="ns-d">2</span></span>
-      <button type="button" class="ns-btn plus" data-d="1" aria-label="增加"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button>
+      <button type="button" class="ns-btn plus" data-d="1" aria-label="Add"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button>
     </div>
-    <div class="ns-sum"><small>小计</small><b class="ns-total">¥198.00</b></div>
+    <div class="ns-sum"><small>Subtotal</small><b class="ns-total">¥198.00</b></div>
   </div>
-  <p class="ns-tip"><span class="ns-lim">每单限购 1–10 件</span><span>长按 ± 连续调整</span></p>
+  <p class="ns-tip"><span class="ns-lim">Each single purchase 1–10 pcs</span><span>Hold ± Continuous adjustment</span></p>
 </div>
 </div>
 <script data-comp>
-/* 数字步进器：step(±1) 改数并翻滚数字；按住 420ms 后连发、越来越快；越界轻抖 + 限购提示变红 */
+/* Digital step-in: step(±1) Renumber and roll numbers; Hold 420ms It’s back and back, Faster and faster; ♪ Crossing the border ♪ + Restrict hint to red */
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   document.querySelectorAll('.c-number-stepper').forEach((el) => {
@@ -78,7 +78,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     const box = el.querySelector('.ns-box'), numEl = el.querySelector('.ns-num'), total = el.querySelector('.ns-total'), lim = el.querySelector('.ns-lim')
     const [minus, plus] = el.querySelectorAll('.ns-btn')
     let n = 2, t1 = 0, t2 = 0, warn = 0
-    const roll = (s) => { // s = 1 往上翻（变大），-1 往下翻，0 直接换
+    const roll = (s) => { // s = 1 Turn up (Bigger), -1 Turn down, 0 Directly
       const old = numEl.lastElementChild, d = document.createElement('span')
       d.className = 'ns-d'; d.textContent = n
       if (!s || reduced || !old) { numEl.replaceChildren(d); return }
@@ -110,7 +110,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       const d = +b.dataset.d
       b.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; e.preventDefault(); b.setPointerCapture(e.pointerId); press(d) })
       b.addEventListener('pointerup', release); b.addEventListener('pointercancel', release); b.addEventListener('lostpointercapture', release)
-      b.addEventListener('click', (e) => { if (e.detail === 0) step(d) }) // 键盘回车 / 空格
+      b.addEventListener('click', (e) => { if (e.detail === 0) step(d) }) // Keyboard to the car / Space
     })
     el.addEventListener('keydown', (e) => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); step(d) } })
     el.nsHold = press; el.nsRelease = release
@@ -120,28 +120,28 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const DEMO = {
     settle () { el.nsSet(3) },
     loop (later) {
       const tap = (d, at) => { later(() => el.nsHold(d), at); later(() => el.nsRelease(), at + 140) }
       tap(1, 500); tap(1, 1000)
-      later(() => el.nsHold(1), 1700); later(() => el.nsRelease(), 3600) // 长按连发到 10，撞到上限抖一下
-      later(() => el.nsHold(-1), 4400); later(() => el.nsRelease(), 6000) // 再长按减到 1
+      later(() => el.nsHold(1), 1700); later(() => el.nsRelease(), 3600) // Long to send 10, Close to the top
+      later(() => el.nsHold(-1), 4400); later(() => el.nsRelease(), 6000) // Long to decrease 1
       later(() => DEMO.loop(later), 6900)
     },
     stop () { el.nsRelease() },
@@ -154,7 +154,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

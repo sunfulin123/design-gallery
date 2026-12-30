@@ -1,10 +1,10 @@
-/* 玄钢 Anvil · 组件样式。给 <body class="hmi">；全部取 tokens.css 的变量，这里不写死颜色。
-   先 <link rel="stylesheet" href="tokens.css">，再 link 本文件。
-   命名：面板 .panel、凹槽仪器窗 .window、灯 .lamp、读数 .readout、遥测卡 .gauge、柱状表 .ledbar、
-        按键 .btn、急停 .estop、互锁切换器 .interlock、档位选择器 .selector、步进 .stepper、拨动开关 .toggle、
-        告警横幅 .banner、告警列表 .alarms、灯阵 .lampgrid、表格 .table、表单 .field、提示 .notice / .toast / .dialog。 */
+/* Anvil · Component Styles. To <body class="hmi">; Take All tokens.css Variables, There’s no dead color here.
+   First <link rel="stylesheet" href="tokens.css">, Again link This document.
+   Named: Panel .panel, Dirt instrument windows .window, Light .lamp, Read .readout, Telemetry card .gauge, Table of columns .ledbar,
+        Key .btn, E-stop .estop, Lock Switcher .interlock, Arrange Selector .selector, Step .stepper, Pop the switch .toggle,
+        Warning banners .banner, Alert List .alarms, Lights .lampgrid, Tables .table, Forms .field, Tip .notice / .toast / .dialog.  */
 
-/* ── 0. 底子 ─────────────────────────────────────────────────────────────── */
+/* ── 0. Bottom ─────────────────────────────────────────────────────────────── */
 .hmi *,
 .hmi *::before,
 .hmi *::after { box-sizing: border-box; }
@@ -18,7 +18,7 @@
   -webkit-font-smoothing: antialiased;
 }
 
-/* 带 data-theme 的那一块自己铺上底色和字色：可以嵌在页面里做局部分区 */
+/* With data-theme The one with the color and the color of the color: You can enter a part of the page */
 [data-theme] { background-color: var(--color-bg); color: var(--color-text); }
 
 .hmi ::selection { background: var(--color-primary); color: var(--color-primary-ink); }
@@ -33,7 +33,7 @@
 .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tap-gap); }
 .grow { flex: 1; }
 
-/* ── 1. 图标与文字 ───────────────────────────────────────────────────────── */
+/* ── 1. Icons and Text ───────────────────────────────────────────────────────── */
 .ico { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .ico-sm { width: 16px; height: 16px; }
 .ico-lg { width: 28px; height: 28px; }
@@ -53,7 +53,7 @@
 .kv dt { font: var(--weight-medium) var(--text-xs) / 1.3 var(--font-sans); letter-spacing: var(--tracking-wide); color: var(--color-muted); }
 .kv dd { font: var(--weight-semibold) var(--text-md) / 1.3 var(--font-sans); font-variant-numeric: var(--numeric); }
 
-/* ── 2. 面板、凹槽仪器窗、拉丝面板、螺丝 ──────────────────────────────────── */
+/* ── 2. Panel, Dirt instrument windows, Lace Panel, Screw ──────────────────────────────────── */
 .panel { position: relative; border: var(--rule-thin) solid var(--color-line); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-raise); }
 .panel-head { display: flex; align-items: center; gap: var(--space-3); min-height: 44px; padding: 0 var(--space-4); border-bottom: var(--rule-thin) solid var(--color-line); }
 .panel-title { font: var(--weight-semibold) var(--text-sm) / 1.3 var(--font-sans); letter-spacing: var(--tracking-wide); }
@@ -62,10 +62,10 @@
 .panel-foot { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-top: var(--rule-thin) solid var(--color-line); }
 .panel.is-danger { border-color: var(--color-danger-fill); }
 
-/* 凹槽仪器窗：读数、输入框、刻度槽都嵌在里面 */
+/* Dirt instrument windows: Read, Input, The tic slots are embedded in it */
 .window { border: var(--rule-thin) solid var(--color-edge-deep); border-radius: var(--radius-sm); background: var(--color-window); box-shadow: var(--shadow-recess); }
 
-/* 拉丝面板：更厚的外框，四角上螺丝，给整台设备画面用 */
+/* Lace Panel: Thicker frame, Screws on the four corners, It’s for the whole device */
 .bezel { position: relative; padding: var(--space-3); border: var(--rule-thin) solid var(--color-line-strong); border-radius: var(--radius-md); background-color: var(--color-surface-2); background-image: var(--brush); box-shadow: var(--shadow-raise), 0 2px 0 var(--shade-deep); }
 
 .screw { position: absolute; width: 12px; height: 12px; border-radius: var(--radius-full); background: radial-gradient(circle at 38% 34%, var(--color-dim), var(--color-surface-3) 48%, var(--color-bg) 100%); box-shadow: inset 0 0 0 1px var(--color-edge-deep), 0 1px 0 var(--edge-hi); }
@@ -75,10 +75,10 @@
 .screw-bl { bottom: 5px; left: 5px; }
 .screw-br { bottom: 5px; right: 5px; }
 
-/* 刻度尺：一条细密刻度，上面叠主刻度 */
+/* Scale: A fine scale, Top Main Scale */
 .ticks { height: 10px; background: repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 5%), repeating-linear-gradient(90deg, var(--tick-strong) 0 1px, transparent 1px 25%); }
 
-/* ── 3. 状态灯：圆点 LED + 文字，永远和文字一起出现 ───────────────────────── */
+/* ── 3. Status light: Dots LED + Text, Always with the text ───────────────────────── */
 .lamp { --led: var(--color-success-fill); display: inline-flex; align-items: center; gap: var(--space-2); font: var(--weight-medium) var(--text-sm) / 1.2 var(--font-sans); color: var(--color-text); white-space: nowrap; }
 .lamp::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: var(--radius-full); background: var(--led-off); box-shadow: inset 0 0 0 1px var(--led-off-edge), inset 0 1px 1px var(--shade-deep); }
 .lamp.is-on::before { background: radial-gradient(circle at 50% 30%, var(--led-glint) 0 1px, transparent 1.8px), var(--led); box-shadow: 0 0 0 1px var(--led-ring), 0 0 6px color-mix(in srgb, var(--led) 42%, transparent); }
@@ -92,11 +92,11 @@
 .lamp-sm::before { width: 8px; height: 8px; }
 .lamp-lg::before { width: 14px; height: 14px; }
 .lamp-xl::before { width: 22px; height: 22px; }
-/* 只有未确认的故障灯闪 */
+/* Only unidentified flashlights */
 .lamp.is-blink::before { animation: lamp-blink var(--dur-blink) linear infinite; }
 @keyframes lamp-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.22; } }
 
-/* ── 4. 读数：等宽大数字 + 单位角标 ───────────────────────────────────────── */
+/* ── 4. Read: Waiting for a wide number + Angular units ───────────────────────────────────────── */
 .readout { display: flex; align-items: flex-start; gap: var(--space-1); font: var(--weight-bold) var(--read-md) / var(--leading-none) var(--font-num); font-variant-numeric: var(--numeric); letter-spacing: var(--tracking-num); color: var(--color-text); white-space: nowrap; }
 .readout > .unit { margin-top: 0.08em; }
 .readout-sm { font-size: var(--read-sm); }
@@ -107,10 +107,10 @@
 .readout.is-ctrl { color: var(--color-primary-text); }
 .readout small { align-self: flex-end; margin-bottom: 0.06em; font-size: 0.5em; }
 
-/* 读数嵌进凹槽里 */
+/* The readings are embedded in the den */
 .slot { display: inline-flex; flex-direction: column; gap: var(--space-2); min-width: 168px; padding: var(--space-3) var(--space-4); }
 
-/* ── 5. 遥测读数卡：当前值、设定点、安全区间条、趋势线 ─────────────────────── */
+/* ── 5. Telemetry reading card: Current, Set Point, Security Zone Intersection, Trend Line ─────────────────────── */
 .gauge { display: grid; gap: var(--space-3); padding: var(--space-4); border: var(--rule-thin) solid var(--color-line); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-raise); }
 .gauge.is-warn { border-color: var(--color-warning-fill); }
 .gauge.is-danger { border-color: var(--color-danger-fill); }
@@ -123,7 +123,7 @@
 .gauge-set dt { font: var(--weight-medium) var(--text-xs) / 1.3 var(--font-sans); color: var(--color-muted); }
 .gauge-set dd { font: var(--weight-bold) var(--text-lg) / 1.2 var(--font-num); font-variant-numeric: var(--numeric); }
 
-/* 安全区间条：绿带 = 安全区间，青线 = 设定点，白箭头 = 当前值；刻度 10 格一格 */
+/* Security Zone Intersection: Green Belt = Safe zone, Cyan = Set Point, White Arrow = Current; Temperature 10 Quaker */
 .range { --lo: 20%; --hi: 80%; --sp: 60%; --v: 65%; position: relative; height: 14px; margin-top: 13px; border: var(--rule-thin) solid var(--color-line); border-radius: var(--radius-sm); background-color: var(--color-window); background-image: repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 10%), repeating-linear-gradient(90deg, var(--tick-strong) 0 1px, transparent 1px 50%); box-shadow: var(--shadow-recess); }
 .range > i { position: absolute; top: 3px; bottom: 3px; left: var(--lo); width: calc(var(--hi) - var(--lo)); background: color-mix(in srgb, var(--color-success-fill) 24%, transparent); border-inline: var(--rule-thin) solid var(--color-success-fill); box-shadow: inset 0 var(--rule-thin) 0 color-mix(in srgb, var(--color-success-fill) 60%, transparent), inset 0 calc(var(--rule-thin) * -1) 0 color-mix(in srgb, var(--color-success-fill) 60%, transparent); }
 .range > b { position: absolute; top: -4px; bottom: -4px; left: var(--sp); width: var(--rule-mid); margin-left: -1px; background: var(--color-primary); box-shadow: 0 0 0 1px var(--color-bg); }
@@ -132,7 +132,7 @@
 .is-danger .range > em { border-top-color: var(--color-danger-fill); }
 .range-scale { display: flex; justify-content: space-between; margin-top: 5px; font: var(--weight-medium) var(--text-xs) / 1 var(--font-mono); color: var(--color-muted); }
 
-/* 趋势微折线：虚线是高限，面积是近 30 分钟 */
+/* Trend minibus: Dotted line is high, It’s close 30 min */
 .spark { display: block; width: 100%; height: 44px; }
 .spark-line { fill: none; stroke: var(--color-primary); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .spark-area { fill: var(--color-primary-soft); }
@@ -145,7 +145,7 @@
 .gauge-foot .up-warn { color: var(--color-danger-text); }
 .gauge-foot .flat { color: var(--color-muted); }
 
-/* ── 6. 分段 LED 柱状刻度表：绿 → 琥珀 → 红三段阈值 ───────────────────────── */
+/* ── 6. Parts LED Cylindrical scale: Green → Amber → Red three-point threshold ───────────────────────── */
 .ledbar { --gap: 3px; display: flex; gap: var(--gap); height: 26px; padding: 3px; border: var(--rule-thin) solid var(--color-edge-deep); border-radius: var(--radius-sm); background: var(--color-window); box-shadow: var(--shadow-recess); }
 .ledbar > i { flex: 1 1 0; min-width: 0; border-radius: 1px; background: var(--led-off); box-shadow: inset 0 0 0 1px var(--led-off-edge); }
 .ledbar > i.on { background: var(--color-success-fill); box-shadow: inset 0 -3px 0 var(--shade), 0 0 6px color-mix(in srgb, var(--color-success-fill) 30%, transparent); }
@@ -156,16 +156,16 @@
 .ledbar-v > i { flex: 1 1 0; min-height: 5px; }
 .ledbar-scale { display: flex; justify-content: space-between; margin-top: 6px; font: var(--weight-medium) var(--text-xs) / 1 var(--font-mono); color: var(--color-muted); }
 
-/* ── 7. 徽章：浅底 + 同色深字，小字也够 4.5:1 ────────────────────────────── */
+/* ── 7. Insignia: Light + Coloured Dark, Words are enough 4.5:1 ────────────────────────────── */
 .badge { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 var(--space-2); border: var(--rule-thin) solid var(--color-line-strong); border-radius: var(--radius-sm); background: var(--color-surface-2); font: var(--weight-semibold) var(--text-xs) / 1 var(--font-sans); letter-spacing: var(--tracking-wide); white-space: nowrap; }
 .badge-ok { border-color: var(--color-success-fill); background: var(--color-success-soft); color: var(--color-success-text); }
 .badge-warn { border-color: var(--color-warning-fill); background: var(--color-warning-soft); color: var(--color-warning-text); }
 .badge-danger { border-color: var(--color-danger-fill); background: var(--color-danger-soft); color: var(--color-danger-text); }
 .badge-ctrl { border-color: var(--color-primary); background: var(--color-primary-soft); color: var(--color-primary-text); }
-/* 实底徽章只有琥珀一种（黑字 8.8:1），标「手动接管」这类要一眼看到的状态 */
+/* There’s only one kind of Amber (Black 8.8:1), Title“Manual takeover”It’s the kind of state you have to look at */
 .badge-solid { border-color: var(--color-warning-edge); background: var(--color-warning-fill); color: var(--color-warning-ink); }
 
-/* ── 8. 按键：默认是钢键，启动是冷青，急停自带斜纹外圈 ────────────────────── */
+/* ── 8. Key: Default is the steel key, Start is cold, Hold your slants fast ────────────────────── */
 .btn { --h: var(--control); --bg: linear-gradient(180deg, var(--color-surface-3), var(--color-surface-2)); --ink: var(--color-text); --edge: var(--color-line-strong); --shadow: var(--shadow-key); position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: var(--h); min-width: var(--h); padding: 0 var(--space-5); border: var(--rule-thin) solid var(--edge); border-radius: var(--radius-sm); background: var(--bg); color: var(--ink); font: var(--weight-semibold) var(--text-lg) / 1 var(--font-sans); letter-spacing: var(--tracking-wide); white-space: nowrap; text-decoration: none; box-shadow: var(--shadow); user-select: none; transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), filter var(--dur) var(--ease); }
 .btn:hover { filter: var(--hover-filter); }
 .btn:active { transform: translateY(1px); box-shadow: var(--shadow-press); filter: none; }
@@ -175,27 +175,27 @@
 .btn-icon { padding: 0; }
 .btn-block { width: 100%; }
 
-/* 启动：冷青实底、深字，底边 3px 压出厚度，按下去走完这段行程 */
+/* Start: It’s cold, Deep, Bottom 3px Pressure thickness, Push it down and finish the trip */
 .btn-start { --bg: var(--color-primary); --ink: var(--color-primary-ink); --edge: var(--color-primary-edge); --shadow: inset 0 1px 0 var(--edge-key-hi), 0 3px 0 var(--color-primary-edge), 0 4px 0 var(--shade-deep); }
 .btn-start:hover { --bg: var(--color-primary-hover); }
 .btn-start:active { transform: translateY(3px); --shadow: var(--shadow-press); }
 .btn-start[aria-pressed="true"] { --bg: var(--color-primary-hover); --shadow: inset 0 0 0 2px var(--color-primary-ink), var(--shadow-press); }
 
-/* 琥珀键：手动接管、过旁路这类要停下来看一眼的操作 */
+/* Amber: Manual takeover, We’re gonna have to stop by the sidewalk and take a look at it */
 .btn-warn { --bg: var(--color-warning-fill); --ink: var(--color-warning-ink); --edge: var(--color-warning-edge); --shadow: inset 0 1px 0 var(--edge-key-hi), 0 3px 0 var(--color-warning-edge), 0 4px 0 var(--shade-deep); }
 .btn-warn:active { transform: translateY(3px); --shadow: var(--shadow-press); }
 
-/* 危险描边键：只用在确认框里 */
+/* Dangerous edge buttons: It’s only in the confirmation box */
 .btn-danger { --bg: var(--color-danger-soft); --ink: var(--color-danger-text); --edge: var(--color-danger-fill); }
 .btn-ghost { --bg: transparent; --ink: var(--color-muted); --edge: transparent; --shadow: none; }
 .btn-ghost:hover { --bg: var(--color-surface-2); --ink: var(--color-text); filter: none; }
 
-/* 键上的小指示灯：保持、启动这类带自锁的键用 aria-pressed="true" 点亮 */
+/* A little light on the button: Hold, Start this kind of self-locked key aria-pressed="true" Light */
 .btn-led { flex: none; width: 8px; height: 8px; border-radius: 1px; background: var(--led-off); box-shadow: inset 0 0 0 1px var(--led-off-edge); }
 .btn[aria-pressed="true"] .btn-led { background: var(--color-success-fill); box-shadow: 0 0 6px color-mix(in srgb, var(--color-success-fill) 55%, transparent); }
 
-/* 急停：红色蘑菇头坐在斜纹警示圈里。72px，一拳能按到；按下去整个陷进去。
-   键面白字对警示红只有 3.76:1，所以字是 20px 粗体（算 WCAG 大字，只要 3:1），别的红底上不写白字 */
+/* E-stop: The red mushroom head sits in the slant alarm circle. 72px, One punch; Push it down and get into it.
+   White key to warning red only 3.76:1, So the word is 20px Bold (Yes WCAG Display, Just 3:1), There’s no white on the other red bottoms */
 .estop > .ico { width: 22px; height: 22px; }
 .estop-unit { display: inline-grid; justify-items: center; gap: var(--space-2); }
 .estop-wrap { display: grid; place-items: center; width: 104px; height: 104px; border-radius: var(--radius-full); background: var(--hazard); box-shadow: var(--shadow-raise), 0 0 0 var(--rule-thin) var(--color-edge-deep); }
@@ -204,14 +204,14 @@
 .estop:active { transform: translateY(5px); box-shadow: var(--shadow-press); filter: none; }
 .estop-label { font: var(--weight-semibold) var(--text-sm) / 1 var(--font-sans); letter-spacing: var(--tracking-wide); }
 
-/* ── 9. 互锁切换器（两个状态只能开一个）和档位选择器 ──────────────────────── */
+/* ── 9. Lock Switcher (Two states can only open one)and Arrange Chooser ──────────────────────── */
 .interlock { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(96px, 1fr); gap: 3px; padding: 3px; border: var(--rule-thin) solid var(--color-edge-deep); border-radius: var(--radius-sm); background: var(--color-window); box-shadow: var(--shadow-recess); }
 .interlock > input, .selector > input, .toggle > input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
 .interlock > label { display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--control); padding: 0 var(--space-4); border: var(--rule-thin) solid var(--color-line-strong); border-radius: var(--radius-sm); background: linear-gradient(180deg, var(--color-surface-3), var(--color-surface-2)); box-shadow: var(--shadow-key); color: var(--color-text); font: var(--weight-semibold) var(--text-lg) / 1 var(--font-sans); letter-spacing: var(--tracking-wide); cursor: pointer; user-select: none; }
 .interlock > label::before, .selector > label::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 1px; background: var(--led-off); box-shadow: inset 0 0 0 1px var(--led-off-edge); }
 .interlock > input:checked + label { border-color: var(--color-primary); background: var(--color-primary-soft); color: var(--color-primary-text); box-shadow: var(--shadow-press); }
 .interlock > input:checked + label::before { background: var(--color-primary); box-shadow: 0 0 6px color-mix(in srgb, var(--color-primary) 60%, transparent); }
-/* 第二档是「手动」：亮琥珀，提醒现在是人接管 */
+/* Second is“Manual”: Hey, Amber, It’s a reminder that people are taking over */
 .interlock > label.is-manual { color: var(--color-warning-text); }
 .interlock > input:checked + label.is-manual { border-color: var(--color-warning-fill); background: var(--color-warning-soft); color: var(--color-warning-text); }
 .interlock > input:checked + label.is-manual::before { background: var(--color-warning-fill); box-shadow: 0 0 6px color-mix(in srgb, var(--color-warning-fill) 60%, transparent); }
@@ -223,7 +223,7 @@
 .selector > input:first-child + label::before { display: none; }
 .selector > input:checked + label { border-color: var(--color-primary); background: var(--color-primary-soft); color: var(--color-primary-text); box-shadow: var(--shadow-press), inset 0 -3px 0 var(--color-primary); }
 
-/* ── 10. 步进微调器、拨动开关 ─────────────────────────────────────────────── */
+/* ── 10. Step Verifier, Pop the switch ─────────────────────────────────────────────── */
 .stepper { display: inline-flex; align-items: stretch; height: var(--control); }
 .stepper > .btn { border-radius: 0; }
 .stepper > .btn:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
@@ -240,7 +240,7 @@
 .toggle > input:focus-visible + i { outline: var(--rule-mid) solid var(--color-focus); outline-offset: 2px; }
 .toggle > span { font: var(--weight-medium) var(--text-md) / 1.3 var(--font-sans); }
 
-/* ── 11. 告警：顶置横幅 + 联锁告警列表 ─────────────────────────────────────── */
+/* ── 11. Alerts: Top Ban + List of alarm locks ─────────────────────────────────────── */
 .banner { --sev: var(--color-danger-fill); --sev-text: var(--color-danger-text); --sev-soft: var(--color-danger-soft); position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-4); border: var(--rule-thin) solid var(--sev); border-left-width: var(--rule-thick); border-radius: var(--radius-sm); background: var(--color-surface); box-shadow: var(--shadow-raise); }
 .banner-warn { --sev: var(--color-warning-fill); --sev-text: var(--color-warning-text); --sev-soft: var(--color-warning-soft); }
 .banner-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-sm); background: var(--sev); color: var(--color-surface); }
@@ -266,27 +266,27 @@
 .alarm-time, .alarm-ch { font: var(--weight-medium) var(--text-sm) / 1.3 var(--font-mono); font-variant-numeric: var(--numeric); color: var(--color-muted); white-space: nowrap; }
 .alarm-text { font: var(--weight-medium) var(--text-md) / 1.4 var(--font-sans); }
 .alarm-state { font: var(--weight-medium) var(--text-sm) / 1.3 var(--font-sans); color: var(--color-danger-text); white-space: nowrap; }
-/* 已确认：灯常亮、文字退成次灰；已复位：整行退掉 */
+/* Confirmed: Lights are on, Rewind Text into Ash; Resumed: Get out of the line */
 .alarm.is-ack .alarm-state { color: var(--color-muted); }
 .alarm.is-ack .alarm-text { color: var(--color-muted); font-weight: var(--weight-regular); }
 .alarm.is-cleared .alarm-text, .alarm.is-cleared .alarm-code { color: var(--color-muted); font-weight: var(--weight-regular); }
 .alarm-head { display: flex; align-items: center; gap: var(--space-3); min-height: 40px; padding: 0 var(--space-4); border-bottom: var(--rule-mid) solid var(--color-line-strong); background: var(--color-surface-2); font: var(--weight-semibold) var(--text-xs) / 1.3 var(--font-sans); letter-spacing: var(--tracking-label); color: var(--color-muted); }
 
-/* ── 12. 设备状态灯阵：一格一台设备，灯 + 名称 + 读数 ─────────────────────── */
+/* ── 12. Device state array: A one equipment, Light + Name + Read ─────────────────────── */
 .lampgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--rule-thin); border: var(--rule-thin) solid var(--color-line); border-radius: var(--radius-md); background: var(--color-line); overflow: hidden; }
 .lampcell { display: grid; gap: var(--space-2); padding: var(--space-4); background: var(--color-surface); }
 .lampcell-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
 .lampcell-code { font: var(--weight-medium) var(--text-xs) / 1 var(--font-mono); color: var(--color-muted); }
 .lampcell-name { font: var(--weight-semibold) var(--text-md) / 1.3 var(--font-sans); }
 .lampcell-reading { display: flex; align-items: baseline; gap: 6px; font: var(--weight-bold) 20px / 1 var(--font-num); font-variant-numeric: var(--numeric); }
-/* 带底色的格子：浅色叠在面板色上（不透明），保证上面的字还是 5:1 以上 */
+/* It’s a colored grid: Light on the panel (Opaque), Make sure it’s still written 5:1 and up */
 .lampcell.is-danger { background-color: var(--color-surface); background-image: linear-gradient(var(--color-danger-soft), var(--color-danger-soft)); }
 .lampcell.is-warn { background-color: var(--color-surface); background-image: linear-gradient(var(--color-warning-soft), var(--color-warning-soft)); }
-/* 带底色的格子里，次灰字会掉到 4.5:1 以下：编号和单位换成同语义的字色 */
+/* It’s in the dark, It’s gonna fall 4.5:1 Below: Change number and unit to synonym colour */
 .lampcell.is-danger .lampcell-code, .lampcell.is-danger .lampcell-reading .unit, .lampcell.is-danger .lampcell-reading .muted { color: var(--color-danger-text); }
 .lampcell.is-warn .lampcell-code, .lampcell.is-warn .lampcell-reading .unit { color: var(--color-warning-text); }
 
-/* ── 13. 数据表：通道参数 ─────────────────────────────────────────────────── */
+/* ── 13. Database: Channel parameters ─────────────────────────────────────────────────── */
 .table-wrap { overflow-x: auto; border: var(--rule-thin) solid var(--color-line); border-radius: var(--radius-md); background: var(--color-surface); }
 .table { width: 100%; border-collapse: collapse; font: var(--weight-regular) var(--text-md) / var(--leading-snug) var(--font-sans); }
 .table caption { caption-side: top; padding: var(--space-4) var(--space-4) var(--space-3); text-align: left; font: var(--weight-semibold) var(--text-sm) / 1.3 var(--font-sans); letter-spacing: var(--tracking-wide); }
@@ -301,7 +301,7 @@
 .table tr.is-warn td { background: var(--color-warning-soft); }
 .table-note { padding: var(--space-3) var(--space-4); border-top: var(--rule-thin) solid var(--color-line); font: var(--weight-regular) var(--text-sm) / 1.5 var(--font-sans); color: var(--color-muted); }
 
-/* ── 14. 表单 ─────────────────────────────────────────────────────────────── */
+/* ── 14. Forms ─────────────────────────────────────────────────────────────── */
 .field { display: grid; gap: var(--space-2); }
 .field > label, .field > .label { color: var(--color-text); text-transform: none; letter-spacing: var(--tracking-wide); font-size: var(--text-sm); }
 .opt { color: var(--color-muted); font-weight: var(--weight-regular); }
@@ -323,12 +323,12 @@
 .hint.is-error { color: var(--color-danger-text); }
 .hint.is-ok { color: var(--color-success-text); }
 
-/* 输入框右侧带单位角标 */
+/* Enter a unit corner on the right side of the box */
 .input-group { display: flex; align-items: stretch; height: var(--control); }
 .input-group > .input { flex: 1; border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
 .input-group > .input-suffix { display: inline-flex; align-items: center; padding: 0 var(--space-3); margin-left: 3px; border: var(--rule-thin) solid var(--color-line-strong); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--color-surface-2); color: var(--color-muted); font: var(--weight-semibold) var(--text-sm) / 1 var(--font-sans); letter-spacing: var(--tracking-wide); }
 
-/* 勾选框、单选：方形的自锁键。选中 = 整块点亮，不画同心圆环 */
+/* Check box, Radio: Square self-lock key. Selected = Whole light, Do not draw concentric circles */
 .check, .radio { position: relative; display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--control-sm); cursor: pointer; user-select: none; font: var(--weight-medium) var(--text-md) / 1.3 var(--font-sans); }
 .check > input, .radio > input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
 .check > i, .radio > i { position: relative; flex: none; width: 22px; height: 22px; border: var(--rule-mid) solid var(--color-line-strong); border-radius: var(--radius-sm); background: var(--color-window); box-shadow: var(--shadow-recess); transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
@@ -338,7 +338,7 @@
 .check > input:focus-visible + i, .radio > input:focus-visible + i { outline: var(--rule-mid) solid var(--color-focus); outline-offset: 2px; }
 .check > input:disabled ~ * { color: var(--color-muted); cursor: not-allowed; }
 
-/* ── 15. 提示、轻提示、确认框、空状态、进度 ───────────────────────────────── */
+/* ── 15. Tip, Toast, Confirmation Box, Empty, Progress ───────────────────────────────── */
 .notice { --ntc: var(--color-primary); --ntc-text: var(--color-primary-text); --ntc-soft: var(--color-primary-soft); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: var(--rule-thin) solid var(--color-line-strong); border-left: 4px solid var(--ntc); border-radius: var(--radius-sm); background: var(--color-surface); }
 .notice-success { --ntc: var(--color-success-fill); --ntc-text: var(--color-success-text); --ntc-soft: var(--color-success-soft); }
 .notice-warning { --ntc: var(--color-warning-fill); --ntc-text: var(--color-warning-text); --ntc-soft: var(--color-warning-soft); }
@@ -372,7 +372,7 @@
 .progress.is-ok > i { background-color: var(--color-success-fill); }
 .progress-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); }
 
-/* ── 16. 导航：顶栏、标签页 ───────────────────────────────────────────────── */
+/* ── 16. Nav: Top Bar, Tabs ───────────────────────────────────────────────── */
 .appbar { position: relative; z-index: var(--z-bar); display: flex; align-items: center; gap: var(--space-5); min-height: 60px; padding: 0 var(--space-5); border-bottom: var(--rule-thin) solid var(--color-line-strong); background: var(--color-surface); box-shadow: 0 1px 0 var(--shade-deep); }
 .brand { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--color-text); font: var(--weight-bold) var(--text-lg) / 1 var(--font-sans); letter-spacing: 0.06em; text-decoration: none; white-space: nowrap; }
 .brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--color-primary); color: var(--color-primary-ink); }
@@ -390,7 +390,7 @@
 .tab[aria-selected="true"], .tab[aria-current="page"] { background: var(--color-surface); color: var(--color-text); box-shadow: inset 0 -2px 0 var(--color-primary); }
 .tab .badge { margin-left: var(--space-2); }
 
-/* ── 17. 趋势图：网格、安全带、限值线、主线 ───────────────────────────────── */
+/* ── 17. Trends: Grid, Seat belts, Limit Line, Main Line ───────────────────────────────── */
 .chart { display: block; width: 100%; height: auto; }
 .chart-grid { stroke: var(--color-line); stroke-width: 1; }
 .chart-band { fill: var(--color-success-soft); }
@@ -405,7 +405,7 @@
 .chart .chart-warn { fill: var(--color-warning-text); }
 .chart .chart-danger { fill: var(--color-danger-text); }
 
-/* ── 18. 动效收敛 ─────────────────────────────────────────────────────────── */
+/* ── 18. Momentum Retrieval ─────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .hmi *, .hmi *::before, .hmi *::after { animation: none !important; transition: none !important; }
 }

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>流光输入框</title>
-<script type="application/json" id="meta">{"id":"ai-glow-input","zh":"流光输入框","en":"AI Glow Input","cat":"ai","desc":"思考时彩色流光沿输入框边缘游走并透出淡内辉光，停下归于平静","desc_en":"Colored light travels around the input while it thinks, then settles","needs":"css","play":"press","hint":"点一下切换","hint_en":"Tap to switch","source":null,"prompt":"流光输入框：276×56 胶囊输入框，纯 CSS（checkbox + :checked 切换思考与平静态）。按下微压（scale .97，100ms），松手弹簧回弹。思考态时外框 2px 槽内旋转彩色锥形光束（2.4s 环绕），外侧漫开柔光晕，内侧边缘同步透出极淡同色辉光；左侧星芒呼吸，右侧发送箭头弹簧变形为停止方块；停下后 420ms 内平滑归于 0.5px 发丝边。颜色读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger / --color-warning，减少动效定格在流光态。","prompt_en":"Glow input: 276×56 pill, pure CSS (checkbox + :checked). Press: scale .97 (100ms). Thinking: a conic beam spins in the 2px rim (2.4s), outer halo, faint inner glow; sparkle breathes, send arrow springs into a stop square. Off: settles to the hairline in ~420ms. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger / --color-warning; reduced motion freezes mid-glow."}</script>
+<title>AI Glow Input</title>
+<script type="application/json" id="meta">{"id":"ai-glow-input","en":"AI Glow Input","cat":"ai","desc":"Colored light travels around the input while it thinks, then settles","desc_en":"Colored light travels around the input while it thinks, then settles","needs":"css","play":"press","hint":"Tap to switch","hint_en":"Tap to switch","source":null,"prompt":"Glow input: 276×56 pill, pure CSS (checkbox + :checked). Press: scale .97 (100ms). Thinking: a conic beam spins in the 2px rim (2.4s), outer halo, faint inner glow; sparkle breathes, send arrow springs into a stop square. Off: settles to the hairline in ~420ms. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger / --color-warning; reduced motion freezes mid-glow.","prompt_en":"Glow input: 276×56 pill, pure CSS (checkbox + :checked). Press: scale .97 (100ms). Thinking: a conic beam spins in the 2px rim (2.4s), outer halo, faint inner glow; sparkle breathes, send arrow springs into a stop square. Off: settles to the hairline in ~420ms. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger / --color-warning; reduced motion freezes mid-glow.","zh":"AI Glow Input"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#3b82f6;--color-danger:#ff375f;--color-warning:#ffb340;--color-success:#2eb85c;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.14);--color-primary:#60a5fa}
@@ -14,7 +14,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 流光输入框 · 纯 CSS 环绕彩光描边 + 内侧同色微辉光 + 发送/停止变形。颜色读设计变量：--color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger / --color-warning */
+/* Fluorescent Input Box · Pure CSS Round the colour light side + ♪ Inside the same color ♪ + Send/Stop deformation. Colour Read Design Variables: --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger / --color-warning */
 .c-ai-glow-input{--ag-acc:var(--color-primary,#3b82f6);--ag-sp:linear(0,.04,.14,.274,.421,.566,.699,.812,.905,.976,1.026,1.059,1.077,1.083,1.082,1.074,1.063,1.051,1.039,1.028,1.018,1.01,1.003,.999,.996,.994,.993,.993,.994,.994,.995,.996,1);position:relative;display:inline-grid;place-items:center;cursor:pointer;font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent}
 .c-ai-glow-input input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer;z-index:5}
 .c-ai-glow-input .ag-wrap{position:relative;display:block;width:276px;height:56px;transition:transform .56s var(--ag-sp)}
@@ -57,7 +57,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <label class="c-ai-glow-input" data-comp="ai-glow-input">
-  <input type="checkbox" aria-label="切换思考流光">
+  <input type="checkbox" aria-label="Toggle glow">
   <span class="ag-wrap">
     <span class="ag-halo" aria-hidden="true"></span>
     <span class="ag-shell">
@@ -65,7 +65,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       <span class="ag-inner">
         <span class="ag-wash" aria-hidden="true"></span>
         <svg class="ag-spark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5c.6 4.7 4.8 8.9 9.5 9.5-4.7.6-8.9 4.8-9.5 9.5-.6-4.7-4.8-8.9-9.5-9.5 4.7-.6 8.9-4.8 9.5-9.5z"/></svg>
-        <span class="ag-slot"><span class="ag-reel"><span>问点什么…</span><span>思考中…</span></span></span>
+        <span class="ag-slot"><span class="ag-reel"><span>Ask anything…</span><span>Thinking…</span></span></span>
         <span class="ag-act" aria-hidden="true">
           <svg class="ag-up" viewBox="0 0 24 24"><path d="M12 19V5M6.5 10.5 12 5l5.5 5.5"/></svg>
           <span class="ag-stop"></span>
@@ -76,21 +76,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 </label>
 </div>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const box = el.querySelector('input')
   const toggle = (later, val, then) => { el.classList.add('is-press'); later(() => { el.classList.remove('is-press'); box.checked = val; then() }, 130) }
   const DEMO = {
@@ -106,7 +106,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

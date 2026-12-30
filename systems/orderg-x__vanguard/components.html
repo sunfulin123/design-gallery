@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="dsh-design" content="web">
-<title>组件 · 锋线 Vanguard</title>
+<title>Vanguard · Design system</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
 <style>
@@ -142,17 +142,17 @@
   <div class="wrap topbar-inner">
     <div class="brand">
       <span class="brand-mark">V</span>
-      <span class="brand-name">锋线 VANGUARD</span>
+      <span class="brand-name">Vanguard</span>
       <span class="tag tag-primary">HUD v1.0</span>
     </div>
-    <nav class="nav-links" aria-label="章节导航">
-      <a href="#colors">战斗语义</a>
-      <a href="#type">字体切角</a>
-      <a href="#hud">实战 HUD</a>
-      <a href="#match">战绩与对阵</a>
-      <a href="#studio">浅色复盘</a>
+    <nav class="nav-links" aria-label="Chapter Navigator">
+      <a href="#colors">Signals</a>
+      <a href="#type">Type</a>
+      <a href="#hud">Live HUD</a>
+      <a href="#match">Matches</a>
+      <a href="#studio">Review</a>
     </nav>
-    <span class="tag tag-success">星穹突围 · 赛事模式</span>
+    <span class="tag tag-success">Orbit · Tournament</span>
   </div>
 </header>
 
@@ -160,28 +160,28 @@
   <section class="hero">
     <div>
       <span class="tag tag-solid-primary">GAME &amp; ESPORTS HUD SYSTEM</span>
-      <h1 class="hud-title hero-title">锋线 Vanguard</h1>
-      <p class="hero-lead">面向竞技游戏客户端与电竞转播包装的战术设计系统。深曜石底盘配合 45° 切角几何与电光青单主色纪律，在高帧率对抗与推流压缩下保持零迟疑可读性。</p>
+      <h1 class="hud-title hero-title">Vanguard</h1>
+      <p class="hero-lead">Tactical HUD system for game clients and esports broadcasts: obsidian chassis, chamfered panels, electric-cyan focus, vitals, skill slots, radar, 5v5 scoreboard, lobby, bracket and studio light theme.</p>
       <dl class="facts">
-        <div><dt>主色对比</dt><dd class="num">10.9:1</dd></div>
-        <div><dt>切角阶梯</dt><dd class="num">6 / 10 / 16</dd></div>
-        <div><dt>语义色系</dt><dd class="num">1 + 3</dd></div>
-        <div><dt>双主题</dt><dd class="num">实战 / 复盘</dd></div>
+        <div><dt>Main contrast</dt><dd class="num">10.9:1</dd></div>
+        <div><dt>Cut the stairs</dt><dd class="num">6 / 10 / 16</dd></div>
+        <div><dt>Semantic Colours</dt><dd class="num">1 + 3</dd></div>
+        <div><dt>Two Themes</dt><dd class="num">Live / Duplicate</dd></div>
       </dl>
     </div>
 
     <div class="panel">
       <div class="panel-head">
-        <span class="panel-title">实时对局 HUD 微件 · 星穹突围</span>
-        <span class="tag tag-warning">回合 22 · 00:48</span>
+        <span class="panel-title">Real-time counter HUD Micro · Orbit</span>
+        <span class="tag tag-warning">Round 22 · 00:48</span>
       </div>
       <div class="panel-body" style="display:grid; gap:16px;">
         <div class="score-banner" style="padding:12px 16px;">
           <div class="team-side">
-            <span class="team-badge is-ally">玄</span>
+            <span class="team-badge is-ally">By</span>
             <div>
-              <div class="team-name">玄风</div>
-              <div class="hud-label">进攻方</div>
+              <div class="team-name">Wind</div>
+              <div class="hud-label">Attack</div>
             </div>
           </div>
           <div class="score-center" style="font-size:var(--text-3xl);">
@@ -191,30 +191,30 @@
           </div>
           <div class="team-side is-right">
             <div>
-              <div class="team-name">烈隼</div>
-              <div class="hud-label">防守方</div>
+              <div class="team-name">Fire</div>
+              <div class="hud-label">Defense</div>
             </div>
-            <span class="team-badge is-enemy">烈</span>
+            <span class="team-badge is-enemy">Ryo</span>
           </div>
         </div>
         <div class="vitals">
           <div class="vital-item">
             <div class="vital-head">
-              <span class="vital-name">生命值 HP</span>
+              <span class="vital-name">Value of life HP</span>
               <span class="vital-val">168 <small>/ 200 (84%)</small></span>
             </div>
             <div class="vital-track"><div class="vital-fill is-hp" style="--pct: 84%;"></div></div>
           </div>
           <div class="vital-item">
             <div class="vital-head">
-              <span class="vital-name">战术护盾 SHIELD</span>
+              <span class="vital-name">Tactical Shield SHIELD</span>
               <span class="vital-val" style="color:var(--color-primary-text);">85 <small>/ 100 (85%)</small></span>
             </div>
             <div class="vital-track"><div class="vital-fill is-shield" style="--pct: 85%;"></div></div>
           </div>
           <div class="vital-item">
             <div class="vital-head">
-              <span class="vital-name">终极充能 ULTIMATE</span>
+              <span class="vital-name">Ultimate enough ULTIMATE</span>
               <span class="vital-val" style="color:var(--color-warning-text);">92%</span>
             </div>
             <div class="vital-track"><div class="vital-fill is-ult" style="--pct: 92%;"></div></div>
@@ -224,7 +224,7 @@
     </div>
   </section>
 
-  <div class="ramp-12" aria-label="12 色色阶色带">
+  <div class="ramp-12" aria-label="12 Colour Ribbon">
     <div style="background:var(--ramp-1); color:#96A5BE;">01<br>#06080C</div>
     <div style="background:var(--ramp-2); color:#96A5BE;">02<br>#090B10</div>
     <div style="background:var(--ramp-3); color:#F0F4FA;">03<br>#121722</div>
@@ -242,48 +242,48 @@
   <section id="colors" class="sec">
     <div class="sec-head">
       <div class="sec-no">01</div>
-      <h2>颜色与战斗语义规范</h2>
-      <p>单主色电光青负责所有聚焦与己方高亮；绯红、战术琥珀、脉冲绿严格绑定敌方危急、充能大招与队友增益，全员满足 WCAG 高对比标准。</p>
+      <h2>Colours and Combat Semantics</h2>
+      <p>Single-coloured PV is responsible for all focus and self highlighting; Red, Tactical Amber, Pulse green strictly binds the enemy, Increased benefits with team members, Full satisfaction WCAG High comparison standards. </p>
     </div>
     <div class="grid-4">
       <div class="swatch">
         <div class="swatch-top" style="background:#00D8F5; color:#06131A;">
-          <span>PRIMARY · 电光青</span>
+          <span>PRIMARY · Lightning</span>
           <span>#00D8F5 · 10.9:1</span>
         </div>
         <div class="swatch-body">
-          <b>聚焦 / 护盾 / 激活态</b>
-          <span>对深曜石底 11.4:1；实底配深字 #06131A 达 10.9:1。</span>
+          <b>Focus / Shields / Activation of</b>
+          <span>Stone Down on Monday 11.4:1; Instant Words #06131A By 10.9:1. </span>
         </div>
       </div>
       <div class="swatch">
         <div class="swatch-top" style="background:#FF3B5C; color:#180408;">
-          <span>DANGER · 绯红</span>
+          <span>DANGER · Red</span>
           <span>#FF3B5C · 5.7:1</span>
         </div>
         <div class="swatch-body">
-          <b>敌方 / 低血危急 / 淘汰</b>
-          <span>对深底 5.7:1；深底小字使用 #FF6B84（5.8:1）。</span>
+          <b>Enemy / Low blood critical / Phase-out</b>
+          <span>To the deep 5.7:1; Deep word use #FF6B84 (5.8:1). </span>
         </div>
       </div>
       <div class="swatch">
         <div class="swatch-top" style="background:#FFB020; color:#171002;">
-          <span>WARNING · 战术琥珀</span>
+          <span>WARNING · Tactical Amber</span>
           <span>#FFB020 · 10.3:1</span>
         </div>
         <div class="swatch-body">
-          <b>充能 / 大招就绪 / MVP</b>
-          <span>对深底 10.8:1；实底配深字 #171002 达 10.3:1。</span>
+          <b>Fill / Great Tape / MVP</b>
+          <span>To the deep 10.8:1; Instant Words #171002 By 10.3:1. </span>
         </div>
       </div>
       <div class="swatch">
         <div class="swatch-top" style="background:#22E58A; color:#04170E;">
-          <span>SUCCESS · 脉冲绿</span>
+          <span>SUCCESS · Pulse green</span>
           <span>#22E58A · 11.2:1</span>
         </div>
         <div class="swatch-body">
-          <b>队友 / 增益 / 准备就绪</b>
-          <span>对深底 11.9:1；实底配深字 #04170E 达 11.2:1。</span>
+          <b>Teammate / Gain / Ready</b>
+          <span>To the deep 11.9:1; Instant Words #04170E By 11.2:1. </span>
         </div>
       </div>
     </div>
@@ -292,27 +292,27 @@
   <section id="type" class="sec">
     <div class="sec-head">
       <div class="sec-no">02</div>
-      <h2>战术字体标尺与切角规则</h2>
-      <p>微斜 800 字重大标题注入对抗速度感，等宽数字保证倒计时与 KDA 零抖动；45° 切角分 6px / 10px / 16px 三档用于不同层级容器。</p>
+      <h2>Tactical Font Ruler and Incision Rule</h2>
+      <p>Slash 800 Key title injects the speed of confrontation, The number is guaranteed when and KDA Zero towing; 45° Cut of corner 6px / 10px / 16px Three for different layers of containers. </p>
     </div>
     <div class="grid-2">
       <div class="panel">
-        <div class="panel-head"><span class="panel-title">字体阶梯</span><span class="hud-label">ITALIC + TABULAR</span></div>
+        <div class="panel-head"><span class="panel-title">Font Step</span><span class="hud-label">ITALIC + TABULAR</span></div>
         <div class="panel-body type-scale">
           <div class="type-row">
             <span class="mono muted">--text-3xl</span>
             <span class="mono muted">34px</span>
-            <span class="hud-title" style="font-size:var(--text-3xl);">星穹突围 13:09</span>
+            <span class="hud-title" style="font-size:var(--text-3xl);">Orbit 13:09</span>
           </div>
           <div class="type-row">
             <span class="mono muted">--text-2xl</span>
             <span class="mono muted">26px</span>
-            <span class="hud-title" style="font-size:var(--text-2xl);">半决赛晋级战报</span>
+            <span class="hud-title" style="font-size:var(--text-2xl);">Half-final advancement report</span>
           </div>
           <div class="type-row">
             <span class="mono muted">--text-lg</span>
             <span class="mono muted">16px</span>
-            <span style="font-weight:700; font-size:var(--text-lg);">影刃-01 · 突击手</span>
+            <span style="font-weight:700; font-size:var(--text-lg);">Shadowblade-01 · Sniper</span>
           </div>
           <div class="type-row">
             <span class="mono muted">--font-mono</span>
@@ -322,26 +322,26 @@
         </div>
       </div>
       <div class="panel">
-        <div class="panel-head"><span class="panel-title">45° 切角阶梯</span><span class="hud-label">CLIP-PATH</span></div>
+        <div class="panel-head"><span class="panel-title">45° Cut the stairs</span><span class="hud-label">CLIP-PATH</span></div>
         <div class="panel-body">
           <div class="cut-demos">
             <div class="cut-box chamfer-sm">
               <strong class="mono">--cut-sm</strong>
-              <span class="hud-label">6px · 键位 / 徽章</span>
+              <span class="hud-label">6px · Key / Insignia</span>
             </div>
             <div class="cut-box chamfer">
               <strong class="mono">--cut-md</strong>
-              <span class="hud-label">10px · 面板 / 组队卡</span>
+              <span class="hud-label">10px · Panel / Teamcard</span>
             </div>
             <div class="cut-box chamfer-lg">
               <strong class="mono">--cut-lg</strong>
-              <span class="hud-label">16px · 主视窗</span>
+              <span class="hud-label">16px · Main Window</span>
             </div>
           </div>
           <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;">
-            <button type="button" class="btn btn-primary">确认出击</button>
-            <button type="button" class="btn btn-warning">释放终极技</button>
-            <button type="button" class="btn">战术暂停</button>
+            <button type="button" class="btn btn-primary">Confirmed attack</button>
+            <button type="button" class="btn btn-warning">Release the ultimate skill</button>
+            <button type="button" class="btn">Tactical pause</button>
           </div>
         </div>
       </div>
@@ -351,16 +351,16 @@
   <section id="hud" class="sec">
     <div class="sec-head">
       <div class="sec-no">03</div>
-      <h2>实战 HUD 招牌组件库</h2>
-      <p>覆盖核心战斗态高频信息：分段血盾能量条、技能冷却与键位槽、战术小地图雷达框与匹配大厅 3 人小队卡。</p>
+      <h2>Live HUD Listing component</h2>
+      <p>Cover core combat high frequency information: The blood shield energy bar, Cold and Keyboard Skills, Tactical little map radar frame and match hall 3 Small card. </p>
     </div>
 
     <div class="grid-hud">
       <div style="display:grid; gap:24px;">
         <div class="panel">
           <div class="panel-head">
-            <span class="panel-title">技能冷却与键位槽</span>
-            <span class="tag tag-warning">大招就绪</span>
+            <span class="panel-title">Cold and Keyboard Skills</span>
+            <span class="tag tag-warning">Great Tape</span>
           </div>
           <div class="panel-body">
             <div class="skill-grid">
@@ -371,10 +371,10 @@
                     <circle cx="32" cy="32" r="26" fill="none" stroke="var(--color-line)" stroke-width="4"></circle>
                     <circle cx="32" cy="32" r="26" fill="none" stroke="var(--color-primary)" stroke-width="4" stroke-dasharray="163.4" stroke-dashoffset="0" transform="rotate(-90 32 32)"></circle>
                   </svg>
-                  <span class="skill-ring-val" style="color:var(--color-primary-text);">就绪</span>
+                  <span class="skill-ring-val" style="color:var(--color-primary-text);">Ready</span>
                 </div>
-                <div class="skill-name">脉冲烟幕</div>
-                <div class="skill-meta">充能 1 / 1</div>
+                <div class="skill-name">Pulse smoke screen</div>
+                <div class="skill-meta">Fill 1 / 1</div>
               </div>
 
               <div class="skill-slot">
@@ -386,8 +386,8 @@
                   </svg>
                   <span class="skill-ring-val" style="color:var(--color-danger-text);">4.2 s</span>
                 </div>
-                <div class="skill-name">相位闪现</div>
-                <div class="skill-meta">冷却中</div>
+                <div class="skill-name">Appearance</div>
+                <div class="skill-meta">Cooling</div>
               </div>
 
               <div class="skill-slot is-ready">
@@ -399,8 +399,8 @@
                   </svg>
                   <span class="skill-ring-val" style="color:var(--color-success-text);">2 / 2</span>
                 </div>
-                <div class="skill-name">声呐信标</div>
-                <div class="skill-meta">侦测可用</div>
+                <div class="skill-name">Signs</div>
+                <div class="skill-meta">Detection available</div>
               </div>
 
               <div class="skill-slot is-ult-ready">
@@ -412,8 +412,8 @@
                   </svg>
                   <span class="skill-ring-val" style="color:var(--color-warning-text);">100%</span>
                 </div>
-                <div class="skill-name">天穹轨道炮</div>
-                <div class="skill-meta" style="color:var(--color-warning-text);">按 X 释放</div>
+                <div class="skill-name">Sky Track Gun</div>
+                <div class="skill-meta" style="color:var(--color-warning-text);">By X Release</div>
               </div>
             </div>
           </div>
@@ -423,51 +423,51 @@
           <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
             <div>
               <div class="hud-label">RANKED SQUAD LOBBY</div>
-              <h3 class="hud-title" style="font-size:var(--text-xl); margin-top:2px;">匹配大厅 · 三人战术小队</h3>
+              <h3 class="hud-title" style="font-size:var(--text-xl); margin-top:2px;">Matching lobby · Three Tactical Team</h3>
             </div>
-            <span class="tag tag-success">3 / 3 已就绪</span>
+            <span class="tag tag-success">3 / 3 Ready</span>
           </div>
           <div class="squad-list">
             <div class="squad-member">
               <div class="member-head">
-                <span class="member-callsign">影刃-01</span>
-                <span class="tag tag-solid-warning">队长</span>
+                <span class="member-callsign">Shadowblade-01</span>
+                <span class="tag tag-solid-warning">Captain</span>
               </div>
-              <div class="member-role">突击位 · 胜率 64.2%</div>
-              <span class="tag tag-primary">星曜 II</span>
+              <div class="member-role">Attack Place · Winner 64.2%</div>
+              <span class="tag tag-primary">Sunday II</span>
             </div>
             <div class="squad-member">
               <div class="member-head">
-                <span class="member-callsign">霜狼</span>
-                <span class="tag tag-success">已就绪</span>
+                <span class="member-callsign">Wolf</span>
+                <span class="tag tag-success">Ready</span>
               </div>
-              <div class="member-role">控场位 · 胜率 61.8%</div>
-              <span class="tag tag-primary">星曜 I</span>
+              <div class="member-role">Control · Winner 61.8%</div>
+              <span class="tag tag-primary">Sunday I</span>
             </div>
             <div class="squad-member">
               <div class="member-head">
-                <span class="member-callsign">破晓</span>
-                <span class="tag tag-success">已就绪</span>
+                <span class="member-callsign">Dawn</span>
+                <span class="tag tag-success">Ready</span>
               </div>
-              <div class="member-role">侦察位 · 胜率 59.5%</div>
-              <span class="tag tag-warning">璀璨 III</span>
+              <div class="member-role">Detection of place · Winner 59.5%</div>
+              <span class="tag tag-warning">Yeah III</span>
             </div>
           </div>
           <div class="lobby-foot">
-            <span class="mono muted">服务器：华东-02 · 延迟 14 ms · 预计等待 18 s</span>
-            <button type="button" class="btn btn-primary btn-lg">开始排位匹配</button>
+            <span class="mono muted">Servers: Wah Dong-02 · Ping 14 ms · Waiting for 18 s</span>
+            <button type="button" class="btn btn-primary btn-lg">Start the matching</button>
           </div>
         </div>
       </div>
 
       <div class="panel">
         <div class="panel-head">
-          <span class="panel-title">战术小地图雷达 · 轨道港 07</span>
-          <span class="tag tag-primary">A / B 双点</span>
+          <span class="panel-title">Tactical small map radar · Orbital ports 07</span>
+          <span class="tag tag-primary">A / B Double Dot</span>
         </div>
         <div class="panel-body">
           <div class="radar-frame">
-            <svg class="radar-svg" viewBox="0 0 360 320" role="img" aria-label="战术小地图雷达框，含掩体轮廓、5名友方、3名侦测敌方与A/B目标点">
+            <svg class="radar-svg" viewBox="0 0 360 320" role="img" aria-label="Tactical small map radar box, Conveyor contour, 5 Famous Friends, 3 Identifying the enemy and A/B Target point">
               <defs>
                 <pattern id="rgrid" width="30" height="30" patternUnits="userSpaceOnUse">
                   <path d="M 30 0 L 0 0 0 30" fill="none" stroke="var(--color-grid)" stroke-width="1"></path>
@@ -499,9 +499,9 @@
               <circle cx="294" cy="108" r="6" fill="var(--color-danger)" stroke="#180408" stroke-width="2"></circle>
             </svg>
             <div class="radar-legend">
-              <span><i class="dot dot-ally"></i>友方 5</span>
-              <span><i class="dot dot-enemy"></i>侦测敌方 3</span>
-              <span><i class="dot dot-obj"></i>目标点 A / B</span>
+              <span><i class="dot dot-ally"></i>Friends 5</span>
+              <span><i class="dot dot-enemy"></i>Enemy detection 3</span>
+              <span><i class="dot dot-obj"></i>Target point A / B</span>
             </div>
           </div>
         </div>
@@ -512,17 +512,17 @@
   <section id="match" class="sec">
     <div class="sec-head">
       <div class="sec-no">04</div>
-      <h2>5v5 赛后战绩表与四强对阵树</h2>
-      <p>玄风 13 : 9 烈隼总决赛战报：两队 5 人击杀与对手阵亡总计严格自洽（85 / 73），下方配套四强淘汰赛 SVG 对阵连线树。</p>
+      <h2>5v5 The final match with four strands</h2>
+      <p>Wind 13 : 9 The final war: Two teams 5 The victims and the victims are strictly identified (85 / 73), The fourth edition of the elimination SVG Diagonal line trees. </p>
     </div>
 
     <div class="scoreboard">
       <div class="score-banner">
         <div class="team-side">
-          <span class="team-badge is-ally">玄</span>
+          <span class="team-badge is-ally">By</span>
           <div>
-            <div class="team-name">玄风 XUANFENG</div>
-            <div class="hud-label">总击杀 85 · 总阵亡 73 · 胜方</div>
+            <div class="team-name">Cyclone</div>
+            <div class="hud-label">Hit 85 · Total deaths 73 · Victory</div>
           </div>
         </div>
         <div class="score-center">
@@ -532,10 +532,10 @@
         </div>
         <div class="team-side is-right">
           <div>
-            <div class="team-name">烈隼 LIESUN</div>
-            <div class="hud-label">总击杀 73 · 总阵亡 85 · 败方</div>
+            <div class="team-name">Fire LIESUN</div>
+            <div class="hud-label">Hit 73 · Total deaths 85 · Loser</div>
           </div>
-          <span class="team-badge is-enemy">烈</span>
+          <span class="team-badge is-enemy">Ryo</span>
         </div>
       </div>
 
@@ -544,23 +544,23 @@
           <table class="hud-table">
             <thead>
               <tr>
-                <th>玄风队员</th>
-                <th>定位</th>
-                <th class="col-num">击杀</th>
-                <th class="col-num">阵亡</th>
-                <th class="col-num">助攻</th>
-                <th class="col-num">评分</th>
+                <th>Hyun Fung</th>
+                <th>Locate</th>
+                <th class="col-num">Killed</th>
+                <th class="col-num">Deaths</th>
+                <th class="col-num">Help</th>
+                <th class="col-num">Rating</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="is-mvp"><td><strong>影刃-01</strong> <span class="tag tag-solid-warning">MVP</span></td><td class="muted">突击</td><td class="col-num">24</td><td class="col-num">13</td><td class="col-num">6</td><td class="col-num">1.42</td></tr>
-              <tr><td>霜狼</td><td class="muted">控场</td><td class="col-num">19</td><td class="col-num">14</td><td class="col-num">9</td><td class="col-num">1.24</td></tr>
-              <tr><td>破晓</td><td class="muted">侦察</td><td class="col-num">16</td><td class="col-num">15</td><td class="col-num">11</td><td class="col-num">1.12</td></tr>
-              <tr><td>苍穹</td><td class="muted">先锋</td><td class="col-num">14</td><td class="col-num">16</td><td class="col-num">8</td><td class="col-num">1.01</td></tr>
-              <tr><td>铁壁</td><td class="muted">哨卫</td><td class="col-num">12</td><td class="col-num">15</td><td class="col-num">13</td><td class="col-num">0.96</td></tr>
+              <tr class="is-mvp"><td><strong>Shadowblade-01</strong> <span class="tag tag-solid-warning">MVP</span></td><td class="muted">Attack</td><td class="col-num">24</td><td class="col-num">13</td><td class="col-num">6</td><td class="col-num">1.42</td></tr>
+              <tr><td>Wolf</td><td class="muted">Control</td><td class="col-num">19</td><td class="col-num">14</td><td class="col-num">9</td><td class="col-num">1.24</td></tr>
+              <tr><td>Dawn</td><td class="muted">Recon</td><td class="col-num">16</td><td class="col-num">15</td><td class="col-num">11</td><td class="col-num">1.12</td></tr>
+              <tr><td>Sky</td><td class="muted">Pioneer</td><td class="col-num">14</td><td class="col-num">16</td><td class="col-num">8</td><td class="col-num">1.01</td></tr>
+              <tr><td>Iron walls</td><td class="muted">Guard</td><td class="col-num">12</td><td class="col-num">15</td><td class="col-num">13</td><td class="col-num">0.96</td></tr>
             </tbody>
             <tfoot>
-              <tr><td colspan="2">玄风合计</td><td class="col-num">85</td><td class="col-num">73</td><td class="col-num">47</td><td class="col-num">1.15</td></tr>
+              <tr><td colspan="2">Total 0K wind</td><td class="col-num">85</td><td class="col-num">73</td><td class="col-num">47</td><td class="col-num">1.15</td></tr>
             </tfoot>
           </table>
         </div>
@@ -569,23 +569,23 @@
           <table class="hud-table">
             <thead>
               <tr>
-                <th>烈隼队员</th>
-                <th>定位</th>
-                <th class="col-num">击杀</th>
-                <th class="col-num">阵亡</th>
-                <th class="col-num">助攻</th>
-                <th class="col-num">评分</th>
+                <th>Squires</th>
+                <th>Locate</th>
+                <th class="col-num">Killed</th>
+                <th class="col-num">Deaths</th>
+                <th class="col-num">Help</th>
+                <th class="col-num">Rating</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>赤隼</strong></td><td class="muted">突击</td><td class="col-num">21</td><td class="col-num">16</td><td class="col-num">5</td><td class="col-num">1.18</td></tr>
-              <tr><td>烈焰</td><td class="muted">先锋</td><td class="col-num">16</td><td class="col-num">17</td><td class="col-num">7</td><td class="col-num">0.99</td></tr>
-              <tr><td>夜枭</td><td class="muted">侦察</td><td class="col-num">14</td><td class="col-num">17</td><td class="col-num">9</td><td class="col-num">0.91</td></tr>
-              <tr><td>星尘</td><td class="muted">控场</td><td class="col-num">12</td><td class="col-num">18</td><td class="col-num">8</td><td class="col-num">0.84</td></tr>
-              <tr><td>雷霆</td><td class="muted">哨卫</td><td class="col-num">10</td><td class="col-num">17</td><td class="col-num">10</td><td class="col-num">0.78</td></tr>
+              <tr><td><strong>Red is</strong></td><td class="muted">Attack</td><td class="col-num">21</td><td class="col-num">16</td><td class="col-num">5</td><td class="col-num">1.18</td></tr>
+              <tr><td>Fire</td><td class="muted">Pioneer</td><td class="col-num">16</td><td class="col-num">17</td><td class="col-num">7</td><td class="col-num">0.99</td></tr>
+              <tr><td>Night</td><td class="muted">Recon</td><td class="col-num">14</td><td class="col-num">17</td><td class="col-num">9</td><td class="col-num">0.91</td></tr>
+              <tr><td>Stardust</td><td class="muted">Control</td><td class="col-num">12</td><td class="col-num">18</td><td class="col-num">8</td><td class="col-num">0.84</td></tr>
+              <tr><td>Thunder</td><td class="muted">Guard</td><td class="col-num">10</td><td class="col-num">17</td><td class="col-num">10</td><td class="col-num">0.78</td></tr>
             </tbody>
             <tfoot>
-              <tr><td colspan="2">烈隼合计</td><td class="col-num">73</td><td class="col-num">85</td><td class="col-num">39</td><td class="col-num">0.94</td></tr>
+              <tr><td colspan="2">Corvettes Total</td><td class="col-num">73</td><td class="col-num">85</td><td class="col-num">39</td><td class="col-num">0.94</td></tr>
             </tfoot>
           </table>
         </div>
@@ -593,38 +593,38 @@
 
       <div class="bracket-wrap">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
-          <span class="panel-title">四强淘汰赛对阵树 · 星穹大师赛</span>
-          <span class="tag tag-solid-warning">冠军：玄风</span>
+          <span class="panel-title">4 The Tree Race · Dome Masters</span>
+          <span class="tag tag-solid-warning">Champion: Wind</span>
         </div>
-        <svg class="bracket-svg" viewBox="0 0 860 220" role="img" aria-label="四强淘汰赛对阵树：半决赛玄风2比1胜苍狼、烈隼2比0胜极光，决赛玄风13比9胜烈隼">
-          <text x="16" y="18" fill="var(--color-muted)" font-family="monospace" font-size="12" font-weight="600">SEMI-FINALS · 半决赛 (BO3)</text>
-          <text x="470" y="18" fill="var(--color-warning-text)" font-family="monospace" font-size="12" font-weight="700">GRAND FINAL · 总决赛</text>
+        <svg class="bracket-svg" viewBox="0 0 860 220" role="img" aria-label="4 The Tree Race: Half-finals 2 More than 1 Wolf, Fire 2 More than 0 Victory aurora, End wind 13 More than 9 And the">
+          <text x="16" y="18" fill="var(--color-muted)" font-family="monospace" font-size="12" font-weight="600">SEMIS</text>
+          <text x="470" y="18" fill="var(--color-warning-text)" font-family="monospace" font-size="12" font-weight="700">GRAND FINAL · Finals</text>
 
           <rect x="16" y="32" width="260" height="36" fill="var(--color-primary-soft)" stroke="var(--color-primary)" stroke-width="1.5"></rect>
-          <text x="30" y="55" fill="var(--color-text)" font-size="14" font-weight="700">玄风 XUANFENG</text>
+          <text x="30" y="55" fill="var(--color-text)" font-size="14" font-weight="700">Cyclone</text>
           <text x="256" y="55" text-anchor="end" fill="var(--color-primary-text)" font-family="monospace" font-size="16" font-weight="700">2</text>
 
           <rect x="16" y="68" width="260" height="36" fill="var(--color-surface-2)" stroke="var(--color-line)" stroke-width="1"></rect>
-          <text x="30" y="91" fill="var(--color-muted)" font-size="14" font-weight="500">苍狼 CANGLANG</text>
+          <text x="30" y="91" fill="var(--color-muted)" font-size="14" font-weight="500">Wolves</text>
           <text x="256" y="91" text-anchor="end" fill="var(--color-muted)" font-family="monospace" font-size="16" font-weight="600">1</text>
 
           <rect x="16" y="132" width="260" height="36" fill="var(--color-surface-2)" stroke="var(--color-primary)" stroke-width="1.5"></rect>
-          <text x="30" y="155" fill="var(--color-text)" font-size="14" font-weight="700">烈隼 LIESUN</text>
+          <text x="30" y="155" fill="var(--color-text)" font-size="14" font-weight="700">Fire LIESUN</text>
           <text x="256" y="155" text-anchor="end" fill="var(--color-primary-text)" font-family="monospace" font-size="16" font-weight="700">2</text>
 
           <rect x="16" y="168" width="260" height="36" fill="var(--color-surface-2)" stroke="var(--color-line)" stroke-width="1"></rect>
-          <text x="30" y="191" fill="var(--color-muted)" font-size="14" font-weight="500">极光 JIGUANG</text>
+          <text x="30" y="191" fill="var(--color-muted)" font-size="14" font-weight="500">Aurora</text>
           <text x="256" y="191" text-anchor="end" fill="var(--color-muted)" font-family="monospace" font-size="16" font-weight="600">0</text>
 
           <path d="M 276 68 L 368 68 L 368 100 L 470 100" fill="none" stroke="var(--color-primary)" stroke-width="2"></path>
           <path d="M 276 168 L 368 168 L 368 136 L 470 136" fill="none" stroke="var(--color-line-strong)" stroke-width="2"></path>
 
           <rect x="470" y="82" width="280" height="38" fill="var(--color-warning-soft)" stroke="var(--color-warning)" stroke-width="2"></rect>
-          <text x="486" y="106" fill="var(--color-text)" font-size="14" font-weight="800">玄风 XUANFENG · 冠军</text>
+          <text x="486" y="106" fill="var(--color-text)" font-size="14" font-weight="800">Cyclone · Champion</text>
           <text x="734" y="106" text-anchor="end" fill="var(--color-warning-text)" font-family="monospace" font-size="16" font-weight="800">13</text>
 
           <rect x="470" y="120" width="280" height="38" fill="var(--color-surface-2)" stroke="var(--color-line)" stroke-width="1"></rect>
-          <text x="486" y="144" fill="var(--color-muted)" font-size="14" font-weight="600">烈隼 LIESUN</text>
+          <text x="486" y="144" fill="var(--color-muted)" font-size="14" font-weight="600">Fire LIESUN</text>
           <text x="734" y="144" text-anchor="end" fill="var(--color-danger-text)" font-family="monospace" font-size="16" font-weight="700">09</text>
         </svg>
       </div>
@@ -634,19 +634,19 @@
   <section id="studio" class="sec">
     <div class="sec-head">
       <div class="sec-no">05</div>
-      <h2>演播室浅色复盘主题</h2>
-      <p>通过局部挂载 data-theme="light"，整套变量自动切换为高对比冷灰演播室配色，适合强光解说台、赛后复盘大屏与战术分析报告。</p>
+      <h2>The showroom colored theme</h2>
+      <p>Mount by Locally data-theme="light", Automatically switch the set to a high contrast cold ash studio colour, Suitable for strong light explanation, Post-game review of screens and tactical analysis. </p>
     </div>
 
     <div class="studio-zone" data-theme="light">
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:20px;">
         <div>
           <span class="tag tag-primary">DATA-THEME="LIGHT"</span>
-          <h3 class="hud-title" style="font-size:var(--text-2xl); margin-top:6px;">赛事演播室 · 赛后复盘看板</h3>
+          <h3 class="hud-title" style="font-size:var(--text-2xl); margin-top:6px;">Game studio · After the match, the sign</h3>
         </div>
         <div style="display:flex; gap:10px;">
-          <button type="button" class="btn btn-primary">导出复盘包</button>
-          <button type="button" class="btn">切换视角</button>
+          <button type="button" class="btn btn-primary">Exporting the package</button>
+          <button type="button" class="btn">Toggle Perspective</button>
         </div>
       </div>
 
@@ -655,36 +655,36 @@
           <table class="hud-table">
             <thead>
               <tr>
-                <th>核心对位</th>
-                <th class="col-num">首杀</th>
-                <th class="col-num">爆头率</th>
-                <th class="col-num">回合均伤</th>
+                <th>Core pair</th>
+                <th class="col-num">First kill</th>
+                <th class="col-num">Head blast rate</th>
+                <th class="col-num">Both rounds</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="is-mvp"><td><strong>影刃-01（玄风）</strong></td><td class="col-num">6</td><td class="col-num">38.4%</td><td class="col-num">174</td></tr>
-              <tr><td>赤隼（烈隼）</td><td class="col-num">4</td><td class="col-num">33.1%</td><td class="col-num">158</td></tr>
-              <tr><td>霜狼（玄风）</td><td class="col-num">3</td><td class="col-num">29.5%</td><td class="col-num">146</td></tr>
+              <tr class="is-mvp"><td><strong>Shadowblade-01 (Wind)</strong></td><td class="col-num">6</td><td class="col-num">38.4%</td><td class="col-num">174</td></tr>
+              <tr><td>Red is (Fire)</td><td class="col-num">4</td><td class="col-num">33.1%</td><td class="col-num">158</td></tr>
+              <tr><td>Wolf (Wind)</td><td class="col-num">3</td><td class="col-num">29.5%</td><td class="col-num">146</td></tr>
             </tbody>
           </table>
         </div>
 
         <div class="panel">
           <div class="panel-head">
-            <span class="panel-title">关键回合经济与胜率复盘</span>
-            <span class="tag tag-success">玄风 13 : 9 烈隼</span>
+            <span class="panel-title">Key Round Economy and Winner Revue</span>
+            <span class="tag tag-success">Wind 13 : 9 Fire</span>
           </div>
           <div class="panel-body vitals">
             <div class="vital-item">
               <div class="vital-head">
-                <span class="vital-name">玄风进攻回合胜率</span>
+                <span class="vital-name">The wind attack victory rate</span>
                 <span class="vital-val">66.7%</span>
               </div>
               <div class="vital-track"><div class="vital-fill is-shield" style="--pct: 66.7%;"></div></div>
             </div>
             <div class="vital-item">
               <div class="vital-head">
-                <span class="vital-name">残局 1v2 翻盘转化率</span>
+                <span class="vital-name">Impairment 1v2 Flip conversion rate</span>
                 <span class="vital-val">42.0%</span>
               </div>
               <div class="vital-track"><div class="vital-fill is-ult" style="--pct: 42%;"></div></div>
@@ -696,8 +696,8 @@
   </section>
 
   <footer class="page-foot">
-    <span>锋线 Vanguard · 游戏客户端与电竞转播 HUD 设计系统 · CC0-1.0</span>
-    <span class="mono">《星穹突围》与战队数据均为虚构演示</span>
+    <span>Vanguard · Game Client and Electric Relay HUD Design system · CC0-1.0</span>
+    <span class="mono">“Orbit”The data of the army is a fictional presentation</span>
   </footer>
 </main>
 </body>

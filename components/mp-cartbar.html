@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>点单购物条</title>
-<script type="application/json" id="meta">{"id":"mp-cartbar","zh":"点单购物条","en":"Order Cart Bar","cat":"shop","desc":"底部悬浮点单购物条，点购物袋弹开已选清单并实时加减改总价","desc_en":"Floating order cart bar; tap the bag to open selected items and adjust totals live","needs":"js","play":"press","hint":"点开清单","hint_en":"Toggle bag","source":{"name":"TDesign 零售模板","url":"https://github.com/Tencent/tdesign-miniprogram-starter-retail/blob/main/pages/cart/components/cart-bar/index.wxss","license":"MIT","author":"2021-present TDesign"},"prompt":"点单底部购物条与已选清单：外框 296×168、圆角 18px。底部悬浮 42px 胶囊条改写自 TDesign 零售模板 cart-bar（左带 --color-danger 角标的购物袋图标、中间合计金额与已优惠提示、右 --color-primary「去结算」按钮）。点购物袋从下方 0.3s 滑出半屏已选清单并压暗背景，列出两道餐品与加减步进器，调数量实时联动角标和总价，支持清空与重新点开。","prompt_en":"Ordering cart bar with expandable bag sheet (296x168, 18px radius): floating 42px pill bar adapted from TDesign retail cart-bar with a --color-danger badged bag icon, live total and savings, and --color-primary Checkout pill. Tapping the bag dims the backdrop and slides up the selected items sheet over .3s with +/- steppers that recalculate count and total live."}</script>
+<title>Order Cart Bar</title>
+<script type="application/json" id="meta">{"id":"mp-cartbar","en":"Order Cart Bar","cat":"shop","desc":"Floating order cart bar; tap the bag to open selected items and adjust totals live","desc_en":"Floating order cart bar; tap the bag to open selected items and adjust totals live","needs":"js","play":"press","hint":"Toggle bag","hint_en":"Toggle bag","source":{"name":"TDesign Retail Template","url":"https://github.com/Tencent/tdesign-miniprogram-starter-retail/blob/main/pages/cart/components/cart-bar/index.wxss","license":"MIT","author":"2021-present TDesign"},"prompt":"Ordering cart bar with expandable bag sheet (296x168, 18px radius): floating 42px pill bar adapted from TDesign retail cart-bar with a --color-danger badged bag icon, live total and savings, and --color-primary Checkout pill. Tapping the bag dims the backdrop and slides up the selected items sheet over .3s with +/- steppers that recalculate count and total live.","prompt_en":"Ordering cart bar with expandable bag sheet (296x168, 18px radius): floating 42px pill bar adapted from TDesign retail cart-bar with a --color-danger badged bag icon, live total and savings, and --color-primary Checkout pill. Tapping the bag dims the backdrop and slides up the selected items sheet over .3s with +/- steppers that recalculate count and total live.","zh":"Order Cart Bar"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 点单购物条：底栏总价、优惠提示与去结算按钮层次改写自 TDesign 零售模板（MIT，© 2021-present TDesign，https://github.com/Tencent/tdesign-miniprogram-starter-retail）的 cart-bar；点开已选清单抽屉与步进联动为新做。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger */
+/* Single strip: Bottom column total price, Discount and checkout hierarchy Adapted from  TDesign Retail Template (MIT, © 2021-present TDesign, https://github.com/Tencent/tdesign-miniprogram-starter-retail)of cart-bar; Start the selected list drawer and go for the new one.
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger */
 .c-mp-cartbar{box-sizing:border-box;position:relative;width:296px;height:168px;border-radius:18px;overflow:hidden;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-mp-cartbar button{font:inherit;border:0;padding:0;background:none;color:inherit;cursor:pointer}
 .c-mp-cartbar button:focus-visible{outline:2px solid var(--color-primary,#0a84ff);outline-offset:2px}
@@ -68,20 +68,20 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     <div class="cb-sk"><i></i><div><b></b><span></span></div></div>
   </div>
   <div class="cb-mask"></div>
-  <div class="cb-sheet" aria-label="已选商品清单">
-    <div class="cb-shd"><b>已选商品</b><button class="cb-clr" type="button">重置</button></div>
-    <div class="cb-row" data-price="18"><div class="cb-info"><strong>冷萃咖啡</strong><span>中杯 少冰</span></div><span class="cb-p">¥18</span><div class="cb-step"><button type="button" data-d="-1" aria-label="减一份">−</button><output>1</output><button type="button" data-d="1" aria-label="加一份">+</button></div></div>
-    <div class="cb-row" data-price="24"><div class="cb-info"><strong>芝士可颂</strong><span>原味 一枚</span></div><span class="cb-p">¥24</span><div class="cb-step"><button type="button" data-d="-1" aria-label="减一份">−</button><output>1</output><button type="button" data-d="1" aria-label="加一份">+</button></div></div>
+  <div class="cb-sheet" aria-label="Selected list of products">
+    <div class="cb-shd"><b>Selected products</b><button class="cb-clr" type="button">Reset</button></div>
+    <div class="cb-row" data-price="18"><div class="cb-info"><strong>Cold coffee</strong><span>Med Less of ice</span></div><span class="cb-p">¥18</span><div class="cb-step"><button type="button" data-d="-1" aria-label="Reduce one">−</button><output>1</output><button type="button" data-d="1" aria-label="Add one">+</button></div></div>
+    <div class="cb-row" data-price="24"><div class="cb-info"><strong>Cheese</strong><span>Original taste One</span></div><span class="cb-p">¥24</span><div class="cb-step"><button type="button" data-d="-1" aria-label="Reduce one">−</button><output>1</output><button type="button" data-d="1" aria-label="Add one">+</button></div></div>
   </div>
   <div class="cb-bar">
-    <button class="cb-bag" type="button" aria-label="展开已选清单"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7h10l1 9.5H4zM7.2 7V5.5a2.8 2.8 0 0 1 5.6 0V7"/></svg><i class="cb-bdg">2</i></button>
-    <div class="cb-sum"><strong class="cb-tot">¥37</strong><span class="cb-sav">已优惠 ¥5</span></div>
-    <button class="cb-go" type="button">去结算</button>
+    <button class="cb-bag" type="button" aria-label="Expand Selected List"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7h10l1 9.5H4zM7.2 7V5.5a2.8 2.8 0 0 1 5.6 0V7"/></svg><i class="cb-bdg">2</i></button>
+    <div class="cb-sum"><strong class="cb-tot">¥37</strong><span class="cb-sav">Preferenced ¥5</span></div>
+    <button class="cb-go" type="button">Checkout</button>
   </div>
 </div>
 </div>
 <script data-comp>
-/* 点单购物条：点购物袋或遮罩开关已选清单；步进器实时算件数与总价 */
+/* Single strip: List of selected shopping bags or mask switches; Number of steprs in real time and total price */
 (() => {
   document.querySelectorAll('.c-mp-cartbar').forEach((el) => {
     const rows = [...el.querySelectorAll('.cb-row')], bag = el.querySelector('.cb-bag'), bdg = el.querySelector('.cb-bdg')
@@ -94,8 +94,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
         c += nums[i]; sum += nums[i] * Number(r.dataset.price)
       })
       bdg.textContent = String(c); tot.textContent = '¥' + (sum >= 30 ? sum - 5 : sum)
-      sav.textContent = sum >= 30 ? '已优惠 ¥5' : (sum > 0 ? '满 30 减 5' : '先选点吃的')
-      go.textContent = c > 0 ? '去结算' : '选好了'
+      sav.textContent = sum >= 30 ? 'Preferenced ¥5' : (sum > 0 ? 'Full 30 Less 5' : 'Choose to eat first')
+      go.textContent = c > 0 ? 'Checkout' : 'Done'
       el.classList.toggle('is-open', open)
       if (pop) { bag.classList.remove('is-pop'); void bag.offsetWidth; bag.classList.add('is-pop') }
     }
@@ -116,21 +116,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const DEMO = {
     settle () { el.cbSet(true, [1, 1]) },
     loop (later) {
@@ -150,7 +150,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

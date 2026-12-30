@@ -1,103 +1,102 @@
-# 软糖 Gumdrop
+# Gumdrop
 
-给年轻消费类 App 用的设计系统：葡萄紫配柠檬黄，再撒一把糖果色；圆角大、字圆，按钮底下垫一条厚实的「台阶」，按下去会沉一下。
 A playful design system for young consumer apps (habits, social, snacks, small games): grape and lemon with a handful of candy colors, big radii, rounded type, and chunky buttons that sit on a solid bottom ledge.
 
-文件：`tokens.css`（设计变量）、`components.css`（组件类，全部取变量）、`components.html`（组件样张）。新设计里先 link `tokens.css`，再 link `components.css`。
+Files include design tokens in `tokens.css`, component styles in `components.css` and a working example in `components.html`.
 
-## 原则
+## Principles
 
-1. **按得下去**。能点的东西都有一条实心底边（`--ledge` 4px），按下时底边收起、整块下沉。一眼就知道哪里能点。
-2. **一紫一黄，糖果点缀**。葡萄紫只给一屏最重要的那个按钮和选中状态；柠檬黄留给奖励、连胜、星星；草莓、薄荷、汽水、橘子四色用在图标底、头像、贴纸、分类上。
-3. **圆，但不软塌**。圆角从 10 起步（卡片 24、弹窗 32），字是圆体但标题用 800 字重，边线 2px，整体是「Q 弹」而不是「模糊」。
-4. **说人话，替人高兴**。文案短、口语、带点小庆祝（「喝水 8 杯，完成！」），不用「暂无数据」「操作成功」这类系统腔。
+1. **Pressing down**. Everything that can be done has a heart-down (`--ledge` 4px), Press bottom to close, Whole drop. I’ll know where to look.
+2. **Yellow, Candy patches**. The grape purple only gives the most important button and selection status; Lemon yellow for reward, Winning, Stars; Beans, Mint, Soda, Oranges on the bottom of icons, Avatar, Paste, In class.
+3. **Round, Not to collapse**. Round Corner From 10 Started (Cards 24, Dialogs 32), Words are circles but titles are used 800 Weight, Border 2px, Whole is“Q Play”Not“Blur”.
+4. **Speaking of people, To be happy**. Short case, Oral, Take a little celebration (“Drink water 8 cups, Done! ”), Not needed“No data”“Operation successful”Such system.
 
-## 颜色
+## Colors
 
-| 角色 | 变量 | 值 | 用在哪 |
+| Roles | Variables | Value | Where to use |
 | --- | --- | --- | --- |
-| 页面背景 · 薰衣草白 | `--color-bg` | `#F6F2FF` | 整页底色 |
-| 表面 | `--color-surface` | `#FFFFFF` | 卡片、弹窗、输入框 |
-| 次表面 | `--color-surface-2` | `#EFE9FF` | 分段控件槽、表头、图标底 |
-| 正文 · 深墨 | `--color-text` | `#23173D` | 对 bg 15.1:1 |
-| 次要字 | `--color-muted` | `#605679` | 说明、时间、计数；对 bg 6.1:1 |
-| 线 / 台阶 | `--color-line` | `#E3DBF7` | 卡片边和卡片下面的台阶 |
-| 控件边 | `--color-line-strong` | `#CBBFEF` | 输入框、次按钮、勾选框的 2px 边 |
-| 主色 · 葡萄紫 | `--color-primary` | `#7A3FF0` | 主按钮、选中、进度；白字 5.5:1 |
-| 深葡萄 | `--color-primary-deep` | `#5424C2` | 主按钮的台阶 |
-| 主色字 | `--color-primary-text` | `#5424C2` | 浅底、白底上的主色字（对浅紫 7.3:1） |
-| 浅紫 | `--color-primary-soft` | `#EFE7FF` | 主色标签、选中项底 |
-| 点缀 · 柠檬黄 | `--color-accent` | `#FFC21A` | 连胜、星星、奖励卡；上面放 `--color-accent-ink` `#3B2800`（8.7:1） |
-| 浅柠檬 | `--color-accent-soft` / `-text` | `#FFF3CC` / `#7A5200` | 「+20 星星」这类标签 |
-| 糖果色 | `--candy-pink` `--candy-mint` `--candy-sky` `--candy-orange` | `#FF6FA8` `#2CCB97` `#4CB0FF` `#FF8A3D` | 图标底、头像、贴纸、糖果卡；上面一律放 `--candy-ink`（6.4–8:1） |
-| 成功 | `--color-success` / `-soft` | `#08794F` / `#DDF7EC` | 字用深绿；亮色块用薄荷 |
-| 提醒 | `--color-warning` / `-soft` | `#9A5200` / `#FFF0D6` | 连胜快断了；点和进度条用 `--color-warning-fill` |
-| 出错 | `--color-danger` / `-soft` | `#C21F4A` / `#FFE6EC` | 报错、删除、退出；白字 5.9:1 |
-| 反色 | `--color-inverse` | `#23173D` | 轻提示 |
+| Page · Lavender | `--color-bg` | `#F6F2FF` | Bottom Page |
+| Surface | `--color-surface` | `#FFFFFF` | Cards, Dialogs, Input |
+| Subsurface | `--color-surface-2` | `#EFE9FF` | Part Control Slot, Header, Bottom of Icon |
+| Body · Deep Ink | `--color-text` | `#23173D` | Yes bg 15.1:1 |
+| Secondary | `--color-muted` | `#605679` | Notes, Time, Count; Yes bg 6.1:1 |
+| Rule / Steps | `--color-line` | `#E3DBF7` | Card edges and steps below the cards |
+| Control Edge | `--color-line-strong` | `#CBBFEF` | Input, Secondary, Check box 2px Ed |
+| Primary · Wheat | `--color-primary` | `#7A3FF0` | Primary, Selected, Progress; White text 5.5:1 |
+| Deep grapes | `--color-primary-deep` | `#5424C2` | The Main Button Stairs |
+| Main | `--color-primary-text` | `#5424C2` | Light, The main word on the bottom (To the purple 7.3:1) |
+| Alight Purple | `--color-primary-soft` | `#EFE7FF` | Main Label, Select Bottom |
+| Dots · Lemon Yellow | `--color-accent` | `#FFC21A` | Winning, Stars, Award card; Put up `--color-accent-ink` `#3B2800` (8.7:1) |
+| Light lemon | `--color-accent-soft` / `-text` | `#FFF3CC` / `#7A5200` | “+20 Stars”Such labels |
+| Candy | `--candy-pink` `--candy-mint` `--candy-sky` `--candy-orange` | `#FF6FA8` `#2CCB97` `#4CB0FF` `#FF8A3D` | Bottom of Icon, Avatar, Paste, Candy card; All up `--candy-ink` (6.4–8:1) |
+| Success | `--color-success` / `-soft` | `#08794F` / `#DDF7EC` | Words Dark Green; Lights with mints |
+| Remembered | `--color-warning` / `-soft` | `#9A5200` / `#FFF0D6` | Victory was broken; Point and progress `--color-warning-fill` |
+| Error | `--color-danger` / `-soft` | `#C21F4A` / `#FFE6EC` | Wrong report, Delete, Exit; White text 5.9:1 |
+| Inverse | `--color-inverse` | `#23173D` | Toast |
 
-- 白字只放在葡萄紫和出错红上；柠檬黄和四颗糖果色上都放深墨字（`--candy-ink`，深色模式也不变）。
-- 状态都是「浅底 + 同色深字」，对比 4.5:1 以上。
-- 一屏里糖果色不超过三种同时成片出现；大面积仍然是 bg 和白卡。
-- 不用渐变。颜色都是平涂的，立体感靠台阶。
+- The white word is only on the grapes and on the wrong red; Lemon yellow and four sweets with dark ink (`--candy-ink`, The dark shape does not change).
+- State is“Light + Coloured Dark”, Compare 4.5:1 and up.
+- There are no more than three sets of candy in one screen; The large area is still bg And a white card.
+- No gradient. The colors are flat, The sensation of the stairs.
 
-## 字体
+## Type
 
-- `--font-sans` / `--font-display`：圆体。拉丁字母和数字优先 SF Pro Rounded（`ui-rounded`），标题再加 Arial Rounded MT Bold 兜底；中文落到圆体（Yuanti SC）或苹方 / 鸿蒙黑体 / MiSans。不引网络字体。
-- 字重：400 正文 · 500 说明 · 700 按钮、标签、小标题 · 800 大标题和大数字。
-- 字号阶梯（px）：xs 12 · sm 14 · md 16（正文）· lg 18 · xl 22 · 2xl 28 · 3xl 36 · 4xl 48。首页大标题可以到 96，一屏仍然最多四档。
-- 行高：大标题 1.15，小标题 1.35，正文 1.6，长文 1.75。
-- 大数字（连续天数、星星）用 `.stat`：800 字重、等宽数字、单位缩小跟在后面。
+- `--font-sans` / `--font-display`: Circle. Latin letters and numbers first SF Pro Rounded (`ui-rounded`), Title added Arial Rounded MT Bold Bottom; Chinese to Circle (Yuanti SC)Or apple / Black Body / MiSans. Do not quote network fonts.
+- Weight: 400 Body · 500 Notes · 700 Buttons, Tags, Subheading · 800 Headings and large numbers.
+- Type scale (px): xs 12 · sm 14 · md 16 (Body)· lg 18 · xl 22 · 2xl 28 · 3xl 36 · 4xl 48. The title of the page can be 96, One screen remains up to four.
+- Line height: Display 1.15, Subheading 1.35, Body 1.6, Article 1.75.
+- Big Number (Number of days, Stars)Use `.stat`: 800 Weight, Square Numbers, The unit is reduced and behind.
 
-## 间距、圆角、台阶
+## Spacing, Radius, Steps
 
-- 间距 4 / 8 的倍数：`--space-1` 4 … `--space-8` 64。卡片内边距 24，手机页面左右 16。
-- 控件高：`--control-sm` 40 · `--control-md` 48 · `--control-lg` 56。手机上能点的东西不小于 40。
-- 圆角：sm 10（小按钮、勾选框）· md 16（按钮、输入框、提示条）· lg 24（卡片、表格）· xl 32（弹窗、底部面板、大面板）· full（标签、胶囊、头像、图标按钮）。
-- 台阶：`--ledge` 4px（小按钮 3、大按钮 5）。卡片的台阶是 `--shadow-sm`（3px 浅线色），面板 `--shadow-md`（6px）；只有浮层（弹窗、悬浮卡）才用带柔光的 `--shadow-lg`。焦点光圈 `--ring` 4px 浅紫。
-- 动效：`--ease` 带一点回弹，`--dur` 180ms；按下按钮的下沉是 90ms，干脆一点。系统开了「减少动态效果」时为 0。
+- Spacing 4 / 8 Multiplier: `--space-1` 4 … `--space-8` 64. Card inside 24, Cellular Page Around 16.
+- Control High: `--control-sm` 40 · `--control-md` 48 · `--control-lg` 56. Things that can be done on the phone are not less than 40.
+- Radius: sm 10 (Small button, Check box)· md 16 (Buttons, Input, Caption)· lg 24 (Cards, Tables)· xl 32 (Dialogs, Bottom Panel, Large Panel)· full (Tags, Capsule, Avatar, Icon).
+- Steps: `--ledge` 4px (Small button 3, Big Button 5). The card stairs are `--shadow-sm` (3px Light line), Panel `--shadow-md` (6px); Only floating (Dialogs, Suspended card)Only with soft light `--shadow-lg`. Focus Halo `--ring` 4px Alight Purple.
+- Motion: `--ease` Take a little back, `--dur` 180ms; The downdown button is 90ms, Just a little. System opened“Reducing dynamic effects”Time for 0.
 
-## 组件
+## Components
 
-**文字** `.display` `.h1` `.h2`（800）`.h3`（700）`.body` `.lead` `.caption` `.overline`（主色、字距放宽）`.link`（加粗、2px 下划线）
+**Text** `.display` `.h1` `.h2` (800)`.h3` (700)`.body` `.lead` `.caption` `.overline` (Primary, Word Width)`.link` (Bold, 2px Underline)
 
-**按钮** `.btn`（葡萄紫 + 深紫台阶）`.btn-secondary`（白底、2px 边、浅紫台阶）`.btn-accent`（柠檬黄，奖励类操作）`.btn-danger` `.btn-ghost`（没有台阶，悬停才出浅紫底）；尺寸 `.btn-sm` `.btn-lg`；`.btn-icon` 圆形；`.btn-block` 满宽。禁用写 `disabled`；`.is-pressed` 可以画出按下的样子。
-- 用：一屏一个葡萄紫按钮；手机底部的主操作用 `.btn-lg.btn-block`；「收下星星」这类开心的操作用柠檬黄。
-- 别：一排放两个实心主按钮；在糖果色卡片上放葡萄紫按钮（改用 `.btn-secondary`）；去掉台阶又加阴影。
+**Buttons** `.btn` (Wheat + Deep steering)`.btn-secondary` (White, 2px Ed, Light steep)`.btn-accent` (Lemon Yellow, Reward Operations)`.btn-danger` `.btn-ghost` (No steps, Suspension is out of the bottom); Size `.btn-sm` `.btn-lg`; `.btn-icon` Circle; `.btn-block` Full of. Disable writing `disabled`; `.is-pressed` You can paint the look.
+- Use: One screen a grape butter; Main operation at the bottom of the cell phone `.btn-lg.btn-block`; “Take the stars”This kind of pleasant handling of lemon yellow.
+- Not: One set two real-minded buttons; Put a grape-violet button on the candy card (Change `.btn-secondary`); Get rid of the stairs and put a shadow on them.
 
-**表单** `.field` 包住 `.label`（可加 `<span class="opt">选填</span>`）+ 控件 + `.hint`；`.input` `.textarea` `.select`（2px 边、16 圆角）；`.input-wrap` 前面放图标；`.check` `.radio`（24px 框，勾上带小台阶）；`.switch`（52 × 32）；`.chip` 选择胶囊（`<button aria-pressed>`，兴趣、筛选、多选）。
-- 用：一屏一件事，手机上一列排；出错写 `aria-invalid="true"`，下面 `.hint.is-error` 一句话说怎么改。
-- 别：只用占位字当标签；把选择胶囊当成按钮用（它只表示选没选）。
+**Forms** `.field` Covered `.label` (Cognac `<span class="opt">Optional</span>`)+ Controls + `.hint`; `.input` `.textarea` `.select` (2px Ed, 16 Radius); `.input-wrap` Show icons in front; `.check` `.radio` (24px Box, Take a small staircase); `.switch` (52 × 32); `.chip` Select a capsule (`<button aria-pressed>`, Interest, Filter, Multi-select).
+- Use: One thing, One line on the phone; Error Writing `aria-invalid="true"`, Below `.hint.is-error` One word to say how to change.
+- Not: Only with the word label; Use the capsule as a button (It just means no choice).
 
-**标签与状态** `.tag`（浅底胶囊）+ `.tag-primary` `.tag-accent` `.tag-success` `.tag-warning` `.tag-danger` `.tag-outline`；`.sticker` 贴纸（实心糖果色 + 墨边 + 歪 4°，`.sticker-pink` `-mint` `-sky` `-orange`，`.sticker-tilt-right` 往右歪）；`.badge`（红底数字）`.badge-primary` `.badge-muted`；`.dot`；`.progress`（14 高、带一道高光）`.progress-accent` `.progress-mint` `.progress-sm`。
-- 用：贴纸一屏最多两张，留给「新」「连续 7 天」「×3」这种想让人一眼看到的话。
-- 别：用贴纸写长句；一张卡上超过两个标签。
+**Label and Status** `.tag` (Low capsule)+ `.tag-primary` `.tag-accent` `.tag-success` `.tag-warning` `.tag-danger` `.tag-outline`; `.sticker` Paste (True Sweets + Ink + Duh 4°, `.sticker-pink` `-mint` `-sky` `-orange`, `.sticker-tilt-right` Turn right); `.badge` (Red bottom number)`.badge-primary` `.badge-muted`; `.dot`; `.progress` (14 High, Take a high light)`.progress-accent` `.progress-mint` `.progress-sm`.
+- Use: One sticker, two tops, Left to“New”“Continuous 7 days”“×3”That is what I want to see.
+- Not: Write a long word with paper; More than two labels on one card.
 
-**卡片** `.card`（白底、2px 浅边、3px 台阶）；`.card-header` `.card-title` `.card-meta` `.card-footer`（虚线分隔）；`.card-raised` 浮起来的推荐位；`.card-flat` 不要台阶；糖果卡 `.card-lemon` `.card-pink` `.card-mint` `.card-sky` `.card-grape` 整张上色，里面的字自动变深墨（葡萄卡是白字）。
-- 用：糖果卡一屏最多一张，留给最想庆祝的那个数字（连胜、本周最佳）。
-- 别：每张卡都上色；在糖果卡里放浅色标签。
+**Cards** `.card` (White, 2px Asak, 3px Steps); `.card-header` `.card-title` `.card-meta` `.card-footer` (Line separates); `.card-raised` A floating reference; `.card-flat` No steps; Candy card `.card-lemon` `.card-pink` `.card-mint` `.card-sky` `.card-grape` Whole color, The word inside automatically turns deep (The wine is white word).
+- Use: A candy card, tops one, The number that I’d like to celebrate (Winning, Best this week).
+- Not: Each card is colored; A light-coloured label in Candy Cary.
 
-**表格** `.table-wrap > .table`：表头是浅紫的槽、800 小字；行高 60，行之间 2px 浅线；数字加 `.num` 右对齐、等宽。排行榜可以配 `.rank` `.rank-1` `-2` `-3` 名次圆和 `.who` 头像 + 名字。自己那行用 `tr.is-selected`。
+**Tables** `.table-wrap > .table`: The surface is a light-purple shell, 800 Sword; Line height 60, Between the 2px Light Line; Numbers plus `.num` Right, Mono. The list can be `.rank` `.rank-1` `-2` `-3` Name and `.who` Avatar + Name. For your own use `tr.is-selected`.
 
-**提示条** `.alert`（默认浅紫）+ `.alert-success` `.alert-warning` `.alert-danger`：2px 淡边、16 圆角，左边一颗圆形糖果图标；`.alert-title` + `.alert-text` + 可选 `.alert-action`。
-**轻提示** `.toast`：深墨胶囊，左边一颗薄荷（出错是草莓）圆图标，可带一个柠檬黄文字按钮（撤销、看看），2–3 秒消失。
-- 用：标题说发生了什么，正文说接下来会怎样；完成一件事时用轻提示替人高兴一下。
-- 别：用轻提示报要用户处理的错误。
+**Caption** `.alert` (Default Light Purple)+ `.alert-success` `.alert-warning` `.alert-danger`: 2px Light, 16 Radius, A round candy icon on the left; `.alert-title` + `.alert-text` + Optional `.alert-action`.
+**Toast** `.toast`: Deep Capsules, A mint on the left (Mistake is grapes)Circle Icon, With a lemon yellow text button (Undo, Look at), 2–3 Seconds disappear.
+- Use: Title says what happened, What’s next; When you do one thing, make a light message to the people.
+- Not: Reporting the errors that users have to deal with.
 
-**标签页与导航** `.tabs > .tab`（选中项下面一条 5px 圆头粗线）；`.segmented`（浅紫槽，选中项是白色胶囊带台阶）；顶栏 `.navbar`（64 高，`.brand` 或居中的 `.nav-title`）；手机主导航 `.tabbar > .tabbar-item`（3–5 项，当前项图标垫一颗浅紫胶囊）；设置列表 / 侧栏 `.nav > .nav-item`（图标放在小方块里，当前项整行浅紫、图标方块变实心紫）；`.breadcrumb`；`.pagination`（当前页是带台阶的紫圆）；`.dots` 引导页圆点（只看不点）。
+**Tab and Navigator** `.tabs > .tab` (Can not open message 5px Round Head Bold); `.segmented` (Lightweight, The choice is white capsule); Top Bar `.navbar` (64 High, `.brand` Or in the middle `.nav-title`); Mobile navigation `.tabbar > .tabbar-item` (3–5 items, The current icon is a light-purple capsule); Set List / Sidebar `.nav > .nav-item` (Icons in small squares, Currently, the line is purple, The symbol becomes true); `.breadcrumb`; `.pagination` (The current page is a purple with stairs); `.dots` Guide page dots (Just not seeing).
 
-**弹窗** `.modal-scrim > .modal`：32 圆角、居中、文字居中；`.modal-art` 可以放一张从顶上探出来的小插画；`.modal-header` `.modal-title` `.modal-body`；`.modal-footer` 按钮竖排满宽、主操作在上。手机上要选东西时用 `.sheet` 底部面板（顶上有一根小把手）。
-- 用：庆祝和确认用弹窗；选时间、选选项用底部面板。
-- 别：在弹窗里放长表单；一个弹窗里放三个以上按钮。
+**Dialogs** `.modal-scrim > .modal`: 32 Radius, Centred, Center Text; `.modal-art` You can put a small picture from the top; `.modal-header` `.modal-title` `.modal-body`; `.modal-footer` The button is wide, Main operation on top. Choose something on your phone `.sheet` Bottom Panel (There is a small hand on top).
+- Use: Celebrate and confirm with the window; Select Time, Options for the bottom panel.
+- Not: Put a long form in the window; Three or more buttons in a window.
 
-**头像** `.avatar`（默认 44，`.avatar-sm` 32，`.avatar-lg` 64，`.avatar-xl` 96）：圆形、粗白边、糖果色底、深墨首字；`.avatar-pink` `-mint` `-lemon` `-orange` `-grape` 和默认的汽水蓝轮换；`.avatar-ring` 有新动态；`.avatar-status` 在线点；`.avatar-group` 叠放。
+**Avatar** `.avatar` (Default 44, `.avatar-sm` 32, `.avatar-lg` 64, `.avatar-xl` 96): Circle, Coarse Edge, Candy bottom, Deep Ink First; `.avatar-pink` `-mint` `-lemon` `-orange` `-grape` And the default water blue wheel; `.avatar-ring` There is a new dynamics; `.avatar-status` In line; `.avatar-group` Stack.
 
-**空状态** `.empty > .empty-art（糖果小插画）+ .empty-title + .empty-text + 按钮`：一句轻松的话、一个去处。
+**Empty** `.empty > .empty-art (Candies)+ .empty-title + .empty-text + Buttons`: A simple word, One to go.
 
-## 深色
+## Dark
 
-`data-theme="dark"`：深葡萄底 `#17102B`、亮一点的紫 `#A98BFF`（上面放深色字）；柠檬黄和四颗糖果色不变，上面仍是深墨字。组件不用改。
+`data-theme="dark"`: Deep grapes `#17102B`, Brighter purple `#A98BFF` (Listen to the deep word); Lemon yellow and four sweets are unchanged, There is deep cover above. Components need to be changed.
 
-## 适合 / 不适合
+## Fit / Not suitable
 
-- 适合：习惯打卡、小队挑战、轻社交、零食饮品、学生向工具、小游戏的外围界面、引导页、个人页。
-- 不太适合：数据密集的后台、金融和医疗这类需要稳重感的产品、高端品牌。
+- Fit: Habits of playing cards, Team challenge, Light social, Noodles, Student to Tool, The small game interface, Guide Page, Personal Page.
+- Not very suitable: Data Intense Background, Products requiring stability, such as finance and medicine, Higher brand.

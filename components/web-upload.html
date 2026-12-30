@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>拖放上传</title>
-<script type="application/json" id="meta">{"id":"web-upload","zh":"拖放上传","en":"Dropzone Upload","cat":"web","desc":"支持拖入或点击文件触发模拟进度条，满百后切绿色完成态","desc_en":"Click or drop a file to simulate upload progress until it flips to a green checkmark","needs":"js","play":"press","hint":"点或拖文件","hint_en":"Tap or drop file","source":{"name":"HyperUI","url":"https://github.com/markmead/hyperui/blob/main/public/examples/application/file-uploaders/2.html","license":"MIT","author":"Mark Mead"},"prompt":"拖放文件上传卡：宽 296px 高 164px 圆角 16px 的 --color-surface 卡片，上方 88px 虚线拖放区照 HyperUI file-uploaders/2.html 排布上传图标、提示文案与选择胶囊按钮；拖入文件时虚线框变 --color-primary 高亮且图标轻跳，点击或放下文件仅做前端模拟进度（不发网络请求）。下方 46px 固定高度任务行显示文件名、百分比与 scaleX 进度条，100% 时变 --color-success「已完成 ✓」。读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-success。","prompt_en":"Dropzone uploader card, 296x164, 16px-radius --color-surface card. Top 88px dashed drop area adapts HyperUI application/file-uploaders/2.html with upload SVG, prompt, and pill button; dragging highlights the dashed border in --color-primary and lifts the icon. Dropping or clicking simulates progress locally (no network upload) in the fixed 46px task row below via a scaleX bar that turns --color-success Done at 100%. Reads --color-surface/text/muted/line/primary/success."}</script>
+<title>Dropzone Upload</title>
+<script type="application/json" id="meta">{"id":"web-upload","en":"Dropzone Upload","cat":"web","desc":"Click or drop a file to simulate upload progress until it flips to a green checkmark","desc_en":"Click or drop a file to simulate upload progress until it flips to a green checkmark","needs":"js","play":"press","hint":"Tap or drop file","hint_en":"Tap or drop file","source":{"name":"HyperUI","url":"https://github.com/markmead/hyperui/blob/main/public/examples/application/file-uploaders/2.html","license":"MIT","author":"Mark Mead"},"prompt":"Dropzone uploader card, 296x164, 16px-radius --color-surface card. Top 88px dashed drop area adapts HyperUI application/file-uploaders/2.html with upload SVG, prompt, and pill button; dragging highlights the dashed border in --color-primary and lifts the icon. Dropping or clicking simulates progress locally (no network upload) in the fixed 46px task row below via a scaleX bar that turns --color-success Done at 100%. Reads --color-surface/text/muted/line/primary/success.","prompt_en":"Dropzone uploader card, 296x164, 16px-radius --color-surface card. Top 88px dashed drop area adapts HyperUI application/file-uploaders/2.html with upload SVG, prompt, and pill button; dragging highlights the dashed border in --color-primary and lifts the icon. Dropping or clicking simulates progress locally (no network upload) in the fixed 46px task row below via a scaleX bar that turns --color-success Done at 100%. Reads --color-surface/text/muted/line/primary/success.","zh":"Dropzone Upload"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 拖放上传 改写自 HyperUI（MIT，© Mark Mead，https://github.com/markmead/hyperui）的 application/file-uploaders/2.html：图标、说明与浏览按钮居中上传区；去 Tailwind，加虚线拖放反馈与模拟进度条（不真实上传）。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-success */
+/* Lift up Adapted from  HyperUI (MIT, © Mark Mead, https://github.com/markmead/hyperui)of application/file-uploaders/2.html: Icons, Description and browse buttons in the center upload area; Go to Tailwind, Drag-and-drop feedback and simulate progress bars (Unreal upload).
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-success */
 .c-web-upload{--up-p:.72;box-sizing:border-box;width:296px;height:164px;padding:11px;border-radius:16px;display:grid;grid-template-rows:88px 1fr;gap:8px;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-web-upload .up-zone{box-sizing:border-box;width:100%;height:88px;padding:8px 12px;border:1.5px dashed color-mix(in srgb,var(--color-text,#141413) 20%,transparent);border-radius:11px;background:color-mix(in srgb,var(--color-text,#141413) 3%,transparent);display:grid;justify-items:center;align-content:center;gap:3px;cursor:pointer;color:inherit;font:inherit;transition:border-color .2s,background-color .2s,transform .16s}
 .c-web-upload .up-zone:hover,.c-web-upload.is-drag .up-zone{border-color:var(--color-primary,#0a84ff);background:color-mix(in srgb,var(--color-primary,#0a84ff) 9%,transparent)}
@@ -45,25 +45,25 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <div class="c-web-upload" data-comp="web-upload">
   <button class="up-zone" type="button">
     <i class="up-ic"><svg viewBox="0 0 16 16"><path d="M8 10.5V3.5M5 6.2L8 3.2l3 3M2.8 11v1.2a1.3 1.3 0 0 0 1.3 1.3h7.8a1.3 1.3 0 0 0 1.3-1.3V11"/></svg></i>
-    <b>拖放文件到这里，或点此选择</b>
-    <span>支持 PNG、PDF，单文件限 20 MB</span>
+    <b>Drag and drop files here, or browse</b>
+    <span>Support PNG, PDF, up to 20 MB</span>
   </button>
   <div class="up-row">
     <i class="up-file">PDF</i>
     <div class="up-meta">
-      <div class="up-hd"><span class="up-name">页面方案终稿.pdf</span><span class="up-pct" aria-live="polite">72%</span></div>
+      <div class="up-hd"><span class="up-name">Final design.pdf</span><span class="up-pct" aria-live="polite">72%</span></div>
       <div class="up-track"><i class="up-bar"></i></div>
     </div>
   </div>
 </div>
 </div>
 <script data-comp>
-/* 拖放上传：仅模拟前端进度与状态，不发送任何网络请求 */
+/* Lift up: Only simulate frontend progress and status, Do not send any network requests */
 (() => {
   const SAMPLES = [
-    ['页面方案终稿.pdf', 'PDF'],
-    ['品牌配色规范.png', 'PNG'],
-    ['首屏插画导出.svg', 'SVG'],
+    ['Final design.pdf', 'PDF'],
+    ['Color guide.png', 'PNG'],
+    ['First Screen Illustrated Export.svg', 'SVG'],
   ]
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   document.querySelectorAll('.c-web-upload').forEach((el) => {
@@ -78,7 +78,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       el.style.setProperty('--up-p', v.toFixed(3))
       const done = v >= 1
       el.classList.toggle('is-done', done)
-      pctEl.textContent = done ? '已完成 ✓' : Math.round(v * 100) + '%'
+      pctEl.textContent = done ? 'Done ✓' : Math.round(v * 100) + '%'
     }
     const startFake = (fileName, ext) => {
       stopAnim(); el.classList.remove('is-drag')
@@ -119,27 +119,27 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const DEMO = {
-    settle () { el.upSet(0.72, '页面方案终稿.pdf', 'PDF', false) },
+    settle () { el.upSet(0.72, 'Final design.pdf', 'PDF', false) },
     loop (later) {
-      el.upSet(0.12, '品牌配色规范.png', 'PNG', true)
-      later(() => el.upRun('品牌配色规范.png', 'PNG'), 650)
-      later(() => el.upSet(0.72, '页面方案终稿.pdf', 'PDF', false), 3400)
+      el.upSet(0.12, 'Color guide.png', 'PNG', true)
+      later(() => el.upRun('Color guide.png', 'PNG'), 650)
+      later(() => el.upSet(0.72, 'Final design.pdf', 'PDF', false), 3400)
       later(() => DEMO.loop(later), 4500)
     },
     stop () { el.upStop() },
@@ -152,7 +152,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

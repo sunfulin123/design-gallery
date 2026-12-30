@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>迷你播放器</title>
-<script type="application/json" id="meta">{"id":"app-player","zh":"迷你播放器","en":"Mini Player","cat":"mobile","desc":"悬浮在页面底部的音乐迷你条，支持播放暂停、切歌、红心收藏与底部细进度条","desc_en":"Floating bottom mini music player with play/pause, skip, like toggle, spinning cover, and progress bar","needs":"js","play":"press","hint":"点播放切歌","hint_en":"Play or skip","source":null,"prompt":"移动端底部迷你音乐播放器：宽 296px 高 76px 圆角 18px 的 --color-surface 悬浮条。左侧 44px 唱片封面（纯 CSS 绘制，播放时缓速旋转并带三道律动音柱），中间曲名、歌手名与当前时长，右侧依次为红心收藏、32px 圆形播放暂停主按钮与下一首按钮；底缘嵌入 3px 细进度条随播放推进。鼠标移入或演示暂停时进度与音柱冻结不自变，点击按钮有弹性缩放反馈。读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger。","prompt_en":"Floating mobile mini music player: 296x76 --color-surface bar with 18px radius. Left 44px CSS-drawn vinyl cover rotates gently when playing alongside a 3-bar equalizer; center displays title, artist, and elapsed time; right holds heart, 32px round play/pause, and next controls. A 3px bottom progress strip tracks playback and freezes cleanly on hover or pause. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger."}</script>
+<title>Mini Player</title>
+<script type="application/json" id="meta">{"id":"app-player","en":"Mini Player","cat":"mobile","desc":"Floating bottom mini music player with play/pause, skip, like toggle, spinning cover, and progress bar","desc_en":"Floating bottom mini music player with play/pause, skip, like toggle, spinning cover, and progress bar","needs":"js","play":"press","hint":"Play or skip","hint_en":"Play or skip","source":null,"prompt":"Floating mobile mini music player: 296x76 --color-surface bar with 18px radius. Left 44px CSS-drawn vinyl cover rotates gently when playing alongside a 3-bar equalizer; center displays title, artist, and elapsed time; right holds heart, 32px round play/pause, and next controls. A 3px bottom progress strip tracks playback and freezes cleanly on hover or pause. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger.","prompt_en":"Floating mobile mini music player: 296x76 --color-surface bar with 18px radius. Left 44px CSS-drawn vinyl cover rotates gently when playing alongside a 3-bar equalizer; center displays title, artist, and elapsed time; right holds heart, 32px round play/pause, and next controls. A 3px bottom progress strip tracks playback and freezes cleanly on hover or pause. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger.","zh":"Mini Player"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,7 +14,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 迷你播放器：唱片封面、三段音柱、播放切歌收藏与细进度条。读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger */
+/* Mini player: Record cover, Three pillars of sound, Play a song cut collection and a fine progress bar. Read --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger */
 .c-app-player{--pl-p:38%;--pl-sp:linear(0,.07,.245,.475,.716,.931,1.1,1.212,1.267,1.272,1.239,1.184,1.118,1.054,.999,.958,.934,.925,.928,.94,.956,.975,.992,1.005,1.015,1.02,1.021,1.019,1.015,1.01,1.005,1.001,.997,.995,.994,.994,.995,.996,.998,.999,1);position:relative;width:296px;height:76px;border-radius:18px;overflow:hidden;padding:12px 10px 15px;box-sizing:border-box;display:flex;align-items:center;gap:8px;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-app-player .pl-art{position:relative;flex:none;width:42px;height:42px;border-radius:50%;background:var(--art,radial-gradient(circle at 50% 50%,var(--color-surface,#fff) 0 16%,#1e293b 17% 23%,transparent 24%),conic-gradient(from 40deg,#38bdf8,#6366f1,#ec4899,#38bdf8));box-shadow:0 3px 10px -2px rgba(0,0,0,.32);animation:app-player-spin 12s linear infinite;animation-play-state:paused}
 .c-app-player.is-play:not(.is-hold) .pl-art{animation-play-state:running}
@@ -56,24 +56,24 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <div class="c-app-player is-play is-hold" data-comp="app-player">
   <div class="pl-art" aria-hidden="true"></div>
   <div class="pl-info">
-    <div class="pl-top"><span class="pl-title">夏夜海风电台</span><span class="pl-eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
-    <div class="pl-sub"><span class="pl-artist">林深乐队</span><span class="pl-time">01:24 / 03:40</span></div>
+    <div class="pl-top"><span class="pl-title">Night Breeze</span><span class="pl-eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <div class="pl-sub"><span class="pl-artist">Forest</span><span class="pl-time">01:24 / 03:40</span></div>
   </div>
   <div class="pl-ctrls">
-    <button class="pl-like" type="button" aria-label="收藏" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M10 16.5S3.5 12.6 3.5 7.8A3.6 3.6 0 0 1 10 5.6a3.6 3.6 0 0 1 6.5 2.2c0 4.8-6.5 8.7-6.5 8.7z"/></svg></button>
-    <button class="pl-play" type="button" aria-label="暂停"><svg class="pl-ic-g" viewBox="0 0 16 16"><path d="M4.5 2.8l9 5.2-9 5.2z"/></svg><svg class="pl-ic-p" viewBox="0 0 16 16"><rect x="3.5" y="3" width="3.2" height="10" rx="1"/><rect x="9.3" y="3" width="3.2" height="10" rx="1"/></svg></button>
-    <button class="pl-next" type="button" aria-label="下一首"><svg viewBox="0 0 20 20"><path d="M4.5 5l7.5 5-7.5 5V5z" fill="currentColor" stroke="none"/><path d="M14.5 5v10"/></svg></button>
+    <button class="pl-like" type="button" aria-label="Saved" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M10 16.5S3.5 12.6 3.5 7.8A3.6 3.6 0 0 1 10 5.6a3.6 3.6 0 0 1 6.5 2.2c0 4.8-6.5 8.7-6.5 8.7z"/></svg></button>
+    <button class="pl-play" type="button" aria-label="Pause"><svg class="pl-ic-g" viewBox="0 0 16 16"><path d="M4.5 2.8l9 5.2-9 5.2z"/></svg><svg class="pl-ic-p" viewBox="0 0 16 16"><rect x="3.5" y="3" width="3.2" height="10" rx="1"/><rect x="9.3" y="3" width="3.2" height="10" rx="1"/></svg></button>
+    <button class="pl-next" type="button" aria-label="Next"><svg viewBox="0 0 20 20"><path d="M4.5 5l7.5 5-7.5 5V5z" fill="currentColor" stroke="none"/><path d="M14.5 5v10"/></svg></button>
   </div>
   <div class="pl-prog" aria-hidden="true"><div class="pl-fill"></div></div>
 </div>
 </div>
 <script data-comp>
-/* 迷你播放器：播放暂停、下一首、红心收藏，plHold 为真时停止自走计时 */
+/* Mini player: Play or pause, Next, Like, plHold Stop running for real time */
 (() => {
   const TRACKS = [
-    ['夏夜海风电台', '林深乐队', 220, 'radial-gradient(circle at 50% 50%,var(--color-surface,#fff) 0 16%,#1e293b 17% 23%,transparent 24%),conic-gradient(from 40deg,#38bdf8,#6366f1,#ec4899,#38bdf8)'],
-    ['雨后书店漫步', '白昼电台', 195, 'radial-gradient(circle at 50% 50%,var(--color-surface,#fff) 0 16%,#1e293b 17% 23%,transparent 24%),conic-gradient(from 20deg,#f59e0b,#ef4444,#f97316,#f59e0b)'],
-    ['清晨山谷雾气', '南风吉他', 240, 'radial-gradient(circle at 50% 50%,var(--color-surface,#fff) 0 16%,#1e293b 17% 23%,transparent 24%),conic-gradient(from 60deg,#10b981,#14b8a6,#0ea5e9,#10b981)'],
+    ['Night Breeze', 'Forest', 220, 'radial-gradient(circle at 50% 50%,var(--color-surface,#fff) 0 16%,#1e293b 17% 23%,transparent 24%),conic-gradient(from 40deg,#38bdf8,#6366f1,#ec4899,#38bdf8)'],
+    ['After the Rain', 'Daylight', 195, 'radial-gradient(circle at 50% 50%,var(--color-surface,#fff) 0 16%,#1e293b 17% 23%,transparent 24%),conic-gradient(from 20deg,#f59e0b,#ef4444,#f97316,#f59e0b)'],
+    ['Morning Mist', 'South Wind', 240, 'radial-gradient(circle at 50% 50%,var(--color-surface,#fff) 0 16%,#1e293b 17% 23%,transparent 24%),conic-gradient(from 60deg,#10b981,#14b8a6,#0ea5e9,#10b981)'],
   ]
   const fmt = (s) => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0')
   document.querySelectorAll('.c-app-player').forEach((el) => {
@@ -82,7 +82,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     const playBtn = el.querySelector('.pl-play'), likeBtn = el.querySelector('.pl-like')
     let idx = 0, playing = true, sec = 84, liked = false
     el.plHold = false
-    el.addEventListener('click', () => { el.plHold = false }, true) // 悬停只停演示，用户自己点了就照走
+    el.addEventListener('click', () => { el.plHold = false }, true) // Stop the show, The user will take the order
     const paint = () => {
       const [t, a, dur, g] = TRACKS[idx]
       title.textContent = t; artist.textContent = a; art.style.setProperty('--art', g)
@@ -90,7 +90,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       el.style.setProperty('--pl-p', Math.min(100, (sec / dur) * 100).toFixed(1) + '%')
       el.classList.toggle('is-play', playing)
       el.classList.toggle('is-hold', !!el.plHold)
-      playBtn.setAttribute('aria-label', playing ? '暂停' : '播放')
+      playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play')
       likeBtn.classList.toggle('is-on', liked)
       likeBtn.setAttribute('aria-pressed', liked)
     }
@@ -110,21 +110,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const DEMO = {
     settle () { el.plHoldSet(true); el.plSet(0, true, 84, false) },
     loop (later) {
@@ -144,7 +144,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

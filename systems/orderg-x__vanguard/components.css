@@ -1,4 +1,4 @@
-/* 锋线 Vanguard — 战术 HUD 组件样式表（全部引用 tokens.css 变量） */
+/* Vanguard — Tactics HUD Component Stylesheet (All references tokens.css Variables) */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 
@@ -19,7 +19,7 @@ button, input, select { font: inherit; color: inherit; }
 a { color: var(--color-primary-text); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-/* 战术文字与动势标题 */
+/* Tactical Text and Momentum Title */
 .hud-title {
   font-family: var(--font-display);
   font-style: italic;
@@ -43,7 +43,7 @@ a:hover { text-decoration: underline; }
 }
 .muted { color: var(--color-muted); }
 
-/* 切角战术面板（外层边框壳 + 内层切角面） */
+/* Angular tactical panel (Outer border shell + Intra-terranean) */
 .chamfer {
   position: relative;
   background: var(--color-surface);
@@ -96,7 +96,7 @@ a:hover { text-decoration: underline; }
 }
 .panel-body { padding: var(--space-4); }
 
-/* 顶部战术导航条 */
+/* Top Tactical Navigation Line */
 .topbar {
   position: sticky;
   top: 0;
@@ -147,7 +147,7 @@ a:hover { text-decoration: underline; }
 }
 .nav-links a:hover { color: var(--color-text); text-decoration: none; }
 
-/* 徽章与状态标签 */
+/* Emblems and status labels */
 .tag {
   display: inline-flex;
   align-items: center;
@@ -192,7 +192,7 @@ a:hover { text-decoration: underline; }
   color: var(--color-success-text);
 }
 
-/* 战术按钮 */
+/* Tactical Button */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -224,7 +224,7 @@ a:hover { text-decoration: underline; }
 }
 .btn-lg { min-height: var(--control-lg); padding: 0 var(--space-6); font-size: var(--text-lg); }
 
-/* 1. 分段生命 / 护盾 / 能量条 */
+/* 1. Part Life / Shields / Energy bar */
 .vitals { display: grid; gap: var(--space-4); }
 .vital-item { display: grid; gap: 6px; }
 .vital-head {
@@ -276,7 +276,7 @@ a:hover { text-decoration: underline; }
   pointer-events: none;
 }
 
-/* 2. 技能冷却与键位槽 */
+/* 2. Cold and Keyboard Skills */
 .skill-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -330,7 +330,7 @@ a:hover { text-decoration: underline; }
 .skill-name { font: var(--weight-semibold) var(--text-sm) / 1.25 var(--font-sans); }
 .skill-meta { font: var(--weight-medium) var(--text-xs) / 1.2 var(--font-mono); color: var(--color-muted); }
 
-/* 3. 战术小地图雷达框 */
+/* 3. Tactical small map radar box */
 .radar-frame {
   display: grid;
   gap: var(--space-3);
@@ -365,7 +365,7 @@ a:hover { text-decoration: underline; }
 .dot-enemy { background: var(--color-danger); }
 .dot-obj { background: var(--color-warning); }
 
-/* 4. 5v5 赛后战绩统计表 */
+/* 4. 5v5 Post-game performance statistics */
 .scoreboard {
   display: grid;
   gap: var(--space-4);
@@ -436,7 +436,7 @@ table.hud-table {
   border-top: var(--rule-mid) solid var(--color-line-strong);
 }
 
-/* 5. 匹配大厅组队卡 */
+/* 5. Matching lobby team cards */
 .lobby-card {
   display: grid;
   gap: var(--space-4);
@@ -471,7 +471,7 @@ table.hud-table {
   border-top: var(--rule-thin) solid var(--color-line);
 }
 
-/* 6. 四强淘汰赛对阵树 */
+/* 6. 4 The Tree Race */
 .bracket-wrap {
   padding: var(--space-4);
   background: var(--color-surface);

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>日夜开关</title>
-<script type="application/json" id="meta">{"id":"day-night","zh":"日夜开关","en":"Day Night Toggle","cat":"input","desc":"拨动时太阳沉下、月亮升起，晴天转夜空并依次亮起小星星","desc_en":"Flip it: the sun sets, the moon rises, and stars light up one by one","needs":"css","play":"press","hint":"拨一下","hint_en":"Flip it","source":null,"prompt":"日夜开关：124×64 圆角槽体内置 52×52 圆形滑钮，纯 CSS（checkbox + :checked）。按下时滑钮沿滑动方向轻微拉长蓄力（scale 1.14, .92，110ms），松手后以弹簧曲线滑到另一侧（680ms）；钮内太阳沿左下沉没、带环形山的月亮自另一侧升起，槽体由晴天蓝云渐变为深蓝夜空，五颗小星星按阶梯延迟依次弹出微闪。颜色读 --color-primary / --color-warning / --color-line，开启减少动效时定格在静谧夜空态。","prompt_en":"Day/night switch: 124×64 track, 52×52 round knob, pure CSS (checkbox + :checked). Press stretches the knob (scale 1.14, .92, 110ms); release springs it across (680ms). The sun sinks down-left, a cratered moon rises from the other side, the sky turns deep navy, clouds drop and five stars pop in with staggered delays, then twinkle. Reads --color-primary / --color-warning / --color-line; reduced motion freezes on night."}</script>
+<title>Day Night Toggle</title>
+<script type="application/json" id="meta">{"id":"day-night","en":"Day Night Toggle","cat":"input","desc":"Flip it: the sun sets, the moon rises, and stars light up one by one","desc_en":"Flip it: the sun sets, the moon rises, and stars light up one by one","needs":"css","play":"press","hint":"Flip it","hint_en":"Flip it","source":null,"prompt":"Day/night switch: 124×64 track, 52×52 round knob, pure CSS (checkbox + :checked). Press stretches the knob (scale 1.14, .92, 110ms); release springs it across (680ms). The sun sinks down-left, a cratered moon rises from the other side, the sky turns deep navy, clouds drop and five stars pop in with staggered delays, then twinkle. Reads --color-primary / --color-warning / --color-line; reduced motion freezes on night.","prompt_en":"Day/night switch: 124×64 track, 52×52 round knob, pure CSS (checkbox + :checked). Press stretches the knob (scale 1.14, .92, 110ms); release springs it across (680ms). The sun sinks down-left, a cratered moon rises from the other side, the sky turns deep navy, clouds drop and five stars pop in with staggered delays, then twinkle. Reads --color-primary / --color-warning / --color-line; reduced motion freezes on night.","zh":"Day Night Toggle"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#2b8cff;--color-danger:#ff375f;--color-warning:#ffb340;--color-success:#2eb85c;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.14)}
@@ -14,7 +14,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 日夜开关 · 纯 CSS。颜色读设计变量：--color-primary / --color-warning / --color-line / --color-surface */
+/* Day and night switch · Pure CSS. Colour Read Design Variables: --color-primary / --color-warning / --color-line / --color-surface */
 .c-day-night{--dn-w:124px;--dn-h:64px;--dn-knob:52px;--dn-pad:6px;--dn-sky:var(--color-primary,#2b8cff);--dn-sun:var(--color-warning,#ffb340);--dn-spring:linear(0,.04,.14,.274,.421,.566,.699,.812,.905,.976,1.026,1.059,1.077,1.083,1.082,1.074,1.063,1.051,1.039,1.028,1.018,1.01,1.003,.999,.996,.994,.993,.993,.994,.994,.995,.996,1);position:relative;display:inline-grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .c-day-night input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer;z-index:4}
 .c-day-night .dn-track{position:relative;display:block;width:var(--dn-w);height:var(--dn-h);border-radius:999px;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--dn-sky) 86%,#1e6bd6),color-mix(in srgb,var(--dn-sky) 46%,#9be0ff));box-shadow:inset 0 2px 6px rgba(14,42,88,.24),inset 0 -1px 1px rgba(255,255,255,.35),0 0 0 .5px var(--color-line,rgba(0,0,0,.12)),0 2px 5px rgba(0,0,0,.07),0 16px 32px -12px rgba(15,40,80,.35);transition:transform .5s var(--dn-spring),box-shadow .45s}
@@ -58,7 +58,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <label class="c-day-night" data-comp="day-night">
-  <input type="checkbox" aria-label="切换日夜模式">
+  <input type="checkbox" aria-label="Toggle day and night mode">
   <span class="dn-track">
     <span class="dn-night" aria-hidden="true"></span>
     <span class="dn-clouds" aria-hidden="true">
@@ -84,25 +84,25 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 </label>
 </div>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const box = el.querySelector('input')
   const toggle = (later, then) => { el.classList.add('is-press'); later(() => { el.classList.remove('is-press'); box.checked = !box.checked; then() }, 140) }
   const DEMO = {
-    settle () { box.checked = true }, // 落定状态：夜空 + 月亮与星星
+    settle () { box.checked = true }, // Disable Status: Night sky + Moon and Stars
     loop (later) { toggle(later, () => later(() => toggle(later, () => later(() => DEMO.loop(later), 1500)), 1650)) },
     stop () { el.classList.remove('is-press') },
   }
@@ -114,7 +114,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

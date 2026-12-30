@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>折线趋势</title>
-<script type="application/json" id="meta">{"id":"chart-line","zh":"折线趋势","en":"Line Trend","cat":"chart","desc":"本周与上周双折线对比，划过自动吸附节点，竖线与浮卡同步读数","desc_en":"Dual-series trend lines; hover snaps a crosshair and reads out both values","needs":"js","play":"hover","hint":"划过看数","hint_en":"Hover points","source":null,"prompt":"双系列折线趋势图：宽 296px 高 168px、圆角 16px 的 --color-surface 卡片。顶部左标题右双色图例（本周 --color-primary 实线，上周 --color-success 虚线）。绘图区 240×86 内联 SVG 含 3 条参考横线、两条平滑贝塞尔折线与每日节点。鼠标划过绘图区按横坐标吸附最近一天，展示竖向标线、放大双节点圆点，并在不遮挡的一侧浮出高对比双系列数值卡。","prompt_en":"Dual-series line trend chart, 296x168 --color-surface card with 16px radius. Header pairs title with two legend keys (current week in solid --color-primary, last week in dashed --color-success). Inline SVG plots 3 horizontal gridlines, two smooth Bezier curves, and daily nodes. Hovering snaps a vertical crosshair to the nearest day, enlarges both dots, and reveals a flip-aware value card."}</script>
+<title>Line Trend</title>
+<script type="application/json" id="meta">{"id":"chart-line","en":"Line Trend","cat":"chart","desc":"Dual-series trend lines; hover snaps a crosshair and reads out both values","desc_en":"Dual-series trend lines; hover snaps a crosshair and reads out both values","needs":"js","play":"hover","hint":"Hover points","hint_en":"Hover points","source":null,"prompt":"Dual-series line trend chart, 296x168 --color-surface card with 16px radius. Header pairs title with two legend keys (current week in solid --color-primary, last week in dashed --color-success). Inline SVG plots 3 horizontal gridlines, two smooth Bezier curves, and daily nodes. Hovering snaps a vertical crosshair to the nearest day, enlarges both dots, and reveals a flip-aware value card.","prompt_en":"Dual-series line trend chart, 296x168 --color-surface card with 16px radius. Header pairs title with two legend keys (current week in solid --color-primary, last week in dashed --color-success). Inline SVG plots 3 horizontal gridlines, two smooth Bezier curves, and daily nodes. Hovering snaps a vertical crosshair to the nearest day, enlarges both dots, and reveals a flip-aware value card.","zh":"Line Trend"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,7 +14,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 折线趋势 双系列平滑曲线与悬停吸附标线。读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-success */
+/* Trend trends Double series smooth curves and suspense line. Read --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-success */
 .c-chart-line{box-sizing:border-box;width:296px;height:168px;padding:11px 14px 9px;border-radius:16px;display:flex;flex-direction:column;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(20,20,19,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.28);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-chart-line .cl-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .c-chart-line .cl-hd b{font-size:13px;font-weight:600}
@@ -50,11 +50,11 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <div class="c-chart-line" data-comp="chart-line">
-  <div class="cl-hd"><b>活跃趋势</b><div class="cl-leg"><span><i style="background:var(--color-primary,#0a84ff)"></i>本周</span><span><i style="background:var(--color-success,#30b35a)"></i>上周</span></div></div>
+  <div class="cl-hd"><b>Dynamic trends</b><div class="cl-leg"><span><i style="background:var(--color-primary,#0a84ff)"></i>This week</span><span><i style="background:var(--color-success,#30b35a)"></i>Last week</span></div></div>
   <div class="cl-body">
     <div class="cl-y"><span>800</span><span>400</span><span>0</span></div>
     <div class="cl-main">
-      <div class="cl-plot" aria-label="本周与上周日活跃对比">
+      <div class="cl-plot" aria-label="This week versus Sunday">
         <svg class="cl-svg" viewBox="0 0 240 86" aria-hidden="true">
           <g class="cl-grid"><line x1="0" y1="14" x2="240" y2="14"/><line x1="0" y1="48" x2="240" y2="48"/><line x1="0" y1="82" x2="240" y2="82"/></g>
           <line class="cl-cross" x1="156" y1="6" x2="156" y2="82"/>
@@ -63,17 +63,17 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
           <circle class="cl-pt cl-pb" data-i="0" cx="12.0" cy="52.7" r="2.6"/><circle class="cl-pt cl-pb" data-i="1" cx="48.0" cy="47.7" r="2.6"/><circle class="cl-pt cl-pb" data-i="2" cx="84.0" cy="46.0" r="2.6"/><circle class="cl-pt cl-pb" data-i="3" cx="120.0" cy="41.0" r="2.6"/><circle class="cl-pt cl-pb" data-i="4" cx="156.0" cy="36.8" r="2.6"/><circle class="cl-pt cl-pb" data-i="5" cx="192.0" cy="34.3" r="2.6"/><circle class="cl-pt cl-pb" data-i="6" cx="228.0" cy="30.9" r="2.6"/>
           <circle class="cl-pt cl-pa" data-i="0" cx="12.0" cy="46.8" r="3"/><circle class="cl-pt cl-pa" data-i="1" cx="48.0" cy="38.5" r="3"/><circle class="cl-pt cl-pa" data-i="2" cx="84.0" cy="42.7" r="3"/><circle class="cl-pt cl-pa" data-i="3" cx="120.0" cy="26.7" r="3"/><circle class="cl-pt cl-pa" data-i="4" cx="156.0" cy="20.0" r="3"/><circle class="cl-pt cl-pa" data-i="5" cx="192.0" cy="25.1" r="3"/><circle class="cl-pt cl-pa" data-i="6" cx="228.0" cy="15.9" r="3"/>
         </svg>
-        <div class="cl-tip"><b>周五</b><em><i style="background:var(--color-primary,#0a84ff)"></i>740</em><em><i style="background:var(--color-success,#30b35a)"></i>540</em></div>
+        <div class="cl-tip"><b>Fri</b><em><i style="background:var(--color-primary,#0a84ff)"></i>740</em><em><i style="background:var(--color-success,#30b35a)"></i>540</em></div>
       </div>
-      <div class="cl-x"><span data-i="0">周一</span><span data-i="1">周二</span><span data-i="2">周三</span><span data-i="3">周四</span><span data-i="4">周五</span><span data-i="5">周六</span><span data-i="6">周日</span></div>
+      <div class="cl-x"><span data-i="0">Mon</span><span data-i="1">Tue</span><span data-i="2">Wed</span><span data-i="3">Thu</span><span data-i="4">Fri</span><span data-i="5">Sat</span><span data-i="6">Sun</span></div>
     </div>
   </div>
 </div>
 </div>
 <script data-comp>
-/* 折线趋势：划过绘图区按横坐标吸附最近一天，更新竖线、节点半径与双系列浮卡 */
+/* Trend trends: Draw area adsorbed to the latest day by horizontal coordinates, Update vertical lines, Node Radius and Double Series Float */
 (() => {
-  const DAYS = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
+  const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
   const A = [420, 520, 470, 660, 740, 680, 790]
   const B = [350, 410, 430, 490, 540, 570, 610]
   const XS = DAYS.map((_, i) => 12 + i * 36)
@@ -111,21 +111,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const DEMO = {
     settle () { el.clPick(-1) },
     loop (later) {
@@ -146,7 +146,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

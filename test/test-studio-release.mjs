@@ -24,3 +24,13 @@ test('component manifest binds the file name, id and exact bytes', t => {
   fs.renameSync(file, path.join(dir, 'wrong.html'))
   assert.throws(() => collectComponents(dir, dest), /Invalid component/)
 })
+
+test('gallery source and inline preview scripts stay in English', () => {
+  for (const dir of ['components', 'systems', 'templates']) {
+    for (const file of fs.readdirSync(dir, { recursive: true })) {
+      if (!/\.(html?|svg|css|json|js|md)$/i.test(file)) continue
+      const source = path.join(dir, file)
+      assert.doesNotMatch(fs.readFileSync(source, 'utf8'), /\p{Script=Han}/u, source)
+    }
+  }
+})

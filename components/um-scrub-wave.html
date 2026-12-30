@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>波形拖动</title>
-<script type="application/json" id="meta">{"zh":"波形拖动","en":"Scrub Wave","cat":"slider","desc":"语音条式波形进度：点播放逐根点亮，按住波形左右拖动跳到任意位置，松手带惯性再滑一小段","desc_en":"Voice-note waveform: play lights the bars in turn, drag across to scrub anywhere and a flick coasts a little further","needs":"js","play":"drag","hint":"拖动波形","hint_en":"Drag to scrub","source":{"name":"UI Moments","url":"https://github.com/guanmo-ai/ui-moments/blob/main/gallery/originals/gestures.html","license":"MIT","author":"2026 guanmo-ai"},"prompt":"波形拖动：语音消息式胶囊卡片，左侧 40px 主色圆形播放钮，右接 30 根 3px 圆角波形条（高 10–44px，间距 2px）与时间读数。播放时每毫秒前进 1/60%，约 6 秒走完一遍并逐根点亮成主色；按住波形条左右拖动即跳到指针位置（整条轻缩 0.96），松手按 0.07 倍甩速补一段惯性并用阻尼弹簧（480ms）落定。方向键每次 5%，Home / End 到头尾。颜色读 --color-surface / --color-text / --color-muted / --color-line / --color-primary。","prompt_en":"Scrub wave: voice-note capsule with a 40px --color-primary play button, 30 rounded 3px bars (10-44px, 2px gaps) and a time readout. Playing advances 1/60% per ms (about 6s per pass) lighting bars in the accent; pressing the bars scrubs to the pointer (bars scale to .96) and release adds 7% of the flick as inertia, settling with a damped spring (480ms). Arrow keys step 5%, Home / End jump. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary.","id":"um-scrub-wave"}</script>
+<title>Scrub Wave</title>
+<script type="application/json" id="meta">{"en":"Scrub Wave","cat":"slider","desc":"Voice-note waveform: play lights the bars in turn, drag across to scrub anywhere and a flick coasts a little further","desc_en":"Voice-note waveform: play lights the bars in turn, drag across to scrub anywhere and a flick coasts a little further","needs":"js","play":"drag","hint":"Drag to scrub","hint_en":"Drag to scrub","source":{"name":"UI Moments","url":"https://github.com/guanmo-ai/ui-moments/blob/main/gallery/originals/gestures.html","license":"MIT","author":"2026 guanmo-ai"},"prompt":"Scrub wave: voice-note capsule with a 40px --color-primary play button, 30 rounded 3px bars (10-44px, 2px gaps) and a time readout. Playing advances 1/60% per ms (about 6s per pass) lighting bars in the accent; pressing the bars scrubs to the pointer (bars scale to .96) and release adds 7% of the flick as inertia, settling with a damped spring (480ms). Arrow keys step 5%, Home / End jump. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary.","prompt_en":"Scrub wave: voice-note capsule with a 40px --color-primary play button, 30 rounded 3px bars (10-44px, 2px gaps) and a time readout. Playing advances 1/60% per ms (about 6s per pass) lighting bars in the accent; pressing the bars scrubs to the pointer (bars scale to .96) and release adds 7% of the flick as inertia, settling with a damped spring (480ms). Arrow keys step 5%, Home / End jump. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary.","id":"um-scrub-wave","zh":"Scrub Wave"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -15,8 +15,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 #ghost{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.25);opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
 </style>
 <style data-comp>
-/* 波形拖动：改写自 UI Moments（MIT，© 2026 guanmo-ai，https://github.com/guanmo-ai/ui-moments）的 gallery/originals/gestures.html（#scrub-wave）与 interaction.mjs：保留 40px 播放钮、30 根波形高度表、3px 条 2px 间距、每毫秒 1/60% 播放速度、拖动跳转与 0.07 倍惯性 + 阻尼弹簧，外面包成语音条胶囊并补时间读数。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary */
+/* Wave drag: Adapted from  UI Moments (MIT, © 2026 guanmo-ai, https://github.com/guanmo-ai/ui-moments)of gallery/originals/gestures.html (#scrub-wave)and interaction.mjs: Keep 40px Play the button, 30 Root Wave Altitude Table, 3px items 2px Spacing, Per millisecond 1/60% Play speed, Drag Jump with 0.07 Inertity + Bouncing spring, Bread in voice-tied capsules and time readings.
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-primary */
 .c-um-scrub-wave{--sw-acc:var(--color-primary,#0a84ff);display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:30px;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.04),0 14px 30px -14px rgba(0,0,0,.28);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent}
 .c-um-scrub-wave .sw-play{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--sw-acc);color:#fff;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 14px -6px color-mix(in srgb,var(--sw-acc) 70%,transparent);transition:scale .13s cubic-bezier(.2,.9,.34,1.16)}
 .c-um-scrub-wave .sw-play:active{scale:.92}
@@ -35,20 +35,20 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <div class="c-um-scrub-wave" data-comp="um-scrub-wave">
-  <button class="sw-play" type="button" aria-pressed="false" aria-label="播放"><svg class="sw-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><svg class="sw-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg></button>
-  <div class="sw-bars" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35"></div>
+  <button class="sw-play" type="button" aria-pressed="false" aria-label="Play"><svg class="sw-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><svg class="sw-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg></button>
+  <div class="sw-bars" role="slider" tabindex="0" aria-label="Play Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35"></div>
   <span class="sw-time" aria-hidden="true">0:11</span>
 </div>
 </div>
 <div id="ghost"></div>
 <script data-comp>
-/* 波形拖动逻辑：播放每毫秒前进 1/60%；按住波形跳到指针处，松手补 0.07 倍惯性再用阻尼弹簧落定；方向键 5%，Home / End 到头尾 */
+/* Wave drag logic: Play every millisecond forwards 1/60%; Hold the wave shape to the pointer, Let go of your hand 0.07 I’m going to use the retarded springs again; Arrows 5%, Home / End End of story */
 (() => {
   const rm = matchMedia('(prefers-reduced-motion: reduce)')
   const ok = () => !rm.matches && !document.documentElement.classList.contains('paused')
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
   const rubber = (v, a, b, lim = 28) => { const e = clamp(v, a, b), ex = (v - e) * .35; return e + ex / (1 + Math.abs(ex) / lim) }
-  // 原版 interaction.mjs 的阻尼弹簧：exp(-15t)·(cos 13t, sin 13t)，最长 480ms，中途打断保留当前位置
+  // Original interaction.mjs Bouncing springs: exp(-15t)·(cos 13t, sin 13t), Maximum 480ms, Interrupt the current position
   const spring = (v, paint) => {
     let raf = 0
     const stop = () => { cancelAnimationFrame(raf); raf = 0 }
@@ -67,7 +67,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     }
     return { get value () { return v }, set, to, stop }
   }
-  // 拖拽：按住捕获指针，记最近 100ms 的轨迹算松手速度（松手前停顿越久速度越小）
+  // Drag: Hold on to the catch, Recently recorded 100ms The trail is fast (The longer the speed the smaller the longer the small)
   const drag = (h, o) => {
     let id = null, s = []
     h.addEventListener('pointerdown', (e) => {
@@ -101,7 +101,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       bars.setAttribute('aria-valuenow', Math.round(value)); bars.setAttribute('aria-valuetext', `${Math.round(value)}%`)
       time.textContent = `0:${String(s).padStart(2, '0')}`
     }
-    const pause = () => { cancelAnimationFrame(raf); raf = 0; play.setAttribute('aria-pressed', 'false'); play.setAttribute('aria-label', '播放') }
+    const pause = () => { cancelAnimationFrame(raf); raf = 0; play.setAttribute('aria-pressed', 'false'); play.setAttribute('aria-label', 'Play') }
     const run = (last) => {
       raf = requestAnimationFrame((now) => {
         if (!ok()) return pause()
@@ -111,7 +111,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       })
     }
     const pos = spring([value], ([n]) => set(n))
-    const start = () => { if (raf) return; pos.stop(); play.setAttribute('aria-pressed', 'true'); play.setAttribute('aria-label', '暂停'); run(0) }
+    const start = () => { if (raf) return; pos.stop(); play.setAttribute('aria-pressed', 'true'); play.setAttribute('aria-label', 'Pause'); run(0) }
     play.addEventListener('click', () => { if (raf) pause(); else start() })
     const from = (e) => pos.set([(e.clientX - box.left) / box.width * 100])
     drag(bars, {
@@ -133,25 +133,25 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const ghost = document.getElementById('ghost'), bars = el.querySelector('.sw-bars'), play = el.querySelector('.sw-play'); let raf = 0
   const hand = (v, on) => { const r = bars.getBoundingClientRect(); ghost.style.transform = `translate(${r.left + r.width * v / 100}px,${r.top + r.height / 2}px)`; ghost.style.opacity = on ? '1' : '0' }
   const tap = (on) => { if (!reduced) play.animate([{ scale: '1' }, { scale: '.9' }, { scale: '1' }], { duration: 260, easing: 'cubic-bezier(.2,.9,.34,1.16)' }); el.swPlay(on) }
-  const scrub = (later, to) => { // 隐形手指按住波形往回拖，松手
+  const scrub = (later, to) => { // The invisible finger holds the wave shape back, Hand
     const from = el.swValue(); let t0 = 0
     bars.dataset.drag = ''
     const f = (t) => {
@@ -164,7 +164,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     raf = requestAnimationFrame(f)
   }
   const DEMO = {
-    settle () { cancelAnimationFrame(raf); delete bars.dataset.drag; el.swSet(42) }, // 落定：播到四成
+    settle () { cancelAnimationFrame(raf); delete bars.dataset.drag; el.swSet(42) }, // Set: Forty percent
     loop (later) {
       later(() => tap(true), 400)
       later(() => tap(false), 2800)
@@ -181,7 +181,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

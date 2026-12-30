@@ -2,11 +2,9 @@
   "format": 1,
   "type": "system",
   "title": {
-    "zh": "素瓷 Alabaster",
     "en": "Alabaster"
   },
   "description": {
-    "zh": "给消费电子、精密硬件展示、个人效率软件和极简官网的高留白设计系统：纯白画布、素瓷雾灰分层、深炭文字，只用一种精密海蓝做交互；带硬件展示卡、规格对比矩阵、分段控制器、设置分组清单、指标 Bento 网格和深空炭灰深色主题。",
     "en": "A high-whitespace system for consumer hardware and minimal sites: white canvas, porcelain-gray layers, charcoal type, one precise blue, spec matrices, settings lists, bento metrics and a dark theme."
   },
   "categories": [
@@ -21,7 +19,7 @@
     "pricing",
     "dark-mode"
   ],
-  "lang": "zh",
+  "lang": "en",
   "license": "CC0-1.0",
   "author": {
     "login": "orderg-x",

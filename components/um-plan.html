@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>套餐单选</title>
-<script type="application/json" id="meta">{"id":"um-plan","zh":"套餐单选","en":"Plan Picker","cat":"input","desc":"三档套餐并排展示，切换时高亮边框带微扁挤压弹簧滑移并带着右上对勾落位","desc_en":"Three plan cards with a shared selection ring that squashes slightly and springs to the chosen tier","needs":"js","play":"press","hint":"点卡片切换","hint_en":"Pick a plan","source":{"name":"UI Moments","url":"https://github.com/guanmo-ai/ui-moments/blob/main/gallery/originals/inputs.html","license":"MIT","author":"2026 guanmo-ai"},"prompt":"套餐单选卡片：宽 256px 三列等宽卡片（高 86px、间距 8px、圆角 14px，--color-surface 底面），展示「基础版 免费」「专业版 ¥28/月」「团队版 ¥88/月」。未选卡悬停上浮 2px，公用 2px --color-primary 边框环右上角带 20px 圆形对勾角标；切换单选项时边框环以 500ms 弹簧滑到目标格，并叠加中途微微拉扁（scale 1.08, 0.94）的挤压回弹。多实例各自独立分组。颜色读 --color-surface / --color-text / --color-muted / --color-line / --color-primary，减少动效直接切位。","prompt_en":"Plan picker: 256px three-column grid (86px tall, 8px gap, 14px radius --color-surface cards) for Basic, Pro, and Team tiers. Unselected cards lift 2px on hover; a shared 2px --color-primary ring with a 20px check badge slides across with a 500ms spring and mid-flight squash (scale 1.08, .94). Multiple instances isolate radio groups automatically. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary; reduced motion snaps."}</script>
+<title>Plan Picker</title>
+<script type="application/json" id="meta">{"id":"um-plan","en":"Plan Picker","cat":"input","desc":"Three plan cards with a shared selection ring that squashes slightly and springs to the chosen tier","desc_en":"Three plan cards with a shared selection ring that squashes slightly and springs to the chosen tier","needs":"js","play":"press","hint":"Pick a plan","hint_en":"Pick a plan","source":{"name":"UI Moments","url":"https://github.com/guanmo-ai/ui-moments/blob/main/gallery/originals/inputs.html","license":"MIT","author":"2026 guanmo-ai"},"prompt":"Plan picker: 256px three-column grid (86px tall, 8px gap, 14px radius --color-surface cards) for Basic, Pro, and Team tiers. Unselected cards lift 2px on hover; a shared 2px --color-primary ring with a 20px check badge slides across with a 500ms spring and mid-flight squash (scale 1.08, .94). Multiple instances isolate radio groups automatically. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary; reduced motion snaps.","prompt_en":"Plan picker: 256px three-column grid (86px tall, 8px gap, 14px radius --color-surface cards) for Basic, Pro, and Team tiers. Unselected cards lift 2px on hover; a shared 2px --color-primary ring with a 20px check badge slides across with a 500ms spring and mid-flight squash (scale 1.08, .94). Multiple instances isolate radio groups automatically. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary; reduced motion snaps.","zh":"Plan Picker"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 套餐单选：改写自 UI Moments（MIT，© 2026 guanmo-ai，https://github.com/guanmo-ai/ui-moments）的 gallery/originals/inputs.html（#plan-picker）：保留三列 86px 卡片、公用高亮框 500ms 弹簧滑移与 1.08×0.94 挤压回弹，改中文虚构档位并支持同页多实例。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary */
+/* Menu: Adapted from  UI Moments (MIT, © 2026 guanmo-ai, https://github.com/guanmo-ai/ui-moments)of gallery/originals/inputs.html (#plan-picker): Keep three columns 86px Cards, Public Highlighting Box 500ms Spring Slide with 1.08×0.94 Squeeze back, Change Chinese fictional slots and support multiple examples of same page.
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-primary */
 .c-um-plan{--pl-acc:var(--color-primary,#0a84ff);--pl-sp:cubic-bezier(.3,1.45,.5,1);--pl-ea:cubic-bezier(.16,1,.3,1);--pl-gap:8px;--pl-i:1;position:relative;box-sizing:border-box;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--pl-gap);width:256px;margin:0;padding:0;border:0;font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-um-plan label{position:relative;display:grid;align-content:center;gap:3px;height:86px;padding:0 10px;box-sizing:border-box;border:1px solid var(--color-line,rgba(0,0,0,.09));border-radius:14px;background:var(--color-surface,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 6px rgba(0,0,0,.05);cursor:pointer;transition:translate .3s var(--pl-sp),scale .12s}
 .c-um-plan label:hover:not(:has(input:checked)){translate:0 -2px}
@@ -36,13 +36,13 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <div class="stage-fit">
 <fieldset class="c-um-plan" data-comp="um-plan" style="--pl-i:1">
   <span class="pl-ring" aria-hidden="true"></span>
-  <label><input type="radio" name="um-plan" value="basic"><b>基础版</b><small>免费</small></label>
-  <label><input type="radio" name="um-plan" value="pro" checked><b>专业版</b><small>¥28/月</small></label>
-  <label><input type="radio" name="um-plan" value="team"><b>团队版</b><small>¥88/月</small></label>
+  <label><input type="radio" name="um-plan" value="basic"><b>Basic version</b><small>Free</small></label>
+  <label><input type="radio" name="um-plan" value="pro" checked><b>Pro</b><small>¥28/mo</small></label>
+  <label><input type="radio" name="um-plan" value="team"><b>Team version</b><small>¥88/mo</small></label>
 </fieldset>
 </div>
 <script data-comp>
-/* 套餐单选逻辑：隔离每实例单选组，切换时滑移高亮框并触发 1.08×0.94 挤压动画 */
+/* The menu logic: Dissociate single groups for each instance, Toggle slides the highlight box and triggers 1.08×0.94 Squeeze Animation */
 (() => {
   const rm = matchMedia('(prefers-reduced-motion: reduce)')
   const ok = () => !rm.matches && !document.documentElement.classList.contains('paused')
@@ -68,21 +68,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const DEMO = {
     settle () { el.plGo(1, false) },
     loop (later) {
@@ -102,7 +102,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>温控调节环</title>
-<script type="application/json" id="meta">{"id":"hmi-thermostat-ring","zh":"温控调节环","en":"Thermostat Ring","cat":"embedded","desc":"圆形温度设定环，目标 / 室温双显，制冷 / 制热 / 自动三模式","desc_en":"A circular setpoint ring showing target and room temperature with cool, heat and auto modes","needs":"js","play":"drag","hint":"拖动设温度","hint_en":"Drag to set temp","source":null,"prompt":"温控调节环：左边是 SVG 画的圆形设定环，280° 弧加 29 根刻度，圆心是等宽大目标温度和单位，环下面一行是室温读数。沿着环拖动就能改目标温度，右下角两个加减键每次 0.5 ℃。右边三个模式键（制冷 / 制热 / 自动）切换模式，选中的那个填成实底，环的颜色跟着模式走。纯色分层加 1px 边框，没有模糊没有光晕，方便 1:1 转 LVGL。颜色读 --color-bg / --color-surface / --color-text / --color-muted / --color-line / --color-primary。","prompt_en":"Thermostat ring: a circular setpoint ring drawn in SVG with 29 ticks, a big tabular target temperature in the center with the room temperature below it. Drag around the ring or tap the minus and plus keys to change the target; three mode keys switch cool, heat and auto, and the ring color follows the mode. Flat fills and 1px borders only, for a 1:1 LVGL port. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary; reduced motion: instant."}</script>
+<title>Thermostat Ring</title>
+<script type="application/json" id="meta">{"id":"hmi-thermostat-ring","en":"Thermostat Ring","cat":"embedded","desc":"A circular setpoint ring showing target and room temperature with cool, heat and auto modes","desc_en":"A circular setpoint ring showing target and room temperature with cool, heat and auto modes","needs":"js","play":"drag","hint":"Drag to set temp","hint_en":"Drag to set temp","source":null,"prompt":"Thermostat ring: a circular setpoint ring drawn in SVG with 29 ticks, a big tabular target temperature in the center with the room temperature below it. Drag around the ring or tap the minus and plus keys to change the target; three mode keys switch cool, heat and auto, and the ring color follows the mode. Flat fills and 1px borders only, for a 1:1 LVGL port. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary; reduced motion: instant.","prompt_en":"Thermostat ring: a circular setpoint ring drawn in SVG with 29 ticks, a big tabular target temperature in the center with the room temperature below it. Drag around the ring or tap the minus and plus keys to change the target; three mode keys switch cool, heat and auto, and the ring color follows the mode. Flat fills and 1px borders only, for a 1:1 LVGL port. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary; reduced motion: instant.","zh":"Thermostat Ring"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#e6e8ec;--color-surface:#fff;--color-text:#111418;--color-muted:#58616d;--color-line:rgba(17,20,24,.18);--color-primary:#0b6fd4;--color-ok:#0d7a43;--color-warning:#a15c00;--color-danger:#c0271f;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#0d0f12;--color-surface:#1a1d22;--color-text:#eef1f5;--color-muted:#9099a5;--color-line:rgba(255,255,255,.2);--color-primary:#3d9bff;--color-ok:#3ddc84;--color-warning:#ffb020;--color-danger:#ff5247}
@@ -14,7 +14,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 温控调节环。颜色读设计变量：--color-surface / --color-text / --color-muted / --color-line / --color-primary */
+/* Temperature Regulator. Colour Read Design Variables: --color-surface / --color-text / --color-muted / --color-line / --color-primary */
 .c-hmi-thermostat-ring{--tr-acc:var(--color-primary,#0b6fd4);width:320px;height:204px;box-sizing:border-box;padding:8px;display:grid;grid-template-columns:168px minmax(0,1fr);gap:8px;background:var(--color-surface,#fff);border:1px solid var(--color-line,rgba(0,0,0,.18));border-radius:6px;font-family:var(--font-sans,system-ui);outline:none;touch-action:none}
 .c-hmi-thermostat-ring[data-mode=heat]{--tr-acc:var(--color-warning,#a15c00)}
 .c-hmi-thermostat-ring[data-mode=auto]{--tr-acc:var(--color-ok,#0d7a43)}
@@ -43,7 +43,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 </head>
 <body>
 <div class="stage-fit">
-<div class="c-hmi-thermostat-ring" data-comp="hmi-thermostat-ring" role="slider" tabindex="0" aria-label="目标温度" aria-valuemin="16" aria-valuemax="30" aria-valuenow="22.5" data-min="16" data-max="30" data-step="0.5" data-value="22.5" data-room="21.0" data-mode="cool">
+<div class="c-hmi-thermostat-ring" data-comp="hmi-thermostat-ring" role="slider" tabindex="0" aria-label="Target temperature" aria-valuemin="16" aria-valuemax="30" aria-valuenow="22.5" data-min="16" data-max="30" data-step="0.5" data-value="22.5" data-room="21.0" data-mode="cool">
   <div class="tr-left">
     <div class="tr-ring">
       <svg class="tr-svg" viewBox="0 0 160 160" aria-hidden="true">
@@ -54,15 +54,15 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       </svg>
       <div class="tr-read"><b class="tr-num">22.5</b><span class="tr-unit">℃</span></div>
     </div>
-    <div class="tr-room">室温 21.0 ℃</div>
+    <div class="tr-room">Room 21.0 ℃</div>
   </div>
   <div class="tr-right">
-    <button type="button" data-mode="cool" aria-pressed="true">制冷</button>
-    <button type="button" data-mode="heat" aria-pressed="false">制热</button>
-    <button type="button" data-mode="auto" aria-pressed="false">自动</button>
+    <button type="button" data-mode="cool" aria-pressed="true">Cool</button>
+    <button type="button" data-mode="heat" aria-pressed="false">Heat</button>
+    <button type="button" data-mode="auto" aria-pressed="false">Auto</button>
     <div class="tr-step">
-      <button type="button" data-d="-1" aria-label="降温"><svg viewBox="0 0 24 24"><path d="M5 12l14 0"/></svg></button>
-      <button type="button" data-d="1" aria-label="升温"><svg viewBox="0 0 24 24"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg></button>
+      <button type="button" data-d="-1" aria-label="Warming"><svg viewBox="0 0 24 24"><path d="M5 12l14 0"/></svg></button>
+      <button type="button" data-d="1" aria-label="Heating"><svg viewBox="0 0 24 24"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg></button>
     </div>
   </div>
 </div>
@@ -87,7 +87,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       fill.setAttribute('d', k > 0.001 ? arc(A0, a) : '')
       const [tx, ty] = pt(a, R)
       thumb.setAttribute('transform', `translate(${tx.toFixed(1)} ${ty.toFixed(1)})`)
-      num.textContent = val.toFixed(1); room.textContent = `室温 ${(+el.dataset.room).toFixed(1)} ℃`
+      num.textContent = val.toFixed(1); room.textContent = `Room ${(+el.dataset.room).toFixed(1)} ℃`
       el.dataset.mode = mode; el.setAttribute('aria-valuenow', val); el.dataset.value = val
       modes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)))
       ticks.forEach((t, i) => t.classList.toggle('on', i <= k * N + 0.001))
@@ -126,7 +126,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
   const later = (fn, ms) => { const id = setTimeout(() => { timers = timers.filter(t => t !== id); if (playing && !busy()) fn() }, ms); timers.push(id) }
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !busy() && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const seq = [[22.5, 'cool'], [18, 'cool'], [26, 'heat'], [24, 'auto'], [22.5, 'cool']]; let i = 0
   const DEMO = {
     settle () { el.trTo(22.5, 'cool') },

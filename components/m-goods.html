@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>商品卡片</title>
-<script type="application/json" id="meta">{"id":"m-goods","zh":"商品卡片","en":"Goods Card","cat":"shop","desc":"两列商品卡，点加号一颗小球飞进角落购物车角标，数字加一","desc_en":"Two-column product cards; tapping plus arcs a dot into the cart badge","needs":"js","play":"press","hint":"点加号","hint_en":"Tap +","source":{"name":"TDesign 零售模板","url":"https://github.com/Tencent/tdesign-miniprogram-starter-retail/blob/main/components/goods-card/index.wxml","license":"MIT","author":"2021-present TDesign"},"prompt":"两列商品卡片：总宽 296px，顶部右侧带迷你购物车胶囊与 --color-danger 计数角标，下方两张圆角 14px 的 --color-surface 商品卡。每张卡上部 66px 用纯 CSS 渐变画商品图，下部显示商品名、销量（--color-muted）、--color-danger 现价与划线原价、右下角 22px 圆形加号按钮。点加号按按钮到角标位移生成一颗 9px 红球，沿抛物线飞入购物车（460ms），落点瞬间角标数字加一并弹簧放大回弹。减少动效时直接数字加一。","prompt_en":"Two-column goods grid (296px wide) with a top-right mini cart pill and --color-danger badge. Each 14px-radius --color-surface card has a 66px CSS-drawn artwork top, title, --color-muted sales count, --color-danger price with struck original price, and a 22px round plus button. Tapping plus arcs a 9px dot over 460ms into the cart badge, incrementing and spring-popping the count. Reduced motion updates immediately."}</script>
+<title>Goods Card</title>
+<script type="application/json" id="meta">{"id":"m-goods","en":"Goods Card","cat":"shop","desc":"Two-column product cards; tapping plus arcs a dot into the cart badge","desc_en":"Two-column product cards; tapping plus arcs a dot into the cart badge","needs":"js","play":"press","hint":"Tap +","hint_en":"Tap +","source":{"name":"TDesign Retail Template","url":"https://github.com/Tencent/tdesign-miniprogram-starter-retail/blob/main/components/goods-card/index.wxml","license":"MIT","author":"2021-present TDesign"},"prompt":"Two-column goods grid (296px wide) with a top-right mini cart pill and --color-danger badge. Each 14px-radius --color-surface card has a 66px CSS-drawn artwork top, title, --color-muted sales count, --color-danger price with struck original price, and a 22px round plus button. Tapping plus arcs a 9px dot over 460ms into the cart badge, incrementing and spring-popping the count. Reduced motion updates immediately.","prompt_en":"Two-column goods grid (296px wide) with a top-right mini cart pill and --color-danger badge. Each 14px-radius --color-surface card has a 66px CSS-drawn artwork top, title, --color-muted sales count, --color-danger price with struck original price, and a 22px round plus button. Tapping plus arcs a 9px dot over 460ms into the cart badge, incrementing and spring-popping the count. Reduced motion updates immediately.","zh":"Goods Card"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 商品卡片 改写自 TDesign 小程序零售模板（MIT，© 2021-present TDesign，https://github.com/Tencent/tdesign-miniprogram-starter-retail）的 goods-card：卡片上下结构、价格与右下角加购按钮；商品图用 CSS 重画，新增小球抛物线飞入角标。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger */
+/* Product Card Adapted from  TDesign Applet retail template (MIT, © 2021-present TDesign, https://github.com/Tencent/tdesign-miniprogram-starter-retail)of goods-card: Card Up and Down Structure, Price and Bottom Right Purchase button; Use of commodity maps CSS Redraw, Add a small ball parabola to the corner.
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger */
 .c-m-goods{position:relative;width:296px;display:grid;gap:6px;font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-m-goods .gd-top{display:flex;align-items:center;justify-content:space-between;height:24px;padding:0 2px}
 .c-m-goods .gd-hd{font-size:12px;font-weight:600;color:var(--color-muted,#76756f)}
@@ -51,31 +51,31 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <div class="stage-fit">
 <div class="c-m-goods" data-comp="m-goods">
   <div class="gd-top">
-    <span class="gd-hd">今日推荐</span>
+    <span class="gd-hd">Recommended today</span>
     <span class="gd-cart" aria-live="polite"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 4h2.2l1.6 8.2h8.8l1.6-6H5.6"/><circle cx="7.8" cy="15.6" r="1.2"/><circle cx="14.2" cy="15.6" r="1.2"/></svg><b class="gd-badge">2</b></span>
   </div>
   <div class="gd-grid">
     <article class="gd-card">
       <div class="gd-pic a" aria-hidden="true"></div>
       <div class="gd-body">
-        <div class="gd-title">桂花冷萃茶</div>
-        <div class="gd-sold">已售 320</div>
-        <div class="gd-down"><span class="gd-price"><small>¥</small>19</span><span class="gd-orig">¥25</span><button class="gd-add" type="button" aria-label="桂花冷萃茶加入购物车"><svg viewBox="0 0 14 14"><path d="M7 2.5v9M2.5 7h9"/></svg></button></div>
+        <div class="gd-title">Iced tea</div>
+        <div class="gd-sold">Sold 320</div>
+        <div class="gd-down"><span class="gd-price"><small>¥</small>19</span><span class="gd-orig">¥25</span><button class="gd-add" type="button" aria-label="Cold Tea to join the shopping car"><svg viewBox="0 0 14 14"><path d="M7 2.5v9M2.5 7h9"/></svg></button></div>
       </div>
     </article>
     <article class="gd-card">
       <div class="gd-pic b" aria-hidden="true"></div>
       <div class="gd-body">
-        <div class="gd-title">海盐黄油卷</div>
-        <div class="gd-sold">已售 186</div>
-        <div class="gd-down"><span class="gd-price"><small>¥</small>24</span><span class="gd-orig">¥29</span><button class="gd-add" type="button" aria-label="海盐黄油卷加入购物车"><svg viewBox="0 0 14 14"><path d="M7 2.5v9M2.5 7h9"/></svg></button></div>
+        <div class="gd-title">Salt roll</div>
+        <div class="gd-sold">Sold 186</div>
+        <div class="gd-down"><span class="gd-price"><small>¥</small>24</span><span class="gd-orig">¥29</span><button class="gd-add" type="button" aria-label="Salt oil bulbs join the shopping car"><svg viewBox="0 0 14 14"><path d="M7 2.5v9M2.5 7h9"/></svg></button></div>
       </div>
     </article>
   </div>
 </div>
 </div>
 <script data-comp>
-/* 商品卡片：点加号算按钮到角标坐标，抛物线飞入后计数加一并弹跳。支持一页多实例。 */
+/* Product Card: Point plus button to corner coordinates, The parabolic line goes in and bounces together. Supports more than one page.  */
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   document.querySelectorAll('.c-m-goods').forEach((el) => {
@@ -107,21 +107,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const adds = el.querySelectorAll('.gd-add')
   const tap = (i, later) => { adds[i].classList.add('is-press'); later(() => { adds[i].classList.remove('is-press'); adds[i].click() }, 110) }
   const DEMO = {
@@ -143,7 +143,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

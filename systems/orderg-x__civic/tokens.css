@@ -1,106 +1,106 @@
-/* 设计系统「明政 Civic」的设计变量：公共服务、公益组织、健康与社会保障类办事流程。
-   洁白纸面、暖石分块、炭墨正文；松绿只给「往下走」的主按钮和办结；深靛蓝只给链接；
-   正红只给错误与必填阻断，琥珀只给时限提醒；亮黄只给键盘焦点。
-   用法：每屏先 <link rel="stylesheet" href="tokens.css">，再 link components.css；<body class="canvas"> 铺底色和默认字体。
-   两套主题：默认「日间高对比」（浅色，也可写 data-theme="light"，在深色里嵌一块浅色）；data-theme="dark" 是「夜间护眼」。
-   给某一块加 data-theme 就只换那一块，组件不用改。
-   所有对比度按 WCAG 2.x 相对亮度公式计算，取两位小数后舍去（不四舍五入），与 components.html 的矩阵逐项一致。
-   大字：19px 粗体（≥ 18.66px 粗体）或 24px 以上，AAA 门槛 4.5 : 1；其余正文 AAA 门槛 7 : 1。 */
+/* Design system“Civic”Design Variables: Public service, Public interest organizations, Health and social security processes.
+   White paper, Hot stone, Charcoal Body; Green only gives“Down”Main buttons and closings; Blue only gives links;
+   It’s only for error and for default, Amber only gives time-calls; Light yellow only gives keyboard focus.
+   Usage: Every screen first <link rel="stylesheet" href="tokens.css">, Again link components.css; <body class="canvas"> Blank and default fonts.
+   Two sets of themes: Default“Daytime heights” (Light, Can also be written data-theme="light", A light color in the dark); data-theme="dark" Yes“Night eye care”.
+   Add a piece data-theme Just change that piece, Components need to be changed.
+   All Contrast By WCAG 2.x Relative Brightness Formula, Take two small numbers (Do not round), and components.html The matrix is consistent.
+   Display: 19px Bold (≥ 18.66px Bold)Or 24px and up, AAA Litre 4.5 : 1; Other Body AAA Litre 7 : 1.  */
 :root,
 [data-theme="light"] {
   color-scheme: light;
 
-  /* 中性：纸面、分块、线、字（换主题只改这里） */
-  --color-bg: #FFFFFF;              /* 洁白纸面：整页画布（炭墨字 19.58:1，次要字 7.55:1） */
-  --color-surface: #F3F4F6;         /* 暖石分块：信息块、摘要、表单分组（炭墨字 17.79:1，次要字 6.86:1） */
-  --color-surface-2: #E5E7EB;       /* 次分块：表头、按下态、次按钮（炭墨字 15.82:1） */
-  --color-line: #D1D5DB;            /* 分隔线：行间、卡片描边（装饰线，不承载信息） */
-  --color-line-strong: #0B0C0C;     /* 控件边：输入框、单选、复选一律 2px 炭墨（对纸面 19.58:1） */
-  --color-text: #0B0C0C;            /* 纯炭墨 · 正文（对纸面 19.58:1，对暖石 17.79:1） */
-  --color-muted: #4B5563;           /* 次要文字：提示、说明、表头（对纸面 7.55:1 AAA；对暖石 6.86:1 AA） */
+  /* Neutral: Paper, Split, Rule, chars (This is the only place to change the subject) */
+  --color-bg: #FFFFFF;              /* White paper: Whole page (Charcoal 19.58:1, Secondary 7.55:1) */
+  --color-surface: #F3F4F6;         /* Hot stone: InfoBox, Summary, Form groups (Charcoal 17.79:1, Secondary 6.86:1) */
+  --color-surface-2: #E5E7EB;       /* Sub-blocks: Header, Press the down, Secondary (Charcoal 15.82:1) */
+  --color-line: #D1D5DB;            /* Divider: Lines, Cardside (Decorated line, Can not open message) */
+  --color-line-strong: #0B0C0C;     /* Control Edge: Input, Radio, All elections 2px Charcoal (On paper 19.58:1) */
+  --color-text: #0B0C0C;            /* Pure carbon · Body (On paper 19.58:1, Heatstone 17.79:1) */
+  --color-muted: #4B5563;           /* Secondary Text: Tip, Notes, Header (On paper 7.55:1 AAA; Heatstone 6.86:1 AA) */
 
-  /* 主操作：公共服务松绿 + 3px 深绿实体底台（零模糊、零投影） */
-  --color-primary: #006837;         /* 松绿：主按钮实心（白字 6.91:1，19px 粗体属大字 AAA） */
-  --color-primary-hover: #005A30;   /* 悬停（白字 8.38:1） */
-  --color-primary-ledge: #003B1F;   /* 深绿实体底台：按钮底部 3px 台阶 */
-  --color-primary-ink: #FFFFFF;     /* 松绿实心上的字 */
-  --color-secondary: #F3F4F6;       /* 次按钮：暖石底 + 炭墨字 17.79:1 */
+  /* Primary: A green public service + 3px The deep green entity (Zero Fuzzy, Zero Projection) */
+  --color-primary: #006837;         /* Pine: Main Button Solid (White text 6.91:1, 19px Bold is large AAA) */
+  --color-primary-hover: #005A30;   /* Hover (White text 8.38:1) */
+  --color-primary-ledge: #003B1F;   /* The deep green entity: Button Bottom 3px Steps */
+  --color-primary-ink: #FFFFFF;     /* The word on the loose green heart */
+  --color-secondary: #F3F4F6;       /* Secondary: Warm stone + Charcoal 17.79:1 */
   --color-secondary-hover: #E5E7EB;
-  --color-secondary-ledge: #6B7280; /* 次按钮底台（对纸面 4.83:1） */
-  --color-danger: #C41E1E;          /* 不可撤回操作按钮：正红实心（白字 5.91:1，大字 AAA） */
-  --color-danger-hover: #A51B1B;    /* 悬停（白字 7.57:1） */
+  --color-secondary-ledge: #6B7280; /* Subbutton Bottom (On paper 4.83:1) */
+  --color-danger: #C41E1E;          /* Unrevoked Operation Button: It’s real (White text 5.91:1, Display AAA) */
+  --color-danger-hover: #A51B1B;    /* Hover (White text 7.57:1) */
   --color-danger-ledge: #6E1111;
 
-  /* 链接：深靛蓝，永远带下划线 */
-  --color-link: #1D5B9B;            /* 链接（对纸面 6.94:1，对暖石 6.31:1） */
-  --color-link-hover: #003078;      /* 悬停（对纸面 12.39:1） */
-  --color-link-visited: #4C2C92;    /* 访问过（对纸面 10.08:1） */
+  /* Links: Deep blue, Always take the line */
+  --color-link: #1D5B9B;            /* Links (On paper 6.94:1, Heatstone 6.31:1) */
+  --color-link-hover: #003078;      /* Hover (On paper 12.39:1) */
+  --color-link-visited: #4C2C92;    /* Visited (On paper 10.08:1) */
 
-  /* 语义：实色给色条、边框、实心标题条（白字粗体）；-ink 给浅底与纸面上的小字（全部 ≥ 7:1） */
-  --color-success: #006837;         /* 正常 / 通过 / 办结（白字 6.91:1） */
-  --color-success-ink: #004B28;     /* 对纸面 10.30:1，对 success-soft 8.96:1 */
+  /* Semantic: True color to color, Border, Solid Title (White Bold); -ink A little word for the bottom and the paper (All ≥ 7:1) */
+  --color-success: #006837;         /* OK / Passed / To finish (White text 6.91:1) */
+  --color-success-ink: #004B28;     /* On paper 10.30:1, Yes success-soft 8.96:1 */
   --color-success-soft: #E6F2EA;
-  --color-info: #1D5B9B;            /* 通知（白字 6.94:1） */
-  --color-info-ink: #164A80;        /* 对纸面 9.03:1，对 info-soft 7.84:1 */
+  --color-info: #1D5B9B;            /* Alerts (White text 6.94:1) */
+  --color-info-ink: #164A80;        /* On paper 9.03:1, Yes info-soft 7.84:1 */
   --color-info-soft: #E8F0F8;
-  --color-error: #C41E1E;           /* 错误 / 必填阻断（白字 5.91:1；5px 左侧粗红条、错误框边） */
-  --color-error-ink: #9B1C1C;       /* 错误说明文字：对纸面 8.15:1，对暖石 7.40:1，对 error-soft 7.23:1 */
+  --color-error: #C41E1E;           /* Error / Blank (White text 5.91:1; 5px Left red line, Error Box) */
+  --color-error-ink: #9B1C1C;       /* Error description text: On paper 8.15:1, Heatstone 7.40:1, Yes error-soft 7.23:1 */
   --color-error-soft: #FDEEEE;
-  --color-warning: #B45309;         /* 时限提醒（白字 5.02:1，只做色条和粗体标题条） */
-  --color-warning-ink: #8A3A0A;     /* 对纸面 7.80:1，对 warning-soft 7.11:1 */
+  --color-warning: #B45309;         /* Time Reminders (White text 5.02:1, Only color bars and bold headlines) */
+  --color-warning-ink: #8A3A0A;     /* On paper 7.80:1, Yes warning-soft 7.11:1 */
   --color-warning-soft: #FDF3E6;
-  --color-status-ink: #FFFFFF;      /* 语义实色上的字 */
+  --color-status-ink: #FFFFFF;      /* Words on synonyms */
 
-  /* 焦点：3px 亮黄底块 + 2px 纯黑下沿；只给键盘焦点，绝不做装饰色 */
-  --color-focus: #FFDD00;           /* 亮黄（炭墨字 14.54:1） */
-  --color-focus-ink: #0B0C0C;       /* 黄底上的字 */
-  --color-focus-edge: #0B0C0C;      /* 焦点下沿 / 输入框内圈 */
+  /* Focus: 3px Yellow Floor + 2px Pure darkness; Focus on the keyboard, No decorations */
+  --color-focus: #FFDD00;           /* Light Yellow (Charcoal 14.54:1) */
+  --color-focus-ink: #0B0C0C;       /* Words on Yellow Bottom */
+  --color-focus-edge: #0B0C0C;      /* Below Focus / Enter the inner circle of the box */
 
-  /* 其他 */
-  --color-inverse: #0B0C0C;         /* 反色条：贴顶服务条、页脚 */
-  --color-inverse-ink: #FFFFFF;     /* 反色上的字（19.58:1） */
-  --color-inverse-muted: #D1D5DB;   /* 反色上的次要字（13.29:1） */
+  /* Other */
+  --color-inverse: #0B0C0C;         /* Antichromatic bar: Top service note, Footer */
+  --color-inverse-ink: #FFFFFF;     /* Inverse Words (19.58:1) */
+  --color-inverse-muted: #D1D5DB;   /* Secondary Words on Inverse (13.29:1) */
   --color-overlay: rgb(11 12 12 / 0.55);
-  --color-track: #D1D5DB;           /* 进度条底、未到步骤 */
+  --color-track: #D1D5DB;           /* Bottom of the progress bar, Not yet reached */
 
-  /* 阴影：零。层次全靠底色和实线；这两个变量只为兼容，值保持为 none */
+  /* Shadow: 0. Levels are based on bottom color and line; These two variables are compatible only, Keep Value As none */
   --shadow-none: none;
   --ring-hairline: inset 0 0 0 1px var(--color-line);
 }
 
 :root {
-  /* 字体：只用系统字体；编号、金额、日期一律等宽数字（tabular-nums） */
+  /* Type: System font only; ID, Amount, Date and number (tabular-nums) */
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans SC", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace;
   --numeric: tabular-nums;
 
-  /* 字号阶梯：正文 19（手机 18），最小 14，不再往下 */
-  --text-xs: 14px;       /* 角标、表格脚注、色值 */
-  --text-sm: 16px;       /* 提示、说明、表头 */
-  --text-body: 19px;     /* 正文、输入、按钮 */
-  --text-lead: 24px;     /* 导语 */
-  --text-h4: 19px;       /* 小标题（粗体） */
-  --text-h3: 24px;       /* 卡片 / 分组标题 */
-  --text-h2: 32px;       /* 区块标题 */
-  --text-h1: 44px;       /* 页面标题 */
-  --text-display: 60px;  /* 首屏 */
+  /* Type scale: Body 19 (Phone 18), Minimum 14, No more down */
+  --text-xs: 14px;       /* Corner, Footnotes to Table, Hex */
+  --text-sm: 16px;       /* Tip, Notes, Header */
+  --text-body: 19px;     /* Body, Input, Buttons */
+  --text-lead: 24px;     /* Guide */
+  --text-h4: 19px;       /* Subheading (Bold) */
+  --text-h3: 24px;       /* Cards / Group Title */
+  --text-h2: 32px;       /* Block Title */
+  --text-h1: 44px;       /* Page Title */
+  --text-display: 60px;  /* First Screen */
 
-  /* 字重：只用两档 */
+  /* Weight: Only in two */
   --weight-regular: 400;
   --weight-bold: 700;
 
-  /* 行高 */
-  --leading-tight: 1.1;    /* 首屏、回执编号 */
-  --leading-heading: 1.25; /* 标题 */
-  --leading-ui: 1.3;       /* 按钮、标签、表格 */
-  --leading-body: 1.55;    /* 正文 */
+  /* Line height */
+  --leading-tight: 1.1;    /* First Screen, Echo No */
+  --leading-heading: 1.25; /* Title */
+  --leading-ui: 1.3;       /* Buttons, Tags, Tables */
+  --leading-body: 1.55;    /* Body */
 
-  /* 行宽：正文段落不超过 66ch（约 36 个汉字），表单输入按内容定宽 */
+  /* Width: Text paragraph does not exceed 66ch (Book 36 Word), Form input is wide by content */
   --measure: 66ch;
   --container: 1160px;
   --gutter: 32px;
 
-  /* 间距：4px 起步；组件内 8–24，分组之间 32–48，区块之间 64–96 */
+  /* Spacing: 4px Started; Inner Component 8–24, Between Grouping 32–48, Between Blocks 64–96 */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -114,17 +114,17 @@
   --space-11: 80px;
   --space-12: 96px;
 
-  /* 点击目标：最小 48×48；控件高 48，大按钮 56 */
+  /* Click the target: Minimum 48×48; Control High 48, Big Button 56 */
   --target-min: 48px;
   --control: 48px;
   --control-lg: 56px;
-  --choice: 32px;          /* 单选、复选的可见框（整行 ≥ 48px 可点） */
+  --choice: 32px;          /* Radio, Visible box for check (Line ≥ 48px It’s good) */
 
-  /* 圆角：克制，0 或 2px */
+  /* Radius: Restraint, 0 Or 2px */
   --radius-0: 0;
   --radius: 2px;
 
-  /* 线：发丝 1、控件 2、强调 5；实体底台 3；焦点 3 + 下沿 2 */
+  /* Rule: Fancy 1, Controls 2, Accent 5; Entity Bottom 3; Focus 3 + Bottom 2 */
   --hairline: 1px;
   --border-control: 2px;
   --border-thick: 5px;
@@ -132,70 +132,70 @@
   --focus-width: 3px;
   --focus-edge: 2px;
 
-  /* 层级 */
+  /* Level */
   --z-nav: 50;
 
-  /* 动效：只做颜色过渡；按下时台阶塌 3px；不弹、不闪 */
+  /* Motion: Only color transitions; Press the staircase 3px; Not playing, No */
   --ease: cubic-bezier(.2, .7, .2, 1);
   --dur-fast: 100ms;
   --dur: 180ms;
 }
 
-/* 手机：正文与输入降到 18px（所有用 --text-body 的地方一起换） */
+/* Phone: Body and Input Down 18px (All for --text-body We’ll change places together) */
 @media (max-width: 640px) {
   :root { --text-body: 18px; --text-h4: 18px; --text-display: 44px; }
 }
 
-/* 夜间护眼：深炭底不用纯黑，正文用暖石白不用纯白；文字对画布与分块 ≥ 7:1。
-   主按钮换亮松绿配炭墨字，链接换浅靛蓝，错误换珊瑚红，提醒换明琥珀；焦点仍是亮黄底块，下沿换成暖石白。
-   <html data-theme="dark">（或给某一块加）。网页要跟随系统时，把选择器换成 @media (prefers-color-scheme: dark) { :root { … } } */
+/* Night eye care: Deep coal is not pure black, In the text, it’s warm white, not white; Text to canvas and split ≥ 7:1.
+   Main button for pine green with carbon ink, Links to aphid blue, Wrong for coral red, Synchronising folder; The focus is still the bright yellow bottom, Change to warm white.
+   <html data-theme="dark"> (Or add a piece to it). When the web page follows the system, Replace Selector with @media (prefers-color-scheme: dark) { :root { … } } */
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --color-bg: #0F1214;              /* 深炭画布（正文 17.08:1，次要字 10.34:1） */
-  --color-surface: #171B1F;         /* 分块（正文 15.73:1，次要字 9.52:1） */
-  --color-surface-2: #20262B;       /* 次分块（正文 13.89:1，次要字 8.41:1） */
+  --color-bg: #0F1214;              /* Deep Charcoal (Body 17.08:1, Secondary 10.34:1) */
+  --color-surface: #171B1F;         /* Split (Body 15.73:1, Secondary 9.52:1) */
+  --color-surface-2: #20262B;       /* Sub-blocks (Body 13.89:1, Secondary 8.41:1) */
   --color-line: #2F373E;
-  --color-line-strong: #9AA4AE;     /* 控件边（对画布 7.42:1，对分块 6.83:1） */
-  --color-text: #F3F4F6;            /* 暖石白正文（对画布 17.08:1） */
-  --color-muted: #B9C1CB;           /* 次要文字（对画布 10.34 / 分块 9.52 / 次分块 8.41） */
+  --color-line-strong: #9AA4AE;     /* Control Edge (To canvas 7.42:1, Splitting 6.83:1) */
+  --color-text: #F3F4F6;            /* Hot White Text (To canvas 17.08:1) */
+  --color-muted: #B9C1CB;           /* Secondary Text (To canvas 10.34 / Split 9.52 / Sub-blocks 8.41) */
 
-  --color-primary: #3DD68C;         /* 亮松绿：主按钮实心配炭墨字 10.44:1 */
-  --color-primary-hover: #66E3A6;   /* 悬停（炭墨字 12.22:1） */
+  --color-primary: #3DD68C;         /* Glossy green: Main button with carbon ink 10.44:1 */
+  --color-primary-hover: #66E3A6;   /* Hover (Charcoal 12.22:1) */
   --color-primary-ledge: #1B7A4C;
   --color-primary-ink: #0B0C0C;
-  --color-secondary: #2A3138;       /* 次按钮（正文 11.96:1） */
+  --color-secondary: #2A3138;       /* Secondary (Body 11.96:1) */
   --color-secondary-hover: #343C44;
   --color-secondary-ledge: #5B6670;
-  --color-danger: #FF8A80;          /* 珊瑚红实心配炭墨字 8.58:1 */
+  --color-danger: #FF8A80;          /* Coral red with carbon ink 8.58:1 */
   --color-danger-hover: #FFB4AD;
   --color-danger-ledge: #9B3A33;
 
-  --color-link: #8DBEF5;            /* 浅靛蓝（对画布 9.68:1，对分块 8.91:1） */
-  --color-link-hover: #B9D7FA;      /* 对画布 12.68:1 */
-  --color-link-visited: #C4B5FD;    /* 对画布 10.18:1 */
+  --color-link: #8DBEF5;            /* Blue (To canvas 9.68:1, Splitting 8.91:1) */
+  --color-link-hover: #B9D7FA;      /* To canvas 12.68:1 */
+  --color-link-visited: #C4B5FD;    /* To canvas 10.18:1 */
 
-  --color-success: #3DD68C;         /* 对画布 10.02:1，对分块 9.22:1 */
-  --color-success-ink: #7EE8B2;     /* 对 success-soft 10.48:1 */
+  --color-success: #3DD68C;         /* To canvas 10.02:1, Splitting 9.22:1 */
+  --color-success-ink: #7EE8B2;     /* Yes success-soft 10.48:1 */
   --color-success-soft: #10281C;
   --color-info: #8DBEF5;
-  --color-info-ink: #B9D7FA;        /* 对 info-soft 10.82:1 */
+  --color-info-ink: #B9D7FA;        /* Yes info-soft 10.82:1 */
   --color-info-soft: #132235;
-  --color-error: #FF8A80;           /* 对画布 8.23:1，对分块 7.58:1 */
-  --color-error-ink: #FFB4AD;       /* 对 error-soft 10.03:1 */
+  --color-error: #FF8A80;           /* To canvas 8.23:1, Splitting 7.58:1 */
+  --color-error-ink: #FFB4AD;       /* Yes error-soft 10.03:1 */
   --color-error-soft: #2E1515;
-  --color-warning: #FBBF24;         /* 对画布 11.26:1，对分块 10.37:1 */
-  --color-warning-ink: #FCD34D;     /* 对 warning-soft 10.87:1 */
+  --color-warning: #FBBF24;         /* To canvas 11.26:1, Splitting 10.37:1 */
+  --color-warning-ink: #FCD34D;     /* Yes warning-soft 10.87:1 */
   --color-warning-soft: #2B2210;
-  --color-status-ink: #0B0C0C;      /* 语义实色上一律炭墨字 */
+  --color-status-ink: #0B0C0C;      /* All carbon ink on synonym */
 
-  --color-focus: #FFDD00;           /* 亮黄不变（对画布 13.96:1，炭墨字 14.54:1） */
+  --color-focus: #FFDD00;           /* Yellow is not changing (To canvas 13.96:1, Charcoal 14.54:1) */
   --color-focus-ink: #0B0C0C;
-  --color-focus-edge: #F3F4F6;      /* 深底上黑下沿看不见，换成暖石白 */
+  --color-focus-edge: #F3F4F6;      /* I can’t see it in the dark, Let’s switch to warm white */
 
   --color-inverse: #F3F4F6;
   --color-inverse-ink: #0B0C0C;
-  --color-inverse-muted: #374151;   /* 对反色底 9.36:1 */
+  --color-inverse-muted: #374151;   /* Reverse Background 9.36:1 */
   --color-overlay: rgb(0 0 0 / 0.66);
   --color-track: #2F373E;
 

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>流光骨架屏</title>
-<script type="application/json" id="meta">{"id":"skeleton-shine","zh":"流光骨架屏","en":"Shimmer Skeleton","cat":"loading","desc":"头像、两行字与大图灰块被斜向柔光扫过，再淡出成真内容","desc_en":"Gray placeholders get a diagonal shimmer, then fade into real content","needs":"css","play":"auto","hint":"点一下切换","hint_en":"Tap to switch","source":null,"prompt":"流光骨架屏卡片：246×156 圆角卡片（--color-surface + 0.5px 发丝边 + 双层柔影），上层放圆形头像、两行短字与圆角封面灰块，一道 108° 斜向柔光用纯 transform 平滑扫过（1.45s）；完整循环 5.4s，扫光两轮后骨架淡出，内联矢量风景封面与虚构标题带轻模糊消散浮现。纯 CSS（checkbox + :checked），点击可在骨架与真内容间即时切换，按下微缩回弹。颜色读 --color-surface / --color-text / --color-muted / --color-line / --color-primary，减少动效定格在斜光骨架态。","prompt_en":"Shimmer skeleton: 246×156 card (20px radius, hairline): avatar, two bars, rounded cover, swept by a 108° glint via transform (1.45s). In a 5.4s loop the skeleton fades and real content (vector landscape, made-up title) unblurs in. Pure CSS (checkbox + :checked) flips instantly; press .96. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary; reduced motion: static skeleton."}</script>
+<title>Shimmer Skeleton</title>
+<script type="application/json" id="meta">{"id":"skeleton-shine","en":"Shimmer Skeleton","cat":"loading","desc":"Gray placeholders get a diagonal shimmer, then fade into real content","desc_en":"Gray placeholders get a diagonal shimmer, then fade into real content","needs":"css","play":"auto","hint":"Tap to switch","hint_en":"Tap to switch","source":null,"prompt":"Shimmer skeleton: 246×156 card (20px radius, hairline): avatar, two bars, rounded cover, swept by a 108° glint via transform (1.45s). In a 5.4s loop the skeleton fades and real content (vector landscape, made-up title) unblurs in. Pure CSS (checkbox + :checked) flips instantly; press .96. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary; reduced motion: static skeleton.","prompt_en":"Shimmer skeleton: 246×156 card (20px radius, hairline): avatar, two bars, rounded cover, swept by a 108° glint via transform (1.45s). In a 5.4s loop the skeleton fades and real content (vector landscape, made-up title) unblurs in. Pure CSS (checkbox + :checked) flips instantly; press .96. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary; reduced motion: static skeleton.","zh":"Shimmer Skeleton"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--color-success:#2eb85c;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.12);--color-primary:#3898ff}
@@ -14,7 +14,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 流光骨架屏 · 纯 CSS 斜向扫光骨架 + 淡出成真实内容。颜色读设计变量：--color-surface / --color-text / --color-muted / --color-line / --color-primary */
+/* Lighting Screen · Pure CSS Scrub the bone + Fade into real content. Colour Read Design Variables: --color-surface / --color-text / --color-muted / --color-line / --color-primary */
 .c-skeleton-shine{--sk-bone:color-mix(in srgb,var(--color-text,#141413) 10%,transparent);--sk-glint:color-mix(in srgb,var(--color-surface,#fff) 76%,#fff);--sk-spring:linear(0,.05,.18,.36,.56,.75,.91,1.03,1.1,1.12,1.1,1.07,1.03,.99,.97,.96,.97,.98,1,1.01,1.01,1,1,1);position:relative;display:inline-grid;place-items:center;width:246px;height:156px;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:var(--font-sans,system-ui)}
 .c-skeleton-shine input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer;z-index:4}
 .c-skeleton-shine .sk-card{position:relative;width:246px;height:156px;padding:13px;box-sizing:border-box;border-radius:20px;overflow:hidden;background:var(--color-surface,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 5px rgba(0,0,0,.06),0 16px 34px -12px rgba(0,0,0,.28);transition:transform .56s var(--sk-spring),box-shadow .35s ease}
@@ -58,7 +58,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <label class="c-skeleton-shine" data-comp="skeleton-shine">
-  <input type="checkbox" aria-label="切换骨架屏与内容">
+  <input type="checkbox" aria-label="Change the screen and content">
   <span class="sk-card">
     <span class="sk-ghost" aria-hidden="true">
       <span class="sk-head">
@@ -71,7 +71,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     <span class="sk-real">
       <span class="sk-head">
         <span class="sk-av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="11" r="4.2" fill="#fff" opacity=".92"/><path d="M5 18.5c2.2-3 4.6-4.5 7-4.5s4.8 1.5 7 4.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
-        <span class="sk-lines"><span class="sk-name">松林营地</span><span class="sk-sub">北岭，18°C</span></span>
+        <span class="sk-lines"><span class="sk-name">Pinewood camp</span><span class="sk-sub">North Ridge, 18°C</span></span>
       </span>
       <span class="sk-pic" aria-hidden="true">
         <svg viewBox="0 0 220 76" preserveAspectRatio="xMidYMid slice">
@@ -89,25 +89,25 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 </label>
 </div>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const box = el.querySelector('input')
   const DEMO = {
-    settle () { box.checked = false }, // 落定状态：带斜向柔光的骨架屏
-    loop () {}, // 纯 CSS 5.4s 自动循环（骨架扫光 → 淡出成真实内容）
+    settle () { box.checked = false }, // Disable Status: A softened bone screen
+    loop () {}, // Pure CSS 5.4s AutoCoop (Clean the bones → Fade into real content)
     stop () { el.classList.remove('is-press') },
   }
   // =====================
@@ -118,7 +118,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

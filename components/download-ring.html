@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>进度下载</title>
-<script type="application/json" id="meta">{"id":"download-ring","zh":"进度下载","en":"Download Ring","cat":"button","desc":"胶囊收圆走满进度环，箭头落下变对勾再舒展回胶囊","desc_en":"The pill shrinks to a circle, fills a progress ring, and the arrow turns into a check","needs":"js","play":"press","hint":"点一下","hint_en":"Tap","source":null,"prompt":"进度下载按钮：144×52 胶囊表面，浅色带双层柔影、深色带发丝边。按下微缩（scale .94，100ms），松手后胶囊用弹簧收成 58×58 圆形（580ms），文字淡出，外圈 SVG 进度环沿顺时针平顺走满 100%（820ms）且中心箭头轻落呼吸；满圈时圆体转成功色并回弹，箭头下沉淡出、一笔画成白色对勾；停 1.18s 后舒展回胶囊。颜色读 --color-surface / --color-text / --color-primary / --color-success / --color-line，减少动效定格在 68% 进度环态。","prompt_en":"Download button: 144×52 pill. Press .94 (100ms); release springs it to a 58×58 circle (580ms), the label fades, an SVG ring fills clockwise (820ms ease-in-out) as the arrow bobs. Full: turns --color-success with a pop, arrow sinks, a white check draws in one stroke; after 1.18s it unfolds back. Reads --color-surface / --color-text / --color-primary / --color-success / --color-line; reduced motion: static 68% ring."}</script>
+<title>Download Ring</title>
+<script type="application/json" id="meta">{"id":"download-ring","en":"Download Ring","cat":"button","desc":"The pill shrinks to a circle, fills a progress ring, and the arrow turns into a check","desc_en":"The pill shrinks to a circle, fills a progress ring, and the arrow turns into a check","needs":"js","play":"press","hint":"Tap","hint_en":"Tap","source":null,"prompt":"Download button: 144×52 pill. Press .94 (100ms); release springs it to a 58×58 circle (580ms), the label fades, an SVG ring fills clockwise (820ms ease-in-out) as the arrow bobs. Full: turns --color-success with a pop, arrow sinks, a white check draws in one stroke; after 1.18s it unfolds back. Reads --color-surface / --color-text / --color-primary / --color-success / --color-line; reduced motion: static 68% ring.","prompt_en":"Download button: 144×52 pill. Press .94 (100ms); release springs it to a 58×58 circle (580ms), the label fades, an SVG ring fills clockwise (820ms ease-in-out) as the arrow bobs. Full: turns --color-success with a pop, arrow sinks, a white check draws in one stroke; after 1.18s it unfolds back. Reads --color-surface / --color-text / --color-primary / --color-success / --color-line; reduced motion: static 68% ring.","zh":"Download Ring"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--color-success:#2eb85c;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.12);--color-success:#30d158}
@@ -14,7 +14,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 进度下载 · 胶囊收缩成圆 + 外圈进度环 + 箭头落下变对勾。颜色读设计变量：--color-surface / --color-text / --color-primary / --color-success / --color-line */
+/* Progress Download · The capsule’s condensed round + Outer Circle Progress Ring + Arrows fall to match. Colour Read Design Variables: --color-surface / --color-text / --color-primary / --color-success / --color-line */
 .c-download-ring{--dr-acc:var(--color-primary,#0a84ff);--dr-ok:var(--color-success,#2eb85c);--dr-w:144px;--dr-h:52px;--dr-c:58px;--dr-p:0;--dr-spring:linear(0,.04,.14,.274,.421,.566,.699,.812,.905,.976,1.026,1.059,1.077,1.083,1.082,1.074,1.063,1.051,1.039,1.028,1.018,1.01,1.003,.999,.996,.994,.993,.993,.994,.994,.995,.996,1);position:relative;width:var(--dr-w);height:70px;display:grid;place-items:center;font-family:var(--font-sans,system-ui)}
 .c-download-ring .dr-btn{position:relative;width:var(--dr-w);height:var(--dr-h);padding:0;border:0;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--color-text,#141413);background:var(--color-surface,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.06),0 14px 30px -10px rgba(0,0,0,.28);cursor:pointer;transition:width .58s var(--dr-spring),height .58s var(--dr-spring),transform .58s var(--dr-spring),background-color .32s,color .25s,box-shadow .35s;-webkit-tap-highlight-color:transparent;overflow:visible}
 .c-download-ring .dr-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,color-mix(in srgb,#fff 14%,var(--dr-ok)),var(--dr-ok));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.1);opacity:0;transition:opacity .28s ease;pointer-events:none}
@@ -51,7 +51,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <div class="c-download-ring" data-comp="download-ring">
-  <button class="dr-btn" type="button" aria-label="下载">
+  <button class="dr-btn" type="button" aria-label="Download">
     <svg class="dr-ring" viewBox="0 0 76 76" aria-hidden="true">
       <circle class="dr-track" cx="38" cy="38" r="31"/>
       <circle class="dr-prog" cx="38" cy="38" r="31"/>
@@ -63,31 +63,31 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       </svg>
       <svg class="dr-check" viewBox="0 0 24 24"><path d="M5.2 12.6 9.8 17.2 18.8 7.6"/></svg>
     </span>
-    <span class="dr-txt">下载</span>
+    <span class="dr-txt">Get</span>
   </button>
 </div>
 </div>
 <script data-comp>
-/* 进度下载逻辑：点击收圆并用 rAF 驱动进度环走满 → 转对勾 → 舒展复位。支持一页多个实例。 */
+/* Progress Download Logic: Click to round and use rAF Drive progress loop full → Turn the hook → Pull back. Support more than one page of examples.  */
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   document.querySelectorAll('.c-download-ring').forEach((el) => {
     const btn = el.querySelector('.dr-btn'); let raf = 0; let timer = 0; let busy = false
     const stopAll = () => { cancelAnimationFrame(raf); raf = 0; clearTimeout(timer); timer = 0 }
     const setP = (p) => el.style.setProperty('--dr-p', p.toFixed(4))
-    el.drReset = () => { stopAll(); busy = false; setP(0); el.classList.remove('is-press', 'is-load', 'is-done'); btn.setAttribute('aria-label', '下载') }
-    el.drStatic = (p = 0.68) => { stopAll(); busy = false; el.classList.remove('is-press', 'is-done'); el.classList.add('is-load'); setP(p); btn.setAttribute('aria-label', '下载中') }
+    el.drReset = () => { stopAll(); busy = false; setP(0); el.classList.remove('is-press', 'is-load', 'is-done'); btn.setAttribute('aria-label', 'Download') }
+    el.drStatic = (p = 0.68) => { stopAll(); busy = false; el.classList.remove('is-press', 'is-done'); el.classList.add('is-load'); setP(p); btn.setAttribute('aria-label', 'Downloads') }
     el.drStart = (onReset) => {
       if (busy) return; busy = true; stopAll(); setP(0)
-      if (reduced) { el.classList.add('is-done'); setP(1); btn.setAttribute('aria-label', '已完成'); timer = setTimeout(() => { el.drReset(); onReset && onReset() }, 1200); return }
-      el.classList.add('is-load'); btn.setAttribute('aria-label', '下载中')
+      if (reduced) { el.classList.add('is-done'); setP(1); btn.setAttribute('aria-label', 'Done'); timer = setTimeout(() => { el.drReset(); onReset && onReset() }, 1200); return }
+      el.classList.add('is-load'); btn.setAttribute('aria-label', 'Downloads')
       const dur = 820; const t0 = performance.now()
       const step = () => {
         const u = Math.min(1, (performance.now() - t0) / dur)
         const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2
         setP(ease)
         if (u < 1) { raf = requestAnimationFrame(step) } else {
-          raf = 0; el.classList.remove('is-load'); el.classList.add('is-done'); btn.setAttribute('aria-label', '已完成')
+          raf = 0; el.classList.remove('is-load'); el.classList.add('is-done'); btn.setAttribute('aria-label', 'Done')
           timer = setTimeout(() => { el.drReset(); onReset && onReset() }, 1180)
         }
       }
@@ -98,23 +98,23 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const DEMO = {
-    settle () { el.drStatic(0.68) }, // 落定状态：68% 外圈进度环
+    settle () { el.drStatic(0.68) }, // Disable Status: 68% Outer Circle Progress Ring
     loop (later) {
       el.classList.add('is-press')
       later(() => { el.classList.remove('is-press'); el.drStart(() => later(() => DEMO.loop(later), 950)) }, 130)
@@ -129,7 +129,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

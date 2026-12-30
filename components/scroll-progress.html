@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>阅读进度条</title>
-<script type="application/json" id="meta">{"id":"scroll-progress","zh":"阅读进度条","en":"Scroll Progress","cat":"nav","desc":"文章卡片顶部渐变细条随正文滚动精确伸缩，并显示阅读百分比","desc_en":"A gradient hairline atop an article card tracks scrolling precisely and shows the percent read","needs":"js","play":"drag","hint":"滚动正文","hint_en":"Scroll the article","source":{"name":"Magic UI Scroll Progress","url":"https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/scroll-progress.tsx","license":"MIT","author":"Magic UI"},"prompt":"阅读进度条：300×186 文章卡片，顶部 3px 细条用 #a97cf8→#f38cb8→#fdcc92 渐变并带柔光，transform-origin 在左侧，按正文 scrollTop ÷ (scrollHeight − clientHeight) 做 scaleX，rAF 以 0.22 系数缓动跟随；右上角胶囊实时显示百分比，读到底变绿色「读完」。正文支持滚轮、触控或鼠标拖动滚动，底部渐隐。读 --color-surface / --color-text / --color-muted / --color-success，减少动效时进度直接跟随。","prompt_en":"Scroll progress: a 300x186 article card with a 3px glowing gradient bar (#a97cf8, #f38cb8, #fdcc92) on top. It scales on X from the left by scrollTop / (scrollHeight - clientHeight) of the inner body, eased by a 0.22 rAF lerp. A pill shows the live percent and turns green when finished. The body scrolls by wheel, touch or mouse drag and fades at the bottom. Reads --color-surface / --color-text / --color-muted; reduced motion tracks directly."}</script>
+<title>Scroll Progress</title>
+<script type="application/json" id="meta">{"id":"scroll-progress","en":"Scroll Progress","cat":"nav","desc":"A gradient hairline atop an article card tracks scrolling precisely and shows the percent read","desc_en":"A gradient hairline atop an article card tracks scrolling precisely and shows the percent read","needs":"js","play":"drag","hint":"Scroll the article","hint_en":"Scroll the article","source":{"name":"Magic UI Scroll Progress","url":"https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/scroll-progress.tsx","license":"MIT","author":"Magic UI"},"prompt":"Scroll progress: a 300x186 article card with a 3px glowing gradient bar (#a97cf8, #f38cb8, #fdcc92) on top. It scales on X from the left by scrollTop / (scrollHeight - clientHeight) of the inner body, eased by a 0.22 rAF lerp. A pill shows the live percent and turns green when finished. The body scrolls by wheel, touch or mouse drag and fades at the bottom. Reads --color-surface / --color-text / --color-muted; reduced motion tracks directly.","prompt_en":"Scroll progress: a 300x186 article card with a 3px glowing gradient bar (#a97cf8, #f38cb8, #fdcc92) on top. It scales on X from the left by scrollTop / (scrollHeight - clientHeight) of the inner body, eased by a 0.22 rAF lerp. A pill shows the live percent and turns green when finished. The body scrolls by wheel, touch or mouse drag and fades at the bottom. Reads --color-surface / --color-text / --color-muted; reduced motion tracks directly.","zh":"Scroll Progress"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--color-success:#30b35a;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1);--color-success:#32c75a}
@@ -15,8 +15,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 [hidden]{display:none!important}
 </style>
 <style data-comp>
-/* 阅读进度条 · 改写自 Magic UI 的 Scroll Progress（MIT，© Magic UI，https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/scroll-progress.tsx）
-   原版 framer-motion useScroll 读整页 scrollYProgress 驱动 scaleX；这里改成读卡片内正文的滚动，rAF 缓动跟随，渐变色照原版 */
+/* Read progress bar · Adapted from  Magic UI of Scroll Progress (MIT, © Magic UI, https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/scroll-progress.tsx)
+   Original framer-motion useScroll Read the whole page scrollYProgress Driver scaleX; Here, read the text of the card, rAF Slow Follow, Gradient Colors As Original */
 .c-scroll-progress{position:relative;width:300px;height:186px;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 16px 34px -16px rgba(0,0,0,.4);font-family:var(--font-sans,system-ui);color:var(--color-text,#141413)}
 .c-scroll-progress .sp-bar{position:absolute;left:0;right:0;top:0;height:3px;z-index:2;background:color-mix(in srgb,var(--color-text,#141413) 6%,transparent)}
 .c-scroll-progress .sp-bar i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#a97cf8,#f38cb8 55%,#fdcc92);box-shadow:0 0 10px 1px color-mix(in srgb,#f38cb8 60%,transparent)}
@@ -45,20 +45,20 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <div class="stage-fit">
 <article class="c-scroll-progress" data-comp="scroll-progress">
   <div class="sp-bar" aria-hidden="true"><i></i></div>
-  <header class="sp-head"><span class="sp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H18v14H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H18M9 8h5"/></svg></span><div class="sp-t"><b>动效设计的五条原则</b><small>设计笔记 · 约 3 分钟读完</small></div><span class="sp-pct" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0%</span></header>
+  <header class="sp-head"><span class="sp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H18v14H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H18M9 8h5"/></svg></span><div class="sp-t"><b>Five principles of dynamic design</b><small>Design Note · Book 3 Minutes to read</small></div><span class="sp-pct" role="progressbar" aria-label="Reading Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0%</span></header>
   <div class="sp-body" tabindex="0">
-    <p class="sp-lead">好的动效不是装饰，它在悄悄告诉用户：刚刚发生了什么，接下来该看哪里。</p>
-    <h4><i>01</i>有目的</h4><p>每一段动画都要回答一个问题——它解释了状态变化吗？如果答案是否定的，就删掉它。</p>
-    <h4><i>02</i>够快</h4><p>界面反馈控制在 100–300 毫秒，进出场不超过 400 毫秒，再慢一点就像卡顿。</p>
-    <h4><i>03</i>有弹性</h4><p>用弹簧代替线性缓动，轻微的过冲会让元素看起来有重量、有手感。</p>
-    <h4><i>04</i>可打断</h4><p>用户随时可能改主意，动画要能从当前位置接着走，而不是从头重播。</p>
-    <h4><i>05</i>尊重偏好</h4><p>系统开启「减少动效」时，保留透明度变化，去掉位移、缩放和视差。</p>
-    <p class="sp-end">— 全文完 · 感谢阅读 —</p>
+    <p class="sp-lead">Good action is not decorative, It is told the user: What just happened, Where to see next. </p>
+    <h4><i>01</i>Has a purpose</h4><p>Every animation has to answer a question——Does it explain the change of state? If the answer is no, Remove it. </p>
+    <h4><i>02</i>Fast enough</h4><p>Interface feedback control in 100–300 ms, Not more than entrance 400 ms, Slower like Carton. </p>
+    <h4><i>03</i>Is flexible</h4><p>Replace linear slowing with bullet, A light overflow makes the element look heavy, Sense of hand. </p>
+    <h4><i>04</i>Interruptable</h4><p>Users can change their mind at any time, Animation can go from the current location, Not from the beginning. </p>
+    <h4><i>05</i>Respect for preferences</h4><p>System is opened“Reduced Effect”hr, Keeping transparency changes, Get rid of it, Reduction and vision. </p>
+    <p class="sp-end">— Full text · Thanks for reading —</p>
   </div>
 </article>
 </div>
 <script data-comp>
-/* 阅读进度条：正文 scroll → 目标进度，rAF 缓动追上去画 scaleX；鼠标可以按住正文拖着滚 */
+/* Read progress bar: Body scroll → Target progress, rAF ♪ Slow the chase and draw ♪ scaleX; The mouse can drag down the text */
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   document.querySelectorAll('.c-scroll-progress').forEach((el) => {
@@ -68,7 +68,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     const paint = (p) => {
       const n = Math.round(p * 100)
       fill.style.transform = `scaleX(${p.toFixed(4)})`
-      pct.textContent = n >= 100 ? '读完' : n + '%'
+      pct.textContent = n >= 100 ? 'Read the end' : n + '%'
       pct.classList.toggle('done', n >= 100); pct.setAttribute('aria-valuenow', n); body.classList.toggle('down', body.scrollTop > 2)
     }
     const tick = () => {
@@ -94,23 +94,23 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const body = el.querySelector('.sp-body'); let raf = 0
-  const tween = (to, ms) => { // 像人读文章一样：一段一段往下滚
+  const tween = (to, ms) => { // Like people read articles: A step down
     cancelAnimationFrame(raf); const from = body.scrollTop; let t0 = 0
     const f = (t) => {
       t0 = t0 || t; const p = Math.min(1, (t - t0) / ms), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2
@@ -136,7 +136,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>轨道环绕</title>
-<script type="application/json" id="meta">{"id":"orbiting-circles","zh":"轨道环绕","en":"Orbiting Circles","cat":"bg","desc":"中心徽标外两圈虚线轨道，生态图标反向公转并始终保持正立，悬停就慢下来","desc_en":"Ecosystem icons orbit a center logo on two dashed rings in opposite directions, staying upright; hover slows them","needs":"js","play":"hover","hint":"悬停减速","hint_en":"Hover to slow","source":{"name":"Magic UI Orbiting Circles","url":"https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/orbiting-circles.tsx","license":"MIT","author":"Magic UI"},"prompt":"轨道环绕：左侧文案（INTEGRATIONS / 一处连接全部工具），右侧 200×200 轨道区。中心 48px 圆角渐变徽标（--color-primary 到 #5e5ce6）带向外扩散的呼吸光圈；外圈半径 84px 放 4 个 30px 图标顺时针 24s 一圈，内圈半径 50px 放 3 个 24px 图标逆时针 15s 一圈，虚线轨道用 SVG。每个图标 transform: rotate(角度) translateY(-半径) rotate(-角度)，公转时始终正立。悬停轨道区用 Web Animations 把 playbackRate 平滑降到 0.25（不跳位），轨道变主色、徽标发光；悬停图标放大 1.22 并弹出名签。减少动效时停在初始角度。","prompt_en":"Orbiting circles: copy on the left, a 200×200 orbit system on the right. A 48px gradient center logo with a breathing ring; 4 icons (30px) orbit at r=84 clockwise in 24s, 3 icons (24px) at r=50 counter-clockwise in 15s on dashed SVG rings, each via rotate(a) translateY(-r) rotate(-a) to stay upright. Hover eases playbackRate to 0.25 via Web Animations and tints the rings; a hovered icon scales 1.22 with a label. Reduced motion: static."}</script>
+<title>Orbiting Circles</title>
+<script type="application/json" id="meta">{"id":"orbiting-circles","en":"Orbiting Circles","cat":"bg","desc":"Ecosystem icons orbit a center logo on two dashed rings in opposite directions, staying upright; hover slows them","desc_en":"Ecosystem icons orbit a center logo on two dashed rings in opposite directions, staying upright; hover slows them","needs":"js","play":"hover","hint":"Hover to slow","hint_en":"Hover to slow","source":{"name":"Magic UI Orbiting Circles","url":"https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/orbiting-circles.tsx","license":"MIT","author":"Magic UI"},"prompt":"Orbiting circles: copy on the left, a 200×200 orbit system on the right. A 48px gradient center logo with a breathing ring; 4 icons (30px) orbit at r=84 clockwise in 24s, 3 icons (24px) at r=50 counter-clockwise in 15s on dashed SVG rings, each via rotate(a) translateY(-r) rotate(-a) to stay upright. Hover eases playbackRate to 0.25 via Web Animations and tints the rings; a hovered icon scales 1.22 with a label. Reduced motion: static.","prompt_en":"Orbiting circles: copy on the left, a 200×200 orbit system on the right. A 48px gradient center logo with a breathing ring; 4 icons (30px) orbit at r=84 clockwise in 24s, 3 icons (24px) at r=50 counter-clockwise in 15s on dashed SVG rings, each via rotate(a) translateY(-r) rotate(-a) to stay upright. Hover eases playbackRate to 0.25 via Web Animations and tints the rings; a hovered icon scales 1.22 with a label. Reduced motion: static.","zh":"Orbiting Circles"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--color-success:#2eb85c;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.12);--color-primary:#3898ff}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 轨道环绕 · 改写自 Magic UI 的 Orbiting Circles（MIT，© Magic UI，https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/orbiting-circles.tsx）
-   原版是 React + Tailwind，这里改成原生：rotate(角度) translateY(-半径) rotate(-角度) 让图标公转但始终正立；悬停用 Web Animations 平滑降速。读 --color-surface / --color-text / --color-muted / --color-line / --color-primary */
+/* Orbital loop · Adapted from  Magic UI of Orbiting Circles (MIT, © Magic UI, https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/orbiting-circles.tsx)
+   Original is React + Tailwind, It’s original here: rotate(Angle) translateY(-Radius) rotate(-Angle) Make icons public but always stand; Suspended Web Animations Smooth down speed. Read --color-surface / --color-text / --color-muted / --color-line / --color-primary */
 .c-orbiting-circles{position:relative;display:grid;grid-template-columns:104px 200px;align-items:center;gap:14px;width:318px;height:200px;font-family:var(--font-sans,system-ui);color:var(--color-text,#141413)}
 .c-orbiting-circles .oc-copy{display:grid;gap:7px}
 .c-orbiting-circles .oc-eye{font-size:9.5px;font-weight:700;letter-spacing:.16em;color:var(--color-primary,#0a84ff)}
@@ -49,24 +49,24 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <div class="c-orbiting-circles" data-comp="orbiting-circles">
   <div class="oc-copy">
     <span class="oc-eye">INTEGRATIONS</span>
-    <b class="oc-title">一处连接<br>全部工具</b>
-    <span class="oc-sub">7 款常用应用接入<br>数据双向实时同步</span>
+    <b class="oc-title">One connection<br>All Tools</b>
+    <span class="oc-sub">7 connected apps<br>Two-way sync real-time sync</span>
   </div>
   <div class="oc-sys">
     <svg class="oc-rings" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84"/><circle cx="100" cy="100" r="50"/></svg>
     <span class="oc-core" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/><circle cx="18.5" cy="18.5" r="1.6"/><circle cx="5.5" cy="5" r="1.2"/></svg></span>
-    <span class="oc-o" style="--a:0;--r:84"><button class="oc-i" type="button" data-n="消息" aria-label="消息" style="--c:#34c759"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/></svg></button></span>
-    <span class="oc-o" style="--a:90;--r:84"><button class="oc-i" type="button" data-n="日历" aria-label="日历" style="--c:#ff6b4a"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></button></span>
-    <span class="oc-o" style="--a:180;--r:84"><button class="oc-i" type="button" data-n="云盘" aria-label="云盘" style="--c:var(--color-primary,#0a84ff)"><svg viewBox="0 0 24 24"><path d="M7.5 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18.4 9.2a4.3 4.3 0 0 1-.9 9.3z"/></svg></button></span>
-    <span class="oc-o" style="--a:270;--r:84"><button class="oc-i" type="button" data-n="代码仓库" aria-label="代码仓库" style="--c:#8e5cf7"><svg viewBox="0 0 24 24"><path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.5 5l-3 14"/></svg></button></span>
-    <span class="oc-o is-in" style="--a:45;--r:50"><button class="oc-i" type="button" data-n="邮件" aria-label="邮件" style="--c:#f5a524"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></button></span>
-    <span class="oc-o is-in" style="--a:165;--r:50"><button class="oc-i" type="button" data-n="表格" aria-label="表格" style="--c:#14b8a6"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 9.5h16M4 14.5h16M10 9.5V20"/></svg></button></span>
-    <span class="oc-o is-in" style="--a:285;--r:50"><button class="oc-i" type="button" data-n="支付" aria-label="支付" style="--c:#ff375f"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5" rx="2.5"/><path d="M3 10.5h18M7 15h3"/></svg></button></span>
+    <span class="oc-o" style="--a:0;--r:84"><button class="oc-i" type="button" data-n="Inbox" aria-label="Inbox" style="--c:#34c759"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/></svg></button></span>
+    <span class="oc-o" style="--a:90;--r:84"><button class="oc-i" type="button" data-n="Calendar" aria-label="Calendar" style="--c:#ff6b4a"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></button></span>
+    <span class="oc-o" style="--a:180;--r:84"><button class="oc-i" type="button" data-n="Cloud" aria-label="Cloud" style="--c:var(--color-primary,#0a84ff)"><svg viewBox="0 0 24 24"><path d="M7.5 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18.4 9.2a4.3 4.3 0 0 1-.9 9.3z"/></svg></button></span>
+    <span class="oc-o" style="--a:270;--r:84"><button class="oc-i" type="button" data-n="Code repository" aria-label="Code repository" style="--c:#8e5cf7"><svg viewBox="0 0 24 24"><path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.5 5l-3 14"/></svg></button></span>
+    <span class="oc-o is-in" style="--a:45;--r:50"><button class="oc-i" type="button" data-n="Mail" aria-label="Mail" style="--c:#f5a524"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></button></span>
+    <span class="oc-o is-in" style="--a:165;--r:50"><button class="oc-i" type="button" data-n="Tables" aria-label="Tables" style="--c:#14b8a6"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 9.5h16M4 14.5h16M10 9.5V20"/></svg></button></span>
+    <span class="oc-o is-in" style="--a:285;--r:50"><button class="oc-i" type="button" data-n="Pay" aria-label="Pay" style="--c:#ff375f"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5" rx="2.5"/><path d="M3 10.5h18M7 15h3"/></svg></button></span>
   </div>
 </div>
 </div>
 <script data-comp>
-/* 轨道环绕逻辑：公转是纯 CSS；悬停轨道区时用 Web Animations 把播放速率平滑降到 0.25（只改速率，位置不跳），离开再升回 1 */
+/* Orbital orbiting logic: It’s pure CSS; Use in suspended orbital zone Web Animations Smoothing the play rate down 0.25 (Change rate only, Do not jump), Leave and go back 1 */
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   document.querySelectorAll('.c-orbiting-circles').forEach((el) => {
@@ -80,30 +80,30 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     const slow = (on) => { el.classList.toggle('is-slow', on); goal = on ? 0.25 : 1; if (!raf && !reduced) raf = requestAnimationFrame(tick) }
     sys.addEventListener('pointerenter', () => slow(true))
     sys.addEventListener('pointerleave', () => slow(false))
-    el.ocSlow = slow // 给演示舞台用
+    el.ocSlow = slow // To show the stage
   })
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const icons = [...el.querySelectorAll('.oc-i')]; let n = 0
   const DEMO = {
-    settle () { el.classList.add('is-still', 'is-slow'); icons[0].classList.add('is-hot') }, // 落定：轨道停住、发光，顶上的「消息」放大带名签
-    loop (later) { // 像有人把指针停到轨道上：慢下来、点亮一枚图标 → 放开恢复匀速；每轮换一枚
+    settle () { el.classList.add('is-still', 'is-slow'); icons[0].classList.add('is-hot') }, // Set: Track stops, Glow, On top“Inbox”Magnify Namemarks
+    loop (later) { // As if someone stops the indicator on the orbit: Slow down, Light an icon → Release the recovery speed; One per rotation
       const ic = icons[n++ % icons.length]
       later(() => { el.ocSlow(true); ic.classList.add('is-hot'); later(() => { ic.classList.remove('is-hot'); el.ocSlow(false); later(() => DEMO.loop(later), 1400) }, 2200) }, 1200)
     },
@@ -117,7 +117,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

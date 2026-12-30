@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>会员开卡</title>
-<script type="application/json" id="meta">{"id":"mp-vip","zh":"会员开卡","en":"VIP Membership","cat":"shop","desc":"深金会员权益卡配月季方案切换，点立即开卡流光扫过生效","desc_en":"Dark-gold VIP card with plan switch; tapping Join sweeps a shine and activates it","needs":"js","play":"press","hint":"点开卡","hint_en":"Join VIP","source":null,"prompt":"会员开卡模块：宽 296px、圆角 16px 的 --color-surface 外框。上部嵌一张深金渐变黑金卡（圆角 12px），带皇冠图标、「山岚黑金卡」、右侧价格/状态胶囊和三项小权益（免配送、全场9折、生日赠饮）；下部左侧月卡 ¥9.9 与季卡 ¥24.9 两个单选胶囊，右侧「立即开卡」主色按钮。切方案实时更新卡面标价；点开卡后一道高光斜扫卡面，状态变为 --color-success「已生效」，按钮切为「去享权益」。","prompt_en":"VIP activation card (296px, 16px radius) on --color-surface. Top holds a 12px-radius dark-gold pass with crown icon, brand name, status pill, and three perk tags. Bottom offers Monthly ¥9.9 and Quarterly ¥24.9 plan pills plus a Join button. Switching plans updates the pass badge live; tapping Join sweeps a highlight sheen across the card and turns the status and CTA --color-success."}</script>
+<title>VIP Membership</title>
+<script type="application/json" id="meta">{"id":"mp-vip","en":"VIP Membership","cat":"shop","desc":"Dark-gold VIP card with plan switch; tapping Join sweeps a shine and activates it","desc_en":"Dark-gold VIP card with plan switch; tapping Join sweeps a shine and activates it","needs":"js","play":"press","hint":"Join VIP","hint_en":"Join VIP","source":null,"prompt":"VIP activation card (296px, 16px radius) on --color-surface. Top holds a 12px-radius dark-gold pass with crown icon, brand name, status pill, and three perk tags. Bottom offers Monthly ¥9.9 and Quarterly ¥24.9 plan pills plus a Join button. Switching plans updates the pass badge live; tapping Join sweeps a highlight sheen across the card and turns the status and CTA --color-success.","prompt_en":"VIP activation card (296px, 16px radius) on --color-surface. Top holds a 12px-radius dark-gold pass with crown icon, brand name, status pill, and three perk tags. Bottom offers Monthly ¥9.9 and Quarterly ¥24.9 plan pills plus a Join button. Switching plans updates the pass badge live; tapping Join sweeps a highlight sheen across the card and turns the status and CTA --color-success.","zh":"VIP Membership"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,7 +14,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 会员开卡：深金卡面 + 方案切换 + 开卡流光生效。读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-warning / --color-success */
+/* Member card: Deep gold paste + Scheduling + The card flow is active. Read --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-warning / --color-success */
 .c-mp-vip{box-sizing:border-box;width:296px;padding:10px;border-radius:16px;display:grid;gap:9px;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-mp-vip button{font:inherit;border:0;padding:0;background:none;color:inherit;cursor:pointer}
 .c-mp-vip button:focus-visible{outline:2px solid var(--color-primary,#0a84ff);outline-offset:2px}
@@ -48,22 +48,22 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <div class="c-mp-vip" data-comp="mp-vip">
   <div class="vp-card">
     <div class="vp-top">
-      <span class="vp-brand"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 14.5 4 6.5l4.2 3.2L10 4.5l1.8 5.2L16 6.5l1.5 8z"/></svg>山岚黑金卡</span>
-      <span class="vp-st">首月 ¥9.9</span>
+      <span class="vp-brand"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 14.5 4 6.5l4.2 3.2L10 4.5l1.8 5.2L16 6.5l1.5 8z"/></svg>Gold pass</span>
+      <span class="vp-st">First month ¥9.9</span>
     </div>
-    <div class="vp-perks"><span class="vp-pk">免配送费</span><span class="vp-pk">全场 9 折</span><span class="vp-pk">生日赠饮</span></div>
+    <div class="vp-perks"><span class="vp-pk">Free delivery</span><span class="vp-pk">10% off</span><span class="vp-pk">Free birthday drink</span></div>
   </div>
   <div class="vp-ft">
-    <div class="vp-plans" role="group" aria-label="会员方案">
-      <button class="vp-pl" type="button" data-p="首月 ¥9.9" aria-pressed="true"><span>连续包月</span><b>¥9.9</b></button>
-      <button class="vp-pl" type="button" data-p="季卡 ¥24.9" aria-pressed="false"><span>季卡省5元</span><b>¥24.9</b></button>
+    <div class="vp-plans" role="group" aria-label="Membership programme">
+      <button class="vp-pl" type="button" data-p="First month ¥9.9" aria-pressed="true"><span>Monthly</span><b>¥9.9</b></button>
+      <button class="vp-pl" type="button" data-p="Dica ¥24.9" aria-pressed="false"><span>Save ¥5</span><b>¥24.9</b></button>
     </div>
-    <button class="vp-cta" type="button">立即开卡</button>
+    <button class="vp-cta" type="button">Join now</button>
   </div>
 </div>
 </div>
 <script data-comp>
-/* 会员开卡：切换月季方案联动卡面价格，点立即开卡流光扫过并切已生效 */
+/* Member card: Switching of monthly joint card prices, I want you to open the card immediately and clear it and cut it */
 (() => {
   document.querySelectorAll('.c-mp-vip').forEach((el) => {
     const plans = [...el.querySelectorAll('.vp-pl')], st = el.querySelector('.vp-st'), cta = el.querySelector('.vp-cta')
@@ -71,8 +71,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     const paint = () => {
       el.classList.toggle('is-on', on)
       plans.forEach((p, i) => p.setAttribute('aria-pressed', i === cur))
-      st.textContent = on ? '已生效 30天' : plans[cur].dataset.p
-      cta.textContent = on ? '去享权益' : '立即开卡'
+      st.textContent = on ? 'In force 30 days' : plans[cur].dataset.p
+      cta.textContent = on ? 'To enjoy the right' : 'Join now'
     }
     el.vpSet = (idx, active) => { cur = idx; on = active; paint() }
     plans.forEach((p, i) => p.addEventListener('click', () => { cur = i; on = false; paint() }))
@@ -82,21 +82,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const cta = el.querySelector('.vp-cta')
   const tap = (later, idx, on) => { cta.classList.add('is-press'); later(() => { cta.classList.remove('is-press'); el.vpSet(idx, on) }, 120) }
   const DEMO = {
@@ -118,7 +118,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

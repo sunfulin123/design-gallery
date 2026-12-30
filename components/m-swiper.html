@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>轮播图</title>
-<script type="application/json" id="meta">{"id":"m-swiper","zh":"轮播图","en":"Banner Swiper","cat":"shop","desc":"首页活动轮播，左右拖松手吸附，长条指示点同步切换，支持自动轮播","desc_en":"Promo banner carousel with drag snap, expanding pill dots, and auto-play","needs":"js","play":"drag","hint":"左右拖","hint_en":"Drag slides","source":{"name":"TDesign 小程序","url":"https://github.com/Tencent/tdesign-miniprogram/blob/develop/packages/components/swiper-nav/swiper-nav.less","license":"MIT","author":"2021-present TDesign"},"prompt":"首页活动轮播图：宽 292px 高 152px，圆角 16px，3 张活动横幅循环衔接（首尾克隆实现无缝循环）。按住左右拖实时跟手，松手位移超 30px 自动吸附到上/下一张（360ms cubic-bezier(.22,1,.36,1)），否则弹回。底部居中参照 TDesign swiper-nav dots-bar，当前指示点拉长为 20×6px 胶囊，其余 6px 圆点；右上角配页码胶囊。支持定时自动轮播，鼠标移入或演示暂停时自动停播。","prompt_en":"Home promo carousel: 292x152, 16px radius, 3 seamless-looping activity banners with cloned ends. Dragging tracks the pointer 1:1 and snaps to the next or previous slide past 30px (360ms cubic-bezier(.22,1,.36,1)). Bottom indicators follow TDesign swiper-nav dots-bar, expanding the active dot to a 20x6 pill alongside a corner counter. Auto-plays on a timer and pauses whenever hovered or held."}</script>
+<title>Banner Swiper</title>
+<script type="application/json" id="meta">{"id":"m-swiper","en":"Banner Swiper","cat":"shop","desc":"Promo banner carousel with drag snap, expanding pill dots, and auto-play","desc_en":"Promo banner carousel with drag snap, expanding pill dots, and auto-play","needs":"js","play":"drag","hint":"Drag slides","hint_en":"Drag slides","source":{"name":"TDesign Applets","url":"https://github.com/Tencent/tdesign-miniprogram/blob/develop/packages/components/swiper-nav/swiper-nav.less","license":"MIT","author":"2021-present TDesign"},"prompt":"Home promo carousel: 292x152, 16px radius, 3 seamless-looping activity banners with cloned ends. Dragging tracks the pointer 1:1 and snaps to the next or previous slide past 30px (360ms cubic-bezier(.22,1,.36,1)). Bottom indicators follow TDesign swiper-nav dots-bar, expanding the active dot to a 20x6 pill alongside a corner counter. Auto-plays on a timer and pauses whenever hovered or held.","prompt_en":"Home promo carousel: 292x152, 16px radius, 3 seamless-looping activity banners with cloned ends. Dragging tracks the pointer 1:1 and snaps to the next or previous slide past 30px (360ms cubic-bezier(.22,1,.36,1)). Bottom indicators follow TDesign swiper-nav dots-bar, expanding the active dot to a 20x6 pill alongside a corner counter. Auto-plays on a timer and pauses whenever hovered or held.","zh":"Banner Swiper"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 轮播图 指示条样式改写自 TDesign 小程序（MIT，© 2021-present TDesign，https://github.com/Tencent/tdesign-miniprogram）的 swiper-nav.less：dots-bar 胶囊拉长指示点与页码样式；补写无缝循环拖拽与吸附逻辑。
-   读 --color-surface / --color-text / --color-line / --color-primary / --color-warning / --color-success */
+/* Rounding Indicator style Adapted from  TDesign Applets (MIT, © 2021-present TDesign, https://github.com/Tencent/tdesign-miniprogram)of swiper-nav.less: dots-bar Capsule stretch point and page number style; Completing seamless cycle drag and adsorption logic.
+   Read --color-surface / --color-text / --color-line / --color-primary / --color-warning / --color-success */
 .c-m-swiper{position:relative;width:292px;height:152px;border-radius:16px;overflow:hidden;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;touch-action:none;cursor:grab}
 .c-m-swiper:active{cursor:grabbing}
 .c-m-swiper:focus-visible{outline:2px solid var(--color-primary,#0a84ff);outline-offset:2px}
@@ -40,14 +40,14 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 </head>
 <body>
 <div class="stage-fit">
-<div class="c-m-swiper" data-comp="m-swiper" tabindex="0" aria-label="活动轮播图">
-  <div class="sw-track"><div class="sw-slide sw-s2"><div class="sw-copy"><span class="sw-tag">周末满减</span><strong>满 35 减 8 外卖免运费</strong><small>周五至周日全时段可用</small></div><svg class="sw-art" viewBox="0 0 88 88" aria-hidden="true"><circle cx="50" cy="46" r="34" fill="rgba(255,255,255,.14)"/><path d="M26 30h40a6 6 0 0 1 6 6v4.5a5.5 5.5 0 0 0 0 11V56a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6v-4.5a5.5 5.5 0 0 0 0-11V36a6 6 0 0 1 6-6z" fill="rgba(255,255,255,.92)"/><path d="M38 35v22" stroke="rgba(16,185,129,.42)" stroke-width="2" stroke-dasharray="3 3"/><circle cx="54" cy="46" r="7.5" fill="rgba(16,185,129,.26)"/><path d="M51 46.2l2.1 2.1 4.2-4.4" fill="none" stroke="rgba(5,150,105,.9)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sw-slide sw-s0"><div class="sw-copy"><span class="sw-tag">会员日</span><strong>鲜果轻茶第二杯半价</strong><small>到店自取即享立减</small></div><svg class="sw-art" viewBox="0 0 88 88" aria-hidden="true"><circle cx="52" cy="48" r="34" fill="rgba(255,255,255,.14)"/><rect x="30" y="28" width="32" height="40" rx="8" fill="rgba(255,255,255,.26)"/><path d="M27 32h38l-3 36a6 6 0 0 1-6 5H36a6 6 0 0 1-6-5z" fill="rgba(255,255,255,.9)"/><path d="M46 15l-4 17" stroke="rgba(255,255,255,.95)" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="52" r="9" fill="rgba(10,132,255,.32)"/><circle cx="58" cy="24" r="5" fill="rgba(255,255,255,.55)"/></svg></div><div class="sw-slide sw-s1"><div class="sw-copy"><span class="sw-tag">新品上新</span><strong>桂花酒酿厚乳限时尝鲜</strong><small>满 25 赠手作黄油饼干</small></div><svg class="sw-art" viewBox="0 0 88 88" aria-hidden="true"><circle cx="48" cy="46" r="34" fill="rgba(255,255,255,.15)"/><circle cx="46" cy="48" r="22" fill="rgba(255,255,255,.88)"/><circle cx="46" cy="48" r="14" fill="rgba(249,115,22,.28)"/><path d="M68 42c6 0 8 11 0 12" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="4.5" stroke-linecap="round"/><circle cx="28" cy="24" r="4.5" fill="rgba(255,255,255,.65)"/><circle cx="67" cy="26" r="3" fill="rgba(255,255,255,.55)"/></svg></div><div class="sw-slide sw-s2"><div class="sw-copy"><span class="sw-tag">周末满减</span><strong>满 35 减 8 外卖免运费</strong><small>周五至周日全时段可用</small></div><svg class="sw-art" viewBox="0 0 88 88" aria-hidden="true"><circle cx="50" cy="46" r="34" fill="rgba(255,255,255,.14)"/><path d="M26 30h40a6 6 0 0 1 6 6v4.5a5.5 5.5 0 0 0 0 11V56a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6v-4.5a5.5 5.5 0 0 0 0-11V36a6 6 0 0 1 6-6z" fill="rgba(255,255,255,.92)"/><path d="M38 35v22" stroke="rgba(16,185,129,.42)" stroke-width="2" stroke-dasharray="3 3"/><circle cx="54" cy="46" r="7.5" fill="rgba(16,185,129,.26)"/><path d="M51 46.2l2.1 2.1 4.2-4.4" fill="none" stroke="rgba(5,150,105,.9)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sw-slide sw-s0"><div class="sw-copy"><span class="sw-tag">会员日</span><strong>鲜果轻茶第二杯半价</strong><small>到店自取即享立减</small></div><svg class="sw-art" viewBox="0 0 88 88" aria-hidden="true"><circle cx="52" cy="48" r="34" fill="rgba(255,255,255,.14)"/><rect x="30" y="28" width="32" height="40" rx="8" fill="rgba(255,255,255,.26)"/><path d="M27 32h38l-3 36a6 6 0 0 1-6 5H36a6 6 0 0 1-6-5z" fill="rgba(255,255,255,.9)"/><path d="M46 15l-4 17" stroke="rgba(255,255,255,.95)" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="52" r="9" fill="rgba(10,132,255,.32)"/><circle cx="58" cy="24" r="5" fill="rgba(255,255,255,.55)"/></svg></div></div>
+<div class="c-m-swiper" data-comp="m-swiper" tabindex="0" aria-label="Rounding of events">
+  <div class="sw-track"><div class="sw-slide sw-s2"><div class="sw-copy"><span class="sw-tag">Weekend deals</span><strong>¥8 off ¥35 Free delivery</strong><small>Friday to Sunday</small></div><svg class="sw-art" viewBox="0 0 88 88" aria-hidden="true"><circle cx="50" cy="46" r="34" fill="rgba(255,255,255,.14)"/><path d="M26 30h40a6 6 0 0 1 6 6v4.5a5.5 5.5 0 0 0 0 11V56a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6v-4.5a5.5 5.5 0 0 0 0-11V36a6 6 0 0 1 6-6z" fill="rgba(255,255,255,.92)"/><path d="M38 35v22" stroke="rgba(16,185,129,.42)" stroke-width="2" stroke-dasharray="3 3"/><circle cx="54" cy="46" r="7.5" fill="rgba(16,185,129,.26)"/><path d="M51 46.2l2.1 2.1 4.2-4.4" fill="none" stroke="rgba(5,150,105,.9)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sw-slide sw-s0"><div class="sw-copy"><span class="sw-tag">Member Day</span><strong>Second tea half price</strong><small>In stores</small></div><svg class="sw-art" viewBox="0 0 88 88" aria-hidden="true"><circle cx="52" cy="48" r="34" fill="rgba(255,255,255,.14)"/><rect x="30" y="28" width="32" height="40" rx="8" fill="rgba(255,255,255,.26)"/><path d="M27 32h38l-3 36a6 6 0 0 1-6 5H36a6 6 0 0 1-6-5z" fill="rgba(255,255,255,.9)"/><path d="M46 15l-4 17" stroke="rgba(255,255,255,.95)" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="52" r="9" fill="rgba(10,132,255,.32)"/><circle cx="58" cy="24" r="5" fill="rgba(255,255,255,.55)"/></svg></div><div class="sw-slide sw-s1"><div class="sw-copy"><span class="sw-tag">New arrivals</span><strong>Fresh milk tea</strong><small>Free cake with ¥25 orders</small></div><svg class="sw-art" viewBox="0 0 88 88" aria-hidden="true"><circle cx="48" cy="46" r="34" fill="rgba(255,255,255,.15)"/><circle cx="46" cy="48" r="22" fill="rgba(255,255,255,.88)"/><circle cx="46" cy="48" r="14" fill="rgba(249,115,22,.28)"/><path d="M68 42c6 0 8 11 0 12" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="4.5" stroke-linecap="round"/><circle cx="28" cy="24" r="4.5" fill="rgba(255,255,255,.65)"/><circle cx="67" cy="26" r="3" fill="rgba(255,255,255,.55)"/></svg></div><div class="sw-slide sw-s2"><div class="sw-copy"><span class="sw-tag">Weekend deals</span><strong>¥8 off ¥35 Free delivery</strong><small>Friday to Sunday</small></div><svg class="sw-art" viewBox="0 0 88 88" aria-hidden="true"><circle cx="50" cy="46" r="34" fill="rgba(255,255,255,.14)"/><path d="M26 30h40a6 6 0 0 1 6 6v4.5a5.5 5.5 0 0 0 0 11V56a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6v-4.5a5.5 5.5 0 0 0 0-11V36a6 6 0 0 1 6-6z" fill="rgba(255,255,255,.92)"/><path d="M38 35v22" stroke="rgba(16,185,129,.42)" stroke-width="2" stroke-dasharray="3 3"/><circle cx="54" cy="46" r="7.5" fill="rgba(16,185,129,.26)"/><path d="M51 46.2l2.1 2.1 4.2-4.4" fill="none" stroke="rgba(5,150,105,.9)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="sw-slide sw-s0"><div class="sw-copy"><span class="sw-tag">Member Day</span><strong>Second tea half price</strong><small>In stores</small></div><svg class="sw-art" viewBox="0 0 88 88" aria-hidden="true"><circle cx="52" cy="48" r="34" fill="rgba(255,255,255,.14)"/><rect x="30" y="28" width="32" height="40" rx="8" fill="rgba(255,255,255,.26)"/><path d="M27 32h38l-3 36a6 6 0 0 1-6 5H36a6 6 0 0 1-6-5z" fill="rgba(255,255,255,.9)"/><path d="M46 15l-4 17" stroke="rgba(255,255,255,.95)" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="52" r="9" fill="rgba(10,132,255,.32)"/><circle cx="58" cy="24" r="5" fill="rgba(255,255,255,.55)"/></svg></div></div>
   <span class="sw-count" aria-live="polite">1 / 3</span>
-  <div class="sw-dots" role="tablist" aria-label="切换轮播"><button class="sw-dot is-on" type="button" aria-label="第 1 张"></button><button class="sw-dot" type="button" aria-label="第 2 张"></button><button class="sw-dot" type="button" aria-label="第 3 张"></button></div>
+  <div class="sw-dots" role="tablist" aria-label="Toggle rotation"><button class="sw-dot is-on" type="button" aria-label="No. 1 photos"></button><button class="sw-dot" type="button" aria-label="No. 2 photos"></button><button class="sw-dot" type="button" aria-label="No. 3 photos"></button></div>
 </div>
 </div>
 <script data-comp>
-/* 轮播图：无缝循环 3 张（轨道 5 格），跟手拖、超 30px 吸附、自动轮播在 hover/swHold 时暂停 */
+/* Rounding: Secretic loops 3 photos (Track 5 cells), Tow with your hands, Super 30px Sorption, Automatic rotation on hover/swHold Time out */
 (() => {
   const N = 3
   document.querySelectorAll('.c-m-swiper').forEach((el) => {
@@ -120,21 +120,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   el.swHold = true
   const DEMO = {
     settle () { el.swHold = true; el.swGo(0, false) },
@@ -155,7 +155,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

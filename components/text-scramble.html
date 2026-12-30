@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>解码标题</title>
-<script type="application/json" id="meta">{"id":"text-scramble","zh":"解码标题","en":"Text Scramble","cat":"text","desc":"一行字符先乱跳成符号，再从左到右逐个落定成清晰标题","desc_en":"Characters scramble into symbols, then settle left to right into the title","needs":"js","play":"auto","hint":"点一下解码","hint_en":"Tap to decode","source":null,"prompt":"解码标题：圆角质感铭牌内一行等宽大字（12 个固定宽度字符槽，避免解码时横向抖动）。触发后未解码位以 42ms 节奏高频跳变几何与机械符号，约 240ms 后解码前沿从左到右每 105ms 落定一字：前沿位闪主色柔光并轻弹定格，左侧已落定字符呈清晰正文色，下方 2px 细光丝随进度横扫后淡出。按下微缩（scale .96，90ms），点击循环切换短词重播。颜色读 --color-surface / --color-text / --color-muted / --color-line / --color-primary，减少动效直接显示已解码标题。","prompt_en":"Text scramble: a rounded plate, one line of 20px monospace in 12 fixed-width slots. Unsettled slots flip symbols every 42ms; after a 240ms lead the front settles a character every 105ms left to right with a --color-primary glow; a 2px bar tracks progress. Press .96 (90ms); tap plays the next word. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary; reduced motion: final title."}</script>
+<title>Text Scramble</title>
+<script type="application/json" id="meta">{"id":"text-scramble","en":"Text Scramble","cat":"text","desc":"Characters scramble into symbols, then settle left to right into the title","desc_en":"Characters scramble into symbols, then settle left to right into the title","needs":"js","play":"auto","hint":"Tap to decode","hint_en":"Tap to decode","source":null,"prompt":"Text scramble: a rounded plate, one line of 20px monospace in 12 fixed-width slots. Unsettled slots flip symbols every 42ms; after a 240ms lead the front settles a character every 105ms left to right with a --color-primary glow; a 2px bar tracks progress. Press .96 (90ms); tap plays the next word. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary; reduced motion: final title.","prompt_en":"Text scramble: a rounded plate, one line of 20px monospace in 12 fixed-width slots. Unsettled slots flip symbols every 42ms; after a 240ms lead the front settles a character every 105ms left to right with a --color-primary glow; a 2px bar tracks progress. Press .96 (90ms); tap plays the next word. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary; reduced motion: final title.","zh":"Text Scramble"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#8a8984;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--color-success:#2eb85c;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.14);--color-primary:#38bdf8}
@@ -14,7 +14,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 解码标题 · 等宽字符槽逐个从乱码符号落定为真文字。颜色读设计变量：--color-surface / --color-text / --color-muted / --color-line / --color-primary */
+/* Decoding title · As the broad character slots fall from a discotheque symbol to a true text. Colour Read Design Variables: --color-surface / --color-text / --color-muted / --color-line / --color-primary */
 .c-text-scramble{--tx-acc:var(--color-primary,#0a84ff);--tx-p:1;--tx-spring:linear(0,.05,.18,.36,.56,.75,.91,1.03,1.1,1.12,1.11,1.08,1.04,1.01,.98,.97,.97,.98,.99,1,1.01,1.01,1.01,1,1);position:relative;padding:0;border:0;border-radius:18px;background:var(--color-surface,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 5px rgba(0,0,0,.06),0 16px 34px -12px rgba(0,0,0,.28);cursor:pointer;outline:none;transition:transform .54s var(--tx-spring),box-shadow .35s ease;-webkit-tap-highlight-color:transparent;font-family:var(--font-sans,system-ui)}
 .c-text-scramble:hover{transform:translateY(-1px)}
 .c-text-scramble:active,.c-text-scramble.is-press{transform:scale(.96);transition:transform .09s cubic-bezier(.3,0,.5,1)}
@@ -38,7 +38,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 </head>
 <body>
 <div class="stage-fit">
-<button class="c-text-scramble" data-comp="text-scramble" type="button" aria-label="点击重新解码标题" data-words="MOTION CRAFT|SPRING LOGIC|FLUID SIGNAL">
+<button class="c-text-scramble" data-comp="text-scramble" type="button" aria-label="Click to re-cod title" data-words="MOTION CRAFT|SPRING LOGIC|FLUID SIGNAL">
   <span class="tx-body">
     <span class="tx-dot" aria-hidden="true"></span>
     <span class="tx-line" aria-live="polite"></span>
@@ -47,7 +47,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 </button>
 </div>
 <script data-comp>
-/* 解码标题逻辑：每字符固定宽度槽位，乱码高频跳变，从左到右逐个落定。支持一页多个实例。 */
+/* Decoding title logic: Fixed width slots per character, Random HF jumps, Left to right, one by one. Support more than one page of examples.  */
 (() => {
   const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#*+=<>[]'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -135,24 +135,24 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   let first = true
   const DEMO = {
-    settle () { el.txSettle(0) }, // 落定状态：完整清晰标题
+    settle () { el.txSettle(0) }, // Disable Status: Full clear title
     loop (later) {
       const next = !first; first = false
       el.txPlay(next, () => later(() => DEMO.loop(later), 1100))
@@ -167,7 +167,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

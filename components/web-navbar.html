@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>网页导航栏</title>
-<script type="application/json" id="meta">{"id":"web-navbar","zh":"网页导航栏","en":"Website Navbar","cat":"web","desc":"顶栏带滑动选中条与快捷抽屉菜单，点标签平滑切换页面预览","desc_en":"Top header with a sliding active bar, quick menu drawer, and live preview","needs":"js","play":"press","hint":"点导航或菜单","hint_en":"Tap nav or menu","source":{"name":"HyperUI","url":"https://github.com/markmead/hyperui/blob/main/public/examples/marketing/headers/1.html","license":"MIT","author":"Mark Mead"},"prompt":"网站顶部导航栏：宽 298px 高 158px 圆角 16px 的网页框架卡，上方 42px 顶栏照 HyperUI headers/1.html 左标徽、中导航项、右主按钮和菜单图标排布。导航含「产品」「方案」「文档」三项，点击后下方主色短条弹簧滑到当前项（0.38s），下方预览区同步淡入对应区块卡片；点右侧菜单图标从顶栏下展开快捷下拉面板（收在卡片内不出框）。读 --color-surface / --color-text / --color-muted / --color-line / --color-primary。","prompt_en":"Website navbar inside a 298x158 16px-radius page card. The 42px bar adapts HyperUI headers/1.html with brand emblem left, three nav tabs center (Product, Plans, Docs), primary button and menu toggle right. Tapping a tab slides a --color-primary indicator with a 0.38s spring and cross-fades the preview section below; the menu button reveals a compact drawer inside the card. Reads --color-surface/text/muted/line/primary."}</script>
+<title>Website Navbar</title>
+<script type="application/json" id="meta">{"id":"web-navbar","en":"Website Navbar","cat":"web","desc":"Top header with a sliding active bar, quick menu drawer, and live preview","desc_en":"Top header with a sliding active bar, quick menu drawer, and live preview","needs":"js","play":"press","hint":"Tap nav or menu","hint_en":"Tap nav or menu","source":{"name":"HyperUI","url":"https://github.com/markmead/hyperui/blob/main/public/examples/marketing/headers/1.html","license":"MIT","author":"Mark Mead"},"prompt":"Website navbar inside a 298x158 16px-radius page card. The 42px bar adapts HyperUI headers/1.html with brand emblem left, three nav tabs center (Product, Plans, Docs), primary button and menu toggle right. Tapping a tab slides a --color-primary indicator with a 0.38s spring and cross-fades the preview section below; the menu button reveals a compact drawer inside the card. Reads --color-surface/text/muted/line/primary.","prompt_en":"Website navbar inside a 298x158 16px-radius page card. The 42px bar adapts HyperUI headers/1.html with brand emblem left, three nav tabs center (Product, Plans, Docs), primary button and menu toggle right. Tapping a tab slides a --color-primary indicator with a 0.38s spring and cross-fades the preview section below; the menu button reveals a compact drawer inside the card. Reads --color-surface/text/muted/line/primary.","zh":"Website Navbar"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 网页导航栏 改写自 HyperUI（MIT，© Mark Mead，https://github.com/markmead/hyperui）的 marketing/headers/1.html：左标志、中导航、右操作按钮与折叠菜单结构；去 Tailwind 并增加滑动指示条与页内预览。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary */
+/* Web Navigation Bar Adapted from  HyperUI (MIT, © Mark Mead, https://github.com/markmead/hyperui)of marketing/headers/1.html: Left Mark, Central Navigation, Right Operation Button and Collapse Menu Structure; Go to Tailwind And add slide instructions and page previews.
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-primary */
 .c-web-navbar{--nb-sp:linear(0,.07,.245,.475,.716,.931,1.1,1.212,1.267,1.272,1.239,1.184,1.118,1.054,.999,.958,.934,.925,.928,.94,.956,.975,.992,1.005,1.015,1.02,1.021,1.019,1.015,1.01,1.005,1.001,.997,.995,.994,.994,.995,.996,.998,.999,1);--nb-i:0;position:relative;box-sizing:border-box;width:298px;height:158px;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-web-navbar .nb-bar{position:relative;z-index:3;flex:none;height:42px;padding:0 10px 0 11px;display:flex;align-items:center;gap:6px;background:var(--color-surface,#fff);box-shadow:0 .5px 0 var(--color-line,rgba(0,0,0,.1))}
 .c-web-navbar .nb-brand{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;letter-spacing:-.01em;flex:none}
@@ -50,36 +50,36 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <div class="stage-fit">
 <div class="c-web-navbar" data-comp="web-navbar">
   <header class="nb-bar">
-    <span class="nb-brand"><i class="nb-logo"><svg viewBox="0 0 16 16"><path d="M3 11L8 3l5 8H3z"/></svg></i>青禾</span>
-    <nav class="nb-nav" aria-label="主导航">
-      <button class="nb-tab is-on" type="button" data-i="0" aria-current="page">产品</button>
-      <button class="nb-tab" type="button" data-i="1">方案</button>
-      <button class="nb-tab" type="button" data-i="2">文档</button>
+    <span class="nb-brand"><i class="nb-logo"><svg viewBox="0 0 16 16"><path d="M3 11L8 3l5 8H3z"/></svg></i>Green</span>
+    <nav class="nb-nav" aria-label="Main menu">
+      <button class="nb-tab is-on" type="button" data-i="0" aria-current="page">Tools</button>
+      <button class="nb-tab" type="button" data-i="1">Plan</button>
+      <button class="nb-tab" type="button" data-i="2">Docs</button>
       <i class="nb-ind" aria-hidden="true"></i>
     </nav>
-    <button class="nb-cta" type="button">试用</button>
-    <button class="nb-ham" type="button" aria-label="展开菜单" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
+    <button class="nb-cta" type="button">Try</button>
+    <button class="nb-ham" type="button" aria-label="Expand Menu" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
   </header>
   <div class="nb-body">
-    <span class="nb-pill">产品概览</span>
-    <strong>搭页面像拼积木一样顺手</strong>
-    <p>内置响应网格与统一色板，一处调整全站生效</p>
+    <span class="nb-pill">Product Review</span>
+    <strong>Build a site in minutes</strong>
+    <p>Edit your grid and colors across every page.</p>
   </div>
   <div class="nb-drawer" role="menu">
-    <button class="nb-ditem" type="button" data-go="0">产品能力<small>新</small></button>
-    <button class="nb-ditem" type="button" data-go="1">团队方案<small>省20%</small></button>
-    <button class="nb-ditem" type="button" data-go="2">上手文档<small>5分钟</small></button>
-    <button class="nb-ditem" type="button" data-go="0">更新日志<small>v2.4</small></button>
+    <button class="nb-ditem" type="button" data-go="0">Features<small>New</small></button>
+    <button class="nb-ditem" type="button" data-go="1">Team plan<small>Save 20%</small></button>
+    <button class="nb-ditem" type="button" data-go="2">Guides<small>5 min</small></button>
+    <button class="nb-ditem" type="button" data-go="0">Changelog<small>v2.4</small></button>
   </div>
 </div>
 </div>
 <script data-comp>
-/* 网页导航栏：切换标签更新 --nb-i 指示条与预览区；菜单按钮开关快捷抽屉 */
+/* Web Navigation Bar: Toggle tab update --nb-i Instructions and Preview Areas; Menu button switch shortcut drawer */
 (() => {
   const PAGES = [
-    ['产品概览', '搭页面像拼积木一样顺手', '内置响应网格与统一色板，一处调整全站生效'],
-    ['团队方案', '按需扩展，多人同步编辑', '支持版本回溯与权限分组，中小团队轻松上手'],
-    ['开发文档', '五分钟完成首个站点部署', '提供完整组件示例与配色变量清单，复制即用'],
+    ['Product Review', 'Build a site in minutes', 'Edit your grid and colors across every page.'],
+    ['Team plan', 'Expand by demand, Multi-Sync Edit', 'Support version regression grouping, Small team is easy'],
+    ['Development Document', 'Five minutes to complete the first site', 'Provide a full component example and color variable list, Copy is good'],
   ]
   document.querySelectorAll('.c-web-navbar').forEach((el) => {
     const tabs = [...el.querySelectorAll('.nb-tab')]
@@ -106,21 +106,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const tabs = el.querySelectorAll('.nb-tab'); const ham = el.querySelector('.nb-ham')
   const DEMO = {
     settle () { el.nbSet(0, false) },
@@ -141,7 +141,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

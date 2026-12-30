@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>健身圆环</title>
-<script type="application/json" id="meta">{"id":"app-rings","zh":"健身圆环","en":"Activity Rings","cat":"mobile","desc":"三层同心圆环展示活动、锻炼与站立进度，切日期圆弧弹性充能闭环","desc_en":"Three concentric activity rings animate smoothly between daily stats and glow when closed","needs":"js","play":"press","hint":"点切日期","hint_en":"Switch day","source":null,"prompt":"健身三色圆环卡片：宽 292px 高 152px 圆角 18px 的 --color-surface 卡片。左侧 112×112 内联 SVG 绘制三层圆头同心圆弧（活动 --color-danger、锻炼 --color-success、站立 --color-primary）与柔和底轨；右侧三行等宽数字指标配「今日 / 昨日 / 周均」切换胶囊。切换时圆弧用 620ms 缓动伸缩，全部闭环时泛柔和光晕并显示达标。读 --color-surface / --color-text / --color-muted / --color-primary / --color-danger / --color-success。","prompt_en":"Fitness activity rings card: 292x152 --color-surface card (18px radius). Left 112x112 inline SVG draws three rounded concentric progress rings (Move --color-danger, Exercise --color-success, Stand --color-primary) over subtle tracks; right shows tabular metrics and day switcher pills. Switching animates stroke-dashoffset over 620ms and highlights closed rings. Reads --color-surface / --color-text / --color-muted / --color-primary / --color-danger / --color-success."}</script>
+<title>Activity Rings</title>
+<script type="application/json" id="meta">{"id":"app-rings","en":"Activity Rings","cat":"mobile","desc":"Three concentric activity rings animate smoothly between daily stats and glow when closed","desc_en":"Three concentric activity rings animate smoothly between daily stats and glow when closed","needs":"js","play":"press","hint":"Switch day","hint_en":"Switch day","source":null,"prompt":"Fitness activity rings card: 292x152 --color-surface card (18px radius). Left 112x112 inline SVG draws three rounded concentric progress rings (Move --color-danger, Exercise --color-success, Stand --color-primary) over subtle tracks; right shows tabular metrics and day switcher pills. Switching animates stroke-dashoffset over 620ms and highlights closed rings. Reads --color-surface / --color-text / --color-muted / --color-primary / --color-danger / --color-success.","prompt_en":"Fitness activity rings card: 292x152 --color-surface card (18px radius). Left 112x112 inline SVG draws three rounded concentric progress rings (Move --color-danger, Exercise --color-success, Stand --color-primary) over subtle tracks; right shows tabular metrics and day switcher pills. Switching animates stroke-dashoffset over 620ms and highlights closed rings. Reads --color-surface / --color-text / --color-muted / --color-primary / --color-danger / --color-success.","zh":"Activity Rings"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,7 +14,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 健身圆环：三层同心圆头 SVG 进度环与日程切换。读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger / --color-success */
+/* Gym rings: Three-layer concentric roundheads SVG Progress loop and schedule switch. Read --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger / --color-success */
 .c-app-rings{box-sizing:border-box;width:292px;height:152px;padding:12px 14px;border-radius:18px;display:flex;align-items:center;gap:14px;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-app-rings .rg-dial{position:relative;flex:none;width:112px;height:112px;display:grid;place-items:center}
 .c-app-rings .rg-svg{width:112px;height:112px;transform:rotate(-90deg);overflow:visible}
@@ -57,26 +57,26 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
   </div>
   <div class="rg-side">
     <div class="rg-stats">
-      <div class="rg-stat"><span class="rg-k"><i style="--k:var(--color-danger,#ff375f)"></i>活动</span><span class="rg-v" data-s="0">410<small>/500千卡</small></span></div>
-      <div class="rg-stat"><span class="rg-k"><i style="--k:var(--color-success,#30b35a)"></i>锻炼</span><span class="rg-v" data-s="1">24<small>/30分</small></span></div>
-      <div class="rg-stat"><span class="rg-k"><i style="--k:var(--color-primary,#0a84ff)"></i>站立</span><span class="rg-v" data-s="2">9<small>/12时</small></span></div>
+      <div class="rg-stat"><span class="rg-k"><i style="--k:var(--color-danger,#ff375f)"></i>Move</span><span class="rg-v" data-s="0">410<small>/500 kcal</small></span></div>
+      <div class="rg-stat"><span class="rg-k"><i style="--k:var(--color-success,#30b35a)"></i>Exercise</span><span class="rg-v" data-s="1">24<small>/30 min</small></span></div>
+      <div class="rg-stat"><span class="rg-k"><i style="--k:var(--color-primary,#0a84ff)"></i>Stand</span><span class="rg-v" data-s="2">9<small>/12 hr</small></span></div>
     </div>
-    <div class="rg-tabs" role="tablist" aria-label="记录日期">
-      <button class="rg-tab is-on" type="button" role="tab" data-i="0" aria-selected="true">今日</button>
-      <button class="rg-tab" type="button" role="tab" data-i="1" aria-selected="false">昨日</button>
-      <button class="rg-tab" type="button" role="tab" data-i="2" aria-selected="false">周均</button>
+    <div class="rg-tabs" role="tablist" aria-label="Date">
+      <button class="rg-tab is-on" type="button" role="tab" data-i="0" aria-selected="true">Today</button>
+      <button class="rg-tab" type="button" role="tab" data-i="1" aria-selected="false">Yesterday</button>
+      <button class="rg-tab" type="button" role="tab" data-i="2" aria-selected="false">Avg</button>
     </div>
   </div>
 </div>
 </div>
 <script data-comp>
-/* 健身圆环：切日期更新三条圆弧 stroke-dashoffset 与右侧指标 */
+/* Gym rings: Cut date to update three arcs stroke-dashoffset With right indicator */
 (() => {
   const C = [276.46, 201.06, 125.66]
   const SETS = [
-    { v: [410, 24, 9], m: [500, 30, 12], u: ['/500千卡', '/30分', '/12时'], pct: '82%' },
-    { v: [520, 34, 12], m: [500, 30, 12], u: ['/500千卡', '/30分', '/12时'], pct: '达标' },
-    { v: [350, 21, 10], m: [500, 30, 12], u: ['/500千卡', '/30分', '/12时'], pct: '74%' },
+    { v: [410, 24, 9], m: [500, 30, 12], u: ['/500 kcal', '/30 min', '/12 hr'], pct: '82%' },
+    { v: [520, 34, 12], m: [500, 30, 12], u: ['/500 kcal', '/30 min', '/12 hr'], pct: 'Goal met' },
+    { v: [350, 21, 10], m: [500, 30, 12], u: ['/500 kcal', '/30 min', '/12 hr'], pct: '74%' },
   ]
   document.querySelectorAll('.c-app-rings').forEach((el) => {
     const arcs = [...el.querySelectorAll('.rg-fg')]
@@ -102,21 +102,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const DEMO = {
     settle () { el.rgGo(0) },
     loop (later) {
@@ -135,7 +135,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

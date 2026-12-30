@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>购物车条目</title>
-<script type="application/json" id="meta">{"id":"m-cart","zh":"购物车条目","en":"Cart Items","cat":"shop","desc":"勾选商品、加减数量，底部全选和合计实时算","desc_en":"Check items and step quantities while Select All and the total recalculate live","needs":"js","play":"press","hint":"点勾选加减","hint_en":"Check or step","source":{"name":"TDesign 零售模板","url":"https://github.com/Tencent/tdesign-miniprogram-starter-retail/blob/main/pages/cart/components/cart-group/index.wxml","license":"MIT","author":"2021-present TDesign"},"prompt":"购物车清单卡：298×170 圆角 16px 的 --color-surface 卡片，含两条商品行与底部结算栏（不做左滑）。每行左侧 18px 圆形勾选（选中填 --color-danger 打勾）、42px 纯 CSS 缩略图、商品名与规格、--color-danger 单价和胶囊步进器（− 数量 +，到 1 减号变灰）。底部栏左侧联动「全选」勾选，右侧实时计算已选合计金额（变化时轻弹）与「结算(件数)」胶囊按钮，未选任何商品时按钮变灰禁用。减少动效时直接更新数字。","prompt_en":"Cart card (298×170, 16px radius, --color-surface) with two item rows and a bottom settlement bar (no swipe). Each row has an 18px round checkbox (--color-danger when checked), 42px CSS thumb, title and spec, --color-danger price, and a pill stepper (minus dims at 1). Footer links Select All, live total that pops on change, and a Checkout(count) pill that disables at zero. Reduced motion updates without animation."}</script>
+<title>Cart Items</title>
+<script type="application/json" id="meta">{"id":"m-cart","en":"Cart Items","cat":"shop","desc":"Check items and step quantities while Select All and the total recalculate live","desc_en":"Check items and step quantities while Select All and the total recalculate live","needs":"js","play":"press","hint":"Check or step","hint_en":"Check or step","source":{"name":"TDesign Retail Template","url":"https://github.com/Tencent/tdesign-miniprogram-starter-retail/blob/main/pages/cart/components/cart-group/index.wxml","license":"MIT","author":"2021-present TDesign"},"prompt":"Cart card (298×170, 16px radius, --color-surface) with two item rows and a bottom settlement bar (no swipe). Each row has an 18px round checkbox (--color-danger when checked), 42px CSS thumb, title and spec, --color-danger price, and a pill stepper (minus dims at 1). Footer links Select All, live total that pops on change, and a Checkout(count) pill that disables at zero. Reduced motion updates without animation.","prompt_en":"Cart card (298×170, 16px radius, --color-surface) with two item rows and a bottom settlement bar (no swipe). Each row has an 18px round checkbox (--color-danger when checked), 42px CSS thumb, title and spec, --color-danger price, and a pill stepper (minus dims at 1). Footer links Select All, live total that pops on change, and a Checkout(count) pill that disables at zero. Reduced motion updates without animation.","zh":"Cart Items"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 购物车条目 改写自 TDesign 小程序零售模板（MIT，© 2021-present TDesign，https://github.com/Tencent/tdesign-miniprogram-starter-retail）的 cart-group 与 cart-bar：圆形勾选、数量步进器与底部全选合计栏；去掉左滑删除，缩略图改用 CSS 绘制。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger */
+/* Shopping car Adapted from  TDesign Applet retail template (MIT, © 2021-present TDesign, https://github.com/Tencent/tdesign-miniprogram-starter-retail)of cart-group and cart-bar: Circle Check, Number Stepr and Bottom Total Bar; Take the left slide off and remove it, Thumbnails changed CSS Draw.
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-danger */
 .c-m-cart{width:298px;border-radius:16px;overflow:hidden;display:grid;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-m-cart button{font:inherit;border:0;background:none;color:inherit;cursor:pointer;padding:0}
 .c-m-cart button:focus-visible,.c-m-cart input:focus-visible+.ct-box{outline:2px solid var(--color-primary,#0a84ff);outline-offset:2px}
@@ -58,32 +58,32 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <div class="stage-fit">
 <div class="c-m-cart" data-comp="m-cart">
   <div class="ct-row" data-price="18">
-    <label class="ct-chk"><input type="checkbox" class="ct-item" checked aria-label="选中桂花乌龙茶"><i class="ct-box"><svg viewBox="0 0 12 12"><path d="M2.4 6.2 5 8.8 9.6 3.5"/></svg></i></label>
+    <label class="ct-chk"><input type="checkbox" class="ct-item" checked aria-label="Choose the Tea of the Canyon"><i class="ct-box"><svg viewBox="0 0 12 12"><path d="M2.4 6.2 5 8.8 9.6 3.5"/></svg></i></label>
     <i class="ct-pic a" aria-hidden="true"></i>
     <div class="ct-info">
-      <div class="ct-name">桂花乌龙茶</div>
-      <div class="ct-spec">大杯 少糖</div>
-      <div class="ct-sub"><span class="ct-price"><small>¥</small>18</span><div class="ct-step"><button type="button" class="ct-minus" data-d="-1" aria-label="减一件" disabled>−</button><output>1</output><button type="button" class="ct-plus" data-d="1" aria-label="加一件">+</button></div></div>
+      <div class="ct-name">Dragon tea</div>
+      <div class="ct-spec">Large Light sugar</div>
+      <div class="ct-sub"><span class="ct-price"><small>¥</small>18</span><div class="ct-step"><button type="button" class="ct-minus" data-d="-1" aria-label="Less one" disabled>−</button><output>1</output><button type="button" class="ct-plus" data-d="1" aria-label="Add one">+</button></div></div>
     </div>
   </div>
   <div class="ct-row" data-price="24">
-    <label class="ct-chk"><input type="checkbox" class="ct-item" checked aria-label="选中海盐黄油卷"><i class="ct-box"><svg viewBox="0 0 12 12"><path d="M2.4 6.2 5 8.8 9.6 3.5"/></svg></i></label>
+    <label class="ct-chk"><input type="checkbox" class="ct-item" checked aria-label="Sea salt butter rolls selected"><i class="ct-box"><svg viewBox="0 0 12 12"><path d="M2.4 6.2 5 8.8 9.6 3.5"/></svg></i></label>
     <i class="ct-pic b" aria-hidden="true"></i>
     <div class="ct-info">
-      <div class="ct-name">海盐黄油卷</div>
-      <div class="ct-spec">原味 两枚装</div>
-      <div class="ct-sub"><span class="ct-price"><small>¥</small>24</span><div class="ct-step"><button type="button" class="ct-minus" data-d="-1" aria-label="减一件" disabled>−</button><output>1</output><button type="button" class="ct-plus" data-d="1" aria-label="加一件">+</button></div></div>
+      <div class="ct-name">Salt roll</div>
+      <div class="ct-spec">Original taste Two packs</div>
+      <div class="ct-sub"><span class="ct-price"><small>¥</small>24</span><div class="ct-step"><button type="button" class="ct-minus" data-d="-1" aria-label="Less one" disabled>−</button><output>1</output><button type="button" class="ct-plus" data-d="1" aria-label="Add one">+</button></div></div>
     </div>
   </div>
   <div class="ct-bar">
-    <label class="ct-chk"><input type="checkbox" class="ct-all" checked aria-label="全选"><i class="ct-box"><svg viewBox="0 0 12 12"><path d="M2.4 6.2 5 8.8 9.6 3.5"/></svg></i><span class="ct-all-tx">全选</span></label>
-    <span class="ct-sum">合计<b class="ct-total" aria-live="polite"><small>¥</small><span>42</span></b></span>
-    <button class="ct-go" type="button">结算(2)</button>
+    <label class="ct-chk"><input type="checkbox" class="ct-all" checked aria-label="All"><i class="ct-box"><svg viewBox="0 0 12 12"><path d="M2.4 6.2 5 8.8 9.6 3.5"/></svg></i><span class="ct-all-tx">All</span></label>
+    <span class="ct-sum">Total<b class="ct-total" aria-live="polite"><small>¥</small><span>42</span></b></span>
+    <button class="ct-go" type="button">Settlement(2)</button>
   </div>
 </div>
 </div>
 <script data-comp>
-/* 购物车条目：单项勾选、数量步进与底部全选联动，实时计算合计金额和件数。支持一页多实例。 */
+/* Shopping car: Single Check, Quantum step connects to bottom, Calculate total amount and number of cases in real time. Supports more than one page.  */
 (() => {
   document.querySelectorAll('.c-m-cart').forEach((el) => {
     const rows = [...el.querySelectorAll('.ct-row')]
@@ -99,7 +99,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       })
       allBox.checked = all
       totalEl.querySelector('span').textContent = sum
-      goBtn.textContent = '结算(' + cnt + ')'; goBtn.disabled = cnt === 0
+      goBtn.textContent = 'Settlement(' + cnt + ')'; goBtn.disabled = cnt === 0
       if (pop) { totalEl.classList.remove('is-pop'); void totalEl.offsetWidth; totalEl.classList.add('is-pop') }
     }
     el.addEventListener('change', (e) => {
@@ -118,21 +118,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const items = el.querySelectorAll('.ct-item'), plus = el.querySelectorAll('.ct-plus'), all = el.querySelector('.ct-all')
   const DEMO = {
     settle () { el.ctReset() },
@@ -154,7 +154,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

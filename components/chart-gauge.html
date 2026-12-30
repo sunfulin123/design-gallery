@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>仪表盘</title>
-<script type="application/json" id="meta">{"id":"chart-gauge","zh":"仪表盘","en":"Speed Gauge","cat":"chart","desc":"三色阈值半圆仪表盘，划过表盘指针实时跟手偏转，状态与数值联动","desc_en":"Three-zone semi-circle gauge; hovering sweeps the needle and updates the live readout","needs":"js","play":"hover","hint":"划过表盘","hint_en":"Hover gauge","source":null,"prompt":"半圆仪表盘：宽 296px 高 168px、圆角 16px 的 --color-surface 卡片。顶部标题与状态徽章，主体为 220×118 内联 SVG 半圆弧，按安全（--color-success）、偏高（--color-warning）、告警（--color-danger）三段留隙描边，内圈排 21 道刻度线，中心配弹簧回弹指针，下方清朗排布百分比与响应耗时。鼠标划过表盘实时联动指针、读数和状态色，移开后平稳回到 74%。","prompt_en":"Semi-circle gauge, 296x168 --color-surface card with 16px radius. Header pairs title with a status pill above a 220x118 inline SVG split into three clearly gapped threshold arcs (--color-success, --color-warning, --color-danger), 21 ticks, and a spring-damped needle, with percentage and latency neatly below the pivot. Hovering scrubs needle and readout live; leaving returns to 74%."}</script>
+<title>Speed Gauge</title>
+<script type="application/json" id="meta">{"id":"chart-gauge","en":"Speed Gauge","cat":"chart","desc":"Three-zone semi-circle gauge; hovering sweeps the needle and updates the live readout","desc_en":"Three-zone semi-circle gauge; hovering sweeps the needle and updates the live readout","needs":"js","play":"hover","hint":"Hover gauge","hint_en":"Hover gauge","source":null,"prompt":"Semi-circle gauge, 296x168 --color-surface card with 16px radius. Header pairs title with a status pill above a 220x118 inline SVG split into three clearly gapped threshold arcs (--color-success, --color-warning, --color-danger), 21 ticks, and a spring-damped needle, with percentage and latency neatly below the pivot. Hovering scrubs needle and readout live; leaving returns to 74%.","prompt_en":"Semi-circle gauge, 296x168 --color-surface card with 16px radius. Header pairs title with a status pill above a 220x118 inline SVG split into three clearly gapped threshold arcs (--color-success, --color-warning, --color-danger), 21 ticks, and a spring-damped needle, with percentage and latency neatly below the pivot. Hovering scrubs needle and readout live; leaving returns to 74%.","zh":"Speed Gauge"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,7 +14,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 仪表盘 三段阈值半圆弧与实时跟手指针。读 --color-surface / --color-text / --color-muted / --color-line / --color-success / --color-warning / --color-danger */
+/* Cluster Three thresholds, half-crylic arcs and real-time finger pins. Read --color-surface / --color-text / --color-muted / --color-line / --color-success / --color-warning / --color-danger */
 .c-chart-gauge{--gg-ang:43.2deg;--gg-c:var(--color-warning,#ffb340);box-sizing:border-box;width:296px;height:168px;padding:11px 14px 9px;border-radius:16px;display:flex;flex-direction:column;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(20,20,19,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.28);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-chart-gauge .cg-hd{display:flex;align-items:center;justify-content:space-between}
 .c-chart-gauge .cg-hd b{font-size:13px;font-weight:600}
@@ -36,8 +36,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <div class="c-chart-gauge" data-comp="chart-gauge">
-  <div class="cg-hd"><b>服务负载</b><span class="cg-st">偏高</span></div>
-  <div class="cg-dial" aria-label="服务负载仪表盘">
+  <div class="cg-hd"><b>Service Load</b><span class="cg-st">High</span></div>
+  <div class="cg-dial" aria-label="Service Load Plate">
     <svg class="cg-svg" viewBox="0 0 220 96" aria-hidden="true">
       <path class="cg-arc" stroke="var(--color-success,#30b35a)" d="M42.00,82.00 A68,68 0 0,1 119.46,14.66"/>
       <path class="cg-arc" stroke="var(--color-warning,#ffb340)" d="M133.26,18.10 A68,68 0 0,1 167.67,45.97"/>
@@ -47,12 +47,12 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       <circle class="cg-hub" cx="110" cy="82" r="5.5"/>
     </svg>
     <div class="cg-ends"><span>0</span><span>100</span></div>
-    <div class="cg-read"><strong class="cg-num">74%</strong><span class="cg-sub">响应 58ms</span></div>
+    <div class="cg-read"><strong class="cg-num">74%</strong><span class="cg-sub">Reply 58ms</span></div>
   </div>
 </div>
 </div>
 <script data-comp>
-/* 仪表盘：划过表盘按横向/角度位置更新百分比、指针转角、响应耗时与阈值状态色 */
+/* Cluster: Cross table to lateral/% update angle position, Pointer Corner, Response time-consuming and threshold state color */
 (() => {
   const C_OK = 'var(--color-success,#30b35a)'
   const C_WARN = 'var(--color-warning,#ffb340)'
@@ -68,9 +68,9 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       el.style.setProperty('--gg-ang', (-90 + p * 1.8).toFixed(1) + 'deg')
       const c = p < 60 ? C_OK : (p < 85 ? C_WARN : C_BAD)
       el.style.setProperty('--gg-c', c)
-      st.textContent = p < 60 ? '正常' : (p < 85 ? '偏高' : '告警')
+      st.textContent = p < 60 ? 'OK' : (p < 85 ? 'High' : 'Alerts')
       num.textContent = p + '%'
-      sub.textContent = '响应 ' + Math.round(18 + p * 0.54) + 'ms'
+      sub.textContent = 'Reply ' + Math.round(18 + p * 0.54) + 'ms'
     }
     dial.addEventListener('pointermove', (e) => {
       const r = dial.getBoundingClientRect()
@@ -84,21 +84,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const DEMO = {
     settle () { el.ggSet(74) },
     loop (later) {
@@ -118,7 +118,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

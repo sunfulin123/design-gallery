@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>吸顶分类栏</title>
-<script type="application/json" id="meta">{"id":"app-tabs","zh":"吸顶分类栏","en":"Sticky Tabs","cat":"mobile","desc":"上滑时顶图收起、分类栏吸附顶部，点分类底线弹性滑移并切换内容","desc_en":"Banner scrolls away so the tab bar sticks to the top; tapping slides the bar and switches cards","needs":"js","play":"press","hint":"点分类或上拖","hint_en":"Tap or drag","source":{"name":"Vant","url":"https://github.com/youzan/vant/blob/main/packages/vant/src/tabs/index.less","license":"MIT","author":"Youzan, Chen Jiahan and other contributors"},"prompt":"移动端吸顶分类栏：宽 288px 高 172px 圆角 18px 的 --color-surface 预览屏，参照 Vant tabs/index.less 的分类标签行与底部滑块条（宽 22px 高 3px --color-primary 圆角条）。上方有 44px 轻量主题横幅，下接吸顶分类栏（推荐、居家、数码、穿搭）和双列推荐卡片。列表向上拖超 44px 时横幅收起，分类栏固定在顶部并加发丝线与投影；点任意分类，指示条用弹性曲线滑到目标项下，下方卡片淡入切换对应内容。读 --color-surface / --color-text / --color-muted / --color-line / --color-primary。","prompt_en":"Mobile sticky category tabs: 288x172 --color-surface preview card with 18px radius adapted from Vant tabs/index.less with a 22x3 --color-primary sliding bottom bar. Above the 4-tab bar sits a 44px header banner; dragging the feed up past 44px pins the tab bar to the top with a subtle hairline shadow. Tapping any tab springs the indicator bar across and fades in matching two-column cards. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary."}</script>
+<title>Sticky Tabs</title>
+<script type="application/json" id="meta">{"id":"app-tabs","en":"Sticky Tabs","cat":"mobile","desc":"Banner scrolls away so the tab bar sticks to the top; tapping slides the bar and switches cards","desc_en":"Banner scrolls away so the tab bar sticks to the top; tapping slides the bar and switches cards","needs":"js","play":"press","hint":"Tap or drag","hint_en":"Tap or drag","source":{"name":"Vant","url":"https://github.com/youzan/vant/blob/main/packages/vant/src/tabs/index.less","license":"MIT","author":"Youzan, Chen Jiahan and other contributors"},"prompt":"Mobile sticky category tabs: 288x172 --color-surface preview card with 18px radius adapted from Vant tabs/index.less with a 22x3 --color-primary sliding bottom bar. Above the 4-tab bar sits a 44px header banner; dragging the feed up past 44px pins the tab bar to the top with a subtle hairline shadow. Tapping any tab springs the indicator bar across and fades in matching two-column cards. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary.","prompt_en":"Mobile sticky category tabs: 288x172 --color-surface preview card with 18px radius adapted from Vant tabs/index.less with a 22x3 --color-primary sliding bottom bar. Above the 4-tab bar sits a 44px header banner; dragging the feed up past 44px pins the tab bar to the top with a subtle hairline shadow. Tapping any tab springs the indicator bar across and fades in matching two-column cards. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary.","zh":"Sticky Tabs"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 吸顶分类栏 改写自 Vant（MIT，© Youzan, Chen Jiahan and other contributors，https://github.com/youzan/vant）的 tabs/index.less：等宽标签激活态与底部圆角滑动指示条；补写上滑吸顶状态与卡片切换。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-warning / --color-success / --color-danger */
+/* Top class bar Adapted from  Vant (MIT, © Youzan, Chen Jiahan and other contributors, https://github.com/youzan/vant)of tabs/index.less: A slide indicator for the wide label activation and bottom corner; Completing slide top and card switch.
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-warning / --color-success / --color-danger */
 .c-app-tabs{--ts-i:0;position:relative;width:288px;height:172px;border-radius:18px;overflow:hidden;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-app-tabs .ts-scroll{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}
 .c-app-tabs .ts-scroll:active{cursor:grabbing}
@@ -43,32 +43,32 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <div class="c-app-tabs" data-comp="app-tabs">
-  <div class="ts-scroll" tabindex="0" aria-label="精选内容">
-    <div class="ts-banner"><b>今日精选</b><span>上新 16 款</span></div>
-    <div class="ts-bar" role="tablist" aria-label="分类导航">
-      <button class="ts-tab is-on" type="button" role="tab" data-i="0" aria-selected="true">推荐</button>
-      <button class="ts-tab" type="button" role="tab" data-i="1" aria-selected="false">居家</button>
-      <button class="ts-tab" type="button" role="tab" data-i="2" aria-selected="false">数码</button>
-      <button class="ts-tab" type="button" role="tab" data-i="3" aria-selected="false">穿搭</button>
+  <div class="ts-scroll" tabindex="0" aria-label="Select Contents">
+    <div class="ts-banner"><b>Today</b><span>New 16 Section</span></div>
+    <div class="ts-bar" role="tablist" aria-label="Class Navigation">
+      <button class="ts-tab is-on" type="button" role="tab" data-i="0" aria-selected="true">Picks</button>
+      <button class="ts-tab" type="button" role="tab" data-i="1" aria-selected="false">Home</button>
+      <button class="ts-tab" type="button" role="tab" data-i="2" aria-selected="false">Digital</button>
+      <button class="ts-tab" type="button" role="tab" data-i="3" aria-selected="false">Fashion</button>
       <i class="ts-line" aria-hidden="true"></i>
     </div>
     <div class="ts-grid">
-      <div class="ts-card"><div class="ts-pic" style="--g:linear-gradient(135deg,#fde68a,#f59e0b)"></div><div class="ts-bd"><strong>暖光无线台灯</strong><span>柔光护眼 续航 18h</span></div></div>
-      <div class="ts-card"><div class="ts-pic" style="--g:linear-gradient(135deg,#bfdbfe,#3b82f6)"></div><div class="ts-bd"><strong>陶瓷手冲滤杯</strong><span>匀流肋骨 易清洗</span></div></div>
-      <div class="ts-card"><div class="ts-pic" style="--g:linear-gradient(135deg,#bbf7d0,#10b981)"></div><div class="ts-bd"><strong>亚麻收纳篮</strong><span>折叠省空间</span></div></div>
-      <div class="ts-card"><div class="ts-pic" style="--g:linear-gradient(135deg,#fecdd3,#f43f5e)"></div><div class="ts-bd"><strong>香薰扩香石</strong><span>雪松清香</span></div></div>
+      <div class="ts-card"><div class="ts-pic" style="--g:linear-gradient(135deg,#fde68a,#f59e0b)"></div><div class="ts-bd"><strong>Warming Wireless Lamps</strong><span>Soft glow Range 18h</span></div></div>
+      <div class="ts-card"><div class="ts-pic" style="--g:linear-gradient(135deg,#bfdbfe,#3b82f6)"></div><div class="ts-bd"><strong>Pour-over set</strong><span>Corner Easy to wash</span></div></div>
+      <div class="ts-card"><div class="ts-pic" style="--g:linear-gradient(135deg,#bbf7d0,#10b981)"></div><div class="ts-bd"><strong>Linen basket</strong><span>Space saver</span></div></div>
+      <div class="ts-card"><div class="ts-pic" style="--g:linear-gradient(135deg,#fecdd3,#f43f5e)"></div><div class="ts-bd"><strong>Linen spray</strong><span>Snow Sweaters</span></div></div>
     </div>
   </div>
 </div>
 </div>
 <script data-comp>
-/* 吸顶分类栏：上拖过 44px 吸附顶栏，点击分类滑动底线并替换卡片 */
+/* Top class bar: Drag it up 44px Adsorption topbar, Click class to slide bottom and replace cards */
 (() => {
   const DATA = [
-    [['暖光无线台灯','柔光护眼 续航 18h','linear-gradient(135deg,#fde68a,#f59e0b)'],['陶瓷手冲滤杯','匀流肋骨 易清洗','linear-gradient(135deg,#bfdbfe,#3b82f6)'],['亚麻收纳篮','折叠省空间','linear-gradient(135deg,#bbf7d0,#10b981)'],['香薰扩香石','雪松清香','linear-gradient(135deg,#fecdd3,#f43f5e)']],
-    [['实木床头边几','稳固圆角设计','linear-gradient(135deg,#fed7aa,#ea580c)'],['纯棉华夫格巾','亲肤快干','linear-gradient(135deg,#d9f99d,#65a30d)'],['双层隔热玻璃杯','冷热皆宜','linear-gradient(135deg,#cffafe,#0891b2)'],['静音壁挂时钟','夜光指针','linear-gradient(135deg,#e2e8f0,#64748b)']],
-    [['轻音无线键盘','三模切换 续航久','linear-gradient(135deg,#c7d2fe,#4f46e5)'],['磁吸桌面支架','多角度悬停','linear-gradient(135deg,#bae6fd,#0284c7)'],['快充折叠插头','小巧便携','linear-gradient(135deg,#ddd6fe,#7c3aed)'],['编织数据线','耐弯折不打结','linear-gradient(135deg,#a7f3d0,#059669)']],
-    [['轻量防风外套','防泼水易收纳','linear-gradient(135deg,#fbcfe8,#db2777)'],['帆布托特包','大容量分仓','linear-gradient(135deg,#fef08a,#ca8a04)'],['针织撞色围巾','软糯保暖','linear-gradient(135deg,#fecaca,#dc2626)'],['复古帆布鞋','轻弹软底','linear-gradient(135deg,#cbd5e1,#475569)']],
+    [['Warming Wireless Lamps','Soft glow Range 18h','linear-gradient(135deg,#fde68a,#f59e0b)'],['Pour-over set','Corner Easy to wash','linear-gradient(135deg,#bfdbfe,#3b82f6)'],['Linen basket','Space saver','linear-gradient(135deg,#bbf7d0,#10b981)'],['Linen spray','Snow Sweaters','linear-gradient(135deg,#fecdd3,#f43f5e)']],
+    [['The wooden bed on the head','Strong Circular Design','linear-gradient(135deg,#fed7aa,#ea580c)'],['Purple Cotton Wrap','Get your skin dry','linear-gradient(135deg,#d9f99d,#65a30d)'],['Double-heated glass','Cold is good','linear-gradient(135deg,#cffafe,#0891b2)'],['Silent Wall Clock','Nightlight pointers','linear-gradient(135deg,#e2e8f0,#64748b)']],
+    [['Wireless Keyboard','Three changes Continued long','linear-gradient(135deg,#c7d2fe,#4f46e5)'],['Magnetic infusion desktop stencil','Multi-cone suspension','linear-gradient(135deg,#bae6fd,#0284c7)'],['Fold up the plug','Small to carry','linear-gradient(135deg,#ddd6fe,#7c3aed)'],['Data line','The slope does not end','linear-gradient(135deg,#a7f3d0,#059669)']],
+    [['Light wind coat','Water is easily accepted','linear-gradient(135deg,#fbcfe8,#db2777)'],['Buttle bag','Large-volume silos','linear-gradient(135deg,#fef08a,#ca8a04)'],['A knitting scarf','Soft warming','linear-gradient(135deg,#fecaca,#dc2626)'],['Re-reformed shoes','Play softly','linear-gradient(135deg,#cbd5e1,#475569)']],
   ]
   document.querySelectorAll('.c-app-tabs').forEach((el) => {
     const sc = el.querySelector('.ts-scroll')
@@ -100,21 +100,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const sc = el.querySelector('.ts-scroll'); let raf = 0
   const roll = (to, ms) => {
     cancelAnimationFrame(raf)
@@ -142,7 +142,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>分级报警条</title>
-<script type="application/json" id="meta">{"id":"hmi-alarm-banner","zh":"分级报警条","en":"Alarm Banner","cat":"embedded","desc":"故障红 / 警告琥珀 / 正常绿三态切换，带大触控「消音确认」","desc_en":"Three-state alarm strip (fault, warning, normal) with a large touch acknowledge button","needs":"js","play":"press","hint":"切换并消音","hint_en":"Switch, then mute","source":null,"prompt":"分级报警条：一条工控报警横幅，三态切换（故障红 / 警告琥珀 / 正常绿）。最左是 4px 竖色条和单色图标，中间是等级标题加一行报警正文，右上角是等宽报警码。下面一排三个分段按钮用来切等级，最底下是 48px 高的大触控「消音确认」按钮：没确认时故障态整条闪，按下确认后停止闪烁，按钮字换成「已消音」并变成描边态。纯色分层加 1px 边框，没有模糊没有光晕，方便 1:1 转 LVGL。颜色读 --color-bg / --color-surface / --color-text / --color-muted / --color-line / --color-primary。","prompt_en":"Graded alarm banner: one industrial alarm strip with three states (fault red, warning amber, normal green). A 4px color bar and a monochrome icon sit on the left, the level title and alarm text in the middle, a mono code on the right. Three segment buttons switch the level; a 48px touch button acknowledges and stops the fault blink. Flat fills and 1px borders only, for a 1:1 LVGL port. Reads --color-surface / --color-text / --color-muted / --color-primary."}</script>
+<title>Alarm Banner</title>
+<script type="application/json" id="meta">{"id":"hmi-alarm-banner","en":"Alarm Banner","cat":"embedded","desc":"Three-state alarm strip (fault, warning, normal) with a large touch acknowledge button","desc_en":"Three-state alarm strip (fault, warning, normal) with a large touch acknowledge button","needs":"js","play":"press","hint":"Switch, then mute","hint_en":"Switch, then mute","source":null,"prompt":"Graded alarm banner: one industrial alarm strip with three states (fault red, warning amber, normal green). A 4px color bar and a monochrome icon sit on the left, the level title and alarm text in the middle, a mono code on the right. Three segment buttons switch the level; a 48px touch button acknowledges and stops the fault blink. Flat fills and 1px borders only, for a 1:1 LVGL port. Reads --color-surface / --color-text / --color-muted / --color-primary.","prompt_en":"Graded alarm banner: one industrial alarm strip with three states (fault red, warning amber, normal green). A 4px color bar and a monochrome icon sit on the left, the level title and alarm text in the middle, a mono code on the right. Three segment buttons switch the level; a 48px touch button acknowledges and stops the fault blink. Flat fills and 1px borders only, for a 1:1 LVGL port. Reads --color-surface / --color-text / --color-muted / --color-primary.","zh":"Alarm Banner"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#e6e8ec;--color-surface:#fff;--color-text:#111418;--color-muted:#58616d;--color-line:rgba(17,20,24,.18);--color-primary:#0b6fd4;--color-ok:#0d7a43;--color-warning:#a15c00;--color-danger:#c0271f;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#0d0f12;--color-surface:#1a1d22;--color-text:#eef1f5;--color-muted:#9099a5;--color-line:rgba(255,255,255,.2);--color-primary:#3d9bff;--color-ok:#3ddc84;--color-warning:#ffb020;--color-danger:#ff5247}
@@ -14,7 +14,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 分级报警条。颜色读设计变量：--color-surface / --color-text / --color-muted / --color-line / --color-primary */
+/* Classic alarm bar. Colour Read Design Variables: --color-surface / --color-text / --color-muted / --color-line / --color-primary */
 .c-hmi-alarm-banner{--ab-acc:var(--color-ok,#0d7a43);width:320px;box-sizing:border-box;padding:8px;display:grid;gap:8px;background:var(--color-surface,#fff);border:1px solid var(--color-line,rgba(0,0,0,.18));border-radius:6px;font-family:var(--font-sans,system-ui)}
 .c-hmi-alarm-banner[data-level="1"]{--ab-acc:var(--color-warning,#a15c00)}
 .c-hmi-alarm-banner[data-level="2"]{--ab-acc:var(--color-danger,#c0271f)}
@@ -48,27 +48,27 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       <svg class="ab-i1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0"/><path d="M12 16h.01"/></svg>
       <svg class="ab-i2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.101v5.798c0 .53 .211 1.039 .586 1.415l4.1 4.1c.375 .375 .884 .586 1.415 .586h5.799c.53 0 1.039 -.211 1.414 -.586l4.1 -4.1c.375 -.375 .586 -.884 .586 -1.415v-5.798c0 -.53 -.211 -1.039 -.586 -1.415l-4.1 -4.1c-.375 -.375 -.884 -.586 -1.414 -.586l-5.799 0c-.53 0 -1.039 .211 -1.415 .586l-4.1 4.1c-.375 .375 -.586 .884 -.586 1.415"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
     </span>
-    <span class="ab-txt"><b class="ab-title">故障</b><span class="ab-msg">2 号泵过载，电流 42.6 A</span></span>
+    <span class="ab-txt"><b class="ab-title">Fault</b><span class="ab-msg">2 No. Pump overloaded, Current 42.6 A</span></span>
     <span class="ab-code">ALM-204</span>
   </div>
   <div class="ab-seg">
-    <button type="button" data-lv="2" aria-pressed="true">故障</button>
-    <button type="button" data-lv="1" aria-pressed="false">警告</button>
-    <button type="button" data-lv="0" aria-pressed="false">正常</button>
+    <button type="button" data-lv="2" aria-pressed="true">Fault</button>
+    <button type="button" data-lv="1" aria-pressed="false">Warning</button>
+    <button type="button" data-lv="0" aria-pressed="false">OK</button>
   </div>
   <button type="button" class="ab-ack">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 8a5 5 0 0 1 1.912 4.934m-1.377 2.602a5 5 0 0 1 -.535 .464"/><path d="M17.7 5a9 9 0 0 1 2.362 11.086m-1.676 2.299a9 9 0 0 1 -.686 .615"/><path d="M9.069 5.054l.431 -.554a.8 .8 0 0 1 1.5 .5v2m0 4v8a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l1.294 -1.664"/><path d="M3 3l18 18"/></svg>
-    <span class="ab-acktxt">消音确认</span>
+    <span class="ab-acktxt">Silence confirmed</span>
   </button>
 </div>
 </div>
 <script data-comp>
-/* 分级报警条逻辑：三个分段按钮切等级（切等级会重新武装报警）；「消音确认」按下后停闪，再按一次重新武装。一页可放多个。 */
+/* Altered alarm logic: Three Part Button Cut Level (We’ll rearm and call the police); “Silence confirmed”Push back and stop, Rearm again. More than one page.  */
 (() => {
   const LEVELS = [
-    { title: '正常', msg: '全部回路在运行范围内', code: 'OK-000' },
-    { title: '警告', msg: '1 号泵轴承温度偏高 78 ℃', code: 'WRN-117' },
-    { title: '故障', msg: '2 号泵过载，电流 42.6 A', code: 'ALM-204' },
+    { title: 'OK', msg: 'All circuits are in range', code: 'OK-000' },
+    { title: 'Warning', msg: '1 The pump is very high 78 ℃', code: 'WRN-117' },
+    { title: 'Fault', msg: '2 No. Pump overloaded, Current 42.6 A', code: 'ALM-204' },
   ]
   document.querySelectorAll('.c-hmi-alarm-banner').forEach((el) => {
     const title = el.querySelector('.ab-title'), msg = el.querySelector('.ab-msg'), code = el.querySelector('.ab-code')
@@ -78,36 +78,36 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       el.dataset.level = level; el.dataset.ack = acked ? '1' : '0'
       title.textContent = LEVELS[level].title; msg.textContent = LEVELS[level].msg; code.textContent = LEVELS[level].code
       segs.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.lv === level)))
-      ackTxt.textContent = acked ? '已消音' : '消音确认'
+      ackTxt.textContent = acked ? 'Muted' : 'Silence confirmed'
       el.dispatchEvent(new CustomEvent('alarm', { detail: { level, acked } }))
     }
     const setLevel = (n) => { level = Math.max(0, Math.min(2, n)); acked = false; paint() }
     segs.forEach((b) => b.addEventListener('click', () => setLevel(+b.dataset.lv)))
     ack.addEventListener('click', () => { acked = !acked; paint() })
-    el.abSet = (n, a = false) => { level = Math.max(0, Math.min(2, n)); acked = a; paint() } // 给演示舞台用
+    el.abSet = (n, a = false) => { level = Math.max(0, Math.min(2, n)); acked = a; paint() } // To show the stage
     paint()
   })
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => { const id = setTimeout(() => { timers = timers.filter(t => t !== id); if (playing && !busy()) fn() }, ms); timers.push(id) } // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => { const id = setTimeout(() => { timers = timers.filter(t => t !== id); if (playing && !busy()) fn() }, ms); timers.push(id) } // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !busy() && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const DEMO = {
-    settle () { el.abSet(2, false) }, // 落定状态：故障未确认
-    loop (later) { // 故障闪 → 消音 → 警告 → 正常 → 回到故障
+    settle () { el.abSet(2, false) }, // Disable Status: Failure not confirmed
+    loop (later) { // Fault flash → Mute → Warning → OK → Back to failure
       el.abSet(2, false); later(() => el.abSet(2, true), 900)
       later(() => el.abSet(1, false), 2000); later(() => el.abSet(0, false), 3100)
       later(() => DEMO.loop(later), 4200)
@@ -126,7 +126,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

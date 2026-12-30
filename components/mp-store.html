@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>门店选择</title>
-<script type="application/json" id="meta">{"id":"mp-store","zh":"门店选择","en":"Store Picker","cat":"shop","desc":"手绘矢量小地图配门店列表，点门店或图钉联动路线和高亮","desc_en":"Vector mini-map with selectable store cards; tapping either switches pin and route","needs":"js","play":"press","hint":"选门店","hint_en":"Pick store","source":{"name":"Vant","url":"https://github.com/youzan/vant/blob/main/packages/vant/src/address-list/index.less","license":"MIT","author":"Youzan, Chen Jiahan and other contributors"},"prompt":"门店选择卡片：宽 298px、圆角 16px。上部 56px 高内联 SVG 矢量地图（不联网、纯线条画路网与河道），标出当前位置蓝点、两枚可点门店图钉和一条虚线步行路线；下部 2 张门店选择项改写自 Vant address-list 卡片结构，含门店名、「营业中」绿标、距离和虚构地址。点门店或地图图钉，对应图钉弹簧放大亮 --color-primary，路线平滑切到该店，列表项亮起选中态。","prompt_en":"Store picker card (298px, 16px radius): top 56px inline SVG street map (offline, roads and river) with a user dot, two clickable pins, and a dashed walking path. Bottom adapts Vant address-list cards with store name, open badge, distance, and fictional address. Tapping either a card or pin pops the active --color-primary pin, switches the route line, and highlights the row."}</script>
+<title>Store Picker</title>
+<script type="application/json" id="meta">{"id":"mp-store","en":"Store Picker","cat":"shop","desc":"Vector mini-map with selectable store cards; tapping either switches pin and route","desc_en":"Vector mini-map with selectable store cards; tapping either switches pin and route","needs":"js","play":"press","hint":"Pick store","hint_en":"Pick store","source":{"name":"Vant","url":"https://github.com/youzan/vant/blob/main/packages/vant/src/address-list/index.less","license":"MIT","author":"Youzan, Chen Jiahan and other contributors"},"prompt":"Store picker card (298px, 16px radius): top 56px inline SVG street map (offline, roads and river) with a user dot, two clickable pins, and a dashed walking path. Bottom adapts Vant address-list cards with store name, open badge, distance, and fictional address. Tapping either a card or pin pops the active --color-primary pin, switches the route line, and highlights the row.","prompt_en":"Store picker card (298px, 16px radius): top 56px inline SVG street map (offline, roads and river) with a user dot, two clickable pins, and a dashed walking path. Bottom adapts Vant address-list cards with store name, open badge, distance, and fictional address. Tapping either a card or pin pops the active --color-primary pin, switches the route line, and highlights the row.","zh":"Store Picker"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.1)}
@@ -14,8 +14,8 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 门店选择：门店条目卡片层次、状态标签与单选反馈改写自 Vant（MIT，© Youzan, Chen Jiahan and other contributors，https://github.com/youzan/vant）的 address-list；内联 SVG 矢量地图、图钉与步行路线为新做。
-   读 --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-success / --color-danger */
+/* Choose the store: Door entry card level, Status tags and radio feedback Adapted from  Vant (MIT, © Youzan, Chen Jiahan and other contributors, https://github.com/youzan/vant)of address-list; Insider SVG Vector maps, The nails and the walk route are new.
+   Read --color-surface / --color-text / --color-muted / --color-line / --color-primary / --color-success / --color-danger */
 .c-mp-store{box-sizing:border-box;width:298px;padding:7px;border-radius:16px;display:grid;gap:5px;background:var(--color-surface,#fff);box-shadow:0 0 0 .5px var(--color-line,rgba(0,0,0,.1)),0 2px 4px rgba(0,0,0,.05),0 14px 30px -14px rgba(0,0,0,.3);font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent;color:var(--color-text,#141413)}
 .c-mp-store button{font:inherit;border:0;padding:0;background:none;color:inherit;cursor:pointer;text-align:left}
 .c-mp-store button:focus-visible{outline:2px solid var(--color-primary,#0a84ff);outline-offset:2px}
@@ -52,7 +52,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <div class="c-mp-store" data-comp="mp-store">
-  <div class="st-map" aria-label="周边门店地图">
+  <div class="st-map" aria-label="Perimeter doorway map">
     <svg viewBox="0 0 284 56" aria-hidden="true">
       <rect class="st-park" x="108" y="29" width="52" height="20" rx="7"/>
       <path class="st-river" d="M-8 12 Q70 23 148 13 T292 18" stroke-width="9"/>
@@ -61,17 +61,17 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
       <path class="st-route" data-r="1" d="M62 38 H224 V26"/>
     </svg>
     <span class="st-me" aria-hidden="true"></span>
-    <button class="st-pin on" type="button" data-i="0" style="left:50%;top:46%">青松店</button>
-    <button class="st-pin" type="button" data-i="1" style="left:79%;top:50%">滨河店</button>
+    <button class="st-pin on" type="button" data-i="0" style="left:50%;top:46%">Qing Pong Shop</button>
+    <button class="st-pin" type="button" data-i="1" style="left:79%;top:50%">Riverside</button>
   </div>
-  <div class="st-list" role="group" aria-label="选择自提门店">
+  <div class="st-list" role="group" aria-label="Choose the shop">
     <button class="st-item" type="button" data-i="0" aria-pressed="true">
-      <span class="st-info"><span class="st-r1"><strong>青松路店</strong><span class="st-open">营业中</span></span><span class="st-addr">示例市青松路 66 号一楼</span></span>
+      <span class="st-info"><span class="st-r1"><strong>Qing Song Road Shop</strong><span class="st-open">Open</span></span><span class="st-addr">Example of the city 66 First floor</span></span>
       <span class="st-dist">320m</span>
       <span class="st-chk"><svg viewBox="0 0 14 14"><path d="M3 7.5 6 10.5 11.2 4"/></svg></span>
     </button>
     <button class="st-item" type="button" data-i="1" aria-pressed="false">
-      <span class="st-info"><span class="st-r1"><strong>滨河广场店</strong><span class="st-open">营业中</span></span><span class="st-addr">示例市滨河路 108 号东座</span></span>
+      <span class="st-info"><span class="st-r1"><strong>Riverside Square</strong><span class="st-open">Open</span></span><span class="st-addr">Example: City River Road 108 East Side</span></span>
       <span class="st-dist">860m</span>
       <span class="st-chk"><svg viewBox="0 0 14 14"><path d="M3 7.5 6 10.5 11.2 4"/></svg></span>
     </button>
@@ -79,7 +79,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 </div>
 </div>
 <script data-comp>
-/* 门店选择：点地图图钉或门店条目，联动切换激活图钉、SVG 虚线路径与单选态 */
+/* Choose the store: Pointing map nails or shop entries, Linking to switch active pegs, SVG Dotted Path and Single */
 (() => {
   document.querySelectorAll('.c-mp-store').forEach((el) => {
     const pins = [...el.querySelectorAll('.st-pin')], items = [...el.querySelectorAll('.st-item')], routes = [...el.querySelectorAll('.st-route')]
@@ -96,21 +96,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 })()
 </script>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const DEMO = {
     settle () { el.stPick(0) },
     loop (later) {
@@ -129,7 +129,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

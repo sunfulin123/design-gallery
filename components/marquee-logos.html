@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>品牌跑马灯</title>
-<script type="application/json" id="meta">{"id":"marquee-logos","zh":"品牌跑马灯","en":"Logo Marquee","cat":"text","desc":"两行虚构品牌字标反向无缝滚动，两侧渐隐，鼠标放上去平滑变慢","desc_en":"Two rows of made-up wordmarks scroll in opposite directions and slow down on hover","needs":"css","play":"auto","hint":"悬停减速","hint_en":"Hover to slow","source":{"name":"Magic UI Marquee","url":"https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/marquee.tsx","license":"MIT","author":"Magic UI"},"prompt":"品牌跑马灯：300px 宽双行反向无限滚动字标槽，纯 CSS 改写自 Magic UI Marquee。每行将 4 枚虚构几何品牌胶囊重复 4 组无缝衔接，外层匀速滚动、内层反向阻尼层默认暂停，鼠标悬停时激活阻尼层使净速度平滑降至约三分之一而不跳帧；两侧用线性遮罩渐隐，悬停单枚胶囊轻抬亮色，点击可暂定/继续。颜色读 --color-surface / --color-text / --color-muted / --color-line / --color-primary，减少动效定格在错落排布态。","prompt_en":"Logo marquee: 300px, two rows scrolling opposite, pure CSS adapted from Magic UI Marquee. Rows repeat 4 made-up wordmark pills ×4; the outer layer scrolls linearly (13s), an inner reverse brake layer (19.5s) runs only on hover, cutting speed to about a third with no jump. Linear mask fades edges; tap pauses. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary; reduced motion: static."}</script>
+<title>Logo Marquee</title>
+<script type="application/json" id="meta">{"id":"marquee-logos","en":"Logo Marquee","cat":"text","desc":"Two rows of made-up wordmarks scroll in opposite directions and slow down on hover","desc_en":"Two rows of made-up wordmarks scroll in opposite directions and slow down on hover","needs":"css","play":"auto","hint":"Hover to slow","hint_en":"Hover to slow","source":{"name":"Magic UI Marquee","url":"https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/marquee.tsx","license":"MIT","author":"Magic UI"},"prompt":"Logo marquee: 300px, two rows scrolling opposite, pure CSS adapted from Magic UI Marquee. Rows repeat 4 made-up wordmark pills ×4; the outer layer scrolls linearly (13s), an inner reverse brake layer (19.5s) runs only on hover, cutting speed to about a third with no jump. Linear mask fades edges; tap pauses. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary; reduced motion: static.","prompt_en":"Logo marquee: 300px, two rows scrolling opposite, pure CSS adapted from Magic UI Marquee. Rows repeat 4 made-up wordmark pills ×4; the outer layer scrolls linearly (13s), an inner reverse brake layer (19.5s) runs only on hover, cutting speed to about a third with no jump. Linear mask fades edges; tap pauses. Reads --color-surface / --color-text / --color-muted / --color-line / --color-primary; reduced motion: static.","zh":"Logo Marquee"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--color-success:#2eb85c;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.14);--color-primary:#5ac8fa}
@@ -14,9 +14,9 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 品牌跑马灯 · 改写自 Magic UI 的 Marquee（MIT，© Magic UI，https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/marquee.tsx）
-   原版为 React + Tailwind 重复子组无缝滚动，这里改为纯 CSS 并加入嵌套反向阻尼层，实现悬停无跳帧平滑减速。
-   颜色读设计变量：--color-surface / --color-text / --color-muted / --color-line / --color-primary */
+/* Brand Running Lights · Adapted from  Magic UI of Marquee (MIT, © Magic UI, https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/marquee.tsx)
+   Original As React + Tailwind Repeat Subgroup Scrolled seamlessly, It’s pure here CSS And add a rectangular rectangle, Hold no jump smoothing down.
+   Colour Read Design Variables: --color-surface / --color-text / --color-muted / --color-line / --color-primary */
 .c-marquee-logos{--ml-gap:10px;--ml-dur:13s;--ml-brake:19.5s;--ml-acc:var(--color-primary,#0a84ff);--ml-sp:linear(0,.05,.18,.36,.56,.75,.91,1.03,1.1,1.12,1.11,1.08,1.04,1.01,.98,.97,.97,.98,.99,1,1.01,1.01,1.01,1,1);position:relative;width:300px;display:grid;cursor:pointer;font-family:var(--font-sans,system-ui);-webkit-tap-highlight-color:transparent}
 .c-marquee-logos .ml-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
 .c-marquee-logos input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer;z-index:1}
@@ -53,7 +53,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     <symbol id="ml-tact" viewBox="0 0 24 24"><rect x="4" y="6" width="4" height="12" rx="2" fill="currentColor"/><rect x="10" y="4" width="4" height="16" rx="2" fill="currentColor" opacity=".72"/><rect x="16" y="8" width="4" height="10" rx="2" fill="currentColor" opacity=".45"/></symbol>
     <symbol id="ml-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8.5" ry="4.4" transform="rotate(-24 12 12)" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></symbol>
   </defs></svg>
-  <input type="checkbox" aria-label="暂停或继续跑马灯">
+  <input type="checkbox" aria-label="Pause or keep running">
   <span class="ml-rows">
     <span class="ml-row">
       <span class="ml-outer"><span class="ml-inner">
@@ -75,21 +75,21 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 </label>
 </div>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const box = el.querySelector('input')
   const DEMO = {
     settle () { box.checked = false; el.classList.remove('is-slow') },
@@ -104,7 +104,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>

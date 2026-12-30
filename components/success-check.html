@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>完成对勾</title>
-<script type="application/json" id="meta">{"id":"success-check","zh":"完成对勾","en":"Success Check","cat":"loading","desc":"圆环先画一圈，一笔画成对勾，整体轻轻放大回弹并飘出小点","desc_en":"A ring draws itself, a check follows in one stroke, then a little pop and sparkles","needs":"css","play":"auto","hint":"点一下重播","hint_en":"Tap to replay","source":null,"prompt":"完成对勾：84×84 圆形徽章，纯 CSS（双动画组切换实现每次点击可重播）。0–480ms 外圈 SVG 圆环顺时针画满一圈；约 420ms 起圆底渐亮为成功色并一笔画成白色对勾；680ms 起整圆用弹簧曲线轻弹（scale .94→1，560ms），同时扩散一道细光环并在四周飘出 8 颗彩色小点淡出。按下微缩（scale .92）带触感。颜色读 --color-surface / --color-success / --color-warning / --color-primary / --color-line，减少动效直接呈现完整绿章对勾。","prompt_en":"Success check: 84×84 badge, pure CSS (checkbox swaps twin animation sets to replay). 0–480ms an SVG ring draws clockwise; from ~420ms the fill turns --color-success and a white check draws; at 680ms the badge springs (scale .94→1, 560ms), a halo spreads, 8 colored dots drift and fade. Press .92. Reads --color-surface / --color-success / --color-warning / --color-primary / --color-line; reduced motion: finished badge."}</script>
+<title>Success Check</title>
+<script type="application/json" id="meta">{"id":"success-check","en":"Success Check","cat":"loading","desc":"A ring draws itself, a check follows in one stroke, then a little pop and sparkles","desc_en":"A ring draws itself, a check follows in one stroke, then a little pop and sparkles","needs":"css","play":"auto","hint":"Tap to replay","hint_en":"Tap to replay","source":null,"prompt":"Success check: 84×84 badge, pure CSS (checkbox swaps twin animation sets to replay). 0–480ms an SVG ring draws clockwise; from ~420ms the fill turns --color-success and a white check draws; at 680ms the badge springs (scale .94→1, 560ms), a halo spreads, 8 colored dots drift and fade. Press .92. Reads --color-surface / --color-success / --color-warning / --color-primary / --color-line; reduced motion: finished badge.","prompt_en":"Success check: 84×84 badge, pure CSS (checkbox swaps twin animation sets to replay). 0–480ms an SVG ring draws clockwise; from ~420ms the fill turns --color-success and a white check draws; at 680ms the badge springs (scale .94→1, 560ms), a halo spreads, 8 colored dots drift and fade. Press .92. Reads --color-surface / --color-success / --color-warning / --color-primary / --color-line; reduced motion: finished badge.","zh":"Success Check"}</script>
 <style data-stage>
 :root{color-scheme:light;--color-bg:#efede7;--color-surface:#fff;--color-text:#141413;--color-muted:#76756f;--color-line:rgba(20,20,19,.1);--color-primary:#0a84ff;--color-danger:#ff375f;--color-warning:#ffb340;--color-success:#2eb85c;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--color-bg:#17171a;--color-surface:#2c2c30;--color-text:#f5f5f4;--color-muted:#8e8d88;--color-line:rgba(255,255,255,.12);--color-success:#30d158}
@@ -14,7 +14,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 .stage-fit{position:absolute;left:50%;top:50%;width:max-content;display:grid;place-items:center;transform:translate(-50%,-50%) scale(var(--fit,1))}
 </style>
 <style data-comp>
-/* 完成对勾 · 纯 CSS 圆环描边 + 一笔对勾 + 弹簧回弹 + 飘散小点。颜色读设计变量：--color-surface / --color-success / --color-warning / --color-primary / --color-line */
+/* Finish the match · Pure CSS Circle Side + Pair + Spring bounce + Swing smaller. Colour Read Design Variables: --color-surface / --color-success / --color-warning / --color-primary / --color-line */
 .c-success-check{--sc-size:84px;--sc-ok:var(--color-success,#2eb85c);--sc-spring:linear(0,.07,.24,.46,.69,.89,1.05,1.15,1.19,1.18,1.14,1.09,1.03,.99,.96,.95,.95,.96,.98,.99,1.01,1.01,1.01,1.01,1,1,1,1);position:relative;width:var(--sc-size);height:var(--sc-size);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .c-success-check input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer;z-index:4}
 .c-success-check .sc-wrap{position:relative;width:var(--sc-size);height:var(--sc-size);display:grid;place-items:center;transition:transform .5s var(--sc-spring)}
@@ -56,7 +56,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 <body>
 <div class="stage-fit">
 <label class="c-success-check" data-comp="success-check">
-  <input type="checkbox" aria-label="重播完成动效">
+  <input type="checkbox" aria-label="Replay complete">
   <span class="sc-wrap">
     <span class="sc-halo" aria-hidden="true"></span>
     <span class="sc-dots" aria-hidden="true">
@@ -74,24 +74,24 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
 </label>
 </div>
 <script data-stage>
-/* 演示舞台：每个组件都一样，只改 DEMO 那一段。组件按 340×212 设计，卡片小了整体等比缩小。 */
+/* Fit the 340 by 212 component demo to its frame. */
 (() => {
   const q = new URLSearchParams(location.search); const root = document.documentElement
   root.dataset.theme = (q.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'light'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el = document.querySelector('.stage-fit > [data-comp]')
-  // 桌面版里框常常先报 0 宽高、之后变大却不触发 resize：读到 0 不能记下来（会一直缩没），框变化和外层发消息时再算
+  // The host may resize a hidden frame without a window resize event.
   const fit = () => { if (innerWidth > 0 && innerHeight > 0) root.style.setProperty('--fit', Math.min(1, innerWidth / 340, innerHeight / 212).toFixed(3)) }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('message', fit)
   if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(root)
   let playing = !q.has('still'); let hovering = false; let timers = []
-  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // 演示用的定时器：用户一来就全部作废
+  const later = (fn, ms) => timers.push(setTimeout(() => { if (playing && !hovering) fn() }, ms)) // Stop demo timers on user interaction.
   const stop = () => { timers.forEach(clearTimeout); timers = []; DEMO.stop() }
   const go = (ms) => { stop(); if (playing && !hovering && !reduced) later(() => DEMO.loop(later), ms) }
-  // ===== 只改这一段 =====
+  // ===== Demo sequence =====
   const box = el.querySelector('input')
   const DEMO = {
-    settle () {}, // 落定状态：完整绿章对勾（减少动效自动定格）
+    settle () {}, // Disable Status: The whole green chapter (Reducing automatic performance)
     loop (later) {
       later(() => {
         box.checked = !box.checked
@@ -108,7 +108,7 @@ body{display:grid;place-items:center;background:var(--color-bg);font-family:var(
     if (d.theme === 'light' || d.theme === 'dark') root.dataset.theme = d.theme
     if (typeof d.ddpPlay === 'boolean') { playing = d.ddpPlay; root.classList.toggle('paused', !playing); if (playing) go(400); else stop() }
   })
-  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* 单独打开时没有外层 */ }
+  try { parent.postMessage({ ddpMotionReady: 1 }, '*') } catch (e) { /* Standalone preview */ }
   if (reduced || q.has('still')) DEMO.settle(); else go(600)
 })()
 </script>
