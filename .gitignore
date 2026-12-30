@@ -6,3 +6,6 @@ artifact/
 stage/
 *.pem
 .DS_Store
+release/
+published/
+shots/

@@ -34,8 +34,8 @@ const NEW_KINDS = new Set(['resume', 'document', 'bigscreen'])
 const OLD_DERIVED = /^[a-z0-9-]{1,39}__[a-z0-9-]{3,40}@[0-9a-f]{7,40}$/
 const needs22 = (m) => NEW_KINDS.has(m.kind) || isDerivedLicense(m.license) || (m.derivedFrom !== undefined && !OLD_DERIVED.test(String(m.derivedFrom)))
 export const SOURCES = {
-  registries: ['https://registry.npmmirror.com', 'https://mirrors.cloud.tencent.com/npm', 'https://repo.huaweicloud.com/repository/npm', 'https://registry.npmjs.org'],
-  cdn: ['https://cdn.jsdelivr.net/npm', 'https://fastly.jsdelivr.net/npm'],
+  repository: 'https://github.com/sunfulin123/design-gallery',
+  branch: 'studio-assets',
 }
 const THUMB_W = 320
 export const MEDIA_CAP = { thumb: 256 * 1024, shot: 2 * 1024 * 1024 }
@@ -108,16 +108,18 @@ async function shoot(e, m, screens) {
 }
 
 /** 只截图（发布流程的无权限 job）：每套写 <out>/<id>/thumb.webp、<屏>.jpg、check.json */
-export async function renderAll({ out }) {
+export async function renderAll({ out, previous = [] }) {
   const vocab = loadVocab()
   fs.rmSync(out, { recursive: true, force: true })
   fs.mkdirSync(out, { recursive: true })
+  const unchanged = new Map(previous.map(item => [item.id, item.digest]))
   let n = 0
   for (const e of listEntries()) {
     if (e.type === 'style') continue
     const { files, problems } = loadDir(e.abs)
     const r = checkPack(files, { mode: 'ci', vocab })
     if (problems.length || !r.ok || !r.manifest) continue
+    if (unchanged.get(e.id) === fileList(files).digest) continue
     const got = await shoot(e, r.manifest, e.type === 'template' ? r.screens : ['components.html'])
     const d = path.join(out, e.id)
     fs.mkdirSync(d, { recursive: true })
@@ -278,9 +280,9 @@ export async function build({ out, prev = null, prevDir = '', packsVersion = '',
     const m = r.manifest
     const g = gitInfo(path.relative(ROOT, e.abs))
     const fl = fileList(files)
-    const rev = g.rev || fl.digest.slice(0, 12)
-    if (denied.has(e.id) && denied.get(e.id).rev === rev) continue
     const before = prevById.get(e.id)
+    const rev = before?.digest === fl.digest ? before.rev : g.rev || fl.digest.slice(0, 12)
+    if (denied.has(e.id) && denied.get(e.id).rev === rev) continue
     const tokens = files.find((f) => f.path === 'tokens.css')
     const entry = clean({
       id: e.id,
@@ -310,8 +312,8 @@ export async function build({ out, prev = null, prevDir = '', packsVersion = '',
       featured: featured.has(e.id) || undefined,
       motion: e.type === 'template' && hasMotion(files) ? true : undefined,
       added: (before && before.added) || g.added || now.toISOString(),
-      updated: g.updated || now.toISOString(),
-      submission: g.submission,
+      updated: before?.digest === fl.digest ? before.updated : g.updated || now.toISOString(),
+      submission: g.submission?.startsWith(SOURCES.repository + '/') ? g.submission : undefined,
       minPlugin: needs22(m) ? '2.2.0' : MIN_PLUGIN,
     })
     if (e.type === 'style') {
@@ -389,11 +391,11 @@ function writeCatalogPackage(dir, index) {
     exports: { '.': './index.js', './index.json': './index.json', './index.json.sig': './index.json.sig', './thumbs/*': './thumbs/*' },
     files: ['index.js', 'index.json', 'index.json.sig', 'thumbs', 'README.md', 'LICENSE'],
     license: 'SEE LICENSE IN LICENSE',
-    repository: { type: 'git', url: 'git+https://github.com/OrderG-X/dsh-design-gallery.git' },
-    homepage: 'https://github.com/OrderG-X/dsh-design-gallery',
+    repository: { type: 'git', url: 'git+https://github.com/sunfulin123/design-gallery.git' },
+    homepage: 'https://github.com/sunfulin123/design-gallery',
     keywords: ['dsh', 'dsh-design-studio', 'design', 'templates'],
   }, null, 2) + '\n')
-  fs.writeFileSync(path.join(dir, 'README.md'), `# dsh-design-gallery\n\nSigned catalog of the [DSH design gallery](https://github.com/OrderG-X/dsh-design-gallery), read by [dsh-design-studio](https://github.com/OrderG-X/dsh-design-studio). ${index.designs.length} templates, ${index.systems.length} design systems, ${index.styles.length} style cards.\n\nDSH 设计市场的目录（已签名），由设计工作台读取。\n`)
+  fs.writeFileSync(path.join(dir, 'README.md'), `# dsh-design-gallery\n\nSigned catalog of the [DSH design gallery](https://github.com/sunfulin123/design-gallery), read by [dsh-design-studio](https://github.com/OrderG-X/dsh-design-studio). ${index.designs.length} templates, ${index.systems.length} design systems, ${index.styles.length} style cards.\n\nDSH 设计市场的目录（已签名），由设计工作台读取。\n`)
   fs.copyFileSync(path.join(ROOT, 'LICENSE'), path.join(dir, 'LICENSE'))
 }
 
@@ -404,7 +406,7 @@ function writePacksPackage(dir, version) {
     description: 'Immutable content batches of the DSH design gallery (static HTML/CSS design files and screenshots). Read by dsh-design-studio; not meant to be imported.',
     files: ['d', 'README.md', 'LICENSE'],
     license: 'SEE LICENSE IN LICENSE',
-    repository: { type: 'git', url: 'git+https://github.com/OrderG-X/dsh-design-gallery.git' },
+    repository: { type: 'git', url: 'git+https://github.com/sunfulin123/design-gallery.git' },
   }, null, 2) + '\n')
   fs.writeFileSync(path.join(dir, 'README.md'), '# dsh-design-gallery-packs\n\nContent batches of the DSH design gallery. Each version only adds new or changed designs; the signed catalog (`dsh-design-gallery`) says which batch holds which design.\n\nDSH 设计市场的内容批次包。\n')
   fs.copyFileSync(path.join(ROOT, 'LICENSE'), path.join(dir, 'LICENSE'))
